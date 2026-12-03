@@ -23414,3 +23414,8 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   - `npm run build && npx size-limit`: Initial-JS **172,56 kB gzipped** / 180 kB, größter Chunk **79,41 kB gzipped** / 250 kB
 - **Schutzbereichs-Diff:** `git diff origin/main -- src/simulation src/types src/context src/services/data src/features/resources` enthält ausschließlich die vom Auftrag freigegebene Änderung in `src/simulation/systemContext.ts`.
 - **Ergebnis & Status:** Alle Pflicht-Gates grün; bereit für PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.
+
+### Nacharbeit CodeQL auf PR #232 (Head `b3c1dc61`)
+
+- **Befund:** CodeQL meldete auf `src/simulation/systemContext.ts` auch die Division + `Math.floor` in `unbiasedCryptoRange` (`js/biased-cryptographic-random`, Alert #10). Alarme #3 und #4 waren bereits behoben.
+- **Behebung:** `unbiasedCryptoRange` auf Bitmasken-Rejection-Sampling (`cryptoInt() & mask` ohne `%`, `/` oder `Math.floor`) umgestellt.

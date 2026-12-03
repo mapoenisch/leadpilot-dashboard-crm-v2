@@ -20,13 +20,16 @@ function cryptoInt(): number {
 }
 
 function unbiasedCryptoRange(range: number): number {
-  // Rejection Sampling: größtes Vielfaches von range <= 2^32 verhindert Modulo-Bias.
-  const limit = Math.floor(0x100000000 / range) * range;
-  let value = cryptoInt();
-  while (value >= limit) {
-    value = cryptoInt();
+  // Bitmasken-Rejection-Sampling: keine Modulo- oder Divisionsverzerrung.
+  let mask = 1;
+  while (mask < range - 1) {
+    mask = (mask << 1) | 1;
   }
-  return value - Math.floor(value / range) * range;
+  let candidate = cryptoInt() & mask;
+  while (candidate >= range) {
+    candidate = cryptoInt() & mask;
+  }
+  return candidate;
 }
 
 const realImpl: SystemContext = {
