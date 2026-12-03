@@ -9,9 +9,16 @@ LeadPilot Dashboard-CRM ist ein React-basiertes Echtzeit-Dashboard fuer das fikt
 - React 18, TypeScript, Vite und Tailwind CSS
 - Supabase fuer Authentifizierung, Mandantentrennung und Datenzugriff
 - Vitest, Playwright, pgTAP und Deno fuer die Verifikation
-- Version 3.1.0 (Release Notes: [docs/releases/V3.1.0.md](docs/releases/V3.1.0.md); alle Releases unter [docs/releases/](docs/releases/))
+- Letzter veröffentlichter Stand: [v3.1.0](docs/releases/V3.1.0.md)
+- Nächster Release: [v4.0.0 mit Dashboard-Editor V2](docs/releases/V4.0.0.md)
 
 Die verbindliche Architektur und der aktuelle Umsetzungsstand stehen in [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md), [BUILD_PLAN.md](BUILD_PLAN.md) und [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
+
+## Dashboard-Editor V2
+
+Im neuen Editor lassen sich persönliche Dashboards und Team-Dashboards aus Vorlagen oder aus einzelnen Kacheln zusammenstellen. Dazu kommen Zeitreihen und Zeitvergleiche, Versionshistorie mit Wiederherstellung sowie Schwellenwerte und In-App-Alarme.
+
+Die Umstellung erfolgt je Organisation. Sie beginnt mit einer Test-Organisation, danach folgen ausgewählte Organisationen und zuletzt alle aktiven Organisationen. Der alte Editor bleibt als Rückweg verfügbar. Migrationen, Schalter und Stufenprotokoll stehen in der [Rollout-Anleitung](docs/dashboard/UMSTELLUNG_P16.md) und der [P16-Gesamtabnahme](docs/dashboard/GESAMTABNAHME_P16.md).
 
 ## Voraussetzungen
 
@@ -66,7 +73,7 @@ UI-Aenderungen werden zusaetzlich mit Playwright und der passenden Screenshot-Ma
 
 Verbindlich ist [CLAUDE.md](CLAUDE.md), Abschnitt 4. Mitwirken: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Eine Bereitstellung ist nicht Bestandteil dieses Repositories: Es ist derzeit kein Deploy-Provider und kein Staging-Ziel konfiguriert.
+Der Netlify-Deploy erfolgt manuell. Ein GitHub-Tag markiert den Release-Commit. Der Betrieb auf Supabase und die Aktivierung des Editors folgen der Rollout-Anleitung.
 
 ## Release-Build
 
@@ -77,7 +84,7 @@ Für manuelle Deployments (z. B. Netlify Drag-and-Drop) darf ausschließlich das
 ## Betrieb
 
 Konfiguration, Free-Tier-Grenzen, Backup, Rollout und Smoke-Test stehen im
-[Betriebs-Runbook](docs/operations/v2.3.0-runbook.md) (Stand v2.3.0, gilt weiter fuer v2.5.0, solange kein neueres Runbook existiert), der getestete Rollback in
+[Betriebs-Runbook](docs/operations/v2.3.0-runbook.md) (Stand v2.3.0), der getestete Rückweg für den damaligen Release in
 [docs/operations/v2.3.0-rollback.md](docs/operations/v2.3.0-rollback.md). Ein Produktivbuild
 läuft nur über `npm run build:production`; er bricht ohne gültige Supabase-Werte ab.
 
