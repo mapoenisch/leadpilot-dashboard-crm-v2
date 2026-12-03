@@ -12,6 +12,15 @@ describe('yamlEmitter (Auftrag 175)', () => {
     expect(yaml.load(out)).toEqual({ aktiv: 'no' });
   });
 
+  it('quotet auch YAML-Zeitstempel mit kleinem t und einstellige Datumsformen', () => {
+    const out = emitYaml({
+      ts: '2001-12-14t21:59:43.10-05:00',
+      kurz: '2001-1-1',
+    });
+    expect(out).toContain('ts: "2001-12-14t21:59:43.10-05:00"');
+    expect(out).toContain('kurz: "2001-1-1"');
+  });
+
   it('ist deterministisch: zweimaliger Aufruf liefert exakt identisches YAML', () => {
     const sample: DashboardConfigV2 = {
       version: 2,

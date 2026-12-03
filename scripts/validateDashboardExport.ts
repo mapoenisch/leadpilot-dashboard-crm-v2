@@ -37,6 +37,12 @@ function validateFile(filePath: string): { ok: boolean; message: string } {
     const tile = parsed.config.tiles[i];
     const transformations = tile.query?.transformations;
     if (transformations !== undefined) {
+      if (!Array.isArray(transformations)) {
+        return {
+          ok: false,
+          message: `tiles[${i}].query.transformations: Transformationen müssen ein Array sein.`,
+        };
+      }
       const entry = getCatalogEntry(tile.catalogId);
       const unit = entry && 'unit' in entry ? entry.unit : undefined;
       const tRes = validateTransformations(transformations, unit, entry);

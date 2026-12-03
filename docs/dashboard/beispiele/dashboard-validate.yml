@@ -41,4 +41,14 @@ jobs:
 
       - name: Exportierte Dashboards prüfen
         working-directory: leadpilot-app
-        run: npx tsx scripts/validateDashboardExport.ts ../config-repo/dashboards/*.json
+        shell: bash
+        run: |
+          files=()
+          while IFS= read -r -d '' f; do
+            files+=("$f")
+          done < <(find ../config-repo/dashboards -type f -name '*.json' -print0)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "Keine Dashboard-Dateien unter dashboards/ gefunden."
+            exit 0
+          fi
+          npx tsx scripts/validateDashboardExport.ts "${files[@]}"
