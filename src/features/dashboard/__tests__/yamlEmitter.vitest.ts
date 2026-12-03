@@ -27,6 +27,18 @@ describe('yamlEmitter (Auftrag 175)', () => {
     expect(yaml.load(out)).toEqual({ a: '+0x10', b: '-0x10', c: '+0o7', d: '+0b10' });
   });
 
+  it('escaped nicht druckbare Unicode-Zeichen wie U+0080 explizit als \\uXXXX', () => {
+    const input = {
+      title: 'Umsatz\u0080bericht',
+      c1: '\u009f',
+      del: '\u007f',
+      sep: 'a\u2028b',
+    };
+    const out = emitYaml(input);
+    expect(out).toContain('title: "Umsatz\\u0080bericht"');
+    expect(yaml.load(out)).toEqual(input);
+  });
+
   it('ist deterministisch: zweimaliger Aufruf liefert exakt identisches YAML', () => {
     const sample: DashboardConfigV2 = {
       version: 2,

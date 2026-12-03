@@ -4,45 +4,50 @@
 
 import { type DashboardConfigV2, validateDashboardConfigV2 } from './dashboardConfigV2';
 
-const YAML_KEYWORDS = new Set([
-  'y',
-  'n',
-  'yes',
-  'no',
-  'on',
-  'off',
-  'true',
-  'false',
-  'null',
-  '~',
-  '.inf',
-  '+.inf',
-  '-.inf',
-  '.nan',
-]);
+// prettier-ignore
+const YAML_KEYWORDS = new Set(['y', 'n', 'yes', 'no', 'on', 'off', 'true', 'false', 'null', '~', '.inf', '+.inf', '-.inf', '.nan']);
 
 const NUMBER_OR_DATE_RE =
   /^(?:[+-]?[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9_]+)?|[+-]?\.[0-9_]+(?:[eE][+-]?[0-9_]+)?|[+-]?0[xXoObB][0-9a-fA-F_]+|\d{4}-\d{1,2}-\d{1,2}(?:[Tt ]\d{1,2}:\d{2}.*)?)$/;
 
 const SAFE_KEY_RE = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 
-const TOP_LEVEL_KEY_ORDER = [
-  'version',
-  'title',
-  'globalTimeframe',
-  'globalPipeline',
-  'tiles',
-  'sections',
-  'variables',
-] as const;
+// prettier-ignore
+const TOP_LEVEL_KEY_ORDER = ['version', 'title', 'globalTimeframe', 'globalPipeline', 'tiles', 'sections', 'variables'] as const;
+
+function isNonPrintableYamlCode(code: number): boolean {
+  return (
+    code < 32 ||
+    code === 127 ||
+    (code >= 0x80 && code <= 0x9f) ||
+    code === 0x2028 ||
+    code === 0x2029 ||
+    code === 0xfffe ||
+    code === 0xffff
+  );
+}
 
 function hasControlChar(str: string, allowNewline: boolean): boolean {
   for (let i = 0; i < str.length; i++) {
     const code = str.charCodeAt(i);
     if (allowNewline && code === 10) continue;
-    if (code < 32 || code === 127) return true;
+    if (isNonPrintableYamlCode(code)) return true;
   }
   return false;
+}
+
+function formatQuotedString(str: string): string {
+  const json = JSON.stringify(str);
+  let out = '';
+  for (let i = 0; i < json.length; i++) {
+    const code = json.charCodeAt(i);
+    if (code >= 0x7f && isNonPrintableYamlCode(code)) {
+      out += `\\u${code.toString(16).padStart(4, '0')}`;
+    } else {
+      out += json[i] ?? '';
+    }
+  }
+  return out;
 }
 
 function needsQuotes(str: string): boolean {
@@ -60,7 +65,7 @@ function formatKey(key: string): string {
   if (SAFE_KEY_RE.test(key) && !YAML_KEYWORDS.has(key.toLowerCase())) {
     return key;
   }
-  return JSON.stringify(key);
+  return formatQuotedString(key);
 }
 
 function formatScalar(value: unknown): string {
@@ -71,7 +76,7 @@ function formatScalar(value: unknown): string {
     return Object.is(value, -0) ? '0' : String(value);
   }
   if (typeof value === 'string') {
-    return needsQuotes(value) ? JSON.stringify(value) : value;
+    return needsQuotes(value) ? formatQuotedString(value) : value;
   }
   return JSON.stringify(value);
 }
