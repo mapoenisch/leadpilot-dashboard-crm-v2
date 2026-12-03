@@ -1,8 +1,10 @@
 # LeadPilot Dashboard-CRM — Bauplan
 
-**Stand:** 24.11.2026
+**Stand:** 03.12.2026
 
-**Aktueller Auftrag:** 174b – Kacheln ohne Scrollen: Inhalt passt sich an, Mindestgröße je Darstellung, ruhiger Kachelkopf (Detailauftrag `docs/auftraege/ANTIGRAVITY_AUFTRAG_174B_KACHEL_LESBARKEIT.md`; Branch `auftrag-174b-kachel-lesbarkeit`; Builder Claude Code; Status: FERTIGGESTELLT / PR ERSTELLT, Review ausstehend). Herkunft: Hosted-Smoke von Marc am 25.11.2026. Davor: 174a Smoke-Nacharbeit (PR #222) und 174 gestufte Umstellung (PR #221), beide gemergt. Hosted: alle Migrationen bis `20261130` eingespielt, „LeadPilot Demo“ seit 24.11.2026 auf Stufe 1. Nächster Schritt: Review und Merge 174b, neuer Produktionsbuild, erneuter Smoke durch Marc; offene Entscheidungen in 174b §8.
+**Aktueller Auftrag:** 175 – Dashboard-Editor: YAML-Ansicht im Versionsvergleich und Validierung exportierter Dashboards außerhalb der App (P17a, Detailauftrag `docs/auftraege/ANTIGRAVITY_AUFTRAG_175_YAML_DIFF_GIT_VALIDIERUNG.md`; Branch `auftrag-175-yaml-git-validierung`; Builder Antigravity). Zuvor abgeschlossen: 174b Kacheln ohne Scrollen (PR #223, gemergt) und Dependabot-Ignore (PR #224, gemergt).
+
+**Entscheidung Marc 03.12.2026:** Freigabe zum Bau von Auftrag 175 (P17a).
 
 **Entscheidungen Marc 25.11.2026:** Kein Scrollen in Kacheln; Inhalt verkleinert sich bis zu einer lesbaren Mindestgröße je Darstellung, darunter lässt sich die Kachel nicht verkleinern (ersetzt 174a Festlegungen 3 und 4). Lange Erklärungstexte im Kachelkopf eingeklappt. Rollout: Stufe 2 entfällt (nur eine Organisation); Stufe 3 nach mindestens 7 Tagen auf Stufe 1 ohne offenen Fehler, Frist ab Auslieferung von 174b. Panel-Editor (155) nicht in `v4.0.0` (Entscheidung 24.11.2026).
 

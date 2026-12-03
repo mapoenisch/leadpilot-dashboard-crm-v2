@@ -55,6 +55,20 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Austausch Vorschau (P12)'
     await expect(summary).toBeVisible();
     await expect(summary).toContainText('Sektion');
 
+    // Auftrag 175: Umschalter Änderungsliste | JSON | YAML prüfen
+    await page.getByTestId('diff-mode-yaml').click();
+    const sideBySide = page.getByTestId('diff-side-by-side-view');
+    await expect(sideBySide).toBeVisible();
+    await expect(sideBySide).toHaveAttribute('data-mode', 'yaml');
+    await expect(sideBySide).toContainText('globalTimeframe:');
+
+    await page.getByTestId('diff-mode-json').click();
+    await expect(sideBySide).toHaveAttribute('data-mode', 'json');
+    await expect(sideBySide).toContainText('"globalTimeframe":');
+
+    await page.getByTestId('diff-mode-list').click();
+    await expect(sideBySide).not.toBeVisible();
+
     // Zurück zur Liste
     const backBtn = page.getByTestId('diff-back-button');
     await expect(backBtn).toBeVisible();

@@ -1,7 +1,7 @@
 // Executive Dashboard V2 (Auftrag 165 / P12):
 // Strukturierte Diff-Ansicht zwischen zwei Revisionen oder Revision und Entwurf.
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -19,6 +19,8 @@ import {
   summarizeDiffV2,
 } from '../../../model/dashboardConfigDiff';
 import { getCatalogEntry } from '../../../model/dashboardCatalog';
+import { emitDashboardConfigYaml } from '../../../model/yamlEmitter';
+import { computeSideBySideLineDiff, emitDashboardConfigJson } from '../../../model/lineDiff';
 
 export interface RevisionDiffViewV2Props {
   labelA: string;
@@ -31,6 +33,8 @@ export interface RevisionDiffViewV2Props {
   onCompareWithDraft?: () => void;
 }
 
+export type DiffViewMode = 'list' | 'json' | 'yaml';
+
 export function RevisionDiffViewV2({
   labelA,
   configA,
@@ -42,9 +46,19 @@ export function RevisionDiffViewV2({
   onCompareWithDraft,
 }: RevisionDiffViewV2Props) {
   const [expandedEntries, setExpandedEntries] = useState<Set<string>>(new Set());
+  const [viewMode, setViewMode] = useState<DiffViewMode>('list');
 
   const diffs = diffDashboardConfigsV2(configA, configB);
   const summary = summarizeDiffV2(diffs);
+
+  const sideBySideRows = useMemo(() => {
+    if (viewMode === 'list') return [];
+    const leftText =
+      viewMode === 'yaml' ? emitDashboardConfigYaml(configA) : emitDashboardConfigJson(configA);
+    const rightText =
+      viewMode === 'yaml' ? emitDashboardConfigYaml(configB) : emitDashboardConfigJson(configB);
+    return computeSideBySideLineDiff(leftText, rightText);
+  }, [configA, configB, viewMode]);
 
   const toggleExpand = (key: string) => {
     setExpandedEntries((prev) => {
@@ -202,58 +216,143 @@ export function RevisionDiffViewV2({
         )}
       </div>
 
-      {/* Kurzfassung */}
-      <div
-        data-testid="diff-summary"
-        className="rounded border border-[var(--color-border,#1b3d39)] bg-black/30 p-3 text-xs text-[var(--color-text-soft,#e6f3f1)]"
-      >
-        <span className="font-semibold text-white">Zusammenfassung: </span>
-        <span>{summary}</span>
+      {/* Kurzfassung & Darstellungsumschalter */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          data-testid="diff-summary"
+          className="flex-1 min-w-[200px] rounded border border-[var(--color-border,#1b3d39)] bg-black/30 p-3 text-xs text-[var(--color-text-soft,#e6f3f1)]"
+        >
+          <span className="font-semibold text-white">Zusammenfassung: </span>
+          <span>{summary}</span>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Darstellung"
+          className="inline-flex items-center gap-1 rounded border border-[var(--color-border,#1b3d39)] bg-black/30 p-1 text-xs"
+        >
+          <span className="px-2 text-[11px] text-[var(--color-text-muted)]">Darstellung:</span>
+          {(
+            [
+              { id: 'list', label: 'Änderungsliste', testId: 'diff-mode-list' },
+              { id: 'json', label: 'JSON', testId: 'diff-mode-json' },
+              { id: 'yaml', label: 'YAML', testId: 'diff-mode-yaml' },
+            ] as const
+          ).map((option) => {
+            const active = viewMode === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                data-testid={option.testId}
+                aria-pressed={active}
+                onClick={() => setViewMode(option.id)}
+                className={`rounded px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-primary ${
+                  active
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'text-[var(--color-text-muted)] hover:text-white hover:bg-white/5 border border-transparent'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Diff Gruppen */}
-      <div className="flex-1 overflow-y-auto space-y-4 pr-1">
-        {diffs.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[var(--color-text-muted)]">
-            Keine inhaltlichen Unterschiede.
+      {/* Diff Inhalt */}
+      {viewMode !== 'list' ? (
+        <div
+          data-testid="diff-side-by-side-view"
+          data-mode={viewMode}
+          className="flex-1 overflow-y-auto rounded border border-[var(--color-border,#1b3d39)] bg-black/30"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[var(--color-border,#1b3d39)] bg-black/50 text-[11px] font-semibold">
+            <div className="px-3 py-2 text-rose-300 border-b md:border-b-0 md:border-r border-[var(--color-border,#1b3d39)]">
+              Alt ({labelA}) — {viewMode.toUpperCase()}
+            </div>
+            <div className="px-3 py-2 text-emerald-300">
+              Neu ({labelB}) — {viewMode.toUpperCase()}
+            </div>
           </div>
-        ) : (
-          <>
-            {dashboardDiffs.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                  Dashboard
-                </h4>
-                <div className="space-y-2">
-                  {dashboardDiffs.map((d, i) => renderDiffItem(d, i, 'dash'))}
+          <div className="font-mono text-[11px] leading-5">
+            {sideBySideRows.map((row, idx) => {
+              const leftBg =
+                row.kind === 'removed' || row.kind === 'changed'
+                  ? 'bg-rose-950/30 text-rose-200'
+                  : 'text-[var(--color-text-soft,#e6f3f1)]';
+              const rightBg =
+                row.kind === 'added' || row.kind === 'changed'
+                  ? 'bg-emerald-950/30 text-emerald-200'
+                  : 'text-[var(--color-text-soft,#e6f3f1)]';
+              return (
+                <div
+                  key={idx}
+                  className="grid grid-cols-1 md:grid-cols-2 border-b border-white/5 last:border-b-0"
+                >
+                  <div
+                    className={`flex min-w-0 overflow-x-auto px-2 py-0.5 md:border-r border-[var(--color-border,#1b3d39)] ${leftBg}`}
+                  >
+                    <span className="w-8 shrink-0 select-none text-right pr-2 text-[var(--color-text-muted)]">
+                      {row.leftLineNumber ?? ''}
+                    </span>
+                    <span className="whitespace-pre">{row.leftText}</span>
+                  </div>
+                  <div className={`flex min-w-0 overflow-x-auto px-2 py-0.5 ${rightBg}`}>
+                    <span className="w-8 shrink-0 select-none text-right pr-2 text-[var(--color-text-muted)]">
+                      {row.rightLineNumber ?? ''}
+                    </span>
+                    <span className="whitespace-pre">{row.rightText}</span>
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+          {diffs.length === 0 ? (
+            <div className="p-8 text-center text-xs text-[var(--color-text-muted)]">
+              Keine inhaltlichen Unterschiede.
+            </div>
+          ) : (
+            <>
+              {dashboardDiffs.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Dashboard
+                  </h4>
+                  <div className="space-y-2">
+                    {dashboardDiffs.map((d, i) => renderDiffItem(d, i, 'dash'))}
+                  </div>
+                </div>
+              )}
 
-            {sectionDiffs.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                  Sektionen
-                </h4>
+              {sectionDiffs.length > 0 && (
                 <div className="space-y-2">
-                  {sectionDiffs.map((d, i) => renderDiffItem(d, i, 'sec'))}
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Sektionen
+                  </h4>
+                  <div className="space-y-2">
+                    {sectionDiffs.map((d, i) => renderDiffItem(d, i, 'sec'))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {tileDiffs.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                  Kacheln
-                </h4>
+              {tileDiffs.length > 0 && (
                 <div className="space-y-2">
-                  {tileDiffs.map((d, i) => renderDiffItem(d, i, 'tile'))}
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Kacheln
+                  </h4>
+                  <div className="space-y-2">
+                    {tileDiffs.map((d, i) => renderDiffItem(d, i, 'tile'))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,39 @@
+{
+  "format": "leadpilot-dashboard",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-03T10:00:00.000Z",
+  "sourceRevision": 1,
+  "dashboard": {
+    "version": 2,
+    "title": "Beispiel Vertriebs-Cockpit",
+    "globalTimeframe": "letzte_30_tage",
+    "tiles": [
+      {
+        "id": "tile_arr_beispiel",
+        "catalogId": "baseline.arr",
+        "title": "ARR Gesamt",
+        "presentation": "zahl",
+        "layouts": {
+          "desktop": { "x": 0, "y": 0, "w": 4, "h": 3 }
+        }
+      },
+      {
+        "id": "tile_umsatz_beispiel",
+        "catalogId": "baseline.umsatz",
+        "title": "Umsatz",
+        "presentation": "verlauf",
+        "layouts": {
+          "desktop": { "x": 4, "y": 0, "w": 8, "h": 4 }
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "sec_kern",
+        "title": "Kernkennzahlen",
+        "collapsed": false,
+        "tileIds": ["tile_arr_beispiel", "tile_umsatz_beispiel"]
+      }
+    ]
+  }
+}

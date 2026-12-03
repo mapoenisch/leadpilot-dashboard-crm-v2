@@ -43,12 +43,12 @@ Schutzbereiche unverändert; kein Server-Code; keine neuen Abhängigkeiten (auch
 
 ## 3. Tasks
 
-- [ ] **T0** Freigabe Marc für P17 im BUILD_LOG vermerken; Baseline; vorhandene Parser in Dev-Abhängigkeiten prüfen.
-- [ ] **T1** Rot-Nachweise (Sonderwort `no` wird gequotet; CLI meldet falsche Version).
-- [ ] **T2** Emitter und Referenzfälle.
-- [ ] **T3** Umschalter im Versionsvergleich.
-- [ ] **T4** CLI, Beispiel-Workflow, Doku.
-- [ ] **T5** Pflicht-Verifikation, BUILD_LOG, PR, Review.
+- [x] **T0** Freigabe Marc für P17 im BUILD_LOG vermerken; Baseline; vorhandene Parser in Dev-Abhängigkeiten prüfen.
+- [x] **T1** Rot-Nachweise (Sonderwort `no` wird gequotet; CLI meldet falsche Version).
+- [x] **T2** Emitter und Referenzfälle.
+- [x] **T3** Umschalter im Versionsvergleich.
+- [x] **T4** CLI, Beispiel-Workflow, Doku.
+- [x] **T5** Pflicht-Verifikation, BUILD_LOG, PR, Review.
 
 ## 4. Pflicht-Verifikation
 
