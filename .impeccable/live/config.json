@@ -1,0 +1,6 @@
+{
+  "files": ["index.html", "dashboard-vorschau.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
