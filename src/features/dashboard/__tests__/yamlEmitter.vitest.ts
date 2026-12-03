@@ -21,6 +21,12 @@ describe('yamlEmitter (Auftrag 175)', () => {
     expect(out).toContain('kurz: "2001-1-1"');
   });
 
+  it('quotet auch vorzeichenbehaftete Basispräfix-Zahlenformen wie +0x10', () => {
+    const out = emitYaml({ a: '+0x10', b: '-0x10', c: '+0o7', d: '+0b10' });
+    expect(out).toContain('a: "+0x10"');
+    expect(yaml.load(out)).toEqual({ a: '+0x10', b: '-0x10', c: '+0o7', d: '+0b10' });
+  });
+
   it('ist deterministisch: zweimaliger Aufruf liefert exakt identisches YAML', () => {
     const sample: DashboardConfigV2 = {
       version: 2,

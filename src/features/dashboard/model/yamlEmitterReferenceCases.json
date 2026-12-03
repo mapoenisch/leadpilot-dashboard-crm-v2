@@ -10,7 +10,7 @@
   { "name": "sonderwort_y_n", "value": { "kurz": ["y", "n", "Y", "N"] } },
   { "name": "zahlenform_ganzzahl_string", "value": { "code": "42", "plz": "01234" } },
   { "name": "zahlenform_exponent_string", "value": { "sci": "1e5", "neg": "-3.14" } },
-  { "name": "zahlenform_hex_octal_string", "value": { "hex": "0x1f", "oct": "0o77" } },
+  { "name": "zahlenform_hex_octal_string", "value": { "hex": "0x1f", "oct": "0o77", "signedHex": "+0x10", "negHex": "-0x10", "signedBin": "+0b10" } },
   { "name": "datum_string", "value": { "datum": "2026-12-03" } },
   { "name": "zeitstempel_und_kurzdatum", "value": { "ts": "2001-12-14t21:59:43.10-05:00", "kurz": "2001-1-1" } },
   { "name": "leerer_string", "value": { "titel": "" } },
