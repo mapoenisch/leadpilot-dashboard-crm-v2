@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error -- js-yaml ist als transitive Dev-Abhängigkeit in node_modules vorhanden (ohne @types/js-yaml)
+import yaml from 'js-yaml';
+import referenceCases from '../model/yamlEmitterReferenceCases.json';
+import { emitDashboardConfigYaml, emitYaml } from '../model/yamlEmitter';
+import type { DashboardConfigV2 } from '../model/dashboardConfigV2';
+
+describe('yamlEmitter (Auftrag 175)', () => {
+  it('Rot-Nachweis T1: Sonderwort "no" wird im YAML-Output in Anführungszeichen gesetzt', () => {
+    const out = emitYaml({ aktiv: 'no' });
+    expect(out).toContain('aktiv: "no"');
+    expect(yaml.load(out)).toEqual({ aktiv: 'no' });
+  });
+
+  it('ist deterministisch: zweimaliger Aufruf liefert exakt identisches YAML', () => {
+    const sample: DashboardConfigV2 = {
+      version: 2,
+      id: 'dash_1',
+      title: 'Determinismus-Test',
+      scope: 'personal',
+      ownerUserId: 'usr_1',
+      organizationId: 'org_1',
+      globalTimeframe: 'letzte_30_tage',
+      tiles: [
+        {
+          id: 't_1',
+          catalogId: 'baseline.arr',
+          title: 'ARR',
+          presentation: 'zahl',
+          layouts: { desktop: { x: 0, y: 0, w: 3, h: 3 } },
+        },
+      ],
+    };
+
+    const first = emitDashboardConfigYaml(sample);
+    const second = emitDashboardConfigYaml(sample);
+    expect(first).toBe(second);
+    expect(first).not.toContain('usr_1');
+    expect(first).not.toContain('org_1');
+    expect(first).not.toContain('dash_1');
+  });
+
+  it('deckt mindestens 30 Referenzfälle ab und bleibt unter js-yaml strukturgleich', () => {
+    expect(referenceCases.length).toBeGreaterThanOrEqual(30);
+    for (const testCase of referenceCases) {
+      const emitted = emitYaml(testCase.value);
+      const reparsed = yaml.load(emitted);
+      expect(reparsed, `Referenzfall "${testCase.name}" fehlgeschlagen`).toEqual(testCase.value);
+    }
+  });
+});

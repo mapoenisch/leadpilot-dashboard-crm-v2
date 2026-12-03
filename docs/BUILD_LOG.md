@@ -23365,3 +23365,33 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Ursache:** In `src/styles/global.css` setzt `@media (prefers-reduced-motion: reduce)` für `*` pauschal `transition-duration: 0.01ms !important`. Da `transition-property` im CSS-Standard `all` ist, startete Chromium beim Wechsel `min-content` (560 px) → `measure(layoutWidth)` (z. B. 1674 px) auf `[data-testid="tile-fit-content"]` eine asynchrone `CSSTransition` auf `width`. Während `apply()` las `offsetHeight` daher noch die Höhe der 560-px-Breite (385 px), wählte 1674 px als `layoutWidth`, und erst nach Ende des `0,01`-ms-Übergangs sprang die Breite auf 1674 px (`scrollHeight` 395/398 px > 162 px).
 - **Behebung:** `TileFitBox.tsx` setzt `transition-none` (`transition-property: none`) auf `tile-fit-box` und `tile-fit-content`, sodass kein `width`/`transform`-Übergang mehr startet (`document.getAnimations()` = 0). Regressionstest in `tileFitHeader.ui.vitest.tsx` prüft `transition-none` auf beiden Elementen.
 - **Verifikation:** `tsc`, `lint`, `format:check` grün; `npm test` 497 Dateien, 3.824 Tests grün; `npm run verify` 25/25 grün; Vorschau-Build + `size-limit` (163,04 kB / 180 kB) und Produktionsbuild + `size-limit` (172,52 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) grün; Qualitätsbudget unverändert (`inlineStyles:src/` = 0); Schutzbereichs-Diff gegen `5e5d17ac` leer; `e2e/dashboard-tile-fit-preview.spec.ts` dreifach wiederholt 21/21 grün (inkl. 768 px mit `wAttr = csW = 560px`, `scrollHeight = 162`). Code geändert → neues `@codex review` nach Push nötig.
+
+## 2026-11-26 — Impeccable initialisiert
+
+- `PRODUCT.md` dokumentiert Weiterbildung und Portfolio-Demo als primären Einsatz. Geschäftsführung und Vertriebsleitung sind fachliche Modellrollen.
+- Marcs Standard für Landingpages und Showcase-Seiten ist der direkte Einstieg im Code. Die Live-Konfiguration enthält die lokale App und die Dashboard-Vorschau.
+- Verifikation: TypeScript-Prüfung und `npm run build` erfolgreich. Die Sandbox blockierte den IPC-Socket des `tsx`-CLI. Dieselbe Integrity-Suite lief mit `node --import tsx scripts/verifyIntegrity.ts` vollständig durch (25/25). Markdown-Links, JSON und HTML-Einfügemarken geprüft.
+- Schutzbereichs-Diff gegen HEAD leer. Der interaktive Live-Picker wurde nicht gestartet. Die Initialisierung enthält keine UI-Änderung, daher entfällt der Screenshot-Vergleich.
+
+## 2026-12-03 — Auftrag 175 (P17a): YAML-Ansicht im Versionsvergleich & externe Git-Validierung
+
+- **Freigabe & Baseline:** Freigabe P17a durch Marc am 03.12.2026; Baseline `639fafde` (`origin/main`), Branch `auftrag-175-yaml-git-validierung`, Builder Antigravity.
+- **Ziel & Umsetzung:**
+  - `src/features/dashboard/model/yamlEmitter.ts` (237 Zeilen ≤ 250): abhängigkeitsfreier, deterministischer YAML-Ausgeber (`emitYaml`, `emitDashboardConfigYaml`, `projectDashboardForDiff`) ohne YAML-Parser/-Import; Sonderwörter (`yes`, `no`, `on`, `off`, `~`, Zahlen-/Datumsformen, führende Sonderzeichen, `: `, ` #`, Steuerzeichen) werden sicher gequotet; JSON bleibt einziges gespeichertes Format.
+  - `src/features/dashboard/model/yamlEmitterReferenceCases.json`: 32 Referenzfälle, gegen das bereits in `node_modules` vorhandene `js-yaml` strukturgleich geprüft.
+  - `src/features/dashboard/model/lineDiff.ts` (193 Zeilen) & `src/features/dashboard/components/editor/versions/RevisionDiffViewV2.tsx` (358 Zeilen): Umschalter `Darstellung: Änderungsliste | JSON | YAML` mit zeilenweisem Links/Rechts-Diff.
+  - `scripts/validateDashboardExport.ts` (77 Zeilen): CLI `npx tsx scripts/validateDashboardExport.ts <datei.json ...>` nutzt dieselben Import-/Validierungsfunktionen (`parseDashboardImportV2`, `validateDashboardConfigV2` inkl. Schwellenwert-Formprüfung, Katalogprüfung, `validateTransformations`) ohne Netzwerkzugriffe oder Secrets.
+  - `docs/dashboard/beispiele/dashboard-validate.yml` (nicht in `.github/workflows/` aktiviert), `valid-dashboard.json`, `README.md` (mit Hinweis: *Gültig im Git heißt nicht: darf importiert werden*), sowie Nachträge in `docs/dashboard/VERSIONEN_AUSTAUSCH_P12.md` §7, `docs/dashboard/DASHBOARD_EDITOR_MASTERPLAN.md` §6 und `BUILD_PLAN.md`.
+- **Verifikation:**
+  - `npx tsc --noEmit`: 0 Fehler
+  - `npm run lint`: 0 Fehler, 0 Warnungen
+  - `npm run format:check`: bestanden
+  - `npm test`: 499 Dateien, 3.831 Tests grün (inkl. `yamlEmitter.vitest.ts`, `validateDashboardExport.vitest.ts`, `RevisionDiffViewV2.ui.vitest.tsx`)
+  - `npm run verify`: grün
+  - `npm run verify:quality-budget`: grün (`inlineStyles:src/` = 0)
+  - `npm run build && npx size-limit`: Initial-JS **172,52 kB gzipped** / 180 kB (+0 kB), größter Chunk **79,41 kB gzipped** / 250 kB; YAML-Teile nur im lazy-loaded Chunk `RevisionHistoryPanelV2`
+  - `npx tsx scripts/validateDashboardExport.ts docs/dashboard/beispiele/*.json`: `valid-dashboard.json: gültig` (Exit 0)
+  - `e2e/dashboard-versions-preview.spec.ts` (Desktop 1440, Tablet 768, Mobil 375): 3/3 grün (inkl. Umschalter Änderungsliste | JSON | YAML)
+  - `docs/screenshots/auftrag-175/README.md`: 9 Aufnahmen (1440/768/375 × list/yaml/json), 0 px horizontaler Überlauf, distinkte SHA-256-Hashes
+- **Schutzbereichs-Diff:** `git diff 639fafde -- src/simulation src/types src/context src/services/data src/features/resources` leer; `git diff 639fafde --stat -- supabase` leer.
+- **Ergebnis & Status:** Alle Pflicht-Gates grün; bereit für Commit, Push, PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.

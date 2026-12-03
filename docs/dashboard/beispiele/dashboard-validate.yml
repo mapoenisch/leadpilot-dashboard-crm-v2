@@ -1,0 +1,44 @@
+# Beispiel-Workflow für ein separates Dashboard-Konfigurations-Repository (Auftrag 175 / P17a)
+# Hinweis: Diese Datei liegt bewusst unter docs/dashboard/beispiele/ und wird in diesem Repo NICHT aktiviert.
+
+name: Dashboard-Exporte validieren
+
+on:
+  pull_request:
+    paths:
+      - 'dashboards/**/*.json'
+  push:
+    branches:
+      - main
+    paths:
+      - 'dashboards/**/*.json'
+
+jobs:
+  validate-dashboards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Konfigurations-Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          path: config-repo
+
+      - name: LeadPilot-Dashboard-Repository auschecken (Validator)
+        uses: actions/checkout@v4
+        with:
+          repository: mapoenisch/leadpilot-dashboard-crm-v2
+          path: leadpilot-app
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: leadpilot-app/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        working-directory: leadpilot-app
+        run: npm ci
+
+      - name: Exportierte Dashboards prüfen
+        working-directory: leadpilot-app
+        run: npx tsx scripts/validateDashboardExport.ts ../config-repo/dashboards/*.json

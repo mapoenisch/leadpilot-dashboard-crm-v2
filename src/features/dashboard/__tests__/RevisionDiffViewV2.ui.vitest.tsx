@@ -83,4 +83,38 @@ describe('RevisionDiffViewV2', () => {
       expect(screen.getByText('title:')).toBeDefined();
     }
   });
+
+  it('wechselt zwischen Änderungsliste, JSON und YAML mit Links/Rechts-Diff', () => {
+    render(
+      <RevisionDiffViewV2
+        configA={sampleConfigA}
+        configB={sampleConfigB}
+        labelA="Rev 1"
+        labelB="Rev 2"
+        onBack={() => {}}
+      />,
+    );
+
+    const listBtn = screen.getByTestId('diff-mode-list');
+    const jsonBtn = screen.getByTestId('diff-mode-json');
+    const yamlBtn = screen.getByTestId('diff-mode-yaml');
+
+    expect(listBtn.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(yamlBtn);
+    expect(yamlBtn.getAttribute('aria-pressed')).toBe('true');
+    const yamlView = screen.getByTestId('diff-side-by-side-view');
+    expect(yamlView.getAttribute('data-mode')).toBe('yaml');
+    expect(yamlView.textContent).toContain('Dashboard A');
+    expect(yamlView.textContent).toContain('Dashboard B (Neu)');
+
+    fireEvent.click(jsonBtn);
+    expect(jsonBtn.getAttribute('aria-pressed')).toBe('true');
+    const jsonView = screen.getByTestId('diff-side-by-side-view');
+    expect(jsonView.getAttribute('data-mode')).toBe('json');
+    expect(jsonView.textContent).toContain('"title": "Dashboard A"');
+
+    fireEvent.click(listBtn);
+    expect(screen.queryByTestId('diff-side-by-side-view')).toBeNull();
+  });
 });
