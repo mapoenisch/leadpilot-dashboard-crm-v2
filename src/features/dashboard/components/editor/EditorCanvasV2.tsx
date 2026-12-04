@@ -73,6 +73,16 @@ export function EditorCanvasV2({
 
   const minSizes = useTileMinSizes();
 
+  // Überlappungsfreies, abgeleitetes Layout des aktiven Breakpoints (Auftrag 151 / P06b + 175 B1)
+  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
+    tiles: config.tiles,
+    breakpoint: activeBreakpoint,
+    containerRef,
+    isPreviewMode,
+    minSizes,
+    onCommitLayout,
+  });
+
   // 1. Pointer-Drag & Drop und Resizing
   const {
     activeGhost,
@@ -90,6 +100,7 @@ export function EditorCanvasV2({
     onSelectTile,
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
+    displayLayout: layout,
   });
 
   // 2. WAI-ARIA Grid Keyboard-Steuerung
@@ -103,21 +114,12 @@ export function EditorCanvasV2({
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
     containerRef,
+    displayLayout: layout,
   });
 
   const { cols } = GRID_CONFIGS[activeBreakpoint];
   const isMobile = activeBreakpoint === 'mobile';
   const list = useAreaListMode(config.tiles, activeBreakpoint, isPreviewMode, onCommitLayout);
-
-  // Überlappungsfreies, abgeleitetes Layout des aktiven Breakpoints (Auftrag 151 / P06b + 175 B1)
-  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
-    tiles: config.tiles,
-    breakpoint: activeBreakpoint,
-    containerRef,
-    isPreviewMode,
-    minSizes,
-    onCommitLayout,
-  });
 
   // HTML5 Drop von Widget-Bibliothek
   const handleDrop = (e: DragEvent) => {

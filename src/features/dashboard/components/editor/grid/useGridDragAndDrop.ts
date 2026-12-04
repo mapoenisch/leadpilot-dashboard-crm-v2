@@ -33,6 +33,8 @@ export interface UseGridDragAndDropOptions {
   disabled?: boolean;
   /** Auftrag 174b (K2): gemessener Platzbedarf je Kachel; darunter gibt der Griff nicht nach. */
   getMinSize?: (tileId: string) => TileFitMinimum | undefined;
+  /** Auftrag 175 (B1): tatsächlich angezeigtes Layout inkl. Mindestgrößen-Anhebung. */
+  displayLayout?: Map<string, GridPosition>;
 }
 
 export interface DragGhostState {
@@ -87,6 +89,7 @@ export function useGridDragAndDrop({
   onSelectTile,
   disabled = false,
   getMinSize,
+  displayLayout,
 }: UseGridDragAndDropOptions) {
   const [activeGhost, setActiveGhost] = useState<DragGhostState | null>(null);
   const [previewPositions, setPreviewPositions] = useState<Map<string, GridPosition> | null>(null);
@@ -143,11 +146,11 @@ export function useGridDragAndDrop({
       };
     }
 
-    const plan = planLayoutChange(tiles, breakpoint, state.tileId, targetPos);
+    const plan = planLayoutChange(tiles, breakpoint, state.tileId, targetPos, displayLayout);
     pendingMovesRef.current = plan.moves;
     setActiveGhost({ tileId: state.tileId, position: targetPos });
     setPreviewPositions(plan.positions);
-  }, [breakpoint, containerRef, tiles, getMinSize]);
+  }, [breakpoint, containerRef, displayLayout, tiles, getMinSize]);
 
   // Auto-Scroll-Schleife; aktualisiert die Vorschau auch ohne Zeigerbewegung
   const stepAutoScroll = useCallback(() => {
@@ -189,7 +192,7 @@ export function useGridDragAndDrop({
       e: ReactPointerEvent,
       resizeDir?: ResizeDirection,
     ): GridPosition | null => {
-      const pos = getBreakpointLayout(tiles, breakpoint).get(tileId);
+      const pos = (displayLayout ?? getBreakpointLayout(tiles, breakpoint)).get(tileId);
       if (!pos) return null;
       const container = containerRef.current;
       interactionRef.current = {
@@ -207,7 +210,7 @@ export function useGridDragAndDrop({
       pendingMovesRef.current = [];
       return pos;
     },
-    [breakpoint, containerRef, tiles],
+    [breakpoint, containerRef, displayLayout, tiles],
   );
 
   // Aktuelle Fassung für den Timer, der über ein Neurendern hinweg läuft

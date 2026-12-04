@@ -70,6 +70,16 @@ export function SectionAreaGridV2({
 
   const minSizes = useTileMinSizes();
 
+  // Überlappungsfreies Layout für diesen Bereich (inkl. Mindestgrößen-Anhebung nach Auftrag 175)
+  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
+    tiles,
+    breakpoint: activeBreakpoint,
+    containerRef,
+    isPreviewMode,
+    minSizes,
+    onCommitLayout,
+  });
+
   // 1. Pointer Drag & Drop und Resizing innerhalb des Bereichs
   const { activeGhost, previewPositions, armedTileId, handlePointerDown, handleResizeStart } =
     useGridDragAndDrop({
@@ -80,6 +90,7 @@ export function SectionAreaGridV2({
       onSelectTile,
       disabled: isPreviewMode,
       getMinSize: minSizes.get,
+      displayLayout: layout,
     });
 
   // 2. WAI-ARIA Grid Keyboard-Steuerung innerhalb des Bereichs
@@ -93,20 +104,11 @@ export function SectionAreaGridV2({
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
     containerRef,
+    displayLayout: layout,
   });
 
   const { cols } = GRID_CONFIGS[activeBreakpoint];
   const isMobile = activeBreakpoint === 'mobile';
-
-  // Überlappungsfreies Layout für diesen Bereich (inkl. Mindestgrößen-Anhebung nach Auftrag 175)
-  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
-    tiles,
-    breakpoint: activeBreakpoint,
-    containerRef,
-    isPreviewMode,
-    minSizes,
-    onCommitLayout,
-  });
 
   const gridLabel = areaTitle ? `Sektion ${areaTitle}` : 'Dashboard-Editor Arbeitsfläche';
 

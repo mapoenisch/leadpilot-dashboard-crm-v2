@@ -157,11 +157,14 @@ export function resolveCollisions(
   activeTileId: string,
   proposedPos: GridPosition,
   breakpoint: BreakpointKey,
+  basePositions?: Map<string, GridPosition>,
 ): Map<string, GridPosition> {
   const cols = GRID_CONFIGS[breakpoint].cols;
 
-  // 1. Initiale Positionen aus dem abgeleiteten, überlappungsfreien Layout laden
-  const positions = getBreakpointLayout(tiles, breakpoint);
+  // 1. Initiale Positionen aus dem angezeigten bzw. abgeleiteten, überlappungsfreien Layout laden
+  const positions = basePositions
+    ? new Map(Array.from(basePositions.entries(), ([id, p]) => [id, { ...p }]))
+    : getBreakpointLayout(tiles, breakpoint);
 
   // 2. Zielposition der aktiven Kachel klemmen
   const boundedW = clamp(proposedPos.w, breakpoint === 'mobile' ? 1 : MIN_TILE_WIDTH, cols);

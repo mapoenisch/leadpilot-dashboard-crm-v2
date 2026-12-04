@@ -23461,3 +23461,10 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   2. `previewThresholds.ts` & `e2e/dashboard-thresholds-preview.spec.ts` auf die echten Katalog-Referenzwerte (`baseline.arr` 411.840, `baseline.umsatz` 336.000, `baseline.ebitda` −309.000 EUR) abgestimmt.
   3. `DashboardChart.tsx` („Werte als Tabelle“ im Fit-Modus auf `14 px` für `>= 11 px` bei Faktor `0,8`).
 - **Hinweis `visual /dashboard`:** Durch die Typo-Skala in `DashboardTile.tsx` ändern sich die erwarteten `/dashboard`-Screenshots; die Visual-Baselines auf GitHub müssen über `update-visual-baselines.yml` nachgezogen werden.
+
+### Nacharbeit Codex-Review Runde 4 auf PR #233 (Head `09ad2a39`)
+
+- **Befund (`PRRT_kwDOUS1mRc6_pgAf`, P2, behoben):**
+  - `src/features/dashboard/components/editor/grid/tileMinSizes.ts:202` — Das durch `useAutoLiftMinSizes` darstellungsseitig angehobene Layout (`displayLayout`) wird nun auch an die Rasterinteraktionen (`useGridDragAndDrop`, `useGridKeyboard`), `planLayoutChange` (`editorPlacement.ts`) und `resolveCollisions` (`gridEngine.ts`) in `SectionAreaGridV2.tsx` und `EditorCanvasV2.tsx` übergeben, sodass Navigation, Verschiebung, Größenänderung und Kollisionsplanung auf denselben Positionen basieren wie die Anzeige.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
