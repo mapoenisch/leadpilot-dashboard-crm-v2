@@ -201,7 +201,9 @@ function measureInBrowser() {
     const effFs = fs * scale;
     if (effFs < 10.95) tinyTextCount++;
 
-    const fg = parseColor(cs.color);
+    const isSvgText = el.namespaceURI === 'http://www.w3.org/2000/svg';
+    const rawFg = isSvgText && cs.fill && cs.fill !== 'none' && !cs.fill.startsWith('url(') ? cs.fill : cs.color;
+    const fg = parseColor(rawFg);
     const bg = getEffectiveBg(el);
     const blendedFg = blend(fg, bg);
     const ratio = contrastRatio(blendedFg, bg);

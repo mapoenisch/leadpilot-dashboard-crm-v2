@@ -23484,3 +23484,12 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 - **Visual-Baselines aktualisiert:** Über Workflow `Update Visual Baselines` ([Run #47331332669](https://github.com/mapoenisch/leadpilot-dashboard-crm-v2/actions/runs/47331332669), `--repeat-each=3` grün) die 3 `*-linux.png`-Snapshots von `visual /dashboard` (`desktop-1440`, `tablet-768`, `mobile-375`) in `e2e/visual.spec.ts-snapshots/` übernommen.
 - **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+
+### Nacharbeit Codex-Review Runde 5 auf PR #233 (Head `439aaa6c`)
+
+- **Befunde (3× P2, alle behoben):**
+  1. `EditorTopBarActionsV2.tsx:74` — Beim Schließen des Menüs „Mehr“ per `Escape` wird der Fokus an `moreButtonRef.current` zurückgegeben.
+  2. `src/lib/utils.ts` — Neue Typo-Skalen-Klassen (`badge`, `meta`, `body`, `dash-title`, `kpi`, `kpi-hero`) in `extendTailwindMerge` als `font-size` registriert, sodass `cn('text-meta', 'text-rose-900')` beide Klassen behält.
+  3. `managementChartTheme.ts` & `scripts/captureAuftrag175GateScreenshots.mjs:204` — `MANAGEMENT_CHART_THEME.colors.neutral` auf `var(--color-text-muted)` umgestellt; Kontrast-Harness liest für SVG-Texte `cs.fill`.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,97 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
