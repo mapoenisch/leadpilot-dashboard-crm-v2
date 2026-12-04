@@ -86,7 +86,7 @@ describe('LeadsPage Provenance & Tab Switch Reactive Tracking (P1-1)', () => {
     // statt hartkodiert — der Test war tagesabhängig rot.)
     const expectedDay = new Date(contactsTime)
       .toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
-      .replace(/\./g, '\\.');
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const statusContainer = screen.getByTestId('data-source-status');
     expect(statusContainer).toHaveTextContent('Supabase CRM');
     expect(statusContainer).toHaveTextContent(/Status: Gesund/i);

@@ -12,7 +12,7 @@ import '../rechtSeiten.css';
 // Nennbeträge in Festbreitenschrift. Die Pille nennt das Stammkapital nach Kapitalerhöhung
 // Q1 2024 (31.250 €, Faktenblatt v1.2 §1/§7); das Original-WebP zeigt noch 25.000 €.
 const prozent = (text: string | undefined): number =>
-  Number((text ?? '0').replace('%', '').replace(',', '.').trim()) || 0;
+  Number((text ?? '0').replace(/%/g, '').replace(/,/g, '.').trim()) || 0;
 
 function ShareholdersPageHtml() {
   const rows = GESELLSCHAFTER.rows.map((row) => ({

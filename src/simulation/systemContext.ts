@@ -19,12 +19,25 @@ function cryptoInt(): number {
   return Math.floor(Math.random() * 0xffffffff);
 }
 
+function unbiasedCryptoRange(range: number): number {
+  // Bitmasken-Rejection-Sampling: keine Modulo- oder Divisionsverzerrung.
+  let mask = 1;
+  while (mask < range - 1) {
+    mask = (mask << 1) | 1;
+  }
+  let candidate = cryptoInt() & mask;
+  while (candidate >= range) {
+    candidate = cryptoInt() & mask;
+  }
+  return candidate;
+}
+
 const realImpl: SystemContext = {
   now: () => new Date().toISOString(),
   nextScenarioId: () => `scen-${cryptoInt()}`,
   nextRunId: (seed, v) => `run-s${seed}-v${v}-${cryptoInt()}`,
   nextCorrelationId: () => `corr-${cryptoInt()}`,
-  newRunSeed: () => 100000 + (cryptoInt() % 900000),
+  newRunSeed: () => 100000 + unbiasedCryptoRange(900000),
 };
 
 let active: SystemContext = realImpl;

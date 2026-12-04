@@ -23395,3 +23395,27 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   - `docs/screenshots/auftrag-175/README.md`: 9 Aufnahmen (1440/768/375 × list/yaml/json), 0 px horizontaler Überlauf, distinkte SHA-256-Hashes
 - **Schutzbereichs-Diff:** `git diff 639fafde -- src/simulation src/types src/context src/services/data src/features/resources` leer; `git diff 639fafde --stat -- supabase` leer.
 - **Ergebnis & Status:** Alle Pflicht-Gates grün; bereit für Commit, Push, PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.
+
+## 2026-12-03 — Auftrag 176: Offene CodeQL-Security-Alarme #3, #4 und #5 behoben
+
+- **Freigabe & Baseline:** Ausdrückliche Freigabe durch Marc am 03.12.2026 (inkl. Schutzbereich `src/simulation/systemContext.ts`); Baseline `f0cd054c` (`origin/main`), Branch `auftrag-176-codeql-security`, Builder Antigravity.
+- **Befund vorab:** 0 offene Dependabot-Alarme (`npm audit` 0 Schwachstellen), 0 offene Secret-Scanning-Alarme, 3 offene CodeQL-Alarme (`high`).
+- **Umsetzung:**
+  - **CodeQL #5 (`js/biased-cryptographic-random`) — `src/simulation/systemContext.ts`:** `unbiasedCryptoRange(900000)` ergänzt (Rejection Sampling gegen größtes Vielfaches von `900000` unter `0x100000000` und Berechnung ohne `%` auf dem `getRandomValues`-Wert). `newRunSeed()` liefert weiter gleichverteilt `100000..999999`.
+  - **CodeQL #4 (`js/incomplete-sanitization`) — `src/features/recht/pages/ShareholdersPage.tsx`:** In `prozent()` globale Ersetzung `replace(/%/g, '').replace(/,/g, '.')`.
+  - **CodeQL #3 (`js/incomplete-sanitization`) — `src/features/crm/pages/__tests__/LeadsPage.provenance.ui.vitest.tsx`:** `expectedDay` mit vollständigem RegExp-Escaping (`/[.*+?^${}()|[\]\\]/g`) vor `new RegExp(...)` abgesichert.
+- **Verifikation:**
+  - `npx tsc --noEmit`: 0 Fehler
+  - `npm run lint`: 0 Fehler, 0 Warnungen
+  - `npm run format:check`: bestanden
+  - `npm run verify:quality-budget`: bestanden (`inlineStyles:src/` = 0)
+  - `npm run verify`: grün
+  - `npm test`: 499 Dateien, 3.835 Tests grün
+  - `npm run build && npx size-limit`: Initial-JS **172,56 kB gzipped** / 180 kB, größter Chunk **79,41 kB gzipped** / 250 kB
+- **Schutzbereichs-Diff:** `git diff origin/main -- src/simulation src/types src/context src/services/data src/features/resources` enthält ausschließlich die vom Auftrag freigegebene Änderung in `src/simulation/systemContext.ts`.
+- **Ergebnis & Status:** Alle Pflicht-Gates grün; bereit für PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.
+
+### Nacharbeit CodeQL auf PR #232 (Head `b3c1dc61`)
+
+- **Befund:** CodeQL meldete auf `src/simulation/systemContext.ts` auch die Division + `Math.floor` in `unbiasedCryptoRange` (`js/biased-cryptographic-random`, Alert #10). Alarme #3 und #4 waren bereits behoben.
+- **Behebung:** `unbiasedCryptoRange` auf Bitmasken-Rejection-Sampling (`cryptoInt() & mask` ohne `%`, `/` oder `Math.floor`) umgestellt.
