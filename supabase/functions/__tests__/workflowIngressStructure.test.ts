@@ -7,8 +7,8 @@
 // und die Guard-Kette zum DB-Node ist geschlossen.
 // Lesen des Workflow-JSON braucht --allow-read.
 import { assert, assertEquals } from '@std/assert';
-import { verifySignedRequest } from '../_shared/verifyLeadPilotSignature.ts';
-import { hmacSha256Hex } from '../_shared/verifyLeadPilotSignature.ts';
+import * as crypto from 'node:crypto';
+import { hmacSha256Hex, verifySignedRequest } from '../_shared/verifyLeadPilotSignature.ts';
 
 const WORKFLOW_URL = new URL('../../../tools/n8n/live-kpi-ingest.workflow.json', import.meta.url);
 
@@ -128,12 +128,30 @@ Deno.test('Verify-Node weist fachlich ungültige Payloads vor DB-Zugriff ab (Har
   const jsCode = String((verify?.parameters as Record<string, unknown>)?.['jsCode'] ?? '');
   const now = Date.now();
   const timestamp = new Date(now).toISOString();
+  const registeredSender = 'n8n-sender';
+  const secret = crypto.randomBytes(32).toString('hex');
+  const $env = { LEADPILOT_INGEST_SENDERS: JSON.stringify({ [registeredSender]: secret }) };
+  const loadModule = (name: string) => {
+    assertEquals(name, 'crypto');
+    return crypto;
+  };
+  const run = new Function('$', '$input', '$env', 'Buffer', 'require', `${jsCode}\n`) as (
+    $: unknown,
+    $input: unknown,
+    $env: unknown,
+    buffer: typeof Buffer,
+    require: typeof loadModule,
+  ) => Array<{ json: Record<string, unknown> }>;
 
   async function runVerify(
     rawBody: string,
     nonce: string,
-    sender: string | null = 'n8n-sender',
+    sender: string | null = registeredSender,
   ): Promise<Record<string, unknown>> {
+    const signature = await hmacSha256Hex(
+      secret,
+      `${sender ?? ''}.${timestamp}.${nonce}.${rawBody}`,
+    );
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Harness-Signatur spiegelt n8n-Globale ($-Funktion mit Node-Namen); der Name ist Doku.
     const $ = (_name: string) => ({
       first: () => ({
@@ -142,7 +160,7 @@ Deno.test('Verify-Node weist fachlich ungültige Payloads vor DB-Zugriff ab (Har
             ...(sender !== null ? { 'x-leadpilot-sender': sender } : {}),
             'x-leadpilot-timestamp': timestamp,
             'x-leadpilot-nonce': nonce,
-            'x-leadpilot-signature': 'harness-dummy (Crypto-Node prüft später)',
+            'x-leadpilot-signature': signature,
           },
           body: rawBody,
         },
@@ -151,24 +169,17 @@ Deno.test('Verify-Node weist fachlich ungültige Payloads vor DB-Zugriff ab (Har
     const $input = {
       first: () => ({ json: { rawBase64: Buffer.from(rawBody, 'utf-8').toString('base64') } }),
     };
-    const run = new Function('$', '$input', `${jsCode}\n`) as (
-      $: unknown,
-      $input: unknown,
-    ) => Array<{ json: Record<string, unknown> }>;
-    return run($, $input)[0]?.json ?? {};
+    return run($, $input, $env, Buffer, loadModule)[0]?.json ?? {};
   }
 
-  const good = await runVerify(
-    JSON.stringify({ kpiId: 'arr', unit: 'EUR', sourceSystem: 'n8n-harness', value: 10 }),
-    'vh-1',
-  );
-  assertEquals(good['valid'], true);
-  assertEquals(good['kpiId'], 'arr');
-  assertEquals(good['sender'], 'n8n-sender');
-  assert(
-    String(good['signatureBase'] ?? '').startsWith('n8n-sender.'),
-    'Signaturbasis beginnt mit Absender',
-  );
+  const goodBody = '{ "value":10, "kpiId":"arr", "unit":"EUR", "sourceSystem":"n8n-harness" }\n';
+  const good = await runVerify(goodBody, 'vh-1');
+  assertEquals(good, {
+    valid: true,
+    sender: registeredSender,
+    nonce: 'vh-1',
+    rawPayload: goodBody,
+  });
 
   const missingSender = await runVerify(
     JSON.stringify({ kpiId: 'arr', unit: 'EUR', sourceSystem: 'n8n-harness', value: 10 }),
@@ -237,7 +248,7 @@ Deno.test('Whitespace-/Key-Order-Varianten verifizieren je mit eigener Signatur'
   }
 });
 
-Deno.test('Oversize erreicht weder HMAC noch Slot noch DB (negativ)', async () => {
+Deno.test('Oversize folgt ausschließlich der Abweisungsroute', async () => {
   const workflow = await readWorkflow();
   const branchTargets = (from: string, branch: number): string[] => {
     const groups = workflow.connections?.[from]?.main ?? [];
@@ -260,13 +271,12 @@ Deno.test('Oversize erreicht weder HMAC noch Slot noch DB (negativ)', async () =
     }
     return visited;
   };
-  // Verify gibt direkt an die Valid-Weiche (nicht an den HMAC).
+  // Der Verify-Node reicht den Größenfehler vor der eigentlichen HMAC-Prüfung an die Weiche.
   assertEquals(branchTargets('Verify Ingress Signature', 0), ['Ingress Valid?']);
-  // False-Ast: nur Reject-Routing, niemals HMAC/Slot/DB.
+  // Der False-Ast erreicht weder die Nonce- noch die Ingest-Operation.
   const fromFalse = reachableFrom(branchTargets('Ingress Valid?', 1));
   for (
     const forbidden of [
-      'HMAC Sign Base',
       'Claim Nonce (Postgres)',
       'Slot Status',
       'Execute Ingest RPC (Postgres)',
@@ -275,10 +285,6 @@ Deno.test('Oversize erreicht weder HMAC noch Slot noch DB (negativ)', async () =
     assert(!fromFalse.has(forbidden), `Valid-False erreicht nicht: ${forbidden}`);
   }
   assert(fromFalse.has('Respond Payload Too Large'), '413-Zweig erreichbar');
-  // True-Ast: HMAC und Signaturvergleich werden erreicht.
-  const fromTrue = reachableFrom(branchTargets('Ingress Valid?', 0));
-  assert(fromTrue.has('HMAC Sign Base'), 'Valid-True erreicht HMAC');
-  assert(fromTrue.has('Signature Match?'), 'Valid-True erreicht Signaturvergleich');
 });
 
 Deno.test('keine verwaisten Connections im Workflow', async () => {
@@ -301,9 +307,7 @@ Deno.test('Guard-Kette Webhook bis DB-Node ist geschlossen und übergibt sender'
     const required of [
       'Webhook Ingest Trigger',
       'Verify Ingress Signature',
-      'HMAC Sign Base',
       'Ingress Valid?',
-      'Signature Match?',
       'KPI Reject?',
       'Respond Invalid Payload',
       'Respond Invalid Signature',
@@ -315,10 +319,6 @@ Deno.test('Guard-Kette Webhook bis DB-Node ist geschlossen und übergibt sender'
   ) {
     assert(names.has(required), `Node vorhanden: ${required}`);
   }
-  assert(
-    !names.has('Signature Valid?'),
-    'umgehbarer Einzel-IF entfernt (Valid+Match-Kette)',
-  );
   const claim = (workflow.nodes ?? []).find((node) => node.name === 'Claim Nonce (Postgres)');
   const claimQuery = String(
     ((claim?.parameters ?? {}) as Record<string, unknown>)['query'] ?? '',
@@ -327,13 +327,11 @@ Deno.test('Guard-Kette Webhook bis DB-Node ist geschlossen und übergibt sender'
     claimQuery.includes('claim_ingress_slot'),
     'Claim-Node nutzt atomaren Slot-RPC (Rate-Limit im n8n-Pfad)',
   );
-  const claimParams = String(
-    ((claim?.parameters ?? {}) as Record<string, unknown>)['additionalFields'] ?
-      JSON.stringify(((claim?.parameters ?? {}) as Record<string, unknown>)['additionalFields']) : ''
-  );
-  assert(
-    claimParams.includes('sender'),
-    'Claim-Node übergibt Absender an Slot-RPC',
+  const claimOptions = claim?.parameters?.options as Record<string, unknown> | undefined;
+  assertEquals(
+    claimOptions?.['queryReplacement'],
+    '={{ [ $json.nonce, $json.sender ] }}',
+    'Claim-Node bindet zuerst Nonce, dann Absender',
   );
 
   const rpc = (workflow.nodes ?? []).find((node) => node.name === 'Execute Ingest RPC (Postgres)');
@@ -342,32 +340,33 @@ Deno.test('Guard-Kette Webhook bis DB-Node ist geschlossen und übergibt sender'
     rpcQuery.includes('ingest_live_kpi_event($1::text, $2::jsonb)'),
     'Execute Ingest RPC nutzt Signatur (text, jsonb) mit Absender',
   );
+  const rpcOptions = rpc?.parameters?.options as Record<string, unknown> | undefined;
+  assertEquals(
+    rpcOptions?.['queryReplacement'],
+    "={{ [ $('Verify Ingress Signature').first().json.sender, $('Verify Ingress Signature').first().json.rawPayload ] }}",
+    'Ingest-Node bindet den geprüften Absender und Rohbody',
+  );
 
   const slotSwitch = (workflow.nodes ?? []).find((node) => node.name === 'Slot Status');
   const switchText = JSON.stringify(slotSwitch?.parameters ?? {});
   for (const branch of ['ok', 'replay', 'rate_limited']) {
     assert(switchText.includes(`"${branch}"`), `Slot-Switch behandelt ${branch}`);
   }
-  const successors = (from: string): string[] => {
-    const outputs = workflow.connections?.[from]?.main ?? [];
-    return outputs.flat().map((edge) => edge?.node ?? '').filter((name) => name.length > 0);
-  };
-  const visited = new Set<string>();
-  const queue = ['Webhook Ingest Trigger'];
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current || visited.has(current)) {
-      continue;
-    }
-    visited.add(current);
-    queue.push(...successors(current));
+  const guardPath: [string, number, string][] = [
+    ['Webhook Ingest Trigger', 0, 'Pass-Through Raw Contract Payload'],
+    ['Pass-Through Raw Contract Payload', 0, 'Verify Ingress Signature'],
+    ['Verify Ingress Signature', 0, 'Ingress Valid?'],
+    ['Ingress Valid?', 0, 'Claim Nonce (Postgres)'],
+    ['Claim Nonce (Postgres)', 0, 'Slot Status'],
+    ['Slot Status', 0, 'Execute Ingest RPC (Postgres)'],
+  ];
+  const connections = workflow.connections ?? {};
+  for (const [source, branch, target] of guardPath) {
+    const incoming = Object.entries(connections).flatMap(([node, { main }]) =>
+      (main ?? []).flatMap((edges, output) =>
+        edges.filter((edge) => edge.node === target).map(() => [node, output])
+      )
+    );
+    assertEquals(incoming, [[source, branch]], `${target} hat genau den vorgesehenen Eingang`);
   }
-  assert(
-    visited.has('Execute Ingest RPC (Postgres)'),
-    'DB-Node über Guard-Kette erreichbar',
-  );
-  const guardReachable = ['Verify Ingress Signature', 'Claim Nonce (Postgres)'].every((name) =>
-    visited.has(name)
-  );
-  assert(guardReachable, 'Guard-Nodes liegen auf dem Ingress-Pfad');
 });

@@ -14,6 +14,7 @@ Die versionierte n8n-Vorlage verknüpft ihren HMAC-Knoten mit einem statischen C
 ## Zieldateien und Grenzen
 
 - `tools/n8n/live-kpi-ingest.workflow.json`, `tools/n8n/README.md`, `scripts/verifyLiveKpiContract.ts`
+- `supabase/functions/__tests__/workflowIngressStructure.test.ts` für die CI-Abnahme des n8n-Workflows
 - `package.json`, `package-lock.json`, `src/features/auth/pages/LoginPage.tsx`, `scripts/demoVideoLiveEvents.mjs`
 - Dieser Auftrag, `docs/BUILD_LOG.md` und die Screenshot-Matrix unter `docs/screenshots/auftrag-179/`.
 
