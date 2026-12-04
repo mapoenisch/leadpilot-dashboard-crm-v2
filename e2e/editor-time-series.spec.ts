@@ -149,7 +149,7 @@ test.describe('Dashboard-Editor V2: Zeitreihen-Kacheln (Auftrag 160 / P10b-1)', 
       const pauseButton = scope.getByTestId('live-pause-button');
       await pauseButton.click();
       await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
-      await expect(scope.getByTestId('data-timestamp')).toContainText('Angehalten seit');
     });
+    await expect(page.getByTestId('data-timestamp')).toContainText('Angehalten seit');
   });
 });

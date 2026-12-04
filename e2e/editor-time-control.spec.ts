@@ -38,11 +38,11 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
 
     // Ohne Live-Kachel und ohne echten Feed steht nie „Live“ in der Statusleiste.
     // Pause allein erzeugt keinen ungespeicherten Entwurf und keinen Undo-Schritt.
+    const connection = page.getByTestId('connection-status');
+    await expect(connection).toHaveAttribute('data-connection', 'kein_live_inhalt');
+    await expect(connection).not.toHaveText('Live');
     await withMobileFilterSheet(page, async (scope) => {
       const pauseButton = scope.getByTestId('live-pause-button');
-      const connection = scope.getByTestId('connection-status');
-      await expect(connection).toHaveAttribute('data-connection', 'kein_live_inhalt');
-      await expect(connection).not.toHaveText('Live');
       await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
       await expect(pauseButton).toContainText('Pausieren');
 
@@ -52,7 +52,7 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
       await expect(page.getByTestId('dirty-indicator')).toHaveCount(0);
       await expect(page.getByTestId('undo-button')).toBeDisabled();
       await expect(page.getByTestId('save-button')).toBeDisabled();
-      await scope.getByTestId('data-timestamp').getByText(/Angehalten seit/).waitFor();
+      await page.getByTestId('data-timestamp').getByText(/Angehalten seit/).waitFor();
 
       await pauseButton.click();
       await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
@@ -61,12 +61,10 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
 
     // Live-Kachel hinzufügen: der Vorschau-Store ist verbunden.
     await addLiveTile(page);
+    await expect(connection).toHaveAttribute('data-connection', 'verbunden');
+    await expect(connection).toContainText('Verbunden');
+    await expect(page.getByTestId('dirty-indicator')).toBeVisible();
     await withMobileFilterSheet(page, async (scope) => {
-      const connection = scope.getByTestId('connection-status');
-      await expect(connection).toHaveAttribute('data-connection', 'verbunden');
-      await expect(connection).toContainText('Verbunden');
-      await expect(page.getByTestId('dirty-indicator')).toBeVisible();
-
       // Während der Pause hinzugefügte Kachel wird als abweichender Stand gekennzeichnet.
       await scope.getByTestId('live-pause-button').click();
     });
@@ -78,18 +76,15 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
     await expect(
       page.getByTestId('tile-stand-line').filter({ hasText: 'nach Pausenbeginn geladen' }).first(),
     ).toHaveText(/nach Pausenbeginn geladen/);
+    await expect(page.getByTestId('data-timestamp')).toContainText('Angehalten seit');
 
     // Fortsetzen: konsistenter aktueller Stand, Kennzeichnung verschwindet.
     await withMobileFilterSheet(page, async (scope) => {
-      await expect(scope.getByTestId('data-timestamp')).toContainText('Angehalten seit');
       const pauseButton = scope.getByTestId('live-pause-button');
       await pauseButton.click();
       await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
-      await expect(scope.getByTestId('connection-status')).toHaveAttribute(
-        'data-connection',
-        'verbunden',
-      );
     });
+    await expect(connection).toHaveAttribute('data-connection', 'verbunden');
     await expect(
       page.getByTestId('tile-stand-line').filter({ hasText: 'nach Pausenbeginn geladen' }),
     ).toHaveCount(0);
@@ -107,26 +102,22 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
       waitUntil: 'networkidle',
     });
     await addLiveTile(page);
-    await withMobileFilterSheet(page, async (scope) => {
-      await expect(scope.getByTestId('connection-status')).toHaveAttribute(
-        'data-connection',
-        'offline',
-      );
-      await expect(scope.getByTestId('connection-status')).toContainText('Getrennt');
-    });
+    await expect(page.getByTestId('connection-status')).toHaveAttribute(
+      'data-connection',
+      'offline',
+    );
+    await expect(page.getByTestId('connection-status')).toContainText('Getrennt');
 
     await page.goto('/dashboard-vorschau.html?bereich=editor_v2&live=unconfigured', {
       waitUntil: 'networkidle',
     });
     await addLiveTile(page);
-    await withMobileFilterSheet(page, async (scope) => {
-      await expect(scope.getByTestId('connection-status')).toHaveAttribute(
-        'data-connection',
-        'nicht_konfiguriert',
-      );
-      await expect(scope.getByTestId('connection-status')).toContainText('Nicht konfiguriert');
-      await expect(scope.getByTestId('editor-status-bar')).not.toContainText(/\bLive\b/);
-    });
+    await expect(page.getByTestId('connection-status')).toHaveAttribute(
+      'data-connection',
+      'nicht_konfiguriert',
+    );
+    await expect(page.getByTestId('connection-status')).toContainText('Nicht konfiguriert');
+    await expect(page.getByTestId('editor-status-bar')).not.toContainText(/\bLive\b/);
   });
 
   test('Pause-Knopf ist per Tastatur bedienbar', async ({ page }) => {

@@ -52,7 +52,7 @@ test.describe('Dashboard-Editor V2: Zeitpunkt, Zeitfenster und Fadenkreuz (Auftr
     await expect(crmTile.getByTestId('depth-line-chart')).toBeVisible();
     await expect(liveTile.getByTestId('depth-line-chart')).toBeVisible();
 
-    // 2. Zeitpunkt setzen
+    // 2. Zeitpunkt setzen & 3. Zurück zu Live (auf Smartphone gemeinsam im Filter-Sheet)
     await withMobileFilterSheet(page, async (scope) => {
       const trigger = scope.getByTestId('time-point-trigger');
       await expect(trigger).toBeVisible();
@@ -62,18 +62,18 @@ test.describe('Dashboard-Editor V2: Zeitpunkt, Zeitfenster und Fadenkreuz (Auftr
       const yesterdayPreset = page.getByTestId('time-point-preset-gestern');
       await expect(yesterdayPreset).toBeVisible();
       await yesterdayPreset.click();
+
+      // Banner "Ansicht zum ..." sichtbar
+      const banner = scope.getByTestId('time-point-banner');
+      await expect(banner).toBeVisible();
+      await expect(banner).toContainText('Ansicht zum');
+
+      // 3. Zurück zu Live
+      const backToLive = scope.getByTestId('back-to-live-button');
+      await expect(backToLive).toBeVisible();
+      await backToLive.click();
+      await expect(banner).toHaveCount(0);
     });
-
-    // Banner "Ansicht zum ..." sichtbar
-    const banner = page.getByTestId('time-point-banner');
-    await expect(banner).toBeVisible();
-    await expect(banner).toContainText('Ansicht zum');
-
-    // 3. Zurück zu Live
-    const backToLive = page.getByTestId('back-to-live-button');
-    await expect(backToLive).toBeVisible();
-    await backToLive.click();
-    await expect(banner).toHaveCount(0);
 
     // 4. Zeitfenster im Inspector anpassen
     // CRM-Kachel auswählen
