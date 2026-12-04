@@ -100,7 +100,9 @@ test.describe('Dashboard-Editor V2: Kachel-Transformationen Vorschau (P14a)', ()
 
     // Pausierte Alarm-Kachel auswählen und Warnung prüfen
     const tilePaused = page.getByTestId('canvas-tile-preview_trans_tile_paused_alarm');
-    await tilePaused.click();
+    await tilePaused.scrollIntoViewIfNeeded();
+    await tilePaused.click({ position: { x: 24, y: 24 } });
+    await expect(tilePaused).toHaveAttribute('data-selected', 'true');
     await ensureInspectorOpen(page);
     const tabDatenPaused = page.getByTestId('inspector-tab-daten');
     await expect(tabDatenPaused).toBeVisible();
