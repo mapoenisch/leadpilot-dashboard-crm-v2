@@ -23442,3 +23442,11 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   2. `EditorTopBarActionsV2.tsx` — `kioskSlot` wird bei `readOnly` (Viewer auf Team-Dashboard) weiterhin gerendert.
   3. `e2e/dashboard-tile-fit-preview.spec.ts` & `scripts/captureAuftrag175GateScreenshots.mjs` — Selektor erfasst sowohl `tile-body` als auch `tile-body-*`; zusätzlich werden `measuredTexts > 0` und `measuredKpis > 0` geprüft.
   4. `MobileFilterSheetV2.tsx` — `useModalA11y` eingebunden (Initialfokus, Fokusfalle, Fokusrückgabe, `modalKeyboardLock` für `useEditorShortcuts`).
+
+### Nacharbeit Codex-Review Runde 2 auf PR #233 (Head `1444d496` / `1f221c71`)
+
+- **Befunde (4× P2, alle behoben):**
+  1. `DashboardTile.tsx` / `LazyDashboardTile.tsx` / `CanvasTileCard.tsx` / `SectionAreaGridV2.tsx` / `SectionedCanvasV2.tsx` — `onShowDetails` ohne leeren Default durchgereicht; ohne Detail-Handler (Kiosk) aktiviert `compactFallback` nicht, damit keine wirkungslosen Detail-Links entstehen.
+  2. `MobileFilterSheetV2.tsx` — `matchMedia('(min-width: 768px)')` schließt das Filter-Sheet automatisch beim Wechsel auf Tablet-/Desktop-Breite und gibt Fokusfalle sowie Tastatursperre frei.
+  3. `EditorTopBarActionsV2.tsx` — Vor dem Öffnen von „Report“ oder „Versionen“ aus dem Menü „Mehr“ wird `moreButtonRef.current?.focus()` gesetzt, sodass Dialoge einen gültigen Rückkehr-Fokus erhalten.
+  4. `tileMinSizes.ts` (`useAutoLiftMinSizes`) — `ResizeObserver` auf `containerRef` berechnet die Mindestgrößen-Anhebung auch bei Container-Breitenänderungen innerhalb desselben Breakpoints neu.

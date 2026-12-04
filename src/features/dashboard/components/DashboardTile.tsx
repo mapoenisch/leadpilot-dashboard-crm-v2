@@ -34,7 +34,7 @@ export interface DashboardTileProps {
   /** Aktiver Katalogeintrag; fehlt er, werden keine Metadaten erfunden. */
   entry?: ActiveCatalogEntry;
   data: TileData;
-  onShowDetails: (tileId: string) => void;
+  onShowDetails?: (tileId: string) => void;
   /** Entscheidung Marc E3 (Auftrag 077): im Bearbeitungsmodus gesperrt, mit sichtbarem Grund. */
   detailsBlocked?: boolean;
   /**
@@ -156,7 +156,7 @@ export function DashboardTile({
       clearTimeout(compactTimerRef.current);
       compactTimerRef.current = null;
     }
-    if (!overflows) {
+    if (!overflows || !onShowDetails) {
       setCompactFallback(false);
       return;
     }
@@ -399,7 +399,7 @@ export function DashboardTile({
                   view={tile.view}
                   detailsBlocked={detailsBlocked}
                   onShowDetails={() => {
-                    if (!detailsBlocked) onShowDetails(tile.tileId);
+                    if (!detailsBlocked) onShowDetails?.(tile.tileId);
                   }}
                 />
               ) : null}
@@ -434,7 +434,7 @@ export function DashboardTile({
             aria-describedby={detailsBlocked ? `${idPrefix}-details-hint` : undefined}
             className={detailsBlocked ? 'cursor-not-allowed opacity-60' : undefined}
             onClick={() => {
-              if (!detailsBlocked) onShowDetails(tile.tileId);
+              if (!detailsBlocked) onShowDetails?.(tile.tileId);
             }}
           >
             Details

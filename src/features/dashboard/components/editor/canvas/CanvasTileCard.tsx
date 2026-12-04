@@ -112,7 +112,7 @@ export function CanvasTileCard({
   onSelectTile,
   onRemoveTile,
   onDuplicateTile,
-  onShowDetails = () => {},
+  onShowDetails,
   onPointerDownHandle,
   onResizeStart,
   useData,

@@ -1,5 +1,5 @@
 // Auftrag 175 (B5): Mobiles Filter-Sheet für die Kopfleiste bei Smartphone-Breiten.
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useModalA11y } from '../versions/useModalA11y';
 
@@ -11,6 +11,20 @@ export interface MobileFilterSheetV2Props {
 
 export function MobileFilterSheetV2({ open, onClose, children }: MobileFilterSheetV2Props) {
   const sheetRef = useModalA11y<HTMLDivElement>({ isOpen: open, onClose });
+
+  useEffect(() => {
+    if (!open || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    if (mq.matches) {
+      onClose();
+      return;
+    }
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) onClose();
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [open, onClose]);
 
   if (!open) return null;
 

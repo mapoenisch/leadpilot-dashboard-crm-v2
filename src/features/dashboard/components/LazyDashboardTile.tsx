@@ -28,7 +28,7 @@ export interface LazyDashboardTileProps {
   tile: DashboardTileConfig;
   filters?: DashboardFilters;
   useData: TileDataHook;
-  onShowDetails: (tileId: string) => void;
+  onShowDetails?: (tileId: string) => void;
   detailsBlocked?: boolean;
   onActivated?: (tileId: string) => void;
   /** Hält alle Abfragen an (z. B. während der Arbeitsbereich noch lädt). */

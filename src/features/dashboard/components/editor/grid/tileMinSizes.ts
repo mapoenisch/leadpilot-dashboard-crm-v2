@@ -160,14 +160,55 @@ export function useAutoLiftMinSizes({
   const [displayVersion, setDisplayVersion] = useState(0);
   const rafRef = useRef<number>(0);
   const lastCommittedKeyRef = useRef<string>('');
+  const lastWidthRef = useRef<number>(0);
   const latestRef = useRef({ tiles, breakpoint, isPreviewMode, onCommitLayout });
   latestRef.current = { tiles, breakpoint, isPreviewMode, onCommitLayout };
 
+  const scheduleLift = useCallback(() => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const {
+        tiles: currentTiles,
+        breakpoint: bp,
+        isPreviewMode: preview,
+        onCommitLayout: commit,
+      } = latestRef.current;
+      const width = containerRef.current?.clientWidth ?? 0;
+      if (width <= 0 || bp === 'mobile') return;
+      lastWidthRef.current = width;
+      const { moves } = computeLiftedLayout(currentTiles, bp, width, minSizes);
+      if (moves.length === 0) return;
+      if (preview) {
+        setDisplayVersion((v) => v + 1);
+        return;
+      }
+      const key = `${bp}|${moves.map((m) => `${m.tileId}:${m.to.w}x${m.to.h}`).join('|')}`;
+      if (key === lastCommittedKeyRef.current) return;
+      lastCommittedKeyRef.current = key;
+      commit(moves);
+    });
+  }, [containerRef, minSizes]);
+
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') {
+      return () => {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      };
+    }
+    const observer = new ResizeObserver(() => {
+      const w = el.clientWidth;
+      if (w > 0 && w !== lastWidthRef.current) {
+        scheduleLift();
+      }
+    });
+    observer.observe(el);
     return () => {
+      observer.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [containerRef, scheduleLift]);
 
   const baseLayout = useMemo(() => getBreakpointLayout(tiles, breakpoint), [tiles, breakpoint]);
 
@@ -181,30 +222,9 @@ export function useAutoLiftMinSizes({
   const handleFitMinimum = useCallback(
     (tileId: string, minimum: TileFitMinimum) => {
       minSizes.set(tileId, minimum);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        rafRef.current = 0;
-        const {
-          tiles: currentTiles,
-          breakpoint: bp,
-          isPreviewMode: preview,
-          onCommitLayout: commit,
-        } = latestRef.current;
-        const width = containerRef.current?.clientWidth ?? 0;
-        if (width <= 0 || bp === 'mobile') return;
-        const { moves } = computeLiftedLayout(currentTiles, bp, width, minSizes);
-        if (moves.length === 0) return;
-        if (preview) {
-          setDisplayVersion((v) => v + 1);
-          return;
-        }
-        const key = `${bp}|${moves.map((m) => `${m.tileId}:${m.to.w}x${m.to.h}`).join('|')}`;
-        if (key === lastCommittedKeyRef.current) return;
-        lastCommittedKeyRef.current = key;
-        commit(moves);
-      });
+      scheduleLift();
     },
-    [containerRef, minSizes],
+    [minSizes, scheduleLift],
   );
 
   return { layout, handleFitMinimum };

@@ -60,6 +60,7 @@ export function EditorTopBarActionsV2({
 }: EditorTopBarActionsV2Props) {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!moreOpen) return;
@@ -125,6 +126,7 @@ export function EditorTopBarActionsV2({
       {showEditorControls && hasMoreItems && (
         <div ref={moreRef} className="relative">
           <button
+            ref={moreButtonRef}
             type="button"
             data-testid="editor-more-menu-button"
             aria-haspopup="menu"
@@ -157,6 +159,7 @@ export function EditorTopBarActionsV2({
                   data-testid="editor-open-report"
                   onClick={() => {
                     setMoreOpen(false);
+                    moreButtonRef.current?.focus();
                     onOpenReport();
                   }}
                   className="flex h-8 w-full items-center gap-2 rounded px-2.5 text-left text-xs font-medium text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text transition-colors"
@@ -172,6 +175,7 @@ export function EditorTopBarActionsV2({
                   data-testid="editor-open-versions"
                   onClick={() => {
                     setMoreOpen(false);
+                    moreButtonRef.current?.focus();
                     onOpenVersions();
                   }}
                   className="flex h-8 w-full items-center gap-2 rounded px-2.5 text-left text-xs font-medium text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text transition-colors"

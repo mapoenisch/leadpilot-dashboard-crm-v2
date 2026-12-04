@@ -51,7 +51,7 @@ export function EditorCanvasV2({
   onDuplicateTile,
   onCommitLayout = () => {},
   onAddTileAtPosition,
-  onShowDetails = () => {},
+  onShowDetails,
   onAddTileClick,
   isPreviewMode = false,
   useData,

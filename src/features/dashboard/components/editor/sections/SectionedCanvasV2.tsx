@@ -72,7 +72,7 @@ export function SectionedCanvasV2({
   onCommitLayout = () => {},
   onAddTileAtPosition,
   onMoveMobile,
-  onShowDetails = () => {},
+  onShowDetails,
   onAddTileClick,
   isPreviewMode = false,
   useData,

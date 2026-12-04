@@ -53,7 +53,7 @@ export function SectionAreaGridV2({
   onRemoveTile,
   onDuplicateTile,
   onCommitLayout = () => {},
-  onShowDetails = () => {},
+  onShowDetails,
   onMoveTileToSection,
   availableSections = [],
   currentSectionId,
