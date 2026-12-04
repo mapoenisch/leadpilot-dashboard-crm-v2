@@ -175,11 +175,15 @@ test.describe('Dashboard-Editor V2: Kacheln ohne Scrollen (Auftrag 174b)', () =>
           let minScale = 1;
           let minFontPx = 999;
           let minKpiPx = 999;
+          let measuredTexts = 0;
+          let measuredKpis = 0;
           for (const t of tiles) {
             const fitBox = t.querySelector<HTMLElement>('[data-testid="tile-fit-box"]');
             const scale = Number(fitBox?.dataset.fitScale ?? 1);
             minScale = Math.min(minScale, scale);
-            const body = t.querySelector<HTMLElement>('[data-testid^="tile-body-"]');
+            const body = t.querySelector<HTMLElement>(
+              '[data-testid="tile-body"], [data-testid^="tile-body-"]',
+            );
             if (!body) continue;
             const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
             let node: Node | null;
@@ -190,30 +194,39 @@ test.describe('Dashboard-Editor V2: Kacheln ohne Scrollen (Auftrag 174b)', () =>
               if (parent.closest('details:not([open])') && !parent.closest('summary')) continue;
               const fs = parseFloat(getComputedStyle(parent).fontSize);
               const eff = parent.closest('[data-testid="tile-fit-content"]') ? fs * scale : fs;
-              if (eff > 0) minFontPx = Math.min(minFontPx, eff);
+              if (eff > 0) {
+                minFontPx = Math.min(minFontPx, eff);
+                measuredTexts++;
+              }
             }
             const kpi = body.querySelector<HTMLElement>('[data-testid="tile-primary-value"]');
             if (kpi && kpi.checkVisibility()) {
               const fs = parseFloat(getComputedStyle(kpi).fontSize);
               const eff = kpi.closest('[data-testid="tile-fit-content"]') ? fs * scale : fs;
-              if (eff > 0) minKpiPx = Math.min(minKpiPx, eff);
+              if (eff > 0) {
+                minKpiPx = Math.min(minKpiPx, eff);
+                measuredKpis++;
+              }
             }
           }
-          return { minScale, minFontPx, minKpiPx };
+          return { minScale, minFontPx, minKpiPx, measuredTexts, measuredKpis };
         });
 
       const editorMetrics = await checkMetrics();
+      expect(editorMetrics.measuredTexts).toBeGreaterThan(0);
+      expect(editorMetrics.measuredKpis).toBeGreaterThan(0);
       expect(editorMetrics.minScale).toBeGreaterThanOrEqual(0.8);
       expect(editorMetrics.minFontPx).toBeGreaterThanOrEqual(10.9);
-      if (editorMetrics.minKpiPx < 999) {
-        expect(editorMetrics.minKpiPx).toBeGreaterThanOrEqual(20);
-      }
+      expect(editorMetrics.minKpiPx).toBeGreaterThanOrEqual(20);
 
       await page.getByTestId('preview-mode-button').click();
       await expectNoOverflow(page);
       const previewMetrics = await checkMetrics();
+      expect(previewMetrics.measuredTexts).toBeGreaterThan(0);
+      expect(previewMetrics.measuredKpis).toBeGreaterThan(0);
       expect(previewMetrics.minScale).toBeGreaterThanOrEqual(0.8);
       expect(previewMetrics.minFontPx).toBeGreaterThanOrEqual(10.9);
+      expect(previewMetrics.minKpiPx).toBeGreaterThanOrEqual(20);
     });
   }
 

@@ -23434,3 +23434,11 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Automatisierte Verifikation:** `npx tsc --noEmit` (0 Fehler), `npm run lint` (0 Fehler, 0 Warnungen), `npm run format:check` (grün), `npm test` (500 Dateien grün), `npm run verify` (grün), `npm run build` (grün), `npm run verify:quality-budget` (grün, `inlineStyles:src/` = 0), `npx size-limit` (Initial-JS 172,73 kB / 180 kB, größter Chunk 79,41 kB / 250 kB).
 - **Hinweis:** Die Playwright-E2E-Tests konnten lokal mangels `E2E_AUTH_EMAIL`-Umgebungsvariable nicht ausgeführt werden und laufen in der GitHub-CI des PRs.
 - **Ergebnis & Status:** Alle lokalen Pflicht-Gates grün; bereit für PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.
+
+### Nacharbeit Codex-Review Runde 1 auf PR #233 (Head `17f86ac1`)
+
+- **Befunde (4× P2, alle behoben):**
+  1. `DashboardTile.tsx` — `TileFitBox` bleibt auch bei aktiver Kurzform (`compactFallback`) unsichtbar im Container eingehängt (`TileCompactFallback` ausgelagert nach `TileFitBox.tsx`), sodass der `ResizeObserver` nach einer Vergrößerung automatisch zurücksetzt.
+  2. `EditorTopBarActionsV2.tsx` — `kioskSlot` wird bei `readOnly` (Viewer auf Team-Dashboard) weiterhin gerendert.
+  3. `e2e/dashboard-tile-fit-preview.spec.ts` & `scripts/captureAuftrag175GateScreenshots.mjs` — Selektor erfasst sowohl `tile-body` als auch `tile-body-*`; zusätzlich werden `measuredTexts > 0` und `measuredKpis > 0` geprüft.
+  4. `MobileFilterSheetV2.tsx` — `useModalA11y` eingebunden (Initialfokus, Fokusfalle, Fokusrückgabe, `modalKeyboardLock` für `useEditorShortcuts`).

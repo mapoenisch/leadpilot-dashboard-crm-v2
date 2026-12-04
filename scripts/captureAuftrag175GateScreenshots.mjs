@@ -147,7 +147,7 @@ function measureInBrowser() {
     const scale = Number(fitBox?.dataset.fitScale ?? 1);
     minScale = Math.min(minScale, scale);
 
-    const body = t.querySelector('[data-testid^="tile-body-"]');
+    const body = t.querySelector('[data-testid="tile-body"], [data-testid^="tile-body-"]');
     if (body) {
       const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
       let node;

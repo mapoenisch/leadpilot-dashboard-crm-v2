@@ -20,12 +20,12 @@ import {
   TimeReference,
 } from './TileStatus';
 
-import { formatAsOf, formatTileValue, NO_DATA, SOURCE_LABEL, timeLabel } from './tileFormat';
+import { formatAsOf, NO_DATA, SOURCE_LABEL, timeLabel } from './tileFormat';
 import { TileStandLine } from '../time/TileStandLine';
 import { readTileStand } from '../time/useTimeControlledData';
 import { TileBody } from './TileBody';
 import { TileExplanationToggle } from './TileExplanation';
-import { TileFitBox } from './TileFitBox';
+import { TileCompactFallback, TileFitBox } from './TileFitBox';
 import type { TileFitMinimum } from './tileFit';
 import { formatTransformationSummary, getEffectiveTitle } from '../model/transformations';
 
@@ -360,49 +360,50 @@ export function DashboardTile({
           tabIndex={-1}
           className={cn(
             'min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary',
-            fit && 'min-h-0 flex-1',
+            fit && 'relative min-h-0 flex-1',
           )}
           data-testid="tile-body"
         >
           {fit ? (
-            compactFallback &&
-            resolved &&
-            (data.state === 'bereit' || data.state === 'veraltet') ? (
+            <>
               <div
-                data-testid="tile-compact-fallback"
-                className="flex h-full flex-col justify-center gap-2 py-1"
+                aria-hidden={
+                  compactFallback &&
+                  resolved &&
+                  (data.state === 'bereit' || data.state === 'veraltet')
+                    ? true
+                    : undefined
+                }
+                className={
+                  compactFallback &&
+                  resolved &&
+                  (data.state === 'bereit' || data.state === 'veraltet')
+                    ? 'pointer-events-none invisible absolute inset-0'
+                    : 'h-full w-full'
+                }
               >
-                <div
-                  data-testid="tile-primary-value"
-                  className="text-[22px] font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
+                <TileFitBox
+                  onMinimum={handleBodyMinimum}
+                  onOverflowAtMinimum={handleOverflowAtMinimum}
                 >
-                  {resolved.value !== null && resolved.value !== undefined
-                    ? formatTileValue(resolved.value, resolved.unit, 'kompakt')
-                    : title}
-                </div>
-                <p className="m-0 text-[12px] leading-relaxed text-[var(--color-text-muted)]">
-                  Vollständige Darstellung unter{' '}
-                  <button
-                    type="button"
-                    disabled={detailsBlocked}
-                    onClick={() => {
-                      if (!detailsBlocked) onShowDetails(tile.tileId);
-                    }}
-                    className="underline decoration-primary/60 underline-offset-2 text-primary hover:text-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {tile.view === 'tabelle' ? 'Werte als Tabelle' : 'Details'}
-                  </button>
-                  .
-                </p>
+                  {body}
+                </TileFitBox>
               </div>
-            ) : (
-              <TileFitBox
-                onMinimum={handleBodyMinimum}
-                onOverflowAtMinimum={handleOverflowAtMinimum}
-              >
-                {body}
-              </TileFitBox>
-            )
+              {compactFallback &&
+              resolved &&
+              (data.state === 'bereit' || data.state === 'veraltet') ? (
+                <TileCompactFallback
+                  value={resolved.value}
+                  unit={resolved.unit}
+                  title={title}
+                  view={tile.view}
+                  detailsBlocked={detailsBlocked}
+                  onShowDetails={() => {
+                    if (!detailsBlocked) onShowDetails(tile.tileId);
+                  }}
+                />
+              ) : null}
+            </>
           ) : (
             body
           )}

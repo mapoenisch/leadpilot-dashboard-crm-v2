@@ -11,6 +11,7 @@ import {
   TILE_FIT_MIN_SCALE,
   type TileFitMinimum,
 } from './tileFit';
+import { formatTileValue } from './tileFormat';
 
 export interface TileFitBoxProps {
   children: ReactNode;
@@ -164,6 +165,49 @@ export function TileFitBox({ children, onMinimum, onOverflowAtMinimum }: TileFit
       >
         <TileFitContext.Provider value={true}>{children}</TileFitContext.Provider>
       </div>
+    </div>
+  );
+}
+
+/** Auftrag 175 (B1c): Kurzform, falls der Inhalt auch bei TILE_FIT_MIN_SCALE (0,8) nicht passt. */
+export function TileCompactFallback({
+  value,
+  unit,
+  title,
+  view,
+  detailsBlocked,
+  onShowDetails,
+}: {
+  value: number | null | undefined;
+  unit: string;
+  title: string;
+  view: string;
+  detailsBlocked: boolean;
+  onShowDetails: () => void;
+}) {
+  return (
+    <div
+      data-testid="tile-compact-fallback"
+      className="relative z-10 flex h-full flex-col justify-center gap-2 py-1"
+    >
+      <div
+        data-testid="tile-primary-value"
+        className="text-[22px] font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
+      >
+        {value !== null && value !== undefined ? formatTileValue(value, unit, 'kompakt') : title}
+      </div>
+      <p className="m-0 text-[12px] leading-relaxed text-[var(--color-text-muted)]">
+        Vollständige Darstellung unter{' '}
+        <button
+          type="button"
+          disabled={detailsBlocked}
+          onClick={onShowDetails}
+          className="underline decoration-primary/60 underline-offset-2 text-primary hover:text-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {view === 'tabelle' ? 'Werte als Tabelle' : 'Details'}
+        </button>
+        .
+      </p>
     </div>
   );
 }

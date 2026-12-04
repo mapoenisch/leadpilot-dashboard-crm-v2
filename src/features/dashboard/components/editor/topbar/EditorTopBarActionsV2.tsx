@@ -79,58 +79,7 @@ export function EditorTopBarActionsV2({
     };
   }, [moreOpen]);
 
-  // Leseansicht (Auftrag 175 B5): nur Report und „Bearbeiten“ (bei readOnly zusätzlich Versionen)
-  if (isPreviewMode || readOnly) {
-    return (
-      <div
-        data-testid="editor-top-bar-actions"
-        className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2"
-      >
-        {readOnly && onOpenVersions && (
-          <button
-            type="button"
-            data-testid="editor-open-versions"
-            onClick={onOpenVersions}
-            className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-muted)] hover:text-text transition-colors"
-            title="Versionshistorie anzeigen"
-            aria-label="Versionen"
-          >
-            <History className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Versionen</span>
-          </button>
-        )}
-
-        {onOpenReport && (
-          <button
-            type="button"
-            data-testid="editor-open-report"
-            onClick={onOpenReport}
-            className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-soft)] hover:text-text transition-colors"
-            title="Report drucken oder als PDF speichern"
-            aria-label="Report"
-          >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Report</span>
-          </button>
-        )}
-
-        {!readOnly && (
-          <button
-            type="button"
-            data-testid="preview-mode-button"
-            onClick={onTogglePreviewMode}
-            className="flex h-8 items-center gap-1.5 rounded border border-primary/50 bg-primary/20 px-2.5 text-xs font-medium text-primary hover:bg-primary/30 transition-colors"
-            title="Zurück in den Dashboard-Editor wechseln"
-            aria-label="Bearbeiten"
-          >
-            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Bearbeiten</span>
-          </button>
-        )}
-      </div>
-    );
-  }
-
+  const showEditorControls = !isPreviewMode && !readOnly;
   const hasMoreItems = Boolean(kioskSlot || onOpenReport || onOpenVersions);
 
   return (
@@ -138,10 +87,42 @@ export function EditorTopBarActionsV2({
       data-testid="editor-top-bar-actions"
       className="flex min-w-0 max-w-full flex-wrap xl:flex-nowrap items-center justify-end gap-1.5"
     >
-      <UndoRedoGroup canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo} />
+      {showEditorControls && (
+        <UndoRedoGroup canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo} />
+      )}
 
-      {/* Menü „Mehr“ (Kiosk, Report, Versionen) für einzeiligen Desktop-Kopf */}
-      {hasMoreItems && (
+      {readOnly && kioskSlot}
+
+      {readOnly && onOpenVersions && (
+        <button
+          type="button"
+          data-testid="editor-open-versions"
+          onClick={onOpenVersions}
+          className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-muted)] hover:text-text transition-colors"
+          title="Versionshistorie anzeigen"
+          aria-label="Versionen"
+        >
+          <History className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Versionen</span>
+        </button>
+      )}
+
+      {(isPreviewMode || readOnly) && onOpenReport && (
+        <button
+          type="button"
+          data-testid="editor-open-report"
+          onClick={onOpenReport}
+          className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-soft)] hover:text-text transition-colors"
+          title="Report drucken oder als PDF speichern"
+          aria-label="Report"
+        >
+          <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Report</span>
+        </button>
+      )}
+
+      {/* Menü „Mehr“ (Kiosk, Report, Versionen) für einzeiligen Desktop-Kopf im Editor */}
+      {showEditorControls && hasMoreItems && (
         <div ref={moreRef} className="relative">
           <button
             type="button"
@@ -204,21 +185,41 @@ export function EditorTopBarActionsV2({
         </div>
       )}
 
-      {/* Vorschau-Modus Schalter */}
-      <button
-        type="button"
-        data-testid="preview-mode-button"
-        onClick={onTogglePreviewMode}
-        className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-muted)] hover:text-text transition-colors"
-        title="Reine Dashboard-Vorschau ohne Hilfselemente umschalten"
-        aria-label="Vorschau"
-      >
-        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Vorschau</span>
-      </button>
+      {/* Vorschau- / Bearbeiten-Schalter (bleibt eingehängt für Fokus-Erhalt) */}
+      {!readOnly && (
+        <button
+          type="button"
+          data-testid="preview-mode-button"
+          onClick={onTogglePreviewMode}
+          className={cn(
+            'flex h-8 items-center gap-1.5 rounded border px-2.5 text-xs font-medium transition-colors',
+            isPreviewMode
+              ? 'border-primary/50 bg-primary/20 text-primary hover:bg-primary/30'
+              : 'border-[var(--color-border)] bg-surface text-[var(--color-text-muted)] hover:text-text',
+          )}
+          title={
+            isPreviewMode
+              ? 'Zurück in den Dashboard-Editor wechseln'
+              : 'Reine Dashboard-Vorschau ohne Hilfselemente umschalten'
+          }
+          aria-label={isPreviewMode ? 'Bearbeiten' : 'Vorschau'}
+        >
+          {isPreviewMode ? (
+            <>
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Bearbeiten</span>
+            </>
+          ) : (
+            <>
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Vorschau</span>
+            </>
+          )}
+        </button>
+      )}
 
       {/* Inspector Toggle Button */}
-      {onToggleInspector && (
+      {showEditorControls && onToggleInspector && (
         <button
           type="button"
           data-testid="toggle-inspector-button"
@@ -237,33 +238,37 @@ export function EditorTopBarActionsV2({
       )}
 
       {/* Abbrechen */}
-      <Button
-        type="button"
-        data-testid="cancel-button"
-        variant="secondary"
-        size="sm"
-        onClick={onCancel}
-        title="Abbrechen"
-        aria-label="Abbrechen"
-        className="h-8 gap-1 border-[var(--color-border)] text-xs"
-      >
-        <X className="h-3.5 w-3.5" />
-        <span className="hidden 2xl:inline">Abbrechen</span>
-      </Button>
+      {showEditorControls && (
+        <Button
+          type="button"
+          data-testid="cancel-button"
+          variant="secondary"
+          size="sm"
+          onClick={onCancel}
+          title="Abbrechen"
+          aria-label="Abbrechen"
+          className="h-8 gap-1 border-[var(--color-border)] text-xs"
+        >
+          <X className="h-3.5 w-3.5" />
+          <span className="hidden 2xl:inline">Abbrechen</span>
+        </Button>
+      )}
 
       {/* Speichern */}
-      <Button
-        type="button"
-        data-testid="save-button"
-        variant="primary"
-        size="sm"
-        disabled={!isDirty || isSaving}
-        onClick={onSave}
-        className="h-8 gap-1.5 text-xs font-semibold"
-      >
-        <Save className="h-3.5 w-3.5" />
-        <span>{isSaving ? 'Speichern…' : 'Speichern'}</span>
-      </Button>
+      {showEditorControls && (
+        <Button
+          type="button"
+          data-testid="save-button"
+          variant="primary"
+          size="sm"
+          disabled={!isDirty || isSaving}
+          onClick={onSave}
+          className="h-8 gap-1.5 text-xs font-semibold"
+        >
+          <Save className="h-3.5 w-3.5" />
+          <span>{isSaving ? 'Speichern…' : 'Speichern'}</span>
+        </Button>
+      )}
     </div>
   );
 }
