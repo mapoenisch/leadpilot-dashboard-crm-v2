@@ -45,7 +45,7 @@ export const AlarmFilterBar: React.FC<AlarmFilterBarProps> = ({
             aria-label="Nach Dashboard filtern"
             value={selectedDashboardId}
             onChange={(e) => onChangeDashboardId(e.target.value)}
-            className="rounded border border-border bg-surface px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-primary"
+            className="rounded border border-border bg-surface px-2.5 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-primary"
           >
             <option value="">Alle Dashboards</option>
             {dashboardOptions.map((d) => (
@@ -60,7 +60,7 @@ export const AlarmFilterBar: React.FC<AlarmFilterBarProps> = ({
         )}
 
         {/* Nur ungelesene */}
-        <label className="flex items-center gap-1.5 cursor-pointer select-none text-[var(--color-text-soft)] hover:text-white">
+        <label className="flex items-center gap-1.5 cursor-pointer select-none text-[var(--color-text-soft)] hover:text-text">
           <input
             type="checkbox"
             data-testid="alarm-filter-unread-toggle"
@@ -72,7 +72,7 @@ export const AlarmFilterBar: React.FC<AlarmFilterBarProps> = ({
         </label>
 
         {/* Nur Warnung / Kritisch */}
-        <label className="flex items-center gap-1.5 cursor-pointer select-none text-[var(--color-text-soft)] hover:text-white">
+        <label className="flex items-center gap-1.5 cursor-pointer select-none text-[var(--color-text-soft)] hover:text-text">
           <input
             type="checkbox"
             data-testid="alarm-filter-severity-toggle"
@@ -90,7 +90,7 @@ export const AlarmFilterBar: React.FC<AlarmFilterBarProps> = ({
           data-testid="mark-all-read-btn"
           disabled={isMarkingAllRead}
           onClick={onMarkAllRead}
-          className="flex items-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-1.5 text-xs font-semibold text-text hover:bg-surface-raised/80 hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
+          className="flex items-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-1.5 text-xs font-semibold text-text hover:bg-surface-raised/80 hover:text-text transition-colors disabled:opacity-50 cursor-pointer"
         >
           <CheckCheck size={14} className="text-primary" />
           <span>Alle als gelesen markieren</span>

@@ -82,6 +82,15 @@ export default {
         body: 'var(--font-body)',
         mono: 'var(--font-mono)',
       },
+      // Auftrag 175 (B4): Feste Typo-Skala mit Stufenabstand >= 1,2 : 1
+      fontSize: {
+        badge: ['var(--text-badge)', { lineHeight: '1.35' }],
+        meta: ['var(--text-meta)', { lineHeight: '1.45' }],
+        body: ['var(--text-body)', { lineHeight: '1.45' }],
+        'dash-title': ['var(--text-title)', { lineHeight: '1.35' }],
+        kpi: ['var(--text-kpi)', { lineHeight: '1.15' }],
+        'kpi-hero': ['var(--text-kpi-hero)', { lineHeight: '1.1' }],
+      },
       spacing: {
         1: 'var(--space-1)',
         2: 'var(--space-2)',

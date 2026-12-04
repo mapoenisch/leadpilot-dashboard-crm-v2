@@ -5,8 +5,36 @@ import type { LiveKpiSnapshot } from '@/services/liveKpi/liveKpiReadAdapter';
 import type { LiveKpiFeedConnectionState } from '@/services/liveKpi/liveKpiReadAdapter';
 import { LIVE_KPI_DEFINITIONS } from '@/services/liveKpi/liveKpiDefinitions';
 import type { LiveKpiStreamState, LiveKpiStreamStore } from '@/services/liveKpi/liveKpiStreamStore';
+import { getCatalogEntry, isActiveEntry } from '../model/dashboardCatalog';
+import { resolveBaseline } from '../data/resolveBaseline';
 
 export type PreviewLiveScenario = 'verbunden' | 'offline' | 'nicht_konfiguriert';
+
+const PREVIEW_LIVE_FALLBACK: Record<string, number> = {
+  pipeline_coverage: 3.8,
+  arr_direct: 420000,
+  arr_partner: 280000,
+  arr_outbound: 195000,
+  arr_other: 65000,
+  pipeline_leads: 420,
+  pipeline_mql: 165,
+  pipeline_sql: 68,
+  pipeline_offers: 29,
+  pipeline_won: 11,
+};
+
+function previewLiveValueFor(kpiId: string, format: 'currency' | 'ratio' | 'count'): number {
+  const baselineId = kpiId === 'arr' || kpiId === 'mrr' ? `baseline.${kpiId}` : null;
+  if (baselineId) {
+    const entry = getCatalogEntry(baselineId);
+    if (entry && isActiveEntry(entry)) {
+      const resolved = resolveBaseline(entry, { mode: 'dashboard', period: null, pipeline: null });
+      if (resolved.state === 'bereit' && resolved.value !== null) return resolved.value;
+    }
+  }
+  if (PREVIEW_LIVE_FALLBACK[kpiId] !== undefined) return PREVIEW_LIVE_FALLBACK[kpiId];
+  return format === 'ratio' ? 3.8 : format === 'count' ? 24 : 250000;
+}
 
 export function parsePreviewLiveScenario(value: string | null): PreviewLiveScenario {
   if (value === 'offline') return 'offline';
@@ -28,7 +56,7 @@ export function createPreviewLiveStore(
     const snapshot: LiveKpiSnapshot = {
       id: `preview-${definition.id}`,
       kpiId: definition.id,
-      value: definition.format === 'ratio' ? 3.2 : definition.format === 'count' ? 12 : 250000,
+      value: previewLiveValueFor(definition.id, definition.format),
       unit: definition.unit,
       occurredAt,
       qualityStatus: 'valid',

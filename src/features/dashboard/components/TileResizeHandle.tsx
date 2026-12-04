@@ -124,7 +124,7 @@ export function TileResizeHandle({
         ⤡
       </span>
       {isDragging ? (
-        <span className="pointer-events-none absolute -top-8 right-0 whitespace-nowrap rounded bg-surface border border-border px-2 py-0.5 text-[11px] font-semibold text-text shadow-md">
+        <span className="pointer-events-none absolute -top-8 right-0 whitespace-nowrap rounded bg-surface border border-border px-2 py-0.5 text-meta font-semibold text-text shadow-md">
           {SIZE_LABEL[displayedSize]}
           {isAtMin ? ' (Mindestgröße)' : ''}
         </span>

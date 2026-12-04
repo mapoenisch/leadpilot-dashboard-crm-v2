@@ -18,6 +18,7 @@ test.describe('Reportexport V2', () => {
     await page.goto('/dashboard-vorschau.html?bereich=editor_v2&schwellenwerte=1', {
       waitUntil: 'networkidle',
     });
+    await page.getByTestId('editor-more-menu-button').click();
     await page.getByTestId('editor-open-report').click();
     await page.getByTestId('print-submit-btn').click();
 

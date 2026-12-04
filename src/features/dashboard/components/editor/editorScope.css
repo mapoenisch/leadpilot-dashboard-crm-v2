@@ -2,7 +2,7 @@
  * editorScope.css — Auftrag 172 (P15b §2.1 Nr. 3, §2.2):
  *
  * 1. Grundwerte für Formularelemente im V2-Bereich. Die App läuft ohne Tailwind-Preflight; Klassen
- *    wie `bg-black/20` werden für die Farbvariablen nicht erzeugt, sodass Schaltflächen bisher die
+ *    wie `bg-surface` werden für die Farbvariablen nicht erzeugt, sodass Schaltflächen bisher die
  *    hellgraue Browser-Standardoptik mit zu wenig Kontrast zeigten. Die Regeln haben Spezifität 0
  *    (`:where`), jede erzeugte Tailwind-Klasse gewinnt also weiterhin.
  *
@@ -18,11 +18,11 @@
   font: inherit;
   border-width: 0;
   border-style: solid;
-  border-color: var(--color-border, #1b3d39);
+  border-color: var(--color-border);
 }
 
 :where([data-touch-scope]) :where(select) option {
-  background-color: var(--color-bg-deep, #051413);
+  background-color: var(--color-bg-deep);
   color: var(--color-text, #ffffff);
 }
 

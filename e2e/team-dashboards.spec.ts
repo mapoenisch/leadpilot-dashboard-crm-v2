@@ -1,5 +1,6 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
+import { selectGlobalTimeframe } from './helpers/mobileFilters';
 
 // Executive Dashboard V2 (Auftrag 163 / P11b):
 // E2E-Test mit lokalem Supabase-Backend (§2.6 Nr. 32):
@@ -185,8 +186,7 @@ test.describe('Dashboard-Editor V2: Team-Freigaben Supabase Lifecycle (P11b)', (
     await expect(switcherBtn).toContainText(dashboardTitle);
 
     // Änderungen vornehmen und speichern
-    const timeframeSelect = page.getByTestId('global-timeframe-select');
-    await timeframeSelect.selectOption('letzte_7_tage');
+    await selectGlobalTimeframe(page, 'letzte_7_tage');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
 
     const saveBtn = page.getByTestId('save-button');
@@ -256,8 +256,7 @@ test.describe('Dashboard-Editor V2: Team-Freigaben Supabase Lifecycle (P11b)', (
     await expect(managerSwitcher).toContainText(dashboardTitle);
 
     // Manager ändert Filter im Entwurf
-    const managerTimeframeSelect = page.getByTestId('global-timeframe-select');
-    await managerTimeframeSelect.selectOption('letzte_30_tage');
+    await selectGlobalTimeframe(page, 'letzte_30_tage');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
 
     // Manager verliert Schreibrechte (wird zu Viewer), bleibt aber im Team

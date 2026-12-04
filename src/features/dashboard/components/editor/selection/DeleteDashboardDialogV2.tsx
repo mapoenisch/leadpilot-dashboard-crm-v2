@@ -89,7 +89,7 @@ export function DeleteDashboardDialogV2({
     >
       <div
         data-testid="delete-dashboard-dialog"
-        className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]"
       >
         {error && (
           <div
@@ -102,7 +102,7 @@ export function DeleteDashboardDialogV2({
         )}
 
         <p>
-          Möchtest du das Dashboard <strong className="text-white">„{dashboard.title}“</strong> (
+          Möchtest du das Dashboard <strong className="text-text">„{dashboard.title}“</strong> (
           {tileCount} {tileCount === 1 ? 'Kachel' : 'Kacheln'}) wirklich löschen?
         </p>
 

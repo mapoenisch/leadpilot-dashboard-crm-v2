@@ -27,7 +27,7 @@ function ComparisonLine({
     `Veränderung ${sign}${formatTileValue(delta, unit, 'kompakt')}`,
   ].join(' · ');
   return (
-    <p data-testid="tile-comparison" className="m-0 text-[12px] text-[var(--color-text-muted)]">
+    <p data-testid="tile-comparison" className="m-0 text-meta text-[var(--color-text-muted)]">
       {comparisonText}
     </p>
   );
@@ -47,10 +47,11 @@ export function TileNumber({
   const parts = splitUnit(compact);
   return (
     <div data-testid="tile-number" className="flex min-h-[48px] flex-col justify-center">
-      <p className="m-0 flex flex-wrap items-baseline gap-x-[8px] text-[var(--color-text-primary,#fff)]">
+      <p className="m-0 flex flex-wrap items-baseline gap-x-[8px] text-[var(--color-text-primary)]">
         <span
           aria-hidden="true"
-          className="font-mono text-[length:min(32px,max(20px,12cqi))] font-bold leading-none"
+          data-testid="tile-primary-value"
+          className="font-mono text-[length:min(32px,max(25px,12cqi))] font-bold leading-none"
         >
           {parts.number}
         </span>{' '}
@@ -81,7 +82,7 @@ export function TileTable({
   return (
     <table
       data-testid="tile-table"
-      className="w-full border-collapse text-[13px] text-[var(--color-text-muted)]"
+      className="w-full border-collapse text-[14px] text-[var(--color-text-muted)]"
     >
       <caption className="sr-only">{caption}</caption>
       <thead>
@@ -110,7 +111,7 @@ export function TileTable({
             >
               <th
                 scope="row"
-                className="py-[8px] text-left font-normal text-[var(--color-text-soft,#e6f3f1)] [overflow-wrap:anywhere]"
+                className="py-[8px] text-left font-normal text-[var(--color-text-soft)] [overflow-wrap:anywhere]"
               >
                 {row.label}
               </th>

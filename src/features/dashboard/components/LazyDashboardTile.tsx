@@ -28,7 +28,7 @@ export interface LazyDashboardTileProps {
   tile: DashboardTileConfig;
   filters?: DashboardFilters;
   useData: TileDataHook;
-  onShowDetails: (tileId: string) => void;
+  onShowDetails?: (tileId: string) => void;
   detailsBlocked?: boolean;
   onActivated?: (tileId: string) => void;
   /** Hält alle Abfragen an (z. B. während der Arbeitsbereich noch lädt). */
@@ -41,6 +41,7 @@ export interface LazyDashboardTileProps {
   /** Auftrag 174b: Inhalt in die feste Rasterfläche einpassen (Dashboard-Editor V2). */
   fit?: boolean;
   onFitMinimum?: (minimum: TileFitMinimum) => void;
+  isPrimaryKpi?: boolean;
 }
 
 export function LazyDashboardTile({
@@ -57,6 +58,7 @@ export function LazyDashboardTile({
   alarm,
   fit,
   onFitMinimum,
+  isPrimaryKpi,
 }: LazyDashboardTileProps) {
   const { ref, near, active, activate } = useTileActivation();
   const lastApplied = useRef(filters);
@@ -193,6 +195,7 @@ export function LazyDashboardTile({
         className={cn(borderClass)}
         fit={fit}
         onFitMinimum={onFitMinimum}
+        isPrimaryKpi={isPrimaryKpi}
       />
     </div>
   );

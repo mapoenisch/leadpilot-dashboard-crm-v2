@@ -59,9 +59,9 @@ export function RestoreRevisionDialogV2({
       aria-labelledby="restore-dialog-title"
       tabIndex={-1}
       data-testid="restore-revision-dialog"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm outline-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-none"
     >
-      <div className="w-full max-w-md rounded-lg border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-6 shadow-xl text-[var(--color-text-soft,#e6f3f1)] space-y-4">
+      <div className="w-full max-w-md rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-6 shadow-xl text-[var(--color-text-soft)] space-y-4">
         {/* Titel */}
         <div className="flex items-center gap-2">
           {isDirty ? (
@@ -69,7 +69,7 @@ export function RestoreRevisionDialogV2({
           ) : (
             <RotateCcw className="h-5 w-5 text-primary" />
           )}
-          <h2 id="restore-dialog-title" className="text-base font-semibold text-white">
+          <h2 id="restore-dialog-title" className="text-base font-semibold text-text">
             {isDirty ? 'Ungespeicherte Änderungen' : DASHBOARD_VERSION_MESSAGES.restoreConfirmTitle}
           </h2>
         </div>

@@ -84,7 +84,7 @@ export function TeamAccessRevokedDialogV2({
     >
       <div
         data-testid="team-access-revoked-dialog"
-        className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]"
       >
         <div
           role="alert"
@@ -96,7 +96,7 @@ export function TeamAccessRevokedDialogV2({
           <p className="mt-1">
             Deine Änderungen an{' '}
             {dashboardTitle ? (
-              <strong className="text-white">„{dashboardTitle}“</strong>
+              <strong className="text-text">„{dashboardTitle}“</strong>
             ) : (
               'diesem Dashboard'
             )}{' '}

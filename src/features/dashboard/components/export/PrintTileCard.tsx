@@ -161,7 +161,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
             {isVeraltet && (
               <span
                 data-testid={`print-tile-veraltet-${tile.tileId}`}
-                className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200"
+                className="px-1.5 py-0.5 rounded text-meta font-semibold bg-amber-100 text-amber-800 border border-amber-200"
               >
                 Veraltet
               </span>
@@ -169,12 +169,12 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
             {isDegradiert && (
               <span
                 data-testid={`print-tile-degradiert-${tile.tileId}`}
-                className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200"
+                className="px-1.5 py-0.5 rounded text-meta font-semibold bg-amber-100 text-amber-800 border border-amber-200"
               >
                 Eingeschränkt
               </span>
             )}
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">
+            <span className="px-1.5 py-0.5 rounded text-meta font-medium bg-slate-100 text-slate-600">
               {tile.view} · {layer}
             </span>
           </div>
@@ -187,7 +187,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
           <PrintOverviewCard overview={data.overview} />
           {statusNote ? (
             <span
-              className={`block text-[11px] mt-2 leading-tight ${
+              className={`block text-meta mt-2 ${
                 isVeraltet || isDegradiert ? 'text-amber-700 font-medium' : 'text-slate-500'
               }`}
             >
@@ -212,7 +212,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
             </span>
             {statusNote ? (
               <span
-                className={`block text-[11px] mt-1 leading-tight ${
+                className={`block text-meta mt-1 ${
                   data?.state === 'fehler'
                     ? 'text-red-500'
                     : isVeraltet || isDegradiert
@@ -223,13 +223,13 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
                 {statusNote}
               </span>
             ) : data && data.state !== 'nicht_verfuegbar' && data.timeBasis ? (
-              <span className="block text-[11px] text-slate-400 mt-0.5">{data.timeBasis}</span>
+              <span className="block text-meta text-slate-400 mt-0.5">{data.timeBasis}</span>
             ) : null}
           </div>
         </div>
       )}
 
-      <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+      <div className="flex items-center justify-between text-meta text-slate-400 pt-1">
         <span data-testid={`print-tile-filter-${tile.tileId}`}>{filterDisplay}</span>
         <span>ID: {tile.catalogId}</span>
       </div>
@@ -237,7 +237,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
       {(thresholdStatus || alarmNote) && (
         <div
           data-testid={`print-tile-status-${tile.tileId}`}
-          className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 border-t border-slate-100 pt-1 text-[11px] font-semibold text-slate-900"
+          className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 border-t border-slate-100 pt-1 text-meta font-semibold text-slate-900"
         >
           {thresholdStatus && (
             <span
@@ -254,7 +254,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
       {v2?.compareNote && (
         <div
           data-testid={`print-tile-compare-${tile.tileId}`}
-          className="mt-1 text-[10.5px] italic text-slate-600"
+          className="mt-1 text-meta italic text-slate-600"
         >
           {v2.compareNote}
         </div>
@@ -263,7 +263,7 @@ export const PrintTileCard: React.FC<PrintTileCardProps> = ({
       {transformations && transformations.length > 0 && (
         <div
           data-testid={`print-tile-transformations-${tile.tileId}`}
-          className="mt-1.5 border-t border-slate-100 pt-1 text-[10.5px] italic text-slate-500"
+          className="mt-1.5 border-t border-slate-100 pt-1 text-meta italic text-slate-500"
         >
           Umformung: {formatTransformationSummary(transformations)}
         </div>

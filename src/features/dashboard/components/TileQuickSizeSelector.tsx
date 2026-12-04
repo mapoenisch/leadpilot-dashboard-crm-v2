@@ -28,7 +28,7 @@ export function TileQuickSizeSelector({
       aria-label={`${title}: Spaltenbreite wählen`}
       className="flex items-center gap-1"
     >
-      <span className="hidden text-[11px] font-medium text-[var(--color-text-muted)] sm:inline mr-1">
+      <span className="hidden text-meta font-medium text-[var(--color-text-muted)] sm:inline mr-1">
         Größe:
       </span>
       {TILE_SIZES.map((sz) => {
@@ -52,7 +52,7 @@ export function TileQuickSizeSelector({
             aria-pressed={isCurrent}
             title={disReason ?? `${SIZE_LABEL[sz]} (${SHORT_SIZES[sz]})`}
             className={cn(
-              'rounded px-2 py-0.5 text-[11px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[26px]',
+              'rounded px-2 py-0.5 text-meta font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[26px]',
               isCurrent
                 ? 'bg-primary text-[var(--color-text-inverse)] font-bold shadow-sm'
                 : isAllowed

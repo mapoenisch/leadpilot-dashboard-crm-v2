@@ -26,6 +26,8 @@ export interface UseGridKeyboardOptions {
   /** Auftrag 174b (K2): gemessene Mindestgröße wie beim Ziehen am Griff. */
   getMinSize?: (tileId: string) => TileFitMinimum | undefined;
   containerRef?: React.RefObject<HTMLDivElement>;
+  /** Auftrag 175 (B1): tatsächlich angezeigtes Layout inkl. Mindestgrößen-Anhebung. */
+  displayLayout?: Map<string, GridPosition>;
 }
 
 export function useGridKeyboard({
@@ -38,6 +40,7 @@ export function useGridKeyboard({
   disabled = false,
   getMinSize,
   containerRef,
+  displayLayout,
 }: UseGridKeyboardOptions) {
   const [announcement, setAnnouncement] = useState<string>('');
 
@@ -79,8 +82,8 @@ export function useGridKeyboard({
       const tile = tiles.find((t) => t.id === selectedTileId);
       if (!tile) return;
 
-      // Abgeleitetes, überlappungsfreies Layout (Auftrag 151 / P06b)
-      const layout = getBreakpointLayout(tiles, breakpoint);
+      // Angezeigtes bzw. abgeleitetes, überlappungsfreies Layout (Auftrag 151 / P06b + 175 B1)
+      const layout = displayLayout ?? getBreakpointLayout(tiles, breakpoint);
       const currentPos = layout.get(tile.id)!;
       const cols = GRID_CONFIGS[breakpoint].cols;
 
@@ -115,7 +118,13 @@ export function useGridKeyboard({
           h: targetH,
         };
 
-        const { moves } = planLayoutChange(tiles, breakpoint, selectedTileId, targetPos);
+        const { moves } = planLayoutChange(
+          tiles,
+          breakpoint,
+          selectedTileId,
+          targetPos,
+          displayLayout,
+        );
 
         if (moves.length > 0) {
           onCommitLayout(moves);
@@ -149,7 +158,13 @@ export function useGridKeyboard({
           h: currentPos.h,
         };
 
-        const { moves } = planLayoutChange(tiles, breakpoint, selectedTileId, targetPos);
+        const { moves } = planLayoutChange(
+          tiles,
+          breakpoint,
+          selectedTileId,
+          targetPos,
+          displayLayout,
+        );
 
         if (moves.length > 0) {
           onCommitLayout(moves);
@@ -206,6 +221,7 @@ export function useGridKeyboard({
       announce,
       onCommitLayout,
       onSelectTile,
+      displayLayout,
       getMinSize,
       containerRef,
     ],

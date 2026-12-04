@@ -2,16 +2,16 @@
 // 12-Spalten-Raster für einen einzelnen Bereich (Sektion oder 'Ohne Sektion').
 // Kapselt useGridDragAndDrop und useGridKeyboard auf Bereichsebene.
 
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 import type { BreakpointKey, DashboardTileConfigV2 } from '../../../model/dashboardConfigV2';
 import type { TileMovement } from '../../../core/layoutCommands';
 import type { TileDataHook } from '../../LazyDashboardTile';
 import { CanvasTileCard } from '../canvas/CanvasTileCard';
-import { getBreakpointLayout, GRID_CONFIGS } from '../grid/gridEngine';
+import { GRID_CONFIGS } from '../grid/gridEngine';
 import { useGridDragAndDrop } from '../grid/useGridDragAndDrop';
 import { useGridKeyboard } from '../grid/useGridKeyboard';
-import { useTileMinSizes } from '../grid/tileMinSizes';
+import { useAutoLiftMinSizes, useTileMinSizes } from '../grid/tileMinSizes';
 import { getGridPlacementClasses } from '../grid/gridTailwindClasses';
 import { useAreaListMode } from '../canvas/editorListMode';
 
@@ -53,7 +53,7 @@ export function SectionAreaGridV2({
   onRemoveTile,
   onDuplicateTile,
   onCommitLayout = () => {},
-  onShowDetails = () => {},
+  onShowDetails,
   onMoveTileToSection,
   availableSections = [],
   currentSectionId,
@@ -70,6 +70,16 @@ export function SectionAreaGridV2({
 
   const minSizes = useTileMinSizes();
 
+  // Überlappungsfreies Layout für diesen Bereich (inkl. Mindestgrößen-Anhebung nach Auftrag 175)
+  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
+    tiles,
+    breakpoint: activeBreakpoint,
+    containerRef,
+    isPreviewMode,
+    minSizes,
+    onCommitLayout,
+  });
+
   // 1. Pointer Drag & Drop und Resizing innerhalb des Bereichs
   const { activeGhost, previewPositions, armedTileId, handlePointerDown, handleResizeStart } =
     useGridDragAndDrop({
@@ -80,6 +90,7 @@ export function SectionAreaGridV2({
       onSelectTile,
       disabled: isPreviewMode,
       getMinSize: minSizes.get,
+      displayLayout: layout,
     });
 
   // 2. WAI-ARIA Grid Keyboard-Steuerung innerhalb des Bereichs
@@ -93,16 +104,11 @@ export function SectionAreaGridV2({
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
     containerRef,
+    displayLayout: layout,
   });
 
   const { cols } = GRID_CONFIGS[activeBreakpoint];
   const isMobile = activeBreakpoint === 'mobile';
-
-  // Überlappungsfreies Layout für diesen Bereich
-  const layout = useMemo(
-    () => getBreakpointLayout(tiles, activeBreakpoint),
-    [tiles, activeBreakpoint],
-  );
 
   const gridLabel = areaTitle ? `Sektion ${areaTitle}` : 'Dashboard-Editor Arbeitsfläche';
 
@@ -173,7 +179,7 @@ export function SectionAreaGridV2({
                 onMoveTileToSection={onMoveTileToSection}
                 alarm={alarmRules ? alarmRules[tile.id] : undefined}
                 isDragArmed={armedTileId === tile.id}
-                onFitMinimum={minSizes.set}
+                onFitMinimum={handleFitMinimum}
                 listInfo={list.listMode ? list.infoFor(tile.id) : undefined}
                 onListMove={list.listMode ? list.moveTile : undefined}
                 onListResize={list.listMode ? list.resizeTile : undefined}

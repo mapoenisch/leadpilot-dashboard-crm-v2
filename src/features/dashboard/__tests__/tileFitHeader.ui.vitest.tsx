@@ -259,16 +259,16 @@ describe('Kachelkarte im Raster (K1, K5)', () => {
         get(this: HTMLElement) {
           const id = this.dataset.testid;
           if (id === 'tile-fit-box') {
-            if (p === 'clientWidth') return 362;
-            if (p === 'clientHeight') return 206;
-            if (p === 'scrollWidth') return 362;
+            if (p === 'clientWidth') return 480;
+            if (p === 'clientHeight') return 360;
+            if (p === 'scrollWidth') return 480;
             if (p === 'scrollHeight') {
               const t =
                 this.querySelector<HTMLElement>('[data-testid="tile-fit-content"]')?.style
                   .transform ?? '';
               const m = t.match(/scale\(([^)]+)\)/);
               const s = m ? Number(m[1]) : 1;
-              return Math.ceil(440 * s);
+              return Math.ceil(420 * s);
             }
           }
           if (id === 'tile-fit-content') {
@@ -289,7 +289,8 @@ describe('Kachelkarte im Raster (K1, K5)', () => {
       const content = screen.getByTestId('tile-fit-content');
       expect(box.className).toContain('transition-none');
       expect(content.className).toContain('transition-none');
-      expect(Number(box.dataset.fitScale)).toBeLessThan(0.5);
+      expect(Number(box.dataset.fitScale)).toBeGreaterThanOrEqual(0.8);
+      expect(Number(box.dataset.fitScale)).toBeLessThan(0.9);
       expect(box.scrollHeight).toBeLessThanOrEqual(box.clientHeight);
     } finally {
       for (const [p, desc] of saved) {

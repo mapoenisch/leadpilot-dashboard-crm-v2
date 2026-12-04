@@ -100,7 +100,7 @@ export function DashboardPreviewPage({
     );
   }
   return (
-    <main className="min-h-screen bg-[var(--color-bg-deep,#051413)] px-4 py-8 text-[var(--color-text-soft,#e6f3f1)] sm:px-8">
+    <main className="min-h-screen bg-[var(--color-bg-deep)] px-4 py-8 text-[var(--color-text-soft)] sm:px-8">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
         {onlyView ? <h1 className="sr-only">Kachelgalerie: {onlyView}</h1> : null}
         {editorOnly ? <h1 className="sr-only">Dashboard-Arbeitsbereich</h1> : null}
@@ -108,7 +108,7 @@ export function DashboardPreviewPage({
           <>
             <nav
               aria-label="Vorschau-Bereiche"
-              className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border,#1b3d39)] pb-3 text-[13px]"
+              className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-3 text-[13px]"
             >
               <span className="font-medium text-[var(--color-text-muted)]">Bereiche:</span>
               <a
@@ -119,13 +119,13 @@ export function DashboardPreviewPage({
               </a>
               <a
                 href="#kachelgalerie"
-                className="rounded-md border border-[var(--color-border,#1b3d39)] px-2.5 py-1 text-[var(--color-text-muted)] hover:text-white"
+                className="rounded-md border border-[var(--color-border)] px-2.5 py-1 text-[var(--color-text-muted)] hover:text-text"
               >
                 Zur Kachelgalerie ↓
               </a>
               <a
                 href="#testkachel-probe"
-                className="rounded-md border border-[var(--color-border,#1b3d39)] px-2.5 py-1 text-[var(--color-text-muted)] hover:text-white"
+                className="rounded-md border border-[var(--color-border)] px-2.5 py-1 text-[var(--color-text-muted)] hover:text-text"
               >
                 Zur Testkachel (Designprobe) ↓
               </a>
@@ -140,7 +140,7 @@ export function DashboardPreviewPage({
               </a>
             </nav>
             <header id="testkachel-probe" className="flex flex-col gap-2">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
                 Executive Dashboard · Designprobe
               </p>
               <h1 className="m-0 text-[24px] font-semibold">Testkachel</h1>

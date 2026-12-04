@@ -136,7 +136,7 @@ function PersonalExecutiveDashboardV2Container({
     return (
       <div
         data-testid="dashboard-v2-loading"
-        className="flex h-screen w-full items-center justify-center bg-[var(--color-bg-deep,#030c0b)] text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex h-screen w-full items-center justify-center bg-[var(--color-bg-deep,#030c0b)] text-[var(--color-text-soft)]"
       >
         <p className="text-sm text-muted-foreground animate-pulse">Lade Dashboard...</p>
       </div>
@@ -370,7 +370,7 @@ export function PersonalExecutiveDashboard() {
           ref={headingRef}
           tabIndex={-1}
           data-testid="dashboard-heading"
-          className="m-0 text-[18px] font-semibold text-[var(--color-text-primary,#fff)] outline-none focus:ring-2 focus:ring-primary"
+          className="m-0 text-[18px] font-semibold text-[var(--color-text-primary)] outline-none focus:ring-2 focus:ring-primary"
         >
           Executive Dashboard
         </h2>

@@ -98,14 +98,14 @@ export function TimeAndPipeline(props: {
             placeholder="z. B. Standard, Enterprise, Outbound"
             onChange={(event) => onChange({ pipeline: event.target.value })}
           />
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--color-text-muted)]">
+          <div className="flex flex-wrap items-center gap-1.5 text-meta text-[var(--color-text-muted)]">
             <span>Schnellauswahl:</span>
             {['Standard', 'Enterprise', 'Outbound'].map((pName) => (
               <button
                 key={pName}
                 type="button"
                 onClick={() => onChange({ pipeline: pName })}
-                className="rounded border border-border bg-[var(--color-surface-subtle)] px-2 py-0.5 text-[11px] text-[var(--color-text-muted)] outline-none hover:border-primary hover:text-primary focus-visible:ring-1 focus-visible:ring-primary"
+                className="rounded border border-border bg-[var(--color-surface-subtle)] px-2 py-0.5 text-meta text-[var(--color-text-muted)] outline-none hover:border-primary hover:text-primary focus-visible:ring-1 focus-visible:ring-primary"
               >
                 {pName}
               </button>
@@ -114,7 +114,7 @@ export function TimeAndPipeline(props: {
               <button
                 type="button"
                 onClick={() => onChange({ pipeline: '' })}
-                className="rounded border border-border/60 px-1.5 py-0.5 text-[10px] text-[var(--color-text-muted)] outline-none hover:text-accent"
+                className="rounded border border-border/60 px-1.5 py-0.5 text-meta text-[var(--color-text-muted)] outline-none hover:text-accent"
               >
                 Zurücksetzen
               </button>

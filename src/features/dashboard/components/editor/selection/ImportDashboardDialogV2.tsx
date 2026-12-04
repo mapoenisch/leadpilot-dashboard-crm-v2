@@ -94,14 +94,14 @@ export function ImportDashboardDialogV2({
       aria-labelledby="import-dialog-title"
       tabIndex={-1}
       data-testid="import-dashboard-dialog"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm outline-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-none"
     >
-      <div className="w-full max-w-lg rounded-lg border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-6 shadow-2xl text-[var(--color-text-soft,#e6f3f1)] space-y-4">
+      <div className="w-full max-w-lg rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-6 shadow-2xl text-[var(--color-text-soft)] space-y-4">
         {/* Kopfzeile */}
-        <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div className="flex items-center gap-2">
             <Upload className="h-5 w-5 text-primary" />
-            <h2 id="import-dialog-title" className="text-base font-semibold text-white">
+            <h2 id="import-dialog-title" className="text-base font-semibold text-text">
               {DASHBOARD_VERSION_MESSAGES.importTitle}
             </h2>
           </div>
@@ -110,7 +110,7 @@ export function ImportDashboardDialogV2({
             data-testid="close-import-dialog"
             onClick={onClose}
             disabled={isSubmitting}
-            className="rounded p-1 text-[var(--color-text-muted)] hover:text-white transition-colors"
+            className="rounded p-1 text-[var(--color-text-muted)] hover:text-text transition-colors"
             aria-label="Dialog schließen"
           >
             <X className="h-5 w-5" />
@@ -130,11 +130,11 @@ export function ImportDashboardDialogV2({
               'w-full flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 text-center cursor-pointer transition-colors',
               isDragging
                 ? 'border-primary bg-primary/10'
-                : 'border-[var(--color-border,#1b3d39)] bg-black/20 hover:border-primary/50 hover:bg-black/30',
+                : 'border-[var(--color-border)] bg-surface hover:border-primary/50 hover:bg-surface',
             )}
           >
             <Upload className="h-8 w-8 text-[var(--color-text-muted)] mb-2" />
-            <p className="text-sm font-medium text-white mb-1">
+            <p className="text-sm font-medium text-text mb-1">
               JSON-Datei hierher ziehen oder klicken zum Auswählen
             </p>
             <p className="text-xs text-[var(--color-text-muted)]">
@@ -152,8 +152,8 @@ export function ImportDashboardDialogV2({
         ) : (
           <div className="space-y-4">
             {/* Gewählte Datei */}
-            <div className="flex items-center justify-between rounded border border-[var(--color-border,#1b3d39)] bg-black/20 p-2.5 text-xs">
-              <div className="flex items-center gap-2 text-white">
+            <div className="flex items-center justify-between rounded border border-[var(--color-border)] bg-surface p-2.5 text-xs">
+              <div className="flex items-center gap-2 text-text">
                 <FileText className="h-4 w-4 text-primary" />
                 <span className="font-medium truncate max-w-[280px]">{file.name}</span>
               </div>
@@ -187,7 +187,7 @@ export function ImportDashboardDialogV2({
               <div className="space-y-3">
                 {/* Titel bearbeiten */}
                 <div className="space-y-1">
-                  <label htmlFor="import-title-input" className="text-xs font-medium text-white">
+                  <label htmlFor="import-title-input" className="text-xs font-medium text-text">
                     Dashboard-Titel
                   </label>
                   <input
@@ -197,30 +197,30 @@ export function ImportDashboardDialogV2({
                     maxLength={80}
                     value={title}
                     onChange={(e) => onTitleChange(e.target.value)}
-                    className="w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-primary"
+                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-none focus:border-primary"
                   />
                 </div>
 
                 {/* Vorschau-Details */}
                 <div
                   data-testid="import-preview-details"
-                  className="rounded border border-[var(--color-border,#1b3d39)] bg-black/30 p-3 text-xs text-[var(--color-text-soft)] space-y-1"
+                  className="rounded border border-[var(--color-border)] bg-surface p-3 text-xs text-[var(--color-text-soft)] space-y-1"
                 >
                   <div className="flex justify-between">
                     <span>Enthaltene Kacheln:</span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-text">
                       {parseResult.config.tiles?.length ?? 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Enthaltene Sektionen:</span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-text">
                       {parseResult.config.sections?.length ?? 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Standard-Zeitraum:</span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-text">
                       {parseResult.config.globalTimeframe}
                     </span>
                   </div>
@@ -228,7 +228,7 @@ export function ImportDashboardDialogV2({
 
                 {/* Zielbereich wählen */}
                 <div className="space-y-1">
-                  <label htmlFor="import-target-select" className="text-xs font-medium text-white">
+                  <label htmlFor="import-target-select" className="text-xs font-medium text-text">
                     Zielbereich
                   </label>
                   <select
@@ -245,7 +245,7 @@ export function ImportDashboardDialogV2({
                         onTargetChange('personal');
                       }
                     }}
-                    className="w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-primary"
+                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-none focus:border-primary"
                   >
                     <option value="personal">Persönlich (nur für dich)</option>
                     {writableTeams.map((t) => (
@@ -272,7 +272,7 @@ export function ImportDashboardDialogV2({
         )}
 
         {/* Aktionen Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-[var(--color-border,#1b3d39)] pt-3">
+        <div className="flex items-center justify-end gap-2 border-t border-[var(--color-border)] pt-3">
           <Button
             type="button"
             data-testid="cancel-import-button"

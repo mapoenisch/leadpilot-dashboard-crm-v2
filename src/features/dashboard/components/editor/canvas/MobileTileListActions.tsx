@@ -22,7 +22,7 @@ export interface MobileTileListActionsProps {
 }
 
 const BUTTON =
-  'flex h-11 min-w-11 items-center justify-center gap-1 rounded-md border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] px-2 text-xs font-medium text-[var(--color-text-soft,#e6f3f1)] transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40';
+  'flex h-11 min-w-11 items-center justify-center gap-1 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2 text-xs font-medium text-[var(--color-text-soft)] transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-40';
 
 export function MobileTileListActions({
   tileId,

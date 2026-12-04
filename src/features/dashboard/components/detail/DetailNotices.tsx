@@ -43,7 +43,7 @@ export function DetailMissingTile({ onBack }: { onBack: () => void }) {
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="m-0 text-[20px] font-semibold text-[var(--color-text-primary,#fff)] outline-none"
+          className="m-0 text-[20px] font-semibold text-[var(--color-text-primary)] outline-none"
         >
           Kachel nicht gefunden
         </h2>

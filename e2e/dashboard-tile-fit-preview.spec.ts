@@ -160,4 +160,95 @@ test.describe('Dashboard-Editor V2: Kacheln ohne Scrollen (Auftrag 174b)', () =>
     expect(Math.abs(ghost.y - during.y)).toBeLessThanOrEqual(1);
     expect(Math.abs(during.y - startTop)).toBeLessThanOrEqual(1);
   });
+
+  for (const width of [1440, 1024]) {
+    test(`Auftrag 175 (B1): Mindestfaktor >= 0,8, kleinste Schrift >= 11 px, KPI >= 20 px bei ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openEditor(page);
+      await expectNoOverflow(page);
+
+      const checkMetrics = async () =>
+        page.evaluate(() => {
+          const tiles = [...document.querySelectorAll<HTMLElement>('[data-testid^="canvas-tile-"]')];
+          let minScale = 1;
+          let minFontPx = 999;
+          let minKpiPx = 999;
+          let measuredTexts = 0;
+          let measuredKpis = 0;
+          for (const t of tiles) {
+            const fitBox = t.querySelector<HTMLElement>('[data-testid="tile-fit-box"]');
+            const scale = Number(fitBox?.dataset.fitScale ?? 1);
+            minScale = Math.min(minScale, scale);
+            const body = t.querySelector<HTMLElement>(
+              '[data-testid="tile-body"], [data-testid^="tile-body-"]',
+            );
+            if (!body) continue;
+            const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+            let node: Node | null;
+            while ((node = walker.nextNode())) {
+              if (!node.nodeValue?.trim()) continue;
+              const parent = node.parentElement;
+              if (!parent || !parent.checkVisibility()) continue;
+              if (parent.closest('details:not([open])') && !parent.closest('summary')) continue;
+              const fs = parseFloat(getComputedStyle(parent).fontSize);
+              const eff = parent.closest('[data-testid="tile-fit-content"]') ? fs * scale : fs;
+              if (eff > 0) {
+                minFontPx = Math.min(minFontPx, eff);
+                measuredTexts++;
+              }
+            }
+            const kpi = body.querySelector<HTMLElement>('[data-testid="tile-primary-value"]');
+            if (kpi && kpi.checkVisibility()) {
+              const fs = parseFloat(getComputedStyle(kpi).fontSize);
+              const eff = kpi.closest('[data-testid="tile-fit-content"]') ? fs * scale : fs;
+              if (eff > 0) {
+                minKpiPx = Math.min(minKpiPx, eff);
+                measuredKpis++;
+              }
+            }
+          }
+          return { minScale, minFontPx, minKpiPx, measuredTexts, measuredKpis };
+        });
+
+      const editorMetrics = await checkMetrics();
+      expect(editorMetrics.measuredTexts).toBeGreaterThan(0);
+      expect(editorMetrics.measuredKpis).toBeGreaterThan(0);
+      expect(editorMetrics.minScale).toBeGreaterThanOrEqual(0.8);
+      expect(editorMetrics.minFontPx).toBeGreaterThanOrEqual(10.9);
+      expect(editorMetrics.minKpiPx).toBeGreaterThanOrEqual(20);
+
+      await page.getByTestId('preview-mode-button').click();
+      await expectNoOverflow(page);
+      const previewMetrics = await checkMetrics();
+      expect(previewMetrics.measuredTexts).toBeGreaterThan(0);
+      expect(previewMetrics.measuredKpis).toBeGreaterThan(0);
+      expect(previewMetrics.minScale).toBeGreaterThanOrEqual(0.8);
+      expect(previewMetrics.minFontPx).toBeGreaterThanOrEqual(10.9);
+      expect(previewMetrics.minKpiPx).toBeGreaterThanOrEqual(20);
+    });
+  }
+
+  test('Auftrag 175 (B5): Leseansicht reduziert Steuerung, 390x844 Kopf <= 25% mit Filter-Sheet', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openEditor(page);
+    await page.getByTestId('preview-mode-button').click();
+    await expect(page.getByTestId('preview-mode-button')).toContainText('Bearbeiten');
+    await expect(page.getByTestId('save-button')).toHaveCount(0);
+    await expect(page.getByTestId('cancel-button')).toHaveCount(0);
+    await expect(page.getByTestId('toggle-inspector-button')).toHaveCount(0);
+    await expect(page.getByTestId('editor-open-report')).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const headerBox = (await page.getByTestId('editor-top-bar').boundingBox())!;
+    expect(headerBox.height).toBeLessThanOrEqual(844 * 0.25);
+
+    await page.getByTestId('mobile-filters-button').click();
+    await expect(page.getByTestId('mobile-filters-sheet')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('mobile-filters-sheet')).toHaveCount(0);
+  });
 });

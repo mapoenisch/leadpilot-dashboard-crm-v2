@@ -23,18 +23,27 @@ describe('computeTileFit', () => {
     expect(fit.layoutHeight).toBe(470);
   });
 
-  it('verkleinert, bis der Inhalt vollständig passt – in Breite und Höhe', () => {
-    const fit = computeTileFit(392, 205, 560, chart);
+  it('verkleinert bis maximal TILE_FIT_MIN_SCALE (0,8), wenn es passt', () => {
+    const fit = computeTileFit(480, 400, 560, chart);
+    expect(fit.scale).toBeGreaterThanOrEqual(TILE_FIT_MIN_SCALE);
     expect(fit.scale).toBeLessThan(1);
-    expect(fit.layoutWidth * fit.scale).toBeLessThanOrEqual(392 + 0.5);
-    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(205 + 0.5);
+    expect(fit.layoutWidth * fit.scale).toBeLessThanOrEqual(480 + 0.5);
+    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(400 + 0.5);
+    expect(fit.belowMinimum).toBeUndefined();
+  });
+
+  it('unterschreitet TILE_FIT_MIN_SCALE (0,8) auch bei zu kleiner Fläche nicht', () => {
+    const fit = computeTileFit(392, 205, 560, chart);
+    expect(fit.scale).toBe(TILE_FIT_MIN_SCALE);
+    expect(fit.belowMinimum).toBe(true);
   });
 
   it('wählt bei breiter, flacher Fläche eine schmalere Layoutbreite und zentriert', () => {
-    // Bei voller Breite wäre das Diagramm 600 px hoch; schmaler passt mehr Faktor.
-    const fit = computeTileFit(1200, 300, 560, chart);
+    // Bei voller Breite wäre das Diagramm 770 px hoch; schmaler passt Faktor >= 0,8.
+    const fit = computeTileFit(1200, 380, 560, chart);
     expect(fit.layoutWidth).toBeLessThan(1200 / fit.scale);
-    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(300.5);
+    expect(fit.scale).toBeGreaterThanOrEqual(TILE_FIT_MIN_SCALE);
+    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(380.5);
     expect(fit.left).toBeGreaterThan(0);
   });
 
@@ -45,11 +54,12 @@ describe('computeTileFit', () => {
 
   it('lässt keinen halben Pixel Überstand zu, damit scrollHeight nicht aufrundet', () => {
     const lineChart = () => 385;
-    const fit = computeTileFit(362, 206, 560, lineChart);
-    expect(fit.layoutWidth * fit.scale).toBeLessThanOrEqual(362);
-    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(206);
-    expect(fit.top + fit.layoutHeight * fit.scale).toBeLessThanOrEqual(206);
-    expect(fit.left + fit.layoutWidth * fit.scale).toBeLessThanOrEqual(362);
+    const fit = computeTileFit(480, 340, 560, lineChart);
+    expect(fit.scale).toBeGreaterThanOrEqual(TILE_FIT_MIN_SCALE);
+    expect(fit.layoutWidth * fit.scale).toBeLessThanOrEqual(480);
+    expect(fit.layoutHeight * fit.scale).toBeLessThanOrEqual(340);
+    expect(fit.top + fit.layoutHeight * fit.scale).toBeLessThanOrEqual(340);
+    expect(fit.left + fit.layoutWidth * fit.scale).toBeLessThanOrEqual(480);
   });
 
   it('kommt auch mit einer leeren Fläche zurecht', () => {

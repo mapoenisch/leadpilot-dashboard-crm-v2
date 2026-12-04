@@ -22,6 +22,8 @@ export interface TileFitResult {
   scale: number;
   left: number;
   top: number;
+  /** True, wenn der Inhalt selbst bei TILE_FIT_MIN_SCALE (0,8) nicht in die Fläche passt. */
+  belowMinimum?: boolean;
 }
 
 /** Platzbedarf des Inhalts bei Mindestfaktor (für die Mindestgröße der Kachel, px). */
@@ -70,25 +72,35 @@ export function computeTileFit(
     return null;
   };
 
-  // Binäre Suche nach dem größten passenden Faktor (monoton: kleiner passt leichter).
-  let low = 0.05;
+  // Binäre Suche nach dem größten passenden Faktor im Bereich [TILE_FIT_MIN_SCALE, 1].
+  let low = TILE_FIT_MIN_SCALE;
   let high = 1;
-  let best: TileFitResult | null = null;
-  for (let i = 0; i < 9; i++) {
-    const mid = (low + high) / 2;
-    const fit = tryScale(mid);
-    if (fit) {
-      best = fit;
-      low = mid;
-    } else {
-      high = mid;
+  let best: TileFitResult | null = tryScale(TILE_FIT_MIN_SCALE);
+  if (best) {
+    for (let i = 0; i < 9; i++) {
+      const mid = (low + high) / 2;
+      const fit = tryScale(mid);
+      if (fit) {
+        best = fit;
+        low = mid;
+      } else {
+        high = mid;
+      }
     }
+    return best;
   }
-  if (best) return best;
-  // Notfall (z. B. Fläche 0): kleinster Faktor bei Mindestbreite, oben links.
-  const layoutHeight = measure(minWidth);
-  const scale = Math.max(0.05, Math.min(width / minWidth, height / Math.max(1, layoutHeight)));
-  return { layoutWidth: minWidth, layoutHeight, scale, left: 0, top: 0 };
+
+  // Auch bei Mindestfaktor TILE_FIT_MIN_SCALE passt der Inhalt nicht: Faktor bleibt >= 0,8.
+  const fallbackWidth = Math.max(minWidth, Math.floor(width / TILE_FIT_MIN_SCALE));
+  const layoutHeight = measure(fallbackWidth);
+  return {
+    layoutWidth: fallbackWidth,
+    layoutHeight,
+    scale: TILE_FIT_MIN_SCALE,
+    left: 0,
+    top: 0,
+    belowMinimum: true,
+  };
 }
 
 /** Platzbedarf des Inhalts bei Mindestfaktor und Mindestbreite. */

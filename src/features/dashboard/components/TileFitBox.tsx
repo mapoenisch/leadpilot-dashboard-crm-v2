@@ -11,18 +11,23 @@ import {
   TILE_FIT_MIN_SCALE,
   type TileFitMinimum,
 } from './tileFit';
+import { formatTileValue } from './tileFormat';
 
 export interface TileFitBoxProps {
   children: ReactNode;
   /** Meldet den Platzbedarf bei Mindestfaktor nach jeder Messung (Größe der Fläche oder des Inhalts geändert). */
   onMinimum?: (minimum: TileFitMinimum, box: HTMLElement) => void;
+  /** Auftrag 175 (B1c): True, wenn der Inhalt auch bei TILE_FIT_MIN_SCALE (0,8) nicht passt. */
+  onOverflowAtMinimum?: (overflows: boolean) => void;
 }
 
-export function TileFitBox({ children, onMinimum }: TileFitBoxProps) {
+export function TileFitBox({ children, onMinimum, onOverflowAtMinimum }: TileFitBoxProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const onMinimumRef = useRef(onMinimum);
   onMinimumRef.current = onMinimum;
+  const onOverflowRef = useRef(onOverflowAtMinimum);
+  onOverflowRef.current = onOverflowAtMinimum;
   const applyRef = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
@@ -68,23 +73,29 @@ export function TileFitBox({ children, onMinimum }: TileFitBoxProps) {
       write();
 
       // Prüft nach dem Setzen am echten Box-Modell (Subpixel-Rundung, überstehende SVG-/Kindboxen)
-      // und engt bei Bedarf nach, bis kein Scrollüberlauf mehr messbar ist.
+      // und engt bei Bedarf nach, jedoch niemals unter TILE_FIT_MIN_SCALE (0,8).
       for (let i = 0; i < 3 && (outer.scrollWidth > width || outer.scrollHeight > height); i++) {
+        if (scale <= TILE_FIT_MIN_SCALE + 0.0005) break;
         const rx = outer.scrollWidth > width ? width / outer.scrollWidth : 1;
         const ry = outer.scrollHeight > height ? height / outer.scrollHeight : 1;
-        scale = Math.max(0.05, scale * Math.min(rx, ry) * 0.995);
+        scale = Math.max(TILE_FIT_MIN_SCALE, scale * Math.min(rx, ry) * 0.995);
         left = Math.max(0, Math.floor((width - fit.layoutWidth * scale) / 2));
         top = Math.max(0, Math.floor((height - fit.layoutHeight * scale) / 2));
         write();
       }
 
+      const overflowsAtMin =
+        Boolean(fit.belowMinimum) ||
+        outer.scrollWidth > width + 1 ||
+        outer.scrollHeight > height + 1;
       outer.dataset.fitScale = scale.toFixed(3);
-      outer.dataset.fitBelowMinimum = String(scale < TILE_FIT_MIN_SCALE - 0.001);
+      outer.dataset.fitBelowMinimum = String(overflowsAtMin);
 
       // Codex-Befund PR #223: bei jeder Messung melden, nicht nur bei geändertem Inhaltsbedarf.
       // Ein höherer Kopf (längerer Titel, schmalere Fläche) ändert die Fläche, nicht den Inhalt;
       // die Kachel rechnet Kopf und Fuß beim Empfang hinzu und filtert gleiche Werte selbst.
       onMinimumRef.current?.(minimum, outer);
+      onOverflowRef.current?.(overflowsAtMin);
       // Bereits verarbeitete DOM-Änderungen desselben Commits nicht noch einmal einplanen.
       mutationObserver?.takeRecords();
     };
@@ -154,6 +165,49 @@ export function TileFitBox({ children, onMinimum }: TileFitBoxProps) {
       >
         <TileFitContext.Provider value={true}>{children}</TileFitContext.Provider>
       </div>
+    </div>
+  );
+}
+
+/** Auftrag 175 (B1c): Kurzform, falls der Inhalt auch bei TILE_FIT_MIN_SCALE (0,8) nicht passt. */
+export function TileCompactFallback({
+  value,
+  unit,
+  title,
+  view,
+  detailsBlocked,
+  onShowDetails,
+}: {
+  value: number | null | undefined;
+  unit: string;
+  title: string;
+  view: string;
+  detailsBlocked: boolean;
+  onShowDetails: () => void;
+}) {
+  return (
+    <div
+      data-testid="tile-compact-fallback"
+      className="relative z-10 flex h-full flex-col justify-center gap-2 py-1"
+    >
+      <div
+        data-testid="tile-primary-value"
+        className="text-[22px] font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
+      >
+        {value !== null && value !== undefined ? formatTileValue(value, unit, 'kompakt') : title}
+      </div>
+      <p className="m-0 text-[12px] leading-relaxed text-[var(--color-text-muted)]">
+        Vollständige Darstellung unter{' '}
+        <button
+          type="button"
+          disabled={detailsBlocked}
+          onClick={onShowDetails}
+          className="underline decoration-primary/60 underline-offset-2 text-primary hover:text-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {view === 'tabelle' ? 'Werte als Tabelle' : 'Details'}
+        </button>
+        .
+      </p>
     </div>
   );
 }

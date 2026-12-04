@@ -67,7 +67,7 @@ export function InspectorPresentationTab({
           onChange={(e: ChangeEvent<HTMLInputElement>) => setTitleInput(e.target.value)}
           onBlur={handleTitleBlur}
           maxLength={80}
-          className="h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2.5 text-xs text-white outline-none focus:border-primary"
+          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs text-text outline-none focus:border-primary"
         />
       </div>
 
@@ -93,12 +93,12 @@ export function InspectorPresentationTab({
                   isSelected
                     ? 'border-primary bg-primary/20 text-primary font-semibold'
                     : isSupported
-                      ? 'border-[var(--color-border,#1b3d39)] bg-black/20 text-[var(--color-text-soft)] hover:bg-black/40 hover:text-white'
-                      : 'border-white/5 bg-transparent text-[var(--color-text-muted)] opacity-30 cursor-not-allowed',
+                      ? 'border-[var(--color-border)] bg-surface text-[var(--color-text-soft)] hover:bg-surface hover:text-text'
+                      : 'border-border bg-transparent text-[var(--color-text-muted)] opacity-30 cursor-not-allowed',
                 )}
               >
                 <span>{v.label}</span>
-                {!isSupported && <span className="text-[9px] uppercase opacity-60">n/a</span>}
+                {!isSupported && <span className="text-badge uppercase opacity-60">n/a</span>}
               </button>
             );
           })}
@@ -106,7 +106,7 @@ export function InspectorPresentationTab({
       </div>
 
       {/* Visuelle Optionen */}
-      <div className="space-y-2 pt-2 border-t border-[var(--color-border,#1b3d39)]">
+      <div className="space-y-2 pt-2 border-t border-[var(--color-border)]">
         <h3 className="m-0 text-xs font-medium text-[var(--color-text-muted)]">Anzeigeoptionen</h3>
         <label className="flex items-center gap-2 text-xs text-[var(--color-text-soft)] cursor-pointer">
           <input
@@ -121,9 +121,29 @@ export function InspectorPresentationTab({
                 },
               })
             }
-            className="rounded border-[var(--color-border,#1b3d39)]"
+            className="rounded border-[var(--color-border)]"
           />
           <span>Legende anzeigen</span>
+        </label>
+      </div>
+      {/* Hauptkennzahl hervorheben (Auftrag 175 B4) */}
+      <div className="pt-2 border-t border-[var(--color-border)]">
+        <label className="flex items-center gap-2 text-xs text-text cursor-pointer select-none">
+          <input
+            type="checkbox"
+            data-testid="inspector-primary-kpi-toggle"
+            checked={Boolean(selectedTile.displayOptions?.isPrimaryKpi)}
+            onChange={(e) =>
+              onTileOverrideChange(selectedTile.id, {
+                displayOptions: {
+                  ...selectedTile.displayOptions,
+                  isPrimaryKpi: e.target.checked,
+                },
+              })
+            }
+            className="rounded border-[var(--color-border)] text-primary focus:ring-primary"
+          />
+          <span>Als Hauptkennzahl hervorheben</span>
         </label>
       </div>
     </div>

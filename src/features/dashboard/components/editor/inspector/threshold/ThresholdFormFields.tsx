@@ -26,7 +26,7 @@ export function ThresholdArtRadioGroup({
 }) {
   return (
     <div className="space-y-1.5" role="radiogroup" aria-label="Regelart">
-      <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
+      <span className="text-meta font-medium text-[var(--color-text-muted)]">
         Art der Überwachung
       </span>
       {ART_OPTIONS.map((opt) => (
@@ -34,8 +34,8 @@ export function ThresholdArtRadioGroup({
           key={opt.id}
           className={`flex items-start gap-2 rounded border p-1.5 text-xs cursor-pointer ${
             art === opt.id
-              ? 'border-primary/50 bg-primary/10 text-white'
-              : 'border-white/5 bg-white/5 text-[var(--color-text-soft)] hover:bg-white/10'
+              ? 'border-primary/50 bg-primary/10 text-text'
+              : 'border-border bg-surface-raised text-[var(--color-text-soft)] hover:bg-surface-raised'
           }`}
         >
           <input
@@ -49,9 +49,7 @@ export function ThresholdArtRadioGroup({
           />
           <div className="space-y-0.5">
             <div className="font-medium">{opt.label}</div>
-            <div className="text-[10px] text-[var(--color-text-muted)] leading-tight">
-              {opt.desc}
-            </div>
+            <div className="text-meta text-[var(--color-text-muted)]">{opt.desc}</div>
           </div>
         </label>
       ))}
@@ -110,14 +108,14 @@ function ThresholdNumberInput({
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between text-[11px]">
+      <div className="flex items-center justify-between text-meta">
         <label
           htmlFor={`threshold-input-${fieldKey}`}
           className={isCritical ? 'text-rose-300 font-medium' : 'text-amber-300 font-medium'}
         >
           {label}
         </label>
-        {unit && <span className="text-[10px] text-[var(--color-text-muted)]">({unit})</span>}
+        {unit && <span className="text-meta text-[var(--color-text-muted)]">({unit})</span>}
       </div>
       <div className="relative">
         <input
@@ -133,7 +131,7 @@ function ThresholdNumberInput({
           }}
           aria-invalid={Boolean(errorMsg)}
           aria-describedby={errorMsg ? `threshold-error-${fieldKey}` : undefined}
-          className={`h-7 w-full rounded border px-2 text-xs text-white outline-none bg-black/40 ${
+          className={`h-7 w-full rounded border px-2 text-xs text-text outline-none bg-surface ${
             errorMsg
               ? 'border-rose-500 ring-1 ring-rose-500/50'
               : isCritical
@@ -146,7 +144,7 @@ function ThresholdNumberInput({
         <p
           id={`threshold-error-${fieldKey}`}
           data-testid={`threshold-error-${fieldKey}`}
-          className="text-[10px] text-rose-400 leading-tight"
+          className="text-meta text-rose-400"
         >
           {errorMsg}
         </p>
@@ -179,9 +177,9 @@ export const ThresholdFormFields: React.FC<ThresholdFormFieldsProps> = ({
   return (
     <div className="space-y-3">
       {currentValueFormatted && (
-        <p className="text-[11px] text-[var(--color-text-muted)] bg-white/5 p-1.5 rounded">
+        <p className="text-meta text-[var(--color-text-muted)] bg-surface-raised p-1.5 rounded">
           Aktueller Kachelwert:{' '}
-          <span className="text-white font-medium">{currentValueFormatted}</span>
+          <span className="text-text font-medium">{currentValueFormatted}</span>
         </p>
       )}
 

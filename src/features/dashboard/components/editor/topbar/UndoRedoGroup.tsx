@@ -14,7 +14,7 @@ export function UndoRedoGroup({ canUndo, canRedo, onUndo, onRedo, className }: U
     <div
       data-testid="undo-redo-group"
       className={cn(
-        'flex items-center rounded-md border border-[var(--color-border,#1b3d39)] bg-black/30 p-0.5',
+        'flex items-center rounded-md border border-[var(--color-border)] bg-surface p-0.5',
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function UndoRedoGroup({ canUndo, canRedo, onUndo, onRedo, className }: U
         className={cn(
           'flex h-7 w-7 items-center justify-center rounded transition-colors',
           canUndo
-            ? 'text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/10'
+            ? 'text-[var(--color-text-soft)] hover:bg-surface-raised'
             : 'text-[var(--color-text-muted)] opacity-40 cursor-not-allowed',
         )}
         title="Rückgängig (Strg+Z / Cmd+Z)"
@@ -42,7 +42,7 @@ export function UndoRedoGroup({ canUndo, canRedo, onUndo, onRedo, className }: U
         className={cn(
           'flex h-7 w-7 items-center justify-center rounded transition-colors',
           canRedo
-            ? 'text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/10'
+            ? 'text-[var(--color-text-soft)] hover:bg-surface-raised'
             : 'text-[var(--color-text-muted)] opacity-40 cursor-not-allowed',
         )}
         title="Wiederholen (Strg+Y / Cmd+Shift+Z)"

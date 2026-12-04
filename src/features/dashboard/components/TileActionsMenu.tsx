@@ -93,7 +93,7 @@ export function TileActionsMenu({
 
       {onResize ? (
         <div className="col-span-1 min-[300px]:col-span-2 flex flex-col gap-1 border-t border-solid border-border/60 pt-1.5 mt-0.5">
-          <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
+          <span className="text-meta font-medium text-[var(--color-text-muted)]">
             Größe (Spalten):
           </span>
           <div className="grid grid-cols-4 gap-1">

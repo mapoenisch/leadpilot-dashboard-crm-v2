@@ -308,7 +308,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                 <div
                   role="menu"
                   aria-label="Dashboard-Vorlagen"
-                  className="absolute left-0 right-0 top-full z-50 mt-1.5 rounded-xl border border-solid border-[var(--color-border,#1b3d39)] bg-[var(--color-surface-raised,#0f2422)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)]"
+                  className="absolute left-0 right-0 top-full z-50 mt-1.5 rounded-xl border border-solid border-[var(--color-border)] bg-[var(--color-surface-raised,#0f2422)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)]"
                 >
                   {DASHBOARD_PRESETS.map((preset) => (
                     <button

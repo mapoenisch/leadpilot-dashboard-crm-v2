@@ -41,12 +41,12 @@ export function RevisionItemRowV2({
       {/* Kopf: Revision-Nummer, Badge, Datum */}
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center gap-1.5">
-          <span className="font-semibold text-white">Revision {rev.revision}</span>
+          <span className="font-semibold text-text">Revision {rev.revision}</span>
           {isCurrent && (
             <span data-testid="current-revision-badge">
               <Badge
                 variant="neutral"
-                className="border-primary/40 bg-primary/15 text-primary text-[10px] py-0 px-1.5"
+                className="border-primary/40 bg-primary/15 text-primary text-meta py-0 px-1.5"
               >
                 {DASHBOARD_VERSION_MESSAGES.currentBadge}
               </Badge>
@@ -54,7 +54,7 @@ export function RevisionItemRowV2({
           )}
         </div>
         <div
-          className="flex items-center gap-1 text-[11px] text-[var(--color-text-muted)]"
+          className="flex items-center gap-1 text-meta text-[var(--color-text-muted)]"
           title={absolute}
         >
           <Clock className="h-3 w-3" />
@@ -76,7 +76,7 @@ export function RevisionItemRowV2({
           </span>
         </div>
         {rev.changeSummary && (
-          <div className="text-[11px] text-[var(--color-text-soft)] italic line-clamp-2">
+          <div className="text-meta text-[var(--color-text-soft)] italic line-clamp-2">
             „{rev.changeSummary}“
           </div>
         )}
@@ -91,7 +91,7 @@ export function RevisionItemRowV2({
         data-testid={`revision-item-${rev.revision}`}
         onClick={onToggleSelect}
         className={cn(
-          'w-full text-left rounded border border-[var(--color-border,#1b3d39)] bg-black/20 p-3 space-y-2 transition-colors cursor-pointer hover:border-primary',
+          'w-full text-left rounded border border-[var(--color-border)] bg-surface p-3 space-y-2 transition-colors cursor-pointer hover:border-primary',
           isSelected && 'border-primary bg-primary/10',
         )}
       >
@@ -103,18 +103,18 @@ export function RevisionItemRowV2({
   return (
     <div
       data-testid={`revision-item-${rev.revision}`}
-      className="rounded border border-[var(--color-border,#1b3d39)] bg-black/20 p-3 space-y-2 transition-colors"
+      className="rounded border border-[var(--color-border)] bg-surface p-3 space-y-2 transition-colors"
     >
       {content}
 
       {/* Aktionen je Eintrag */}
-      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--color-border,#1b3d39)]/50">
+      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--color-border)]/50">
         {!isFallbackMode && (
           <button
             type="button"
             data-testid={`compare-revision-${rev.revision}`}
             onClick={onCompareWithCurrent}
-            className="text-[11px] text-primary hover:underline"
+            className="text-meta text-primary hover:underline"
           >
             Mit aktuellem Stand vergleichen
           </button>
@@ -125,7 +125,7 @@ export function RevisionItemRowV2({
             type="button"
             data-testid={`export-revision-${rev.revision}`}
             onClick={onExport}
-            className="text-[11px] text-[var(--color-text-muted)] hover:text-white"
+            className="text-meta text-[var(--color-text-muted)] hover:text-text"
           >
             Exportieren
           </button>
@@ -136,7 +136,7 @@ export function RevisionItemRowV2({
             type="button"
             data-testid={`restore-revision-${rev.revision}`}
             onClick={onRestore}
-            className="text-[11px] text-amber-400 hover:underline flex items-center gap-0.5 ml-auto"
+            className="text-meta text-amber-400 hover:underline flex items-center gap-0.5 ml-auto"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Wiederherstellen</span>

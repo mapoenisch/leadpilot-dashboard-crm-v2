@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { withMobileFilterSheet } from './helpers/mobileFilters';
 
 // Auftrag 159 (P10a): gemeinsame Zeitsteuerung, echte Pause und ehrlicher Live-Status.
 // Ablauf: Editor öffnen, Pause ohne Entwurfsänderung, Live-Kachel während der Pause,
@@ -35,36 +36,39 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
     await page.goto('/dashboard-vorschau.html?bereich=editor_v2', { waitUntil: 'networkidle' });
     await expect(page.getByTestId('dashboard-editor-shell-v2')).toBeVisible({ timeout: 15000 });
 
-    const pauseButton = page.getByTestId('live-pause-button');
-    const connection = page.getByTestId('connection-status');
-
     // Ohne Live-Kachel und ohne echten Feed steht nie „Live“ in der Statusleiste.
+    // Pause allein erzeugt keinen ungespeicherten Entwurf und keinen Undo-Schritt.
+    const connection = page.getByTestId('connection-status');
     await expect(connection).toHaveAttribute('data-connection', 'kein_live_inhalt');
     await expect(connection).not.toHaveText('Live');
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
-    await expect(pauseButton).toContainText('Pausieren');
+    await withMobileFilterSheet(page, async (scope) => {
+      const pauseButton = scope.getByTestId('live-pause-button');
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+      await expect(pauseButton).toContainText('Pausieren');
 
-    // Pause allein erzeugt keinen ungespeicherten Entwurf und keinen Undo-Schritt.
-    await pauseButton.click();
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
-    await expect(pauseButton).toContainText('Fortsetzen');
-    await expect(page.getByTestId('dirty-indicator')).toHaveCount(0);
-    await expect(page.getByTestId('undo-button')).toBeDisabled();
-    await expect(page.getByTestId('save-button')).toBeDisabled();
-    await page.getByTestId('data-timestamp').getByText(/Angehalten seit/).waitFor();
+      await pauseButton.click();
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
+      await expect(pauseButton).toContainText('Fortsetzen');
+      await expect(page.getByTestId('dirty-indicator')).toHaveCount(0);
+      await expect(page.getByTestId('undo-button')).toBeDisabled();
+      await expect(page.getByTestId('save-button')).toBeDisabled();
+      await page.getByTestId('data-timestamp').getByText(/Angehalten seit/).waitFor();
 
-    await pauseButton.click();
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByTestId('dirty-indicator')).toHaveCount(0);
+      await pauseButton.click();
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+      await expect(page.getByTestId('dirty-indicator')).toHaveCount(0);
+    });
 
     // Live-Kachel hinzufügen: der Vorschau-Store ist verbunden.
     await addLiveTile(page);
     await expect(connection).toHaveAttribute('data-connection', 'verbunden');
     await expect(connection).toContainText('Verbunden');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
+    await withMobileFilterSheet(page, async (scope) => {
+      // Während der Pause hinzugefügte Kachel wird als abweichender Stand gekennzeichnet.
+      await scope.getByTestId('live-pause-button').click();
+    });
 
-    // Während der Pause hinzugefügte Kachel wird als abweichender Stand gekennzeichnet.
-    await pauseButton.click();
     await addBaselineTile(page);
     const addedTile = page.locator('[data-testid^="canvas-tile-"]').last();
     await addedTile.scrollIntoViewIfNeeded();
@@ -75,17 +79,22 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
     await expect(page.getByTestId('data-timestamp')).toContainText('Angehalten seit');
 
     // Fortsetzen: konsistenter aktueller Stand, Kennzeichnung verschwindet.
-    await pauseButton.click();
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+    await withMobileFilterSheet(page, async (scope) => {
+      const pauseButton = scope.getByTestId('live-pause-button');
+      await pauseButton.click();
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+    });
+    await expect(connection).toHaveAttribute('data-connection', 'verbunden');
     await expect(
       page.getByTestId('tile-stand-line').filter({ hasText: 'nach Pausenbeginn geladen' }),
     ).toHaveCount(0);
-    await expect(connection).toHaveAttribute('data-connection', 'verbunden');
 
     // Neuladen startet wieder live.
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.getByTestId('dashboard-editor-shell-v2')).toBeVisible({ timeout: 15000 });
-    await expect(page.getByTestId('live-pause-button')).toHaveAttribute('aria-pressed', 'false');
+    await withMobileFilterSheet(page, async (scope) => {
+      await expect(scope.getByTestId('live-pause-button')).toHaveAttribute('aria-pressed', 'false');
+    });
   });
 
   test('Statusleiste unterscheidet offline von nicht konfiguriert', async ({ page }) => {
@@ -113,11 +122,13 @@ test.describe('Dashboard-Editor V2: Zeitsteuerung und Live-Status (P10a)', () =>
 
   test('Pause-Knopf ist per Tastatur bedienbar', async ({ page }) => {
     await page.goto('/dashboard-vorschau.html?bereich=editor_v2', { waitUntil: 'networkidle' });
-    const pauseButton = page.getByTestId('live-pause-button');
-    await pauseButton.focus();
-    await page.keyboard.press('Enter');
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
-    await page.keyboard.press('Space');
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+    await withMobileFilterSheet(page, async (scope) => {
+      const pauseButton = scope.getByTestId('live-pause-button');
+      await pauseButton.focus();
+      await page.keyboard.press('Enter');
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
+      await page.keyboard.press('Space');
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+    });
   });
 });

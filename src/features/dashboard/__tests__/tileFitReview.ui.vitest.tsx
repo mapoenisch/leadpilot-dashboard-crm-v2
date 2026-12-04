@@ -286,8 +286,10 @@ describe('Einpassung reagiert auf breiteren Inhalt bei gleicher Höhe (Runde 2)'
         <span>1234567890</span>
       </TileFitBox>,
     );
-    const scale = Number(screen.getByTestId('tile-fit-box').dataset.fitScale);
-    expect(scale).toBeLessThan(0.8);
+    const box = screen.getByTestId('tile-fit-box');
+    const scale = Number(box.dataset.fitScale);
+    expect(scale).toBe(TILE_FIT_MIN_SCALE);
+    expect(box.dataset.fitBelowMinimum).toBe('true');
     expect(onMinimum).toHaveBeenLastCalledWith(
       { width: Math.ceil(280 * TILE_FIT_MIN_SCALE), height: Math.ceil(48 * TILE_FIT_MIN_SCALE) },
       expect.any(HTMLElement),
@@ -316,8 +318,10 @@ describe('Einpassung reagiert auf breiteren Inhalt bei gleicher Höhe (Runde 2)'
       await Promise.resolve();
     });
 
-    const scale = Number(screen.getByTestId('tile-fit-box').dataset.fitScale);
-    expect(scale).toBeLessThan(0.8);
+    const box = screen.getByTestId('tile-fit-box');
+    const scale = Number(box.dataset.fitScale);
+    expect(scale).toBe(TILE_FIT_MIN_SCALE);
+    expect(box.dataset.fitBelowMinimum).toBe('true');
     expect(onMinimum).toHaveBeenLastCalledWith(
       { width: Math.ceil(280 * TILE_FIT_MIN_SCALE), height: Math.ceil(48 * TILE_FIT_MIN_SCALE) },
       expect.any(HTMLElement),

@@ -37,11 +37,11 @@ export function TileSectionMenu({
         className={cn(
           'flex items-center justify-center rounded transition-colors',
           large
-            ? 'h-11 min-w-11 gap-1 border border-[var(--color-border,#1b3d39)] px-2 text-xs font-medium'
+            ? 'h-11 min-w-11 gap-1 border border-[var(--color-border)] px-2 text-xs font-medium'
             : 'h-6 w-6',
           showSectionMenu
             ? 'bg-primary/20 text-primary'
-            : 'text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white',
+            : 'text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text',
         )}
         title="In Sektion verschieben…"
       >
@@ -53,11 +53,11 @@ export function TileSectionMenu({
         <div
           data-testid={`tile-move-section-menu-${tileId}`}
           className={cn(
-            'absolute z-50 min-w-[140px] space-y-0.5 rounded-md border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-1 text-xs shadow-xl',
+            'absolute z-50 min-w-[140px] space-y-0.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-1 text-xs shadow-xl',
             large ? 'top-12 left-0' : 'top-7 right-0',
           )}
         >
-          <div className="px-2 py-1 text-[10px] font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <div className="px-2 py-1 text-badge font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
             Bereich wählen
           </div>
           <button
@@ -71,12 +71,12 @@ export function TileSectionMenu({
               'flex w-full items-center justify-between rounded px-2 py-1 text-left text-xs transition-colors',
               currentSectionId === null || currentSectionId === undefined
                 ? 'bg-primary/20 text-primary font-medium'
-                : 'text-[var(--color-text-soft)] hover:bg-white/10 hover:text-white',
+                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text',
             )}
           >
             <span>Ohne Sektion</span>
             {(currentSectionId === null || currentSectionId === undefined) && (
-              <span className="text-[10px] text-primary">✓</span>
+              <span className="text-meta text-primary">✓</span>
             )}
           </button>
           {availableSections.map((sec) => (
@@ -92,11 +92,11 @@ export function TileSectionMenu({
                 'flex w-full items-center justify-between rounded px-2 py-1 text-left text-xs transition-colors',
                 currentSectionId === sec.id
                   ? 'bg-primary/20 text-primary font-medium'
-                  : 'text-[var(--color-text-soft)] hover:bg-white/10 hover:text-white',
+                  : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text',
               )}
             >
               <span className="truncate">{sec.title}</span>
-              {currentSectionId === sec.id && <span className="text-[10px] text-primary">✓</span>}
+              {currentSectionId === sec.id && <span className="text-meta text-primary">✓</span>}
             </button>
           ))}
         </div>

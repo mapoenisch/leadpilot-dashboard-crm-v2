@@ -59,7 +59,7 @@ export function KioskLaunchButton({
           setSelected([currentDashboardId]);
           setOpen(true);
         }}
-        className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border,#1b3d39)] bg-black/20 px-2.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
         title={disabledReason ?? 'Dashboard im Kiosk-Modus (Vollbild, Rotation) anzeigen'}
       >
         <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function KioskLaunchButton({
       >
         <div
           data-testid="kiosk-launch-dialog"
-          className="flex flex-col gap-4 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+          className="flex flex-col gap-4 text-sm text-[var(--color-text-soft)]"
         >
           <p className="m-0 text-xs text-[var(--color-text-muted)]">
             Der Kiosk zeigt die gewählten Dashboards im Vollbild ohne Menüs und wechselt zwischen
@@ -137,7 +137,7 @@ export function KioskLaunchButton({
               value={interval}
               onChange={(e) => setIntervalText(e.target.value)}
               aria-invalid={!intervalValid}
-              className="h-9 w-32 rounded border border-[var(--color-border,#1b3d39)] bg-black/20 px-2 text-sm text-[var(--color-text)]"
+              className="h-9 w-32 rounded border border-[var(--color-border)] bg-surface px-2 text-sm text-[var(--color-text)]"
             />
           </div>
         </div>

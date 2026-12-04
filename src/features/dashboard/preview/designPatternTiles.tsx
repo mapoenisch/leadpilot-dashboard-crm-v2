@@ -30,7 +30,7 @@ export function Frame(props: { id: string; title: string; meta: string; children
       className="flex min-w-0 flex-col gap-3 rounded-xl border border-solid border-border bg-surface p-4"
     >
       <header className="flex min-w-0 flex-col gap-1">
-        <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+        <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
           Vertrieb
         </p>
         <h3

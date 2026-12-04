@@ -142,8 +142,9 @@ export function planLayoutChange(
   breakpoint: BreakpointKey,
   activeTileId: string,
   proposed: GridPosition,
+  basePositions?: Map<string, GridPosition>,
 ): { positions: Map<string, GridPosition>; moves: TileMovement[] } {
-  const resolved = resolveCollisions(tiles, activeTileId, proposed, breakpoint);
+  const resolved = resolveCollisions(tiles, activeTileId, proposed, breakpoint, basePositions);
   const positions = compactLayout(resolved, activeTileId);
   return { positions, moves: collectLayoutMoves(tiles, breakpoint, positions) };
 }

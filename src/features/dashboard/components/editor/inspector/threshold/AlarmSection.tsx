@@ -225,17 +225,17 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
   return (
     <div
       data-testid="alarm-section"
-      className="mt-4 border-t border-[var(--color-border,#1b3d39)] pt-3 text-xs"
+      className="mt-4 border-t border-[var(--color-border)] pt-3 text-xs"
     >
       <div className="flex items-start justify-between gap-2">
-        <label className="flex items-center gap-2 cursor-pointer select-none font-medium text-white">
+        <label className="flex items-center gap-2 cursor-pointer select-none font-medium text-text">
           <input
             type="checkbox"
             data-testid="alarm-toggle-checkbox"
             checked={isAlarmEnabled}
             disabled={!isAlarmEnabled && (!permCheck.permitted || !rulesKnown)}
             onChange={handleToggleAlarm}
-            className="rounded border-[var(--color-border,#1b3d39)]"
+            className="rounded border-[var(--color-border)]"
           />
           <span className="flex items-center gap-1.5">
             <Bell className="h-3.5 w-3.5 text-primary" />
@@ -247,7 +247,7 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
       {!isAlarmEnabled && permCheck.permitted && !rulesKnown && (
         <p
           data-testid="alarm-rules-unknown"
-          className="mt-2 text-[11px] text-[var(--color-text-muted)]"
+          className="mt-2 text-meta text-[var(--color-text-muted)]"
         >
           {isRulesError
             ? 'Alarmregeln konnten nicht geladen werden. Einschalten ist erst nach erfolgreichem Laden möglich.'
@@ -258,7 +258,7 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
       {!permCheck.permitted && !isAlarmEnabled && (
         <div
           data-testid="alarm-disabled-reason"
-          className="mt-2 flex items-center gap-1.5 rounded bg-amber-500/10 p-2 text-[11px] text-amber-300 border border-amber-500/20"
+          className="mt-2 flex items-center gap-1.5 rounded bg-amber-500/10 p-2 text-meta text-amber-300 border border-amber-500/20"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span>{permCheck.reason}</span>
@@ -266,8 +266,8 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
       )}
 
       {isAlarmEnabled && existingRule && (
-        <div className="mt-3 space-y-3 rounded-lg border border-white/10 bg-black/40 p-3">
-          <div className="flex items-center justify-between text-[11px]">
+        <div className="mt-3 space-y-3 rounded-lg border border-border bg-surface p-3">
+          <div className="flex items-center justify-between text-meta">
             <span className="text-[var(--color-text-muted)]">Status:</span>
             <span
               data-testid="alarm-status-badge"
@@ -288,13 +288,13 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-white mb-1">Mindestdauer:</label>
+            <label className="block text-meta font-medium text-text mb-1">Mindestdauer:</label>
             <select
               data-testid="alarm-mindestdauer-select"
               value={currentParams?.mindestdauerLaeufe ?? existingRule.mindestdauerLaeufe}
               onChange={handleChangeMindestdauer}
               disabled={isDirty || isSavingParams}
-              className="w-full rounded bg-surface border border-white/10 px-2 py-1 text-xs text-white disabled:opacity-50"
+              className="w-full rounded bg-surface border border-border px-2 py-1 text-xs text-text disabled:opacity-50"
             >
               {MINDESTDAUER_OPTIONS.map((opt) => (
                 <option key={opt.label} value={opt.laeufe}>
@@ -302,19 +302,19 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
                 </option>
               ))}
             </select>
-            <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
+            <p className="mt-0.5 text-meta text-[var(--color-text-muted)]">
               Anzahl aufeinanderfolgender Prüfungen (je 5 Min.), bevor ein Alarm ausgelöst wird.
             </p>
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-white mb-1">Abklingzeit:</label>
+            <label className="block text-meta font-medium text-text mb-1">Abklingzeit:</label>
             <select
               data-testid="alarm-abklingzeit-select"
               value={currentParams?.abklingzeitSekunden ?? existingRule.abklingzeitSekunden}
               onChange={handleChangeAbklingzeit}
               disabled={isDirty || isSavingParams}
-              className="w-full rounded bg-surface border border-white/10 px-2 py-1 text-xs text-white disabled:opacity-50"
+              className="w-full rounded bg-surface border border-border px-2 py-1 text-xs text-text disabled:opacity-50"
             >
               {ABKLINGZEIT_OPTIONS.map((opt) => (
                 <option key={opt.sekunden} value={opt.sekunden}>
@@ -322,30 +322,30 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
                 </option>
               ))}
             </select>
-            <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
+            <p className="mt-0.5 text-meta text-[var(--color-text-muted)]">
               Mindestwartezeit zwischen zwei wiederholten Benachrichtigungen bei anhaltender
               Überschreitung.
             </p>
           </div>
 
           {deleteFailed && (
-            <p data-testid="alarm-delete-error" role="alert" className="text-[10px] text-rose-300">
+            <p data-testid="alarm-delete-error" role="alert" className="text-meta text-rose-300">
               Löschen fehlgeschlagen. Bitte erneut versuchen.
             </p>
           )}
 
           {isDirty && (
-            <p className="text-[10px] text-amber-300">
+            <p className="text-meta text-amber-300">
               Ungespeicherte Änderungen: Speichere das Dashboard, um Alarm-Parameter anzupassen.
             </p>
           )}
 
-          <div className="flex items-center gap-2 pt-2 border-t border-white/10">
+          <div className="flex items-center gap-2 pt-2 border-t border-border">
             <button
               type="button"
               data-testid="alarm-pause-btn"
               onClick={handlePauseResume}
-              className="flex-1 flex items-center justify-center gap-1.5 rounded bg-white/10 px-2 py-1.5 text-xs text-white hover:bg-white/20"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded bg-surface-raised px-2 py-1.5 text-xs text-text hover:bg-surface-raised"
             >
               {existingRule.status === 'aktiv' ? (
                 <>
@@ -375,14 +375,14 @@ export const AlarmSection: React.FC<AlarmSectionProps> = ({
                   data-testid="alarm-delete-confirm-btn"
                   disabled={isDeleting}
                   onClick={handleDelete}
-                  className="rounded bg-rose-600 px-2 py-1.5 text-[11px] font-semibold text-white hover:bg-rose-700"
+                  className="rounded bg-rose-600 px-2 py-1.5 text-meta font-semibold text-white hover:bg-rose-700"
                 >
                   Löschen bestätigen
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="rounded bg-white/10 px-2 py-1.5 text-[11px] text-white hover:bg-white/20"
+                  className="rounded bg-surface-raised px-2 py-1.5 text-meta text-text hover:bg-surface-raised"
                 >
                   Abbrechen
                 </button>

@@ -97,7 +97,7 @@ export function FunnelPattern() {
   return (
     <div data-testid="muster-funnel" data-muster className="flex flex-col gap-4">
       <header className="flex flex-col gap-1">
-        <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+        <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
           Vertrieb · Funnel
         </p>
         <h3 className="m-0 text-[22px] font-semibold text-[var(--color-text-primary)]">

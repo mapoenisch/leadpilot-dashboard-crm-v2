@@ -191,21 +191,21 @@ export function RevisionHistoryPanelV2({
       tabIndex={-1}
       data-testid="revision-history-panel"
       data-touch-scope="versionen"
-      className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-xs outline-none"
+      className="fixed inset-0 z-40 flex justify-end bg-surface-glass backdrop-blur-xs outline-none"
     >
-      <div className="flex h-full w-full flex-col bg-[var(--color-bg-deep,#051413)] border-l border-[var(--color-border,#1b3d39)] p-4 shadow-2xl md:w-[480px]">
+      <div className="flex h-full w-full flex-col bg-[var(--color-bg-deep)] border-l border-[var(--color-border)] p-4 shadow-2xl md:w-[480px]">
         {/* Panel Kopf */}
-        <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div className="flex items-center gap-2">
             <History className="h-5 w-5 text-primary" />
-            <h2 className="text-base font-semibold text-white">Versionshistorie</h2>
+            <h2 className="text-base font-semibold text-text">Versionshistorie</h2>
           </div>
           <button
             type="button"
             data-testid="close-versions-panel"
             onClick={guardedClose}
             disabled={isRestoring}
-            className="rounded p-1 text-[var(--color-text-muted)] hover:text-white transition-colors focus:ring-1 focus:ring-primary"
+            className="rounded p-1 text-[var(--color-text-muted)] hover:text-text transition-colors focus:ring-1 focus:ring-primary"
             aria-label="Versionsbereich schließen"
           >
             <X className="h-5 w-5" />
@@ -248,7 +248,7 @@ export function RevisionHistoryPanelV2({
             )}
 
             {/* Obere Leiste: Globaler Export & Zwei Versionen vergleichen */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border,#1b3d39)] pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-2">
               <Button
                 type="button"
                 data-testid="export-current-button"
@@ -349,7 +349,7 @@ export function RevisionHistoryPanelV2({
               {retentionInfo?.entfernt && (
                 <div
                   data-testid="revisions-retention-notice"
-                  className="pt-2 text-center text-[11px] text-[var(--color-text-muted)] italic"
+                  className="pt-2 text-center text-meta text-[var(--color-text-muted)] italic"
                 >
                   Ältere Versionen wurden nach der Aufbewahrungsregel entfernt.
                 </div>

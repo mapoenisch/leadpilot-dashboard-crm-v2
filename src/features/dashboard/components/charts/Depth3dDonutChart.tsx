@@ -173,7 +173,7 @@ export function Depth3dDonutChart({
                 x={GEOMETRY.cx}
                 y={GEOMETRY.cy + 20}
                 textAnchor="middle"
-                fontSize="10.5"
+                fontSize="14"
                 fill={MANAGEMENT_CHART_THEME.colors.neutral}
               >
                 {unit && unit !== '%' ? `${unit} gesamt` : 'gesamt'}
@@ -184,14 +184,14 @@ export function Depth3dDonutChart({
             {segments.map((segment) => (
               <g key={segment.label} transform={`translate(0 ${segment.index * 30})`}>
                 <rect width="10" height="10" y="-9" rx="2" fill={colorOf(segment.index)} />
-                <text x="18" fontSize="12" fill="#e6f3f1">
+                <text x="18" fontSize="14" fill="var(--color-text-soft)">
                   <title>{segment.label}</title>
                   {shortenLabel(segment.label, LEGEND_LABEL_MAX)}
                 </text>
                 <text
                   x="180"
                   textAnchor="end"
-                  fontSize="12"
+                  fontSize="14"
                   fill={MANAGEMENT_CHART_THEME.colors.neutral}
                   fontFamily="var(--font-mono, monospace)"
                 >

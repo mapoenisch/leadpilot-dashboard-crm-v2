@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { selectGlobalTimeframe } from './helpers/mobileFilters';
 
 // Executive Dashboard V2 (Auftrag 158 / P09b):
 // E2E-Abnahmetest für Dashboard-Auswahl und Vorlagen:
@@ -63,8 +64,7 @@ test.describe('Dashboard-Editor V2: Dashboard-Auswahl und Vorlagen (P09b)', () =
 
     // 4. Wechseln mit ungespeichertem Entwurf (Navigationsschutz)
     // Globalen Zeitraum ändern, um den Entwurf auf "dirty" zu setzen
-    const timeframeSelect = page.getByTestId('global-timeframe-select');
-    await timeframeSelect.selectOption('letzte_7_tage');
+    await selectGlobalTimeframe(page, 'letzte_7_tage');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
 
     // Switcher öffnen und zu einem anderen Dashboard wechseln wollen

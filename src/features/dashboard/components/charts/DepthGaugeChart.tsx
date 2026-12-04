@@ -166,7 +166,7 @@ export function DepthGaugeChart({
               cx={tip.x}
               cy={tip.y}
               r={9}
-              fill="#ffffff"
+              fill="var(--color-surface)"
               stroke={strokeColor}
               strokeWidth="3.5"
               className={reducedMotion ? '' : 'transition-all duration-300'}
@@ -178,7 +178,7 @@ export function DepthGaugeChart({
             x={GAUGE_GEOMETRY.cx - 95}
             y={GAUGE_GEOMETRY.cy + 75}
             textAnchor="middle"
-            fontSize="11"
+            fontSize="14"
             fill={THEME.neutral}
           >
             {formatValue ? formatValue(scale.min) : `${formatDe(scale.min)} ${unit}`.trim()}
@@ -187,7 +187,7 @@ export function DepthGaugeChart({
             x={GAUGE_GEOMETRY.cx + 95}
             y={GAUGE_GEOMETRY.cy + 75}
             textAnchor="middle"
-            fontSize="11"
+            fontSize="14"
             fill={THEME.neutral}
           >
             {formatValue ? formatValue(scale.max) : `${formatDe(scale.max)} ${unit}`.trim()}
@@ -201,7 +201,7 @@ export function DepthGaugeChart({
             fontSize="30"
             fontWeight="bold"
             fontFamily="monospace"
-            fill={isNegative ? THEME.warning : '#ffffff'}
+            fill={isNegative ? THEME.warning : 'var(--color-text-primary)'}
           >
             {formatValue ? formatValue(value) : `${formatDe(value)} ${unit}`.trim()}
           </text>
@@ -211,7 +211,7 @@ export function DepthGaugeChart({
             x={GAUGE_GEOMETRY.cx}
             y={GAUGE_GEOMETRY.cy + 22}
             textAnchor="middle"
-            fontSize="12"
+            fontSize="14"
             fill={THEME.neutral}
           >
             {activeEntry.label}

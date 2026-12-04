@@ -11,11 +11,11 @@ import type { BreakpointKey, DashboardConfigV2, GridPosition } from '../../model
 import type { TileMovement } from '../../core/layoutCommands';
 import type { TileDataHook } from '../LazyDashboardTile';
 import { CanvasTileCard, convertV2TileToV1, parseTimeframeToPeriod } from './canvas/CanvasTileCard';
-import { calculateGridCoordsFromPixel, getBreakpointLayout, GRID_CONFIGS } from './grid/gridEngine';
+import { calculateGridCoordsFromPixel, GRID_CONFIGS } from './grid/gridEngine';
 import { isAddableCatalogId } from './editorPlacement';
 import { useGridDragAndDrop } from './grid/useGridDragAndDrop';
 import { useGridKeyboard } from './grid/useGridKeyboard';
-import { useTileMinSizes } from './grid/tileMinSizes';
+import { useAutoLiftMinSizes, useTileMinSizes } from './grid/tileMinSizes';
 import { getGridPlacementClasses } from './grid/gridTailwindClasses';
 import { useDashboardAlarms } from '../../hooks/useDashboardAlarms';
 import { useAreaListMode } from './canvas/editorListMode';
@@ -51,7 +51,7 @@ export function EditorCanvasV2({
   onDuplicateTile,
   onCommitLayout = () => {},
   onAddTileAtPosition,
-  onShowDetails = () => {},
+  onShowDetails,
   onAddTileClick,
   isPreviewMode = false,
   useData,
@@ -73,6 +73,16 @@ export function EditorCanvasV2({
 
   const minSizes = useTileMinSizes();
 
+  // Überlappungsfreies, abgeleitetes Layout des aktiven Breakpoints (Auftrag 151 / P06b + 175 B1)
+  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
+    tiles: config.tiles,
+    breakpoint: activeBreakpoint,
+    containerRef,
+    isPreviewMode,
+    minSizes,
+    onCommitLayout,
+  });
+
   // 1. Pointer-Drag & Drop und Resizing
   const {
     activeGhost,
@@ -90,6 +100,7 @@ export function EditorCanvasV2({
     onSelectTile,
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
+    displayLayout: layout,
   });
 
   // 2. WAI-ARIA Grid Keyboard-Steuerung
@@ -103,17 +114,12 @@ export function EditorCanvasV2({
     disabled: isPreviewMode,
     getMinSize: minSizes.get,
     containerRef,
+    displayLayout: layout,
   });
 
   const { cols } = GRID_CONFIGS[activeBreakpoint];
   const isMobile = activeBreakpoint === 'mobile';
   const list = useAreaListMode(config.tiles, activeBreakpoint, isPreviewMode, onCommitLayout);
-
-  // Überlappungsfreies, abgeleitetes Layout des aktiven Breakpoints (Auftrag 151 / P06b)
-  const layout = useMemo(
-    () => getBreakpointLayout(config.tiles, activeBreakpoint),
-    [config.tiles, activeBreakpoint],
-  );
 
   // HTML5 Drop von Widget-Bibliothek
   const handleDrop = (e: DragEvent) => {
@@ -172,12 +178,12 @@ export function EditorCanvasV2({
       {config.tiles.length === 0 ? (
         <div
           data-testid="canvas-empty-state"
-          className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border,#1b3d39)] p-8 text-center"
+          className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border)] p-8 text-center"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-3">
             <Plus className="h-6 w-6" />
           </div>
-          <h3 className="m-0 text-base font-semibold text-white">Dein Dashboard ist noch leer</h3>
+          <h3 className="m-0 text-base font-semibold text-text">Dein Dashboard ist noch leer</h3>
           <p className="m-0 mt-1 max-w-sm text-xs text-[var(--color-text-muted)]">
             Ziehe Kennzahlen per Drag & Drop aus der linken Widget-Bibliothek auf das Raster oder
             klicke auf Hinzufügen.
@@ -249,7 +255,7 @@ export function EditorCanvasV2({
                   globalPipeline={config.globalPipeline}
                   alarm={effectiveAlarmRules[tile.id]}
                   isDragArmed={armedTileId === tile.id}
-                  onFitMinimum={minSizes.set}
+                  onFitMinimum={handleFitMinimum}
                   listInfo={list.listMode ? list.infoFor(tile.id) : undefined}
                   onListMove={list.listMode ? list.moveTile : undefined}
                   onListResize={list.listMode ? list.resizeTile : undefined}

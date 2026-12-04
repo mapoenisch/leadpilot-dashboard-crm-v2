@@ -112,7 +112,7 @@ export function CanvasTileCard({
   onSelectTile,
   onRemoveTile,
   onDuplicateTile,
-  onShowDetails = () => {},
+  onShowDetails,
   onPointerDownHandle,
   onResizeStart,
   useData,
@@ -172,7 +172,7 @@ export function CanvasTileCard({
         isDragArmed &&
           'scale-[1.02] outline-dashed outline-2 outline-offset-4 outline-primary shadow-2xl',
         isSelected
-          ? 'ring-2 ring-primary ring-offset-2 ring-offset-[var(--color-bg-deep,#051413)] shadow-xl z-10'
+          ? 'ring-2 ring-primary ring-offset-2 ring-offset-[var(--color-bg-deep)] shadow-xl z-10'
           : !isPreviewMode && 'hover:ring-1 hover:ring-primary/40',
         className,
       )}
@@ -182,7 +182,7 @@ export function CanvasTileCard({
         <div
           data-testid={`tile-quick-actions-${tile.id}`}
           className={cn(
-            'absolute bottom-full right-3 z-20 flex translate-y-[6px] items-center gap-1 rounded-md border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-0.5 shadow-md transition-opacity',
+            'absolute bottom-full right-3 z-20 flex translate-y-[6px] items-center gap-1 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-0.5 shadow-md transition-opacity',
             isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
           )}
         >
@@ -193,7 +193,7 @@ export function CanvasTileCard({
               data-drag-handle="true"
               title="Kachel verschieben"
               onPointerDown={(e) => onPointerDownHandle(tile.id, e)}
-              className="flex h-6 w-6 touch-none cursor-grab active:cursor-grabbing items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+              className="flex h-6 w-6 touch-none cursor-grab active:cursor-grabbing items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
             >
               <GripVertical className="h-3.5 w-3.5" />
             </div>
@@ -215,7 +215,7 @@ export function CanvasTileCard({
               e.stopPropagation();
               onSelectTile(tile.id);
             }}
-            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-white/10 hover:text-primary transition-colors"
+            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-primary transition-colors"
             title="Im Inspector konfigurieren"
           >
             <Sliders className="h-3 w-3" />
@@ -227,7 +227,7 @@ export function CanvasTileCard({
               e.stopPropagation();
               onDuplicateTile(tile.id);
             }}
-            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
             title="Kachel duplizieren"
           >
             <Copy className="h-3 w-3" />
@@ -276,6 +276,7 @@ export function CanvasTileCard({
           threshold={tile.threshold}
           fit={fit}
           onFitMinimum={onFitMinimum ? (minimum) => onFitMinimum(tile.id, minimum) : undefined}
+          isPrimaryKpi={Boolean(tile.displayOptions?.isPrimaryKpi)}
           alarm={(() => {
             const tr = tile as unknown as Record<string, unknown>;
             const a =

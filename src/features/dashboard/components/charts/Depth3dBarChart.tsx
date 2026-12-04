@@ -52,7 +52,7 @@ export function negativeLabelY(bottom: number, baseline: number): number {
  * innerhalb der Säule liegen auf dem festen Türkisverlauf und bleiben deshalb weiß.
  */
 export const valueLabelClass = (inside: boolean) =>
-  inside ? 'fill-white' : 'fill-[var(--color-text-primary,#fff)]';
+  inside ? 'fill-white' : 'fill-[var(--color-text-primary)]';
 
 /**
  * Wert am Balkenende: rechts daneben, solange er in die Zeichenfläche passt; sonst rechtsbündig
@@ -158,7 +158,7 @@ export function Depth3dBarChart({
                     x={x}
                     y={H_AREA.top + H_AREA.height + 18}
                     textAnchor="middle"
-                    fontSize="10"
+                    fontSize="14"
                     fill={THEME.neutral}
                   >
                     {axisLabel(tick)}
@@ -181,7 +181,7 @@ export function Depth3dBarChart({
                   x={AREA.left - 8}
                   y={y + 4}
                   textAnchor="end"
-                  fontSize="10"
+                  fontSize="14"
                   fill={THEME.neutral}
                 >
                   {axisLabel(tick)}
@@ -258,7 +258,7 @@ export function Depth3dBarChart({
                       x={H_AREA.left - 8}
                       y={cy + 4}
                       textAnchor="end"
-                      fontSize="10.5"
+                      fontSize="14"
                       fill={THEME.neutral}
                     >
                       <title>{bar.label}</title>
@@ -299,7 +299,7 @@ export function Depth3dBarChart({
                           cy={bar.zero}
                           rx={Math.max(frontWidth * 0.55, 12)}
                           ry={3.5}
-                          fill="rgba(0, 242, 254, 0.5)"
+                          fill={THEME.glow}
                           filter={`url(#${glow})`}
                           opacity={active === bar.index ? 0.95 : 0.65}
                         />
@@ -309,7 +309,7 @@ export function Depth3dBarChart({
                           width={frontWidth}
                           height={bar.height}
                           fill={`url(#${front})`}
-                          stroke="#7cefe6"
+                          stroke={THEME.secondary}
                           strokeWidth="1"
                         />
                         <polygon
@@ -359,7 +359,7 @@ export function Depth3dBarChart({
                         x={cx}
                         y={baseline + 18}
                         textAnchor="middle"
-                        fontSize="10.5"
+                        fontSize="14"
                         fill={THEME.neutral}
                       >
                         <title>{bar.label}</title>

@@ -23419,3 +23419,77 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 - **Befund:** CodeQL meldete auf `src/simulation/systemContext.ts` auch die Division + `Math.floor` in `unbiasedCryptoRange` (`js/biased-cryptographic-random`, Alert #10). Alarme #3 und #4 waren bereits behoben.
 - **Behebung:** `unbiasedCryptoRange` auf Bitmasken-Rejection-Sampling (`cryptoInt() & mask` ohne `%`, `/` oder `Math.floor`) umgestellt.
+
+## 2026-12-04 — Auftrag 175: Executive Dashboard P1 (Mindestskalierung, Vorschauwerte, heller Modus, Typo-Skala, Leseansicht)
+
+- **Kontext & Baseline:** PR #229 (`auftrag-175-dashboard-p1`, Merge `d7a55429`) hatte nur die Auftragsdatei `docs/auftraege/ANTIGRAVITY_AUFTRAG_175_DASHBOARD_P1_LESBARKEIT_THEMING.md` gemergt; die Umsetzung erfolgt auf Branch `auftrag-175-dashboard-p1-impl` ab `origin/main` (`d7a55429`). Builder: Antigravity.
+- **Umsetzung (B1–B5):**
+  - **B1 (`tileFit.ts`, `TileFitBox.tsx`, `tileMinSizes.ts`, `SectionAreaGridV2.tsx`, `EditorCanvasV2.tsx`, `DashboardTile.tsx`):** `TILE_FIT_MIN_SCALE = 0,8` als verbindliche Untergrenze in `computeTileFit` und in der DOM-Nachkorrektur von `TileFitBox`. `useAutoLiftMinSizes` / `computeLiftedLayout` hebt zu kleine Kacheln beim Öffnen im Editor als ungespeicherte Änderung (a) bzw. in Leseansicht/Kiosk rein darstellungsseitig (b) an; als letzter Rückfall zeigt `DashboardTile` die Kurzform mit Kernwert und Link „Details“/„Werte als Tabelle“ (c).
+  - **B2 (`editorPreviewData.ts`, `previewLiveStore.ts`):** Alle `baseline`- und `kombination`-Einträge lesen ihre Werte direkt aus `resolveBaseline` / `resolveCombination`; Einträge ohne Referenzwert nutzen plausible Beispielwerte statt `1234` / `3,2`. Unit-Test `editorPreviewData.vitest.ts` (3/3 grün).
+  - **B3 (`src/features/dashboard/**`, `charts/DepthSparklineChart.tsx`, `DepthGaugeChart.tsx`, `Depth3dBarChart.tsx`, `DepthFunnelChart.tsx`, `Depth3dDonutChart.tsx`, `WidgetLibraryV2.tsx`, `DashboardSwitcherV2.tsx`):** `text-white` (bis auf 3 dokumentierte `bg-rose-600`-Ausnahmen in `AlarmBell.tsx`, `RemoveSectionDialog.tsx`, `AlarmSection.tsx`), `bg-black/…`, `text-blue-300`/`purple-300`/`emerald-300`/`cyan-300`/`amber-300` und feste Diagramm-Farbliterale durch semantische Tokens ersetzt. Kontrastfehler im Harness in beiden Themes (1440/768/375, Bearbeiten + Vorschau): **0** (vorher 133 im hellen Modus).
+  - **B4 (`global.css`, `tailwind.config.js`, `TileValue.tsx`, `InspectorPresentationTab.tsx`, `ChartReadout.tsx`, `charts/*.tsx`):** Typo-Skala (`--text-badge` 11 px, `--text-meta` 12 px, `--text-body` 15 px, `--text-title` 18 px, `--text-kpi` 24 px, `--text-kpi-hero` 32 px; Stufenabstand ≥ 1,2 : 1), alle 204 arbiträren `text-[9..11px]` umgestellt, `TileStandLine` mit `leading-[1.45]`, Hauptkennzahl-Markierung (`isPrimaryKpi`) im Inspector.
+  - **B5 (`EditorTopBarV2.tsx`, `EditorTopBarActionsV2.tsx`, `MobileFilterSheetV2.tsx`):** Leseansicht auf Titel, Filter, Zeitpunktwahl, Report und Button „Bearbeiten“ (Stift-Icon) reduziert; Kiosk, Report und Versionen im Editor im Menü „Mehr“; mobiles Filter-Sheet (`390×844` Kopfhöhe 152 px = 18,0 % ≤ 25 %, vorher 428 px = 50,7 %). Zugehörige E2E-Tests nachgezogen (`e2e/dashboard-tile-fit-preview.spec.ts` erweitert).
+- **Screenshot- & Messnachweis (`docs/screenshots/auftrag-175/README.md`):** 12 Paare (dark/light × 1440/768/375 × bearbeiten/vorschau) + `390×844`; alle SHA-256-Hashes verschieden; 0 Scrollbereiche, 0 Überstände, 0 px Überlauf, 0 Kontrastfehler, 0 Platzhalter `1.234`/`3,2`.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit` (0 Fehler), `npm run lint` (0 Fehler, 0 Warnungen), `npm run format:check` (grün), `npm test` (500 Dateien grün), `npm run verify` (grün), `npm run build` (grün), `npm run verify:quality-budget` (grün, `inlineStyles:src/` = 0), `npx size-limit` (Initial-JS 172,73 kB / 180 kB, größter Chunk 79,41 kB / 250 kB).
+- **Hinweis:** Die Playwright-E2E-Tests konnten lokal mangels `E2E_AUTH_EMAIL`-Umgebungsvariable nicht ausgeführt werden und laufen in der GitHub-CI des PRs.
+- **Ergebnis & Status:** Alle lokalen Pflicht-Gates grün; bereit für PR-Eröffnung und unabhängiges Review nach `CLAUDE.md` §4.1.
+
+### Nacharbeit Codex-Review Runde 1 auf PR #233 (Head `17f86ac1`)
+
+- **Befunde (4× P2, alle behoben):**
+  1. `DashboardTile.tsx` — `TileFitBox` bleibt auch bei aktiver Kurzform (`compactFallback`) unsichtbar im Container eingehängt (`TileCompactFallback` ausgelagert nach `TileFitBox.tsx`), sodass der `ResizeObserver` nach einer Vergrößerung automatisch zurücksetzt.
+  2. `EditorTopBarActionsV2.tsx` — `kioskSlot` wird bei `readOnly` (Viewer auf Team-Dashboard) weiterhin gerendert.
+  3. `e2e/dashboard-tile-fit-preview.spec.ts` & `scripts/captureAuftrag175GateScreenshots.mjs` — Selektor erfasst sowohl `tile-body` als auch `tile-body-*`; zusätzlich werden `measuredTexts > 0` und `measuredKpis > 0` geprüft.
+  4. `MobileFilterSheetV2.tsx` — `useModalA11y` eingebunden (Initialfokus, Fokusfalle, Fokusrückgabe, `modalKeyboardLock` für `useEditorShortcuts`).
+
+### Nacharbeit Codex-Review Runde 2 auf PR #233 (Head `1444d496` / `1f221c71`)
+
+- **Befunde (4× P2, alle behoben):**
+  1. `DashboardTile.tsx` / `LazyDashboardTile.tsx` / `CanvasTileCard.tsx` / `SectionAreaGridV2.tsx` / `SectionedCanvasV2.tsx` — `onShowDetails` ohne leeren Default durchgereicht; ohne Detail-Handler (Kiosk) aktiviert `compactFallback` nicht, damit keine wirkungslosen Detail-Links entstehen.
+  2. `MobileFilterSheetV2.tsx` — `matchMedia('(min-width: 768px)')` schließt das Filter-Sheet automatisch beim Wechsel auf Tablet-/Desktop-Breite und gibt Fokusfalle sowie Tastatursperre frei.
+  3. `EditorTopBarActionsV2.tsx` — Vor dem Öffnen von „Report“ oder „Versionen“ aus dem Menü „Mehr“ wird `moreButtonRef.current?.focus()` gesetzt, sodass Dialoge einen gültigen Rückkehr-Fokus erhalten.
+  4. `tileMinSizes.ts` (`useAutoLiftMinSizes`) — `ResizeObserver` auf `containerRef` berechnet die Mindestgrößen-Anhebung auch bei Container-Breitenänderungen innerhalb desselben Breakpoints neu.
+
+### Nacharbeit Codex-Review Runde 3 & CI-E2E auf PR #233 (Head `9f681417`)
+
+- **Codex-Befunde (`tileMinSizes.ts`):**
+  1. `computeLiftedLayout` setzt `wasDerived: true`, wenn ein nicht-Desktop-Layout zuvor abgeleitet war (erhält die Breakpoint-Vererbung beim Undo).
+  2. `useAutoLiftMinSizes` invalidiert `displayVersion` bei Container-Breitenänderungen auch dann, wenn `moves.length === 0` (setzt vergrößerte Kacheln beim Zurückverbreitern wieder zurück).
+- **CI-`e2e`-Korrekturen:**
+  1. `useAutoLiftMinSizes` hebt zu kleine Kacheln beim Öffnen rein darstellungsseitig an, ohne beim bloßen Laden `isDirty = true` auszulösen (Kiosk-Einstieg, Switcher und Neu-Dialog bleiben auf unveränderten Dashboards frei).
+  2. `previewThresholds.ts` & `e2e/dashboard-thresholds-preview.spec.ts` auf die echten Katalog-Referenzwerte (`baseline.arr` 411.840, `baseline.umsatz` 336.000, `baseline.ebitda` −309.000 EUR) abgestimmt.
+  3. `DashboardChart.tsx` („Werte als Tabelle“ im Fit-Modus auf `14 px` für `>= 11 px` bei Faktor `0,8`).
+- **Hinweis `visual /dashboard`:** Durch die Typo-Skala in `DashboardTile.tsx` ändern sich die erwarteten `/dashboard`-Screenshots; die Visual-Baselines auf GitHub müssen über `update-visual-baselines.yml` nachgezogen werden.
+
+### Nacharbeit Codex-Review Runde 4 auf PR #233 (Head `09ad2a39`)
+
+- **Befund (`PRRT_kwDOUS1mRc6_pgAf`, P2, behoben):**
+  - `src/features/dashboard/components/editor/grid/tileMinSizes.ts:202` — Das durch `useAutoLiftMinSizes` darstellungsseitig angehobene Layout (`displayLayout`) wird nun auch an die Rasterinteraktionen (`useGridDragAndDrop`, `useGridKeyboard`), `planLayoutChange` (`editorPlacement.ts`) und `resolveCollisions` (`gridEngine.ts`) in `SectionAreaGridV2.tsx` und `EditorCanvasV2.tsx` übergeben, sodass Navigation, Verschiebung, Größenänderung und Kollisionsplanung auf denselben Positionen basieren wie die Anzeige.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
+
+### Nacharbeit CI-E2E auf PR #233 (Head `53d03a33`)
+
+- **Behobene Ursachen:**
+  1. `EditorTopBarV2.tsx` — `list-mode-hint` („Smartphone-Ansicht · Bearbeiten per Liste“) aus dem `hidden md:flex`-Block herausgezogen, sodass er bei `breakpointLocked` auf Smartphone sichtbar ist (`e2e/dashboard-mobile.spec.ts`).
+  2. `TileValue.tsx` & `ChartModuleBoundary.tsx` — `tile-primary-value` Mindestgröße auf `25px` (`min(32px,max(25px,12cqi))`), `TileTable` und Diagramm-Ladeanzeige („Darstellung wird geladen …“) auf `14px`, sodass auch bei Skalierungsfaktor `0,8` mindestens `20 px` KPI bzw. `11 px` Fließtext erreicht werden (`e2e/dashboard-tile-fit-preview.spec.ts` bei `1024 px`).
+  3. `e2e/dashboard-versions-preview.spec.ts` — Vor dem erneuten Klick auf `editor-open-versions` wird `editor-more-menu-button` geöffnet.
+  4. `e2e/team-dashboards-preview.spec.ts` & `e2e/a11y.spec.ts` — Auf Smartphone-Viewports (`mobile-filters-button` sichtbar) werden `global-timeframe-select` bzw. `live-pause-button` über das geöffnete `mobile-filters-sheet` bedient und danach per `Escape` geschlossen.
+- **Offener bekannter Punkt in `e2e`:** `visual /dashboard` (3 Viewports) benötigt nach den Typo-Skalen-Änderungen ein Baseline-Update über `update-visual-baselines.yml`.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
+
+### Nacharbeit Visual-Baselines auf PR #233 (Head `8047328a`)
+
+- **Visual-Baselines aktualisiert:** Über Workflow `Update Visual Baselines` ([Run #47331332669](https://github.com/mapoenisch/leadpilot-dashboard-crm-v2/actions/runs/47331332669), `--repeat-each=3` grün) die 3 `*-linux.png`-Snapshots von `visual /dashboard` (`desktop-1440`, `tablet-768`, `mobile-375`) in `e2e/visual.spec.ts-snapshots/` übernommen.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+
+### Nacharbeit Codex-Review Runde 5 auf PR #233 (Head `439aaa6c`)
+
+- **Befunde (3× P2, alle behoben):**
+  1. `EditorTopBarActionsV2.tsx:74` — Beim Schließen des Menüs „Mehr“ per `Escape` wird der Fokus an `moreButtonRef.current` zurückgegeben.
+  2. `src/lib/utils.ts` — Neue Typo-Skalen-Klassen (`badge`, `meta`, `body`, `dash-title`, `kpi`, `kpi-hero`) in `extendTailwindMerge` als `font-size` registriert, sodass `cn('text-meta', 'text-rose-900')` beide Klassen behält.
+  3. `managementChartTheme.ts` & `scripts/captureAuftrag175GateScreenshots.mjs:204` — `MANAGEMENT_CHART_THEME.colors.neutral` auf `var(--color-text-muted)` umgestellt; Kontrast-Harness liest für SVG-Texte `cs.fill`.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,97 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.

@@ -123,23 +123,21 @@ export function InspectorDataTab({
   return (
     <div data-testid="tab-content-daten" className="space-y-4">
       {catalogEntry && (
-        <div className="rounded border border-[var(--color-border,#1b3d39)] bg-black/20 p-2.5 text-xs space-y-1.5">
+        <div className="rounded border border-[var(--color-border)] bg-surface p-2.5 text-xs space-y-1.5">
           <div className="text-[var(--color-text-muted)] font-medium">Kennzahl-Details:</div>
-          <div className="text-white font-semibold">{catalogEntry.name}</div>
-          <div className="text-[11px] text-[var(--color-text-muted)]">
-            {catalogEntry.definition}
-          </div>
-          <div className="flex gap-2 pt-1 text-[10px]">
+          <div className="text-text font-semibold">{catalogEntry.name}</div>
+          <div className="text-meta text-[var(--color-text-muted)]">{catalogEntry.definition}</div>
+          <div className="flex gap-2 pt-1 text-meta">
             <span className="text-[var(--color-text-muted)]">Einheit:</span>
-            <span className="text-white font-medium">{catalogEntry.unit}</span>
+            <span className="text-text font-medium">{catalogEntry.unit}</span>
             <span className="text-[var(--color-text-muted)] ml-2">Quelle:</span>
-            <span className="text-white font-medium capitalize">{catalogEntry.source.layer}</span>
+            <span className="text-text font-medium capitalize">{catalogEntry.source.layer}</span>
           </div>
 
           {/* Historie & Auflösung (Auftrag 159, Auftrag 160 §2.4 Nr. 25) */}
           <div
             data-testid="inspector-history"
-            className="border-t border-white/5 pt-1.5 text-[10px]"
+            className="border-t border-border pt-1.5 text-meta"
             title={catalogEntry.history.note}
           >
             <InspectorHistoryLabel
@@ -153,24 +151,24 @@ export function InspectorDataTab({
             {isTimeSeries && effectiveWindow && (
               <div
                 data-testid="inspector-time-series-meta"
-                className="mt-1 flex flex-col gap-0.5 text-[10px] text-[var(--color-text-muted)]"
+                className="mt-1 flex flex-col gap-0.5 text-meta text-[var(--color-text-muted)]"
               >
                 <div>
                   <span>Auflösung: </span>
-                  <span className="text-white font-medium" data-testid="inspector-resolution-text">
+                  <span className="text-text font-medium" data-testid="inspector-resolution-text">
                     {formatResolutionText(effectiveWindow.resolution)}
                   </span>
                 </div>
                 <div>
                   <span>Zeitraum: </span>
-                  <span className="text-white font-medium" data-testid="inspector-timeframe-text">
+                  <span className="text-text font-medium" data-testid="inspector-timeframe-text">
                     {formatTimeframeText(effectiveWindow)}
                   </span>
                 </div>
               </div>
             )}
 
-            <p className="m-0 mt-0.5 text-[10px] leading-tight text-[var(--color-text-muted)]">
+            <p className="m-0 mt-0.5 text-meta text-[var(--color-text-muted)]">
               {catalogEntry.history.note}
             </p>
           </div>
@@ -188,27 +186,27 @@ export function InspectorDataTab({
           disabled={!supportsPipeline}
           value={supportsPipeline ? pipelineValue : ''}
           onChange={handlePipelineChange}
-          className="h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
+          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <option value="" className="bg-[var(--color-bg-deep,#051413)]">
+          <option value="" className="bg-[var(--color-bg-deep)]">
             Standard (folgt Dashboard)
           </option>
-          <option value="__all__" className="bg-[var(--color-bg-deep,#051413)]">
+          <option value="__all__" className="bg-[var(--color-bg-deep)]">
             Alle Pipelines (kein Filter)
           </option>
-          <option value="vertrieb_q4" className="bg-[var(--color-bg-deep,#051413)]">
+          <option value="vertrieb_q4" className="bg-[var(--color-bg-deep)]">
             Vertrieb Q4
           </option>
-          <option value="enterprise" className="bg-[var(--color-bg-deep,#051413)]">
+          <option value="enterprise" className="bg-[var(--color-bg-deep)]">
             Enterprise Deals
           </option>
-          <option value="inbound" className="bg-[var(--color-bg-deep,#051413)]">
+          <option value="inbound" className="bg-[var(--color-bg-deep)]">
             Inbound Leads
           </option>
         </select>
         {!supportsPipeline && (
           <p
-            className="text-[10px] text-[var(--color-text-muted)]"
+            className="text-meta text-[var(--color-text-muted)]"
             data-testid="pipeline-disabled-reason"
           >
             {pipelineReason}
@@ -219,7 +217,7 @@ export function InspectorDataTab({
         {isTimeSeries && catalogEntry?.source.layer === 'crm' && (
           <div
             data-testid="inspector-pipeline-hint"
-            className="mt-1.5 rounded border border-amber-500/30 bg-amber-500/10 p-2 text-[10.5px] text-amber-200/90 leading-tight space-y-1"
+            className="mt-1.5 rounded border border-amber-500/30 bg-amber-500/10 p-2 text-meta text-amber-200/90 space-y-1"
           >
             <div className="font-semibold text-amber-300">Hinweis zur Pipeline-Filterung:</div>
             <div>
@@ -249,20 +247,20 @@ export function InspectorDataTab({
             aria-label="Zeitraum"
             disabled
             value={caps?.allowedTimeframes[0] ?? 'fest'}
-            className="h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <option value="fest" className="bg-[var(--color-bg-deep,#051413)]">
+            <option value="fest" className="bg-[var(--color-bg-deep)]">
               Fester Stichtag (31.12.2025)
             </option>
-            <option value="aktuell" className="bg-[var(--color-bg-deep,#051413)]">
+            <option value="aktuell" className="bg-[var(--color-bg-deep)]">
               Aktueller Snapshot (CRM)
             </option>
-            <option value="live" className="bg-[var(--color-bg-deep,#051413)]">
+            <option value="live" className="bg-[var(--color-bg-deep)]">
               Echtzeit-Stream (Live)
             </option>
           </select>
           <p
-            className="text-[10px] text-[var(--color-text-muted)]"
+            className="text-meta text-[var(--color-text-muted)]"
             data-testid="timeframe-disabled-reason"
           >
             Fester Zeitbezug laut Kennzahl ({caps?.allowedTimeframes[0] ?? 'fest'}).
@@ -306,7 +304,7 @@ function InspectorHistoryLabel({
 
   if (!queryClient || !isTimeSeries) {
     return (
-      <div data-testid="inspector-history-label" className="text-white font-medium">
+      <div data-testid="inspector-history-label" className="text-text font-medium">
         {formatHistoryLabel(catalogEntry.history)}
       </div>
     );
@@ -346,7 +344,7 @@ function InspectorHistoryWithQuery({
       : undefined;
 
   return (
-    <div data-testid="inspector-history-label" className="text-white font-medium">
+    <div data-testid="inspector-history-label" className="text-text font-medium">
       {formatHistoryLabel(catalogEntry.history, historyStartAt)}
     </div>
   );

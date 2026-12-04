@@ -118,7 +118,7 @@ export function DepthFunnelChart({
                 <polygon
                   key={`connector-${stage.label}`}
                   points={points}
-                  fill="rgba(0, 217, 198, 0.05)"
+                  fill={THEME.grid}
                   stroke={THEME.grid}
                   strokeWidth="1"
                 />
@@ -157,7 +157,7 @@ export function DepthFunnelChart({
                     x={stage.x + 10}
                     y={stage.y + stage.h / 2 + 4}
                     textAnchor="start"
-                    fontSize="11"
+                    fontSize="14"
                     fontWeight="500"
                     fill="#ffffff"
                   >
@@ -170,7 +170,7 @@ export function DepthFunnelChart({
                     x={stage.x + stage.w - 10}
                     y={stage.y + stage.h / 2 + 4}
                     textAnchor="end"
-                    fontSize="11"
+                    fontSize="14"
                     fontWeight="600"
                     fontFamily="monospace"
                     fill="#ffffff"

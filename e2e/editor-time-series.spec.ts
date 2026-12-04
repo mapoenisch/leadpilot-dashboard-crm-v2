@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { withMobileFilterSheet } from './helpers/mobileFilters';
 
 // Auftrag 160 (P10b-1): Server-Zeitreihen für den Dashboard-Editor.
 // Testet Verlaufskacheln im Editor: Bibliothek, Hinzufügen, CRM-Historienbeginn mitten im Fenster,
@@ -144,9 +145,11 @@ test.describe('Dashboard-Editor V2: Zeitreihen-Kacheln (Auftrag 160 / P10b-1)', 
     }
 
     // 6. Pause prüfen
-    const pauseButton = page.getByTestId('live-pause-button');
-    await pauseButton.click();
-    await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
+    await withMobileFilterSheet(page, async (scope) => {
+      const pauseButton = scope.getByTestId('live-pause-button');
+      await pauseButton.click();
+      await expect(pauseButton).toHaveAttribute('aria-pressed', 'true');
+    });
     await expect(page.getByTestId('data-timestamp')).toContainText('Angehalten seit');
   });
 });
