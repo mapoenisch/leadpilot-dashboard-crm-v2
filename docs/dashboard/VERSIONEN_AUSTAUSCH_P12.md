@@ -147,3 +147,11 @@ Alle geänderten und neuen Dateien liegen ausnahmslos unter **400 Zeilen**:
 | **Barrierefreiheit** | `e2e/a11y.spec.ts` | **36 / 36 Tests bestanden** (0 critical/serious) |
 | **Screenshot-Gate** | `scripts/captureAuftrag165GateScreenshots.mjs` | **30 / 30 Screenshots erzeugt**, 0 px horizontaler Überlauf, distinkte Hashes |
 | **Bundle-Größe** | `npm run build` | Initial-Bundle: **167.94 kB** (Grenze < 180 kB) |
+
+---
+
+## 7. Nachtrag 03.12.2026 (Auftrag 175 / P17a): YAML-Ansicht im Versionsvergleich & externe Git-Validierung
+
+- **YAML-Ansicht im Versionsvergleich:** `RevisionDiffViewV2.tsx` ergänzt den Umschalter `Darstellung: Änderungsliste | JSON | YAML`. Der abhängigkeitsfreie YAML-Ausgeber `src/features/dashboard/model/yamlEmitter.ts` erzeugt aus derselben validierten Export-Projektion deterministisches YAML mit fester Schlüsselreihenfolge (`version`, `title`, `globalTimeframe`, `globalPipeline`, `tiles`, `sections`, `variables`), während `src/features/dashboard/model/lineDiff.ts` den zeilenweisen Links/Rechts-Vergleich für JSON und YAML liefert. **JSON bleibt das einzige gespeicherte und importierbare Format**; es gibt keinen YAML-Parser und keinen YAML-Import in der App.
+- **Externe Validierung außerhalb der App:** `scripts/validateDashboardExport.ts` (`npx tsx scripts/validateDashboardExport.ts <datei.json ...>`) nutzt dieselben Prüfungen wie der In-App-Import (`parseDashboardImportV2`, `validateDashboardConfigV2` inkl. Schwellenwert-Formprüfung, Katalogprüfung sowie `validateTransformations`), ohne Netzwerkzugriffe oder Secrets.
+- **Beispiel-Workflow & Anleitung:** Unter `docs/dashboard/beispiele/` liegen `dashboard-validate.yml` (nicht in `.github/workflows/` aktiviert), `valid-dashboard.json` und `README.md`. **Rechteprüfung:** *Gültig im Git heißt nicht: darf importiert werden* — die Rechte- und Organisationsprüfung beim Import verbleibt unverändert auf dem Server (P12).
