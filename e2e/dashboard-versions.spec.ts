@@ -1,5 +1,6 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
+import { selectGlobalTimeframe } from './helpers/mobileFilters';
 
 // Executive Dashboard V2 (Auftrag 165 / P12):
 // E2E-Test mit lokalem Supabase-Backend (§2.5 Nr. 28):
@@ -173,14 +174,13 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Wiederherstellen Supabase
     await expect(switcherBtn).toContainText(dashboardTitle);
 
     // Speichern 1: Zeitrahmen auf letzte_7_tage ändern -> erzeugt Revision 2
-    const timeframeSelect = page.getByTestId('global-timeframe-select');
-    await timeframeSelect.selectOption('letzte_7_tage');
+    await selectGlobalTimeframe(page, 'letzte_7_tage');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
     await page.getByTestId('save-button').click();
     await expect(page.getByTestId('dirty-indicator')).not.toBeVisible();
 
     // Speichern 2: Zeitrahmen auf gesamt ändern -> erzeugt Revision 3
-    await timeframeSelect.selectOption('gesamt');
+    await selectGlobalTimeframe(page, 'gesamt');
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
     await page.getByTestId('save-button').click();
     await expect(page.getByTestId('dirty-indicator')).not.toBeVisible();
