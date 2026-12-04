@@ -121,31 +121,32 @@ export function computeLiftedLayout(
     });
   }
 
+  const origById = new Map(tiles.map((t) => [t.id, t]));
   const finalLayout = new Map<string, GridPosition>();
   const moves: TileMovement[] = [];
   for (const t of workingTiles) {
+    const origTile = origById.get(t.id);
     const from = baseLayout.get(t.id) ?? t.layouts[breakpoint] ?? t.layouts.desktop;
     const to = t.layouts[breakpoint] ?? t.layouts.desktop;
     finalLayout.set(t.id, to);
     if (from.x !== to.x || from.y !== to.y || from.w !== to.w || from.h !== to.h) {
-      moves.push({ tileId: t.id, from, to });
+      const wasDerived =
+        breakpoint !== 'desktop' && origTile !== undefined && !origTile.layouts[breakpoint];
+      moves.push({ tileId: t.id, from, to, ...(wasDerived ? { wasDerived: true } : {}) });
     }
   }
   return { moves, layout: finalLayout };
 }
 
 /**
- * Auftrag 175 (B1): Hebt zu kleine Kacheln beim Öffnen an.
- * - Im Editor (`!isPreviewMode`): committet die Mindestgröße als ungespeicherte Layout-Änderung (a).
- * - In Leseansicht/Kiosk (`isPreviewMode`): erhöht nur die Anzeigeposition ohne das Layout zu ändern (b).
+ * Auftrag 175 (B1): Hebt zu kleine Kacheln darstellungsseitig auf die gemessene Mindestgröße
+ * an, ohne das gespeicherte Dashboard beim bloßen Öffnen als ungespeichert (dirty) zu markieren.
  */
 export function useAutoLiftMinSizes({
   tiles,
   breakpoint,
   containerRef,
-  isPreviewMode,
   minSizes,
-  onCommitLayout,
 }: {
   tiles: DashboardTileConfigV2[];
   breakpoint: BreakpointKey;
@@ -159,36 +160,18 @@ export function useAutoLiftMinSizes({
 } {
   const [displayVersion, setDisplayVersion] = useState(0);
   const rafRef = useRef<number>(0);
-  const lastCommittedKeyRef = useRef<string>('');
   const lastWidthRef = useRef<number>(0);
-  const latestRef = useRef({ tiles, breakpoint, isPreviewMode, onCommitLayout });
-  latestRef.current = { tiles, breakpoint, isPreviewMode, onCommitLayout };
 
   const scheduleLift = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = 0;
-      const {
-        tiles: currentTiles,
-        breakpoint: bp,
-        isPreviewMode: preview,
-        onCommitLayout: commit,
-      } = latestRef.current;
       const width = containerRef.current?.clientWidth ?? 0;
-      if (width <= 0 || bp === 'mobile') return;
+      if (width <= 0 || breakpoint === 'mobile') return;
       lastWidthRef.current = width;
-      const { moves } = computeLiftedLayout(currentTiles, bp, width, minSizes);
-      if (moves.length === 0) return;
-      if (preview) {
-        setDisplayVersion((v) => v + 1);
-        return;
-      }
-      const key = `${bp}|${moves.map((m) => `${m.tileId}:${m.to.w}x${m.to.h}`).join('|')}`;
-      if (key === lastCommittedKeyRef.current) return;
-      lastCommittedKeyRef.current = key;
-      commit(moves);
+      setDisplayVersion((v) => v + 1);
     });
-  }, [containerRef, minSizes]);
+  }, [containerRef, breakpoint]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -214,10 +197,10 @@ export function useAutoLiftMinSizes({
 
   const layout = useMemo(() => {
     const width = containerRef.current?.clientWidth ?? 0;
-    if (!isPreviewMode || breakpoint === 'mobile' || width <= 0) return baseLayout;
+    if (breakpoint === 'mobile' || width <= 0) return baseLayout;
     void displayVersion;
     return computeLiftedLayout(tiles, breakpoint, width, minSizes).layout;
-  }, [isPreviewMode, tiles, breakpoint, baseLayout, displayVersion, containerRef, minSizes]);
+  }, [tiles, breakpoint, baseLayout, displayVersion, containerRef, minSizes]);
 
   const handleFitMinimum = useCallback(
     (tileId: string, minimum: TileFitMinimum) => {

@@ -23450,3 +23450,14 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   2. `MobileFilterSheetV2.tsx` — `matchMedia('(min-width: 768px)')` schließt das Filter-Sheet automatisch beim Wechsel auf Tablet-/Desktop-Breite und gibt Fokusfalle sowie Tastatursperre frei.
   3. `EditorTopBarActionsV2.tsx` — Vor dem Öffnen von „Report“ oder „Versionen“ aus dem Menü „Mehr“ wird `moreButtonRef.current?.focus()` gesetzt, sodass Dialoge einen gültigen Rückkehr-Fokus erhalten.
   4. `tileMinSizes.ts` (`useAutoLiftMinSizes`) — `ResizeObserver` auf `containerRef` berechnet die Mindestgrößen-Anhebung auch bei Container-Breitenänderungen innerhalb desselben Breakpoints neu.
+
+### Nacharbeit Codex-Review Runde 3 & CI-E2E auf PR #233 (Head `9f681417`)
+
+- **Codex-Befunde (`tileMinSizes.ts`):**
+  1. `computeLiftedLayout` setzt `wasDerived: true`, wenn ein nicht-Desktop-Layout zuvor abgeleitet war (erhält die Breakpoint-Vererbung beim Undo).
+  2. `useAutoLiftMinSizes` invalidiert `displayVersion` bei Container-Breitenänderungen auch dann, wenn `moves.length === 0` (setzt vergrößerte Kacheln beim Zurückverbreitern wieder zurück).
+- **CI-`e2e`-Korrekturen:**
+  1. `useAutoLiftMinSizes` hebt zu kleine Kacheln beim Öffnen rein darstellungsseitig an, ohne beim bloßen Laden `isDirty = true` auszulösen (Kiosk-Einstieg, Switcher und Neu-Dialog bleiben auf unveränderten Dashboards frei).
+  2. `previewThresholds.ts` & `e2e/dashboard-thresholds-preview.spec.ts` auf die echten Katalog-Referenzwerte (`baseline.arr` 411.840, `baseline.umsatz` 336.000, `baseline.ebitda` −309.000 EUR) abgestimmt.
+  3. `DashboardChart.tsx` („Werte als Tabelle“ im Fit-Modus auf `14 px` für `>= 11 px` bei Faktor `0,8`).
+- **Hinweis `visual /dashboard`:** Durch die Typo-Skala in `DashboardTile.tsx` ändern sich die erwarteten `/dashboard`-Screenshots; die Visual-Baselines auf GitHub müssen über `update-visual-baselines.yml` nachgezogen werden.

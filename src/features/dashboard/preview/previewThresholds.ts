@@ -19,7 +19,7 @@ export function createPreviewThresholdsConfig(): DashboardConfigV2 {
     createdAt: now,
     updatedAt: now,
     tiles: [
-      // 1. Normal (Wert 1234 < 2000)
+      // 1. Normal (baseline.arr = 411.840 EUR < 500.000)
       {
         id: 'preview_tile_normal',
         catalogId: 'baseline.arr',
@@ -34,11 +34,11 @@ export function createPreviewThresholdsConfig(): DashboardConfigV2 {
           enabled: true,
           art: 'hoch_ist_schlecht',
           einheit: 'EUR',
-          warnung: 2000,
-          kritisch: 3000,
+          warnung: 500000,
+          kritisch: 750000,
         },
       },
-      // 2. Warnung (Wert 1234 >= 1000 < 2000)
+      // 2. Warnung (baseline.umsatz = 336.000 EUR >= 300.000 < 400.000)
       {
         id: 'preview_tile_warnung',
         catalogId: 'baseline.umsatz',
@@ -53,11 +53,11 @@ export function createPreviewThresholdsConfig(): DashboardConfigV2 {
           enabled: true,
           art: 'hoch_ist_schlecht',
           einheit: 'EUR',
-          warnung: 1000,
-          kritisch: 2000,
+          warnung: 300000,
+          kritisch: 400000,
         },
       },
-      // 3. Kritisch (Wert 1234 >= 1000)
+      // 3. Kritisch (baseline.ebitda = -309.000 EUR <= -300.000)
       {
         id: 'preview_tile_kritisch',
         catalogId: 'baseline.ebitda',
@@ -70,10 +70,10 @@ export function createPreviewThresholdsConfig(): DashboardConfigV2 {
         threshold: {
           formatVersion: 2,
           enabled: true,
-          art: 'hoch_ist_schlecht',
+          art: 'niedrig_ist_schlecht',
           einheit: 'EUR',
-          warnung: 500,
-          kritisch: 1000,
+          warnung: -200000,
+          kritisch: -300000,
         },
       },
       // 4. Keine Daten (Wert null)

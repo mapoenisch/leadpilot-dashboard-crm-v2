@@ -68,21 +68,21 @@ test.describe('Dashboard-Editor V2: Schwellenwerte Vorschau (P13a)', () => {
     // Schwellenwert-Tab ist sichtbar
     await expect(page.getByTestId('tab-content-schwellenwerte')).toBeVisible();
 
-    // Warnung über dem aktuellen Wert (1.234 €) setzen: 1.500
+    // Warnung über dem aktuellen Wert (411.840 €) setzen: 500.000
     const warnInput = page.getByTestId('threshold-warnung-input');
     await expect(warnInput).toBeVisible();
-    await warnInput.fill('1500');
+    await warnInput.fill('500000');
 
     // Übernehmen klicken
     const applyBtn = page.getByTestId('threshold-apply-btn');
     await expect(applyBtn).toBeEnabled();
     await applyBtn.click();
 
-    // Kachel hat weiterhin kein Badge (Wert 1.234 < 1.500 ist normal)
+    // Kachel hat weiterhin kein Badge (Wert 411.840 < 500.000 ist normal)
     await expect(tileNormal.getByTestId('tile-threshold-badge')).toHaveCount(0);
 
-    // 3. Grenze unter den Wert setzen: 1.000
-    await warnInput.fill('1000');
+    // 3. Grenze unter den Wert setzen: 300.000
+    await warnInput.fill('300000');
     await expect(applyBtn).toBeEnabled();
     await applyBtn.click();
 
@@ -90,10 +90,10 @@ test.describe('Dashboard-Editor V2: Schwellenwerte Vorschau (P13a)', () => {
     await expect(tileNormal.getByTestId('tile-threshold-badge')).toBeVisible();
     await expect(tileNormal.getByTestId('tile-threshold-badge')).toContainText('Warnung');
 
-    // 4. Kritisch kleiner als Warnung eingeben: Kritisch = 800 (< 1000)
+    // 4. Kritisch kleiner als Warnung eingeben: Kritisch = 200.000 (< 300.000)
     const critInput = page.getByTestId('threshold-kritisch-input');
     await expect(critInput).toBeVisible();
-    await critInput.fill('800');
+    await critInput.fill('200000');
 
     // „Übernehmen“ gesperrt mit Fehlermeldung
     await expect(applyBtn).toBeDisabled();
@@ -101,8 +101,8 @@ test.describe('Dashboard-Editor V2: Schwellenwerte Vorschau (P13a)', () => {
     await expect(errorMsg).toBeVisible();
     await expect(errorMsg).toContainText('größer');
 
-    // Fehler beheben: Kritisch = 2.500 (> 1000)
-    await critInput.fill('2500');
+    // Fehler beheben: Kritisch = 600.000 (> 300.000)
+    await critInput.fill('600000');
     await expect(applyBtn).toBeEnabled();
     await applyBtn.click();
 

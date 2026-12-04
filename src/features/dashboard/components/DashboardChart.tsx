@@ -253,7 +253,7 @@ export function DashboardChart(props: DashboardChartProps) {
 /** Platz der Zeile „Werte als Tabelle“ unter jedem Diagramm: Laden und fertig sind gleich hoch. */
 export function TableToggleReserve() {
   return (
-    <details aria-hidden="true" className="invisible mt-[10px] text-[12px]">
+    <details aria-hidden="true" className="invisible mt-[10px] text-[14px]">
       <summary tabIndex={-1}>Werte als Tabelle</summary>
     </details>
   );
@@ -380,7 +380,9 @@ function LazyChart({
         </Suspense>
       </ChartModuleBoundary>
       {/* Außerhalb der Fehlergrenze: Fällt die Grafik aus, bleibt die Datenalternative. */}
-      <details className="mt-[10px] text-[12px] text-[var(--color-text-muted)]">
+      <details
+        className={`mt-[10px] text-[var(--color-text-muted)] ${fit ? 'text-[14px]' : 'text-[12px]'}`}
+      >
         <summary className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Werte als Tabelle
         </summary>
