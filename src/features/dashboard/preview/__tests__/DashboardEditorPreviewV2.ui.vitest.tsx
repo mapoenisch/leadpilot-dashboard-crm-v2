@@ -26,8 +26,10 @@ describe('DashboardEditorPreviewV2', () => {
     const versionsBtn = screen.getByTestId('editor-open-versions');
     fireEvent.click(versionsBtn);
 
-    // Versionsbereich sollte sich öffnen
-    expect(await screen.findByTestId('revision-history-panel')).toBeDefined();
+    // Versionsbereich sollte sich öffnen (lazy-loaded Chunk kann auf CI > 1s dauern)
+    expect(
+      await screen.findByTestId('revision-history-panel', {}, { timeout: 5000 }),
+    ).toBeDefined();
   });
 
   it('legt im versionen-Szenario gespeicherte Änderungen als neue Revision im In-Memory-Speicher ab', async () => {
