@@ -23468,3 +23468,14 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   - `src/features/dashboard/components/editor/grid/tileMinSizes.ts:202` — Das durch `useAutoLiftMinSizes` darstellungsseitig angehobene Layout (`displayLayout`) wird nun auch an die Rasterinteraktionen (`useGridDragAndDrop`, `useGridKeyboard`), `planLayoutChange` (`editorPlacement.ts`) und `resolveCollisions` (`gridEngine.ts`) in `SectionAreaGridV2.tsx` und `EditorCanvasV2.tsx` übergeben, sodass Navigation, Verschiebung, Größenänderung und Kollisionsplanung auf denselben Positionen basieren wie die Anzeige.
 - **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
 - **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
+
+### Nacharbeit CI-E2E auf PR #233 (Head `53d03a33`)
+
+- **Behobene Ursachen:**
+  1. `EditorTopBarV2.tsx` — `list-mode-hint` („Smartphone-Ansicht · Bearbeiten per Liste“) aus dem `hidden md:flex`-Block herausgezogen, sodass er bei `breakpointLocked` auf Smartphone sichtbar ist (`e2e/dashboard-mobile.spec.ts`).
+  2. `TileValue.tsx` & `ChartModuleBoundary.tsx` — `tile-primary-value` Mindestgröße auf `25px` (`min(32px,max(25px,12cqi))`), `TileTable` und Diagramm-Ladeanzeige („Darstellung wird geladen …“) auf `14px`, sodass auch bei Skalierungsfaktor `0,8` mindestens `20 px` KPI bzw. `11 px` Fließtext erreicht werden (`e2e/dashboard-tile-fit-preview.spec.ts` bei `1024 px`).
+  3. `e2e/dashboard-versions-preview.spec.ts` — Vor dem erneuten Klick auf `editor-open-versions` wird `editor-more-menu-button` geöffnet.
+  4. `e2e/team-dashboards-preview.spec.ts` & `e2e/a11y.spec.ts` — Auf Smartphone-Viewports (`mobile-filters-button` sichtbar) werden `global-timeframe-select` bzw. `live-pause-button` über das geöffnete `mobile-filters-sheet` bedient und danach per `Escape` geschlossen.
+- **Offener bekannter Punkt in `e2e`:** `visual /dashboard` (3 Viewports) benötigt nach den Typo-Skalen-Änderungen ein Baseline-Update über `update-visual-baselines.yml`.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.

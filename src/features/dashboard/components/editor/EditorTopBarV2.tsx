@@ -339,22 +339,24 @@ export function EditorTopBarV2({
         </div>
       </div>
 
+      {/* Smartphone-Hinweis außerhalb des versteckten Filter-Blocks, damit er im Listenmodus sichtbar bleibt */}
+      {!isPreviewMode && breakpointLocked && (
+        <span
+          data-testid="list-mode-hint"
+          className="rounded border border-[var(--color-border)] px-2 py-1 text-xs text-[var(--color-text-soft)]"
+        >
+          Smartphone-Ansicht · Bearbeiten per Liste
+        </span>
+      )}
+
       {/* Mittlerer Bereich: Breakpoints & Globale Filter (ab Tablet/Desktop inline, auf Smartphone im Filter-Sheet) */}
       <div className="hidden md:flex min-w-0 max-w-full flex-wrap xl:flex-nowrap items-center gap-2">
-        {!isPreviewMode &&
-          (breakpointLocked ? (
-            <span
-              data-testid="list-mode-hint"
-              className="rounded border border-[var(--color-border)] px-2 py-1 text-xs text-[var(--color-text-soft)]"
-            >
-              Smartphone-Ansicht · Bearbeiten per Liste
-            </span>
-          ) : (
-            <BreakpointSelector
-              activeBreakpoint={activeBreakpoint}
-              onBreakpointChange={onBreakpointChange}
-            />
-          ))}
+        {!isPreviewMode && !breakpointLocked && (
+          <BreakpointSelector
+            activeBreakpoint={activeBreakpoint}
+            onBreakpointChange={onBreakpointChange}
+          />
+        )}
         {filterControls}
       </div>
 

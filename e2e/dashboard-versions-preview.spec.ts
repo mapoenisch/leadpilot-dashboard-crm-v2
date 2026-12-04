@@ -94,7 +94,9 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Austausch Vorschau (P12)'
     // Dialog schließt, Panel schließt nach erfolgreicher Wiederherstellung
     await expect(restoreDialog).not.toBeVisible();
 
-    // Panel erneut öffnen und prüfen: Revision 5 ist jetzt oben und aktuell
+    // Panel erneut öffnen (über Menü „Mehr“) und prüfen: Revision 5 ist jetzt oben und aktuell
+    await page.getByTestId('editor-more-menu-button').click();
+    await expect(versionsBtn).toBeVisible();
     await versionsBtn.click();
     await expect(panel).toBeVisible();
     await expect(page.getByTestId('revision-item-5')).toBeVisible();

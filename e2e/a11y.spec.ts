@@ -157,8 +157,21 @@ test('a11y editor_v2 im Pause-Zustand — keine neuen critical/serious-Verstöß
   await page.goto('/dashboard-vorschau.html?bereich=editor_v2', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await addPreviewLiveTile(page);
-  await page.getByTestId('live-pause-button').click();
-  await expect(page.getByTestId('live-pause-button')).toHaveAttribute('aria-pressed', 'true');
+  const mobileFiltersBtn = page.getByTestId('mobile-filters-button');
+  const isMobileSheet = await mobileFiltersBtn.isVisible();
+  if (isMobileSheet) {
+    await mobileFiltersBtn.click();
+    await expect(page.getByTestId('mobile-filters-sheet')).toBeVisible();
+  }
+  const pauseBtn = isMobileSheet
+    ? page.getByTestId('mobile-filters-sheet').getByTestId('live-pause-button')
+    : page.getByTestId('live-pause-button');
+  await pauseBtn.click();
+  await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+  if (isMobileSheet) {
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('mobile-filters-sheet')).not.toBeVisible();
+  }
   await page.waitForTimeout(500);
 
   await expectNoFreshViolations(page, 'editor_v2_paused', 'editor_v2_paused');

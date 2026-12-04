@@ -45,7 +45,7 @@ export function ChartLoadingPlaceholder({
       className="relative rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <ChartLayoutReserve {...reserve} />
-      <span className={`${OVERLAY} items-start text-[13px] text-[var(--color-text-muted)]`}>
+      <span className={`${OVERLAY} items-start text-[14px] text-[var(--color-text-muted)]`}>
         {label}: Darstellung wird geladen …
       </span>
     </div>

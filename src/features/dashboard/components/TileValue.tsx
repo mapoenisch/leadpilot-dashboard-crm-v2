@@ -51,7 +51,7 @@ export function TileNumber({
         <span
           aria-hidden="true"
           data-testid="tile-primary-value"
-          className="font-mono text-[length:min(32px,max(20px,12cqi))] font-bold leading-none"
+          className="font-mono text-[length:min(32px,max(25px,12cqi))] font-bold leading-none"
         >
           {parts.number}
         </span>{' '}
@@ -82,7 +82,7 @@ export function TileTable({
   return (
     <table
       data-testid="tile-table"
-      className="w-full border-collapse text-[13px] text-[var(--color-text-muted)]"
+      className="w-full border-collapse text-[14px] text-[var(--color-text-muted)]"
     >
       <caption className="sr-only">{caption}</caption>
       <thead>

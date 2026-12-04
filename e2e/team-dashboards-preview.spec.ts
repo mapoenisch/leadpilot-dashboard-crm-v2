@@ -83,8 +83,20 @@ test.describe('Dashboard-Editor V2: Team-Freigaben Vorschau (P11b)', () => {
     await expect(switcherBtn).toContainText('Team Nord Vertrieb');
 
     // Globalen Zeitraum ändern, um den Entwurf auf "dirty" zu setzen
-    const timeframeSelect = page.getByTestId('global-timeframe-select');
+    const mobileFiltersBtn = page.getByTestId('mobile-filters-button');
+    const isMobileFilterSheet = await mobileFiltersBtn.isVisible();
+    if (isMobileFilterSheet) {
+      await mobileFiltersBtn.click();
+      await expect(page.getByTestId('mobile-filters-sheet')).toBeVisible();
+    }
+    const timeframeSelect = isMobileFilterSheet
+      ? page.getByTestId('mobile-filters-sheet').getByTestId('global-timeframe-select')
+      : page.getByTestId('global-timeframe-select');
     await timeframeSelect.selectOption('letzte_7_tage');
+    if (isMobileFilterSheet) {
+      await page.keyboard.press('Escape');
+      await expect(page.getByTestId('mobile-filters-sheet')).not.toBeVisible();
+    }
     await expect(page.getByTestId('dirty-indicator')).toBeVisible();
 
     // Speichern versuchen
@@ -105,6 +117,14 @@ test.describe('Dashboard-Editor V2: Team-Freigaben Vorschau (P11b)', () => {
     await expect(revokedDialog).not.toBeVisible();
     await expect(switcherBtn).toContainText('Persönlich');
     await expect(switcherBtn).toContainText('(Persönliche Kopie)');
-    await expect(timeframeSelect).toHaveValue('letzte_7_tage');
+    if (isMobileFilterSheet) {
+      await mobileFiltersBtn.click();
+      await expect(page.getByTestId('mobile-filters-sheet')).toBeVisible();
+      await expect(
+        page.getByTestId('mobile-filters-sheet').getByTestId('global-timeframe-select'),
+      ).toHaveValue('letzte_7_tage');
+    } else {
+      await expect(timeframeSelect).toHaveValue('letzte_7_tage');
+    }
   });
 });
