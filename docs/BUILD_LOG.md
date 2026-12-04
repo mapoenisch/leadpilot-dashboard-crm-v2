@@ -23479,3 +23479,8 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Offener bekannter Punkt in `e2e`:** `visual /dashboard` (3 Viewports) benötigt nach den Typo-Skalen-Änderungen ein Baseline-Update über `update-visual-baselines.yml`.
 - **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
 - **Automatisierte Verifikation:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test` (500/500 Dateien, 3839/3839 Tests), `npm run verify`, `npm run build`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0) und `npx size-limit` (Initial-JS 172,74 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün.
+
+### Nacharbeit Visual-Baselines auf PR #233 (Head `8047328a`)
+
+- **Visual-Baselines aktualisiert:** Über Workflow `Update Visual Baselines` ([Run #47331332669](https://github.com/mapoenisch/leadpilot-dashboard-crm-v2/actions/runs/47331332669), `--repeat-each=3` grün) die 3 `*-linux.png`-Snapshots von `visual /dashboard` (`desktop-1440`, `tablet-768`, `mobile-375`) in `e2e/visual.spec.ts-snapshots/` übernommen.
+- **Schutzbereichs-Diff:** `git diff d7a55429 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
