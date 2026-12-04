@@ -31,26 +31,40 @@ import { pathToFileURL } from 'node:url';
 
 // ---------------------------------------------------------------------------
 // Szenen – Werte aus dem LeadPilot-Faktenblatt v1.2 (ARR 411.840 €, 66 Kunden,
-// MRR 34.320 €, Funnel 1.776 / 516 / 192 / 108 / 47). Ein Neukunde bringt
-// im Schnitt rund 6.240 € ARR (411.840 € / 66).
+// MRR 34.320 €, Funnel 1.776 / 516 / 192 / 108 / 47, Neukunden-ACV 4.300 €).
 // ---------------------------------------------------------------------------
+const BASELINE_ARR = 411840;
+const BASELINE_MRR = 34320;
+const NEW_CUSTOMER_ACV = 4300;
+const formatEuro = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+const toCents = (amount) => Math.round(amount * 100) / 100;
+
+function revenueSteps(dealsWon) {
+  const arrIncrease = dealsWon * NEW_CUSTOMER_ACV;
+  const mrr = toCents(BASELINE_MRR + arrIncrease / 12);
+  const previousMrr = toCents(BASELINE_MRR + ((dealsWon - 1) * NEW_CUSTOMER_ACV) / 12);
+  return [
+    { kpiId: 'arr', value: BASELINE_ARR + arrIncrease, label: `ARR steigt (+${formatEuro.format(NEW_CUSTOMER_ACV)} €)` },
+    { kpiId: 'mrr', value: mrr, label: `MRR steigt (+${formatEuro.format(mrr - previousMrr)} €)` },
+  ];
+}
+
 const SCENES = {
   // Vor jedem Take: Dashboard auf den Ausgangsstand bringen.
   baseline: [
     { kpiId: 'pipeline_sql', value: 192, label: 'SQL – Ausgangsstand' },
     { kpiId: 'pipeline_won', value: 47, label: 'Neukunden – Ausgangsstand' },
-    { kpiId: 'mrr', value: 34320, label: 'MRR – Ausgangsstand' },
+    { kpiId: 'mrr', value: BASELINE_MRR, label: 'MRR – Ausgangsstand' },
     { kpiId: 'pipeline_coverage', value: 2.4, label: 'Pipeline-Deckung – Ausgangsstand' },
-    { kpiId: 'arr', value: 411840, label: 'ARR – Ausgangsstand' },
+    { kpiId: 'arr', value: BASELINE_ARR, label: 'ARR – Ausgangsstand' },
   ],
   // Hauptszene: Lead wird SQL → Deal gewonnen → ARR/MRR steigen. Serie statt Einzelereignis.
   splitscreen: [
     { kpiId: 'pipeline_sql', value: 193, label: 'Neuer SQL aus Inbound-Lead' },
     { kpiId: 'pipeline_won', value: 48, label: 'Deal gewonnen' },
-    { kpiId: 'arr', value: 418080, label: 'ARR steigt (+6.240 €)' },
-    { kpiId: 'mrr', value: 34840, label: 'MRR steigt (+520 €)' },
+    ...revenueSteps(1),
     { kpiId: 'pipeline_won', value: 49, label: 'Zweiter Deal gewonnen' },
-    { kpiId: 'arr', value: 424320, label: 'ARR steigt (+6.240 €)' },
+    ...revenueSteps(2),
   ],
   // Optionaler Anschluss: Pipeline-Deckung fällt unter den Schwellenwert → Alarm.
   // Schwelle in der App vorher auf z. B. 2,0x setzen.

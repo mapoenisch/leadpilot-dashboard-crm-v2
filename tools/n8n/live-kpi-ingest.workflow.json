@@ -11,6 +11,7 @@
         }
       },
       "id": "webhook-trigger",
+      "webhookId": "dd78a523-0682-40c3-8aed-fd345ecb5016",
       "name": "Webhook Ingest Trigger",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1.1,
@@ -36,8 +37,8 @@
       "parameters": {
         "operation": "executeQuery",
         "query": "SELECT public.ingest_live_kpi_event($1::text, $2::jsonb) AS result;",
-        "additionalFields": {
-          "queryParams": "={{ [ $('Verify Ingress Signature').first().json.sender, $('Verify Ingress Signature').first().json.rawPayload ] }}"
+        "options": {
+          "queryReplacement": "={{ [ $('Verify Ingress Signature').first().json.sender, $('Verify Ingress Signature').first().json.rawPayload ] }}"
         }
       },
       "id": "postgres-rpc-node",
@@ -181,7 +182,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// LeadPilot G46 / Auftrag 153: Verify Ingress Signature (Design §10.1).\n// Prüft Sender, Timestamp-Fenster (5 Minuten), Nonce-Format, KPI-Allowlist,\n// schließt Organisationsfelder im Body aus und baut die HMAC-Basis:\n// sender + '.' + timestamp + '.' + nonce + '.' + rawBody. Die HMAC-Signatur\n// selbst prüft der Folge-Node (HMAC Sign Base, Crypto) gegen den Header\n// X-LeadPilot-Signature. Secret niemals hier, sondern im n8n-Credential-Store.\nconst ALLOWED_KPI_IDS = ['arr','mrr','pipeline_coverage','arr_direct','arr_partner','arr_outbound','arr_other','pipeline_leads','pipeline_mql','pipeline_sql','pipeline_offers','pipeline_won'];\nconst WINDOW_MS = 5 * 60 * 1000;\n\nconst trigger = $('Webhook Ingest Trigger').first().json;\nconst headers = trigger.headers || {};\nconst sender = String(headers['x-leadpilot-sender'] || '');\nconst timestamp = String(headers['x-leadpilot-timestamp'] || '');\nconst nonce = String(headers['x-leadpilot-nonce'] || '');\nconst signature = String(headers['x-leadpilot-signature'] || '');\n\n// G46-Nacharbeit (4. Runde): Dekodierung erst nach Größenfreigabe des\n// Pass-Through (kein unbegrenztes Decode im Workflow).\nconst MAX_BODY_BYTES = 256 * 1024;\nconst incoming = $input.first().json;\nif (incoming && incoming.valid === false) {\n  return [{ json: incoming }];\n}\nconst rawBase64 = incoming && incoming.rawBase64;\nif (typeof rawBase64 !== 'string' || rawBase64.length === 0) {\n  return reject('INGEST_SIGNATURE_MISSING');\n}\nconst rawPayload = Buffer.from(rawBase64, 'base64').toString('utf-8');\nconst decodedBytes = Buffer.byteLength(rawPayload, 'utf-8');\nif (decodedBytes > MAX_BODY_BYTES) {\n  return reject('INGEST_BODY_TOO_LARGE');\n}\n\nfunction reject(code) {\n  return [{ json: { valid: false, code, signatureComputed: null } }];\n}\n\nif (!sender) return reject('INGEST_SENDER_MISSING');\nif (!/^[a-zA-Z0-9._-]{1,128}$/.test(sender)) return reject('INGEST_SENDER_UNKNOWN');\n\nconst atMs = Date.parse(timestamp);\nif (!timestamp || !nonce || !signature) return reject('INGEST_SIGNATURE_MISSING');\nif (!Number.isFinite(atMs)) return reject('INGEST_TIMESTAMP_INVALID');\nif (Math.abs(Date.now() - atMs) > WINDOW_MS) return reject('INGEST_TIMESTAMP_EXPIRED');\nif (nonce.length > 128) return reject('INGEST_REPLAY_DETECTED');\n\nlet kpiId = null;\nlet parsed = null;\ntry {\n  parsed = typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;\n  kpiId = parsed && parsed.kpiId;\n} catch (e) { return reject('INGEST_KPI_UNKNOWN'); }\n\n// Auftrag 153: Organisation darf niemals im Body übergeben werden\nif (parsed && (parsed.organizationId !== undefined || parsed.organization_id !== undefined)) {\n  return reject('INGEST_ORGANIZATION_IN_BODY');\n}\n\nif (!ALLOWED_KPI_IDS.includes(kpiId)) return reject('INGEST_KPI_UNKNOWN');\n// Fachvalidierung VOR jedem privilegierten DB-Zugriff (Design §10.1):\n// Einheit passend, Quelle im Identifier-Format, Wert endlich und plausibel.\nconst KPI_UNITS = {arr:'EUR',mrr:'EUR',pipeline_coverage:'x',arr_direct:'EUR',arr_partner:'EUR',arr_outbound:'EUR',arr_other:'EUR',pipeline_leads:'count',pipeline_mql:'count',pipeline_sql:'count',pipeline_offers:'count',pipeline_won:'count'};\nconst unit = parsed && parsed.unit;\nif (typeof unit !== 'string' || unit !== KPI_UNITS[kpiId]) return reject('INGEST_KPI_UNIT_MISMATCH');\nconst sourceSystem = parsed && parsed.sourceSystem;\nif (typeof sourceSystem !== 'string' || !/^[a-zA-Z0-9._-]{1,128}$/.test(sourceSystem)) return reject('INGEST_KPI_SOURCE_INVALID');\nconst value = parsed && parsed.value;\nif (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1e12) return reject('INGEST_KPI_VALUE_INVALID');\n\nreturn [{ json: {\n  valid: true,\n  sender,\n  timestamp,\n  nonce,\n  signature,\n  rawPayload: typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload),\n  rawBody: typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload),\n  signatureBase: sender + '.' + timestamp + '.' + nonce + '.' + (typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload)),\n  kpiId,\n} }];"
+        "jsCode": "const ALLOWED_KPI_IDS = ['arr','mrr','pipeline_coverage','arr_direct','arr_partner','arr_outbound','arr_other','pipeline_leads','pipeline_mql','pipeline_sql','pipeline_offers','pipeline_won'];\nconst WINDOW_MS = 5 * 60 * 1000;\n\nconst trigger = $('Webhook Ingest Trigger').first().json;\nconst headers = trigger.headers || {};\nconst sender = headers['x-leadpilot-sender'];\nconst timestamp = headers['x-leadpilot-timestamp'];\nconst nonce = headers['x-leadpilot-nonce'];\nconst signature = headers['x-leadpilot-signature'];\n\n// G46-Nacharbeit (4. Runde): Dekodierung erst nach Größenfreigabe des\n// Pass-Through (kein unbegrenztes Decode im Workflow).\nconst MAX_BODY_BYTES = 256 * 1024;\nconst incoming = $input.first().json;\nif (incoming && incoming.valid === false) {\n  return [{ json: incoming }];\n}\nconst rawBase64 = incoming && incoming.rawBase64;\nif (typeof rawBase64 !== 'string' || rawBase64.length === 0) {\n  return reject('INGEST_SIGNATURE_MISSING');\n}\nconst rawBody = Buffer.from(rawBase64, 'base64');\nif (rawBody.length > MAX_BODY_BYTES) return reject('INGEST_BODY_TOO_LARGE');\n\nfunction reject(code) {\n  return [{ json: { valid: false, code } }];\n}\n\nif (sender === undefined || sender === '') return reject('INGEST_SENDER_MISSING');\nconst identifierPattern = /^[a-zA-Z0-9._-]{1,128}$/;\nif (typeof sender !== 'string' || !identifierPattern.test(sender)) return reject('INGEST_SENDER_UNKNOWN');\nif (!timestamp || !nonce || !signature) return reject('INGEST_SIGNATURE_MISSING');\nif (typeof timestamp !== 'string') return reject('INGEST_TIMESTAMP_INVALID');\nconst atMs = Date.parse(timestamp);\nif (!Number.isFinite(atMs)) return reject('INGEST_TIMESTAMP_INVALID');\nif (Math.abs(Date.now() - atMs) > WINDOW_MS) return reject('INGEST_TIMESTAMP_EXPIRED');\nif (typeof nonce !== 'string' || !identifierPattern.test(nonce)) return reject('INGEST_REPLAY_DETECTED');\nif (typeof signature !== 'string' || !/^[0-9a-f]{64}$/i.test(signature)) return reject('INGEST_SIGNATURE_INVALID');\n\n// Der Sender bestimmt den Schlüssel. Konfigurationsfehler stoppen den Workflow.\nlet keyring;\ntry {\n  keyring = JSON.parse($env.LEADPILOT_INGEST_SENDERS);\n} catch {\n  throw new Error('INGEST_NOT_CONFIGURED');\n}\nif (!keyring || typeof keyring !== 'object' || Array.isArray(keyring) || Object.keys(keyring).length === 0) {\n  throw new Error('INGEST_NOT_CONFIGURED');\n}\nif (!Object.prototype.hasOwnProperty.call(keyring, sender)) return reject('INGEST_SENDER_UNKNOWN');\nconst secret = keyring[sender];\nif (typeof secret !== 'string' || !secret.trim() || Object.values(keyring).filter((value) => value === secret).length !== 1) {\n  throw new Error('INGEST_NOT_CONFIGURED');\n}\n\nconst { createHmac, timingSafeEqual } = require('crypto');\nconst expected = createHmac('sha256', secret)\n  .update([sender, timestamp, nonce, ''].join('.'))\n  .update(rawBody)\n  .digest();\nconst supplied = Buffer.from(signature, 'hex');\nif (!timingSafeEqual(expected, supplied)) return reject('INGEST_SIGNATURE_INVALID');\n\nconst rawPayload = rawBody.toString('utf8');\nif (!Buffer.from(rawPayload, 'utf8').equals(rawBody)) return reject('INGEST_KPI_BODY_ENCODING');\n\nlet kpiId = null;\nlet parsed = null;\ntry {\n  parsed = JSON.parse(rawPayload);\n  kpiId = parsed && parsed.kpiId;\n} catch (e) { return reject('INGEST_KPI_UNKNOWN'); }\n\n// Auftrag 153: Organisation darf niemals im Body übergeben werden\nif (parsed && (parsed.organizationId !== undefined || parsed.organization_id !== undefined)) {\n  return reject('INGEST_ORGANIZATION_IN_BODY');\n}\n\nif (!ALLOWED_KPI_IDS.includes(kpiId)) return reject('INGEST_KPI_UNKNOWN');\n// Fachvalidierung VOR jedem privilegierten DB-Zugriff (Design §10.1):\n// Einheit passend, Quelle im Identifier-Format, Wert endlich und plausibel.\nconst KPI_UNITS = {arr:'EUR',mrr:'EUR',pipeline_coverage:'x',arr_direct:'EUR',arr_partner:'EUR',arr_outbound:'EUR',arr_other:'EUR',pipeline_leads:'count',pipeline_mql:'count',pipeline_sql:'count',pipeline_offers:'count',pipeline_won:'count'};\nconst unit = parsed && parsed.unit;\nif (typeof unit !== 'string' || unit !== KPI_UNITS[kpiId]) return reject('INGEST_KPI_UNIT_MISMATCH');\nconst sourceSystem = parsed && parsed.sourceSystem;\nif (typeof sourceSystem !== 'string' || !/^[a-zA-Z0-9._-]{1,128}$/.test(sourceSystem)) return reject('INGEST_KPI_SOURCE_INVALID');\nconst value = parsed && parsed.value;\nif (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1e12) return reject('INGEST_KPI_VALUE_INVALID');\n\nreturn [{ json: { valid: true, sender, nonce, rawPayload } }];"
       },
       "id": "verify-signature-node",
       "name": "Verify Ingress Signature",
@@ -194,34 +195,10 @@
     },
     {
       "parameters": {
-        "action": "hmac",
-        "type": "SHA256",
-        "value": "={{ $json.signatureBase }}",
-        "dataPropertyName": "signatureComputed",
-        "encoding": "HEX",
-        "options": {}
-      },
-      "id": "hmac-sign-node",
-      "name": "HMAC Sign Base",
-      "type": "n8n-nodes-base.crypto",
-      "typeVersion": 1,
-      "position": [
-        760,
-        300
-      ],
-      "credentials": {
-        "cryptoHmac": {
-          "id": null,
-          "name": "LeadPilot Ingest HMAC (in n8n anlegen)"
-        }
-      }
-    },
-    {
-      "parameters": {
         "operation": "executeQuery",
         "query": "SELECT public.claim_ingress_slot($1::text, NULL, $2::text, 120) AS slot;",
-        "additionalFields": {
-          "queryParams": "={{ [ $json.nonce, $json.sender ] }}"
+        "options": {
+          "queryReplacement": "={{ [ $json.nonce, $json.sender ] }}"
         }
       },
       "id": "claim-nonce-node",
@@ -374,16 +351,16 @@
           "conditions": [
             {
               "id": "if-valid-node-cond",
-              "leftValue": "={{ $json.valid }}",
-              "rightValue": "",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": true,
               "operator": {
                 "type": "boolean",
-                "operation": "true"
+                "operation": "true",
+                "singleValue": true
               }
             }
           ]
-        },
-        "looseTypeValidation": true
+        }
       },
       "id": "if-valid-node",
       "name": "Ingress Valid?",
@@ -391,37 +368,6 @@
       "typeVersion": 2,
       "position": [
         960,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "if-signature-node-cond",
-              "leftValue": "={{ $json.signatureComputed }}",
-              "rightValue": "={{ $json.signature }}",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            }
-          ]
-        },
-        "looseTypeValidation": true
-      },
-      "id": "if-signature-node",
-      "name": "Signature Match?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [
-        1360,
         300
       ]
     },
@@ -556,17 +502,6 @@
         ]
       ]
     },
-    "HMAC Sign Base": {
-      "main": [
-        [
-          {
-            "node": "Signature Match?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Claim Nonce (Postgres)": {
       "main": [
         [
@@ -643,24 +578,6 @@
       "main": [
         [
           {
-            "node": "HMAC Sign Base",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "KPI Reject?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Signature Match?": {
-      "main": [
-        [
-          {
             "node": "Claim Nonce (Postgres)",
             "type": "main",
             "index": 0
@@ -668,7 +585,7 @@
         ],
         [
           {
-            "node": "Respond Invalid Signature",
+            "node": "KPI Reject?",
             "type": "main",
             "index": 0
           }

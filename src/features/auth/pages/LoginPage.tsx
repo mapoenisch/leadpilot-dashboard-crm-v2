@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '@/auth/AuthContext';
 import { Lock, Mail, AlertCircle, ArrowRight } from 'lucide-react';
+import { version } from '../../../../package.json';
 
 export function LoginPage() {
   const { isAuthenticated, login } = useAuth();
@@ -142,7 +143,7 @@ export function LoginPage() {
 
         <div className="mt-6 pt-4 border-t border-border/50 text-center">
           <span className="text-[11px] text-[var(--color-text-muted,#64748b)]">
-            LeadPilot Dashboard-CRM · V3.1.0
+            LeadPilot Dashboard-CRM · v{version}
           </span>
         </div>
       </main>
