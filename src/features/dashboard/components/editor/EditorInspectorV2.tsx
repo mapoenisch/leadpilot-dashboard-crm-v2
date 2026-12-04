@@ -79,17 +79,17 @@ export function EditorInspectorV2(props: EditorInspectorV2Props) {
       ref={sheetRef}
       tabIndex={asSheet ? -1 : undefined}
       className={cn(
-        'flex h-full w-[320px] shrink-0 flex-col border-l border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#041110)] select-none',
+        'flex h-full w-[320px] shrink-0 flex-col border-l border-[var(--color-border)] bg-[var(--color-bg-deep,#041110)] select-none',
         className,
       )}
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] px-3 py-2.5">
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] px-3 py-2.5">
         <div className="flex items-center gap-2">
           <Sliders className="h-4 w-4 text-primary" />
           <h2
             id={headingId}
-            className="m-0 text-xs font-semibold tracking-wide text-white uppercase"
+            className="m-0 text-xs font-semibold tracking-wide text-text uppercase"
           >
             {selectedTile ? 'Kachel-Inspector' : 'Dashboard-Info'}
           </h2>
@@ -100,7 +100,7 @@ export function EditorInspectorV2(props: EditorInspectorV2Props) {
               type="button"
               data-testid="inspector-deselect-btn"
               onClick={onDeselect}
-              className="rounded px-1.5 py-0.5 text-[11px] text-[var(--color-text-muted)] hover:bg-white/5 hover:text-white"
+              className="rounded px-1.5 py-0.5 text-meta text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text"
               title="Kachelauswahl aufheben (Escape)"
             >
               Auswahl aufheben
@@ -112,8 +112,8 @@ export function EditorInspectorV2(props: EditorInspectorV2Props) {
               data-testid="close-inspector-button"
               onClick={onClose}
               className={cn(
-                'flex items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-white/5 hover:text-white',
-                asSheet ? 'h-11 gap-1 px-3 text-sm font-medium text-white' : 'h-6 w-6',
+                'flex items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text',
+                asSheet ? 'h-11 gap-1 px-3 text-sm font-medium text-text' : 'h-6 w-6',
               )}
               title="Inspector schließen"
               aria-label="Inspector schließen"
@@ -207,10 +207,10 @@ function TileInspectorContent({
   return (
     <div data-testid="inspector-tile-content" className="flex flex-1 flex-col overflow-hidden">
       {/* Kachel-Info Banner */}
-      <div className="border-b border-[var(--color-border,#1b3d39)] bg-black/20 px-3 py-2">
+      <div className="border-b border-[var(--color-border)] bg-surface px-3 py-2">
         <div className="flex items-center justify-between">
-          <span className="truncate text-xs font-semibold text-white">{selectedTile.title}</span>
-          <Badge variant="neutral" className="text-[9px] border-primary/30 text-primary">
+          <span className="truncate text-xs font-semibold text-text">{selectedTile.title}</span>
+          <Badge variant="neutral" className="text-badge border-primary/30 text-primary">
             {selectedTile.catalogId}
           </Badge>
         </div>
@@ -232,7 +232,7 @@ function TileInspectorContent({
               variant="secondary"
               data-testid="inspector-expand-section-btn"
               onClick={() => onExpandSection(tileSection.id)}
-              className="h-6 px-2 text-[11px] shrink-0 border-amber-500/40 text-amber-200 hover:bg-amber-500/20"
+              className="h-6 px-2 text-meta shrink-0 border-amber-500/40 text-amber-200 hover:bg-amber-500/20"
             >
               Sektion ausklappen
             </Button>
@@ -242,7 +242,7 @@ function TileInspectorContent({
 
       {/* Sektion-Auswahlfeld (Auftrag 157 §2.4 Nr. 19) */}
       {config.sections && config.sections.length > 0 && (
-        <div className="border-b border-[var(--color-border,#1b3d39)] bg-black/10 px-3 py-2 flex items-center justify-between gap-2">
+        <div className="border-b border-[var(--color-border)] bg-surface px-3 py-2 flex items-center justify-between gap-2">
           <label
             htmlFor="inspector-section-select"
             className="text-xs text-[var(--color-text-muted)] shrink-0"
@@ -257,7 +257,7 @@ function TileInspectorContent({
               const val = e.target.value === '' ? null : e.target.value;
               onMoveTileToSection?.(selectedTile.id, val);
             }}
-            className="h-7 flex-1 rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary truncate cursor-pointer"
+            className="h-7 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary truncate cursor-pointer"
           >
             <option value="">Ohne Sektion</option>
             {config.sections.map((sec) => (
@@ -270,10 +270,7 @@ function TileInspectorContent({
       )}
 
       {/* Tab-Leiste */}
-      <div
-        className="flex border-b border-[var(--color-border,#1b3d39)] bg-black/30 px-1"
-        role="tablist"
-      >
+      <div className="flex border-b border-[var(--color-border)] bg-surface px-1" role="tablist">
         <button
           type="button"
           role="tab"
@@ -281,10 +278,10 @@ function TileInspectorContent({
           data-testid="inspector-tab-darstellung"
           onClick={() => setActiveTab('darstellung')}
           className={cn(
-            'flex-1 py-2 text-center text-[11px] font-medium border-b-2 transition-colors',
+            'flex-1 py-2 text-center text-meta font-medium border-b-2 transition-colors',
             activeTab === 'darstellung'
               ? 'border-primary text-primary font-semibold'
-              : 'border-transparent text-[var(--color-text-muted)] hover:text-white',
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-text',
           )}
         >
           Darstellung
@@ -296,10 +293,10 @@ function TileInspectorContent({
           data-testid="inspector-tab-daten"
           onClick={() => setActiveTab('daten')}
           className={cn(
-            'flex-1 py-2 text-center text-[11px] font-medium border-b-2 transition-colors',
+            'flex-1 py-2 text-center text-meta font-medium border-b-2 transition-colors',
             activeTab === 'daten'
               ? 'border-primary text-primary font-semibold'
-              : 'border-transparent text-[var(--color-text-muted)] hover:text-white',
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-text',
           )}
         >
           Daten
@@ -311,10 +308,10 @@ function TileInspectorContent({
           data-testid="inspector-tab-schwellenwerte"
           onClick={() => setActiveTab('schwellenwerte')}
           className={cn(
-            'flex-1 py-2 text-center text-[11px] font-medium border-b-2 transition-colors',
+            'flex-1 py-2 text-center text-meta font-medium border-b-2 transition-colors',
             activeTab === 'schwellenwerte'
               ? 'border-primary text-primary font-semibold'
-              : 'border-transparent text-[var(--color-text-muted)] hover:text-white',
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-text',
           )}
         >
           Alarme
@@ -326,10 +323,10 @@ function TileInspectorContent({
           data-testid="inspector-tab-interaktion"
           onClick={() => setActiveTab('interaktion')}
           className={cn(
-            'flex-1 py-2 text-center text-[11px] font-medium border-b-2 transition-colors',
+            'flex-1 py-2 text-center text-meta font-medium border-b-2 transition-colors',
             activeTab === 'interaktion'
               ? 'border-primary text-primary font-semibold'
-              : 'border-transparent text-[var(--color-text-muted)] hover:text-white',
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-text',
           )}
         >
           Interaktion
@@ -378,7 +375,7 @@ function TileInspectorContent({
 
       {/* Footer Action: Panel-Editor – Auftrag 174a (F1): nur mit tatsächlich verfügbarem Handler */}
       {onOpenPanelEditor && (
-        <div className="border-t border-[var(--color-border,#1b3d39)] p-3">
+        <div className="border-t border-[var(--color-border)] p-3">
           <Button
             type="button"
             variant="secondary"

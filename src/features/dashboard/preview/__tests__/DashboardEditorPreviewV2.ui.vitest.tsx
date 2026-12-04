@@ -22,11 +22,12 @@ describe('DashboardEditorPreviewV2', () => {
     expect(screen.getByTestId('dashboard-editor-shell-v2')).toBeDefined();
     expect(screen.getByText(/Beta-Vorschau/)).toBeDefined();
 
+    fireEvent.click(screen.getByTestId('editor-more-menu-button'));
     const versionsBtn = screen.getByTestId('editor-open-versions');
     fireEvent.click(versionsBtn);
 
     // Versionsbereich sollte sich öffnen
-    expect(screen.getByTestId('editor-open-versions')).toBeDefined();
+    expect(await screen.findByTestId('revision-history-panel')).toBeDefined();
   });
 
   it('legt im versionen-Szenario gespeicherte Änderungen als neue Revision im In-Memory-Speicher ab', async () => {

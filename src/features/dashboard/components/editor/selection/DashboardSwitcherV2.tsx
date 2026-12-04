@@ -230,15 +230,15 @@ export function DashboardSwitcherV2({
           }
         }}
         className={cn(
-          'flex h-9 items-center gap-2 rounded-md border border-[var(--color-border,#1b3d39)] bg-black/30 px-2.5 py-1 text-xs font-medium text-white transition-all hover:border-primary/50 hover:bg-black/50 focus:outline-none focus:ring-1 focus:ring-primary',
-          isOpen && 'border-primary bg-black/60',
+          'flex h-9 items-center gap-2 rounded-md border border-[var(--color-border)] bg-surface px-2.5 py-1 text-xs font-medium text-text transition-all hover:border-primary/50 hover:bg-surface-raised focus:outline-none focus:ring-1 focus:ring-primary',
+          isOpen && 'border-primary bg-surface',
           isSaving && 'cursor-not-allowed opacity-60',
         )}
       >
         <span data-testid="scope-badge">
           <Badge
             variant="neutral"
-            className="border-blue-500/40 bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-300"
+            className="border-primary/40 bg-primary-soft px-1.5 py-0.5 text-badge font-semibold uppercase tracking-wider text-primary"
           >
             {currentDashboard.scope === 'team'
               ? currentDashboard.teamName
@@ -258,7 +258,7 @@ export function DashboardSwitcherV2({
               : 'Persönlich'}
           </Badge>
         </span>
-        <span className="max-w-[160px] truncate sm:max-w-[220px]">{currentDashboard.title}</span>
+        <span className="max-w-[140px] truncate 2xl:max-w-[200px]">{currentDashboard.title}</span>
         <ChevronDown
           className={cn(
             'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200',

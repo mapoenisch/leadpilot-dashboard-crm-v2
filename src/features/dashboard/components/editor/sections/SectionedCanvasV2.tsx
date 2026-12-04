@@ -179,12 +179,12 @@ export function SectionedCanvasV2({
       {config.tiles.length === 0 && !hasSections ? (
         <div
           data-testid="canvas-empty-state"
-          className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border,#1b3d39)] p-8 text-center"
+          className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border)] p-8 text-center"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-3">
             <Plus className="h-6 w-6" />
           </div>
-          <h3 className="m-0 text-base font-semibold text-white">Dein Dashboard ist noch leer</h3>
+          <h3 className="m-0 text-base font-semibold text-text">Dein Dashboard ist noch leer</h3>
           <p className="m-0 mt-1 max-w-sm text-xs text-[var(--color-text-muted)]">
             Ziehe Kennzahlen per Drag & Drop aus der linken Widget-Bibliothek auf das Raster oder
             klicke auf Hinzufügen.
@@ -324,7 +324,7 @@ export function SectionedCanvasV2({
                           type="button"
                           data-testid={`section-empty-state-${section.id}`}
                           onClick={() => onSelectActiveArea?.(section.id)}
-                          className="flex min-h-[100px] w-full cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-[var(--color-border,#1b3d39)] p-4 text-center text-xs text-[var(--color-text-muted)] hover:border-primary/40 transition-colors"
+                          className="flex min-h-[100px] w-full cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-[var(--color-border)] p-4 text-center text-xs text-[var(--color-text-muted)] hover:border-primary/40 transition-colors"
                         >
                           Keine Kacheln in dieser Sektion. Klicke hier oder ziehe eine Kachel
                           hinein.

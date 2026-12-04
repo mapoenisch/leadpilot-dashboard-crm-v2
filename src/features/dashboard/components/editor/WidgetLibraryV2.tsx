@@ -59,14 +59,14 @@ const CATEGORY_TABS: Array<{ id: CategoryFilter; label: string }> = [
 function getLayerBadge(layer: SourceLayer) {
   switch (layer) {
     case 'crm':
-      return { label: 'CRM', color: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' };
+      return { label: 'CRM', color: 'border-success/40 bg-success-soft text-success' };
     case 'live':
-      return { label: 'Live', color: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300' };
+      return { label: 'Live', color: 'border-primary/40 bg-primary-soft text-primary' };
     case 'kombination':
-      return { label: 'Kombi', color: 'border-amber-500/40 bg-amber-500/10 text-amber-300' };
+      return { label: 'Kombi', color: 'border-accent/40 bg-accent-soft text-text' };
     case 'baseline':
     default:
-      return { label: 'Baseline', color: 'border-blue-500/40 bg-blue-500/10 text-blue-300' };
+      return { label: 'Baseline', color: 'border-border bg-surface-raised text-text' };
   }
 }
 
@@ -182,15 +182,15 @@ export function WidgetLibraryV2({
       ref={sheetRef}
       tabIndex={asSheet ? -1 : undefined}
       className={cn(
-        'flex h-full w-[280px] shrink-0 flex-col border-r border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#041110)] select-none',
+        'flex h-full w-[280px] shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-bg-deep,#041110)] select-none',
         className,
       )}
     >
       {/* Header mit Titel, Zähler und optionalem Schließen */}
-      <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] px-3 py-2.5">
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] px-3 py-2.5">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          <h2 className="m-0 text-xs font-semibold tracking-wide text-white uppercase">
+          <h2 className="m-0 text-xs font-semibold tracking-wide text-text uppercase">
             Widget-Bibliothek
           </h2>
         </div>
@@ -199,7 +199,7 @@ export function WidgetLibraryV2({
             type="button"
             data-testid="close-library-button"
             onClick={onClose}
-            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-white/5 hover:text-white"
+            className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text"
             title="Bibliothek einklappen"
             aria-label={asSheet ? 'Bibliothek schließen' : 'Bibliothek einklappen'}
           >
@@ -218,7 +218,7 @@ export function WidgetLibraryV2({
             placeholder="Kennzahl oder Kategorie suchen…"
             value={searchQuery}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
-            className="h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 pl-8 pr-3 text-xs text-white placeholder-[var(--color-text-muted)] outline-none focus:border-primary"
+            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface pl-8 pr-3 text-xs text-text placeholder-[var(--color-text-muted)] outline-none focus:border-primary"
           />
         </div>
       </div>
@@ -234,10 +234,10 @@ export function WidgetLibraryV2({
             data-testid={`library-tab-${tab.id}`}
             onClick={() => setActiveCategory(tab.id)}
             className={cn(
-              'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors',
+              'shrink-0 rounded-full px-2.5 py-0.5 text-badge font-medium transition-colors',
               activeCategory === tab.id
                 ? 'bg-primary text-black font-semibold'
-                : 'bg-white/5 text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white',
+                : 'bg-surface-raised text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text',
             )}
           >
             {tab.label}
@@ -249,7 +249,7 @@ export function WidgetLibraryV2({
       {isFull && (
         <div
           data-testid="library-budget-notice"
-          className="mx-3 mb-2 rounded border border-rose-500/40 bg-rose-500/10 p-2 text-center text-[11px] text-rose-300"
+          className="mx-3 mb-2 rounded border border-rose-500/40 bg-rose-500/10 p-2 text-center text-meta text-rose-300"
         >
           Maximum von {maxTiles} Kacheln belegt. Lösche eine Kachel, um neue hinzuzufügen.
         </div>
@@ -280,24 +280,24 @@ export function WidgetLibraryV2({
                   e.dataTransfer.effectAllowed = 'copy';
                 }}
                 className={cn(
-                  'group rounded-lg border border-[var(--color-border,#1b3d39)] bg-black/20 p-2.5 transition-all',
+                  'group rounded-lg border border-[var(--color-border)] bg-surface p-2.5 transition-all',
                   isFull
                     ? 'opacity-50 cursor-not-allowed'
-                    : 'hover:border-primary/50 hover:bg-black/40 cursor-grab active:cursor-grabbing',
+                    : 'hover:border-primary/50 hover:bg-surface cursor-grab active:cursor-grabbing',
                 )}
               >
                 <div className="flex items-start justify-between gap-1.5">
                   <div className="min-w-0 flex-1">
-                    <h3 className="m-0 truncate text-xs font-semibold text-white group-hover:text-primary transition-colors">
+                    <h3 className="m-0 truncate text-xs font-semibold text-text group-hover:text-primary transition-colors">
                       {entry.name}
                     </h3>
-                    <p className="m-0 mt-0.5 line-clamp-2 text-[10.5px] leading-tight text-[var(--color-text-muted)]">
+                    <p className="m-0 mt-0.5 line-clamp-2 text-meta text-[var(--color-text-muted)]">
                       {entry.definition}
                     </p>
                     <p
                       data-testid={`library-history-${entry.id}`}
                       title={entry.history.note}
-                      className="m-0 mt-0.5 truncate text-[9.5px] leading-tight text-[var(--color-text-muted)]/80"
+                      className="m-0 mt-0.5 truncate text-meta text-[var(--color-text-muted)]/80"
                     >
                       {historyText(entry.history)}
                       {entry.history.defaultWindow && (
@@ -312,19 +312,19 @@ export function WidgetLibraryV2({
                   </div>
                   <Badge
                     variant="neutral"
-                    className={cn('text-[9px] px-1 py-0 uppercase', badge.color)}
+                    className={cn('text-badge px-1 py-0 uppercase', badge.color)}
                   >
                     {badge.label}
                   </Badge>
                 </div>
 
                 {/* Footer der Karte: Ansichts-Icons, Einheit & Add-Button */}
-                <div className="mt-2.5 flex items-center justify-between border-t border-white/5 pt-2">
+                <div className="mt-2.5 flex items-center justify-between border-t border-border pt-2">
                   <div className="flex items-center gap-1.5 text-[var(--color-text-muted)]">
-                    <span className="text-[10px] font-medium text-[var(--color-text-soft)]">
+                    <span className="text-meta font-medium text-[var(--color-text-soft)]">
                       {entry.unit}
                     </span>
-                    <span className="text-[10px] opacity-30">•</span>
+                    <span className="text-meta opacity-30">•</span>
                     <div
                       className="flex items-center gap-0.5"
                       title="Unterstützte Darstellungsarten"
@@ -334,7 +334,7 @@ export function WidgetLibraryV2({
                           {getViewIcon(v)}
                         </span>
                       ))}
-                      {views.length > 3 && <span className="text-[10px]">+{views.length - 3}</span>}
+                      {views.length > 3 && <span className="text-meta">+{views.length - 3}</span>}
                     </div>
                   </div>
 
@@ -345,7 +345,7 @@ export function WidgetLibraryV2({
                     disabled={isFull}
                     data-testid={`add-tile-btn-${entry.id}`}
                     onClick={() => onAddTile(entry.id)}
-                    className="h-6 gap-1 px-2 text-[11px] font-medium border-primary/30 text-primary hover:bg-primary hover:text-black transition-all"
+                    className="h-6 gap-1 px-2 text-meta font-medium border-primary/30 text-primary hover:bg-primary hover:text-black transition-all"
                   >
                     <Plus className="h-3 w-3" />
                     <span>Hinzufügen</span>

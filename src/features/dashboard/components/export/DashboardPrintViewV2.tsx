@@ -218,7 +218,7 @@ export function DashboardPrintViewV2({
 
       <footer
         data-testid="print-report-footer"
-        className="mt-6 flex justify-between border-t border-slate-300 pt-2 text-[11px] text-slate-700"
+        className="mt-6 flex justify-between border-t border-slate-300 pt-2 text-meta text-slate-700"
       >
         <span>{REPORT_CONFIDENTIAL_NOTE}</span>
         <span>

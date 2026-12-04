@@ -4,7 +4,7 @@
 // Breakpoint-Wahlschalter, Globale Filter, Live/Pause, Vorschau-Modus, Undo/Redo und Speichern/Abbrechen.
 
 import { useState, useRef, useEffect, type ChangeEvent } from 'react';
-import { PanelLeft } from 'lucide-react';
+import { PanelLeft, SlidersHorizontal } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import type {
@@ -20,6 +20,7 @@ import type {
 } from '../../services/dashboardStorageV2Types';
 import { BreakpointSelector } from './topbar/BreakpointSelector';
 import { EditorTopBarActionsV2 } from './topbar/EditorTopBarActionsV2';
+import { MobileFilterSheetV2 } from './topbar/MobileFilterSheetV2';
 import { DashboardSwitcherV2 } from './selection/DashboardSwitcherV2';
 import { TimeControlMenuV2 } from './TimeControlMenuV2';
 import { KioskLaunchButton } from '../kiosk/KioskLaunchButton';
@@ -129,6 +130,7 @@ export function EditorTopBarV2({
 }: EditorTopBarV2Props) {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleInput, setTitleInput] = useState(config.title);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const titleInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -170,28 +172,80 @@ export function EditorTopBarV2({
     updatedAt: new Date().toISOString(),
   };
 
+  const filterControls = (
+    <>
+      {/* Globaler Zeitraum-Filter */}
+      <select
+        data-testid="global-timeframe-select"
+        value={config.globalTimeframe}
+        onChange={(e) => onGlobalFilterChange({ timeframe: e.target.value })}
+        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
+        title="Globaler Standard-Zeitraum für alle Kacheln"
+        aria-label="Zeitraum für alle Kacheln"
+      >
+        {TIMEFRAME_OPTIONS.map((opt) => (
+          <option key={opt.value} value={opt.value} className="bg-[var(--color-bg-deep)]">
+            {opt.label}
+          </option>
+        ))}
+      </select>
+
+      {/* Globaler Pipeline-Filter */}
+      <select
+        data-testid="global-pipeline-select"
+        value={config.globalPipeline ?? ''}
+        onChange={(e) => onGlobalFilterChange({ pipeline: e.target.value || undefined })}
+        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
+        title="Globale Pipeline für CRM-Kennzahlen"
+        aria-label="Pipeline für CRM-Kennzahlen"
+      >
+        {PIPELINE_OPTIONS.map((opt) => (
+          <option key={opt.value} value={opt.value} className="bg-[var(--color-bg-deep)]">
+            {opt.label}
+          </option>
+        ))}
+      </select>
+
+      {/* Live / Pause & Zeitpunkt Menü */}
+      <TimeControlMenuV2
+        isLivePaused={isLivePaused}
+        onToggleLivePause={onToggleLivePause}
+        onResume={onResume}
+      />
+    </>
+  );
+
+  const kioskSlot =
+    !isPreviewMode && currentStoredDashboard && dashboards ? (
+      <KioskLaunchButton
+        currentDashboardId={currentStoredDashboard.id}
+        dashboards={dashboards}
+        disabledReason={isDirty ? 'Erst speichern – der Kiosk zeigt den gespeicherten Stand' : null}
+      />
+    ) : undefined;
+
   return (
     <header
       data-testid="editor-top-bar"
       className={cn(
-        'flex min-h-[56px] w-full flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] px-4 py-2 text-[var(--color-text-soft,#e6f3f1)] select-none',
+        'flex min-h-[56px] w-full flex-wrap xl:flex-nowrap items-center justify-between gap-1.5 border-b border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2 text-[var(--color-text-soft)] select-none',
         className,
       )}
     >
       {/* Auftrag 172: Seitenüberschrift für Screenreader (der Titel selbst ist eine Schaltfläche) */}
       <h1 className="sr-only">Dashboard-Editor: {config.title}</h1>
       {/* Linker Bereich: Navigation / Panels Toggle, Scope & Switcher & Titel */}
-      <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
-        {!readOnly && onToggleLibrary && (
+      <div className="flex min-w-0 max-w-full flex-wrap xl:flex-nowrap items-center gap-1.5">
+        {!readOnly && !isPreviewMode && onToggleLibrary && (
           <button
             type="button"
             data-testid="toggle-library-button"
             onClick={onToggleLibrary}
             className={cn(
-              'flex h-8 w-8 items-center justify-center rounded border transition-colors',
+              'flex h-8 w-8 shrink-0 items-center justify-center rounded border transition-colors',
               isLibraryOpen
                 ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/20'
-                : 'border-[var(--color-border,#1b3d39)] bg-black/20 text-[var(--color-text-muted)] hover:text-white',
+                : 'border-[var(--color-border)] bg-surface text-[var(--color-text-muted)] hover:text-text',
             )}
             title={isLibraryOpen ? 'Bibliothek einklappen' : 'Bibliothek einblenden'}
             aria-label="Bibliothek umschalten"
@@ -230,10 +284,10 @@ export function EditorTopBarV2({
             data-testid="scope-badge"
             variant="neutral"
             className={cn(
-              'text-[11px] font-medium tracking-wide uppercase',
+              'text-badge font-medium tracking-wide uppercase',
               config.scope === 'personal'
-                ? 'border-blue-500/40 bg-blue-500/10 text-blue-300'
-                : 'border-purple-500/40 bg-purple-500/10 text-purple-300',
+                ? 'border-primary/40 bg-primary-soft text-primary'
+                : 'border-accent/40 bg-accent-soft text-accent',
             )}
           >
             {config.scope === 'personal' ? 'Persönlich' : `Team: ${config.teamId ?? 'Gruppe'}`}
@@ -252,12 +306,12 @@ export function EditorTopBarV2({
               onChange={(e: ChangeEvent<HTMLInputElement>) => setTitleInput(e.target.value)}
               onBlur={handleTitleSubmit}
               onKeyDown={handleTitleKeyDown}
-              className="h-8 rounded border border-primary bg-black/40 px-2 text-sm font-semibold text-white outline-none focus:ring-1 focus:ring-primary"
+              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text outline-none focus:ring-1 focus:ring-primary"
             />
           ) : readOnly ? (
             <div
               data-testid="title-display"
-              className="px-2 py-1 text-sm font-semibold text-[var(--color-text-primary,#fff)]"
+              className="px-2 py-1 text-sm font-semibold text-[var(--color-text-primary)]"
             >
               <span>{config.title}</span>
             </div>
@@ -266,18 +320,18 @@ export function EditorTopBarV2({
               type="button"
               data-testid="title-button"
               onClick={() => setIsEditingTitle(true)}
-              className="group flex items-center gap-1.5 rounded px-2 py-1 text-sm font-semibold text-[var(--color-text-primary,#fff)] hover:bg-white/5 transition-colors"
+              className="group flex items-center gap-1.5 rounded px-2 py-1 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-surface-raised transition-colors max-w-[160px] 2xl:max-w-none"
               title="Klicken zum Umbenennen des Dashboards"
             >
-              <span>{config.title}</span>
+              <span className="truncate">{config.title}</span>
               {isDirty && (
                 <span
                   data-testid="dirty-indicator"
-                  className="flex items-center gap-1 text-amber-400 font-bold"
+                  className="flex items-center gap-1 text-warning font-bold"
                   title="Ungespeicherte Änderungen"
                 >
                   *
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-warning" />
                 </span>
               )}
             </button>
@@ -285,93 +339,65 @@ export function EditorTopBarV2({
         </div>
       </div>
 
-      {/* Mittlerer Bereich: Globale Filter & Breakpoints */}
-      <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
-        {breakpointLocked ? (
-          <span
-            data-testid="list-mode-hint"
-            className="rounded border border-[var(--color-border,#1b3d39)] px-2 py-1 text-xs text-[var(--color-text-soft,#e6f3f1)]"
-          >
-            Smartphone-Ansicht · Bearbeiten per Liste
-          </span>
-        ) : (
-          <BreakpointSelector
-            activeBreakpoint={activeBreakpoint}
-            onBreakpointChange={onBreakpointChange}
-          />
-        )}
-
-        {/* Globaler Zeitraum-Filter */}
-        <select
-          data-testid="global-timeframe-select"
-          value={config.globalTimeframe}
-          onChange={(e) => onGlobalFilterChange({ timeframe: e.target.value })}
-          className="h-8 rounded border border-[var(--color-border,#1b3d39)] bg-black/30 px-2 text-xs text-[var(--color-text-soft,#e6f3f1)] outline-none focus:border-primary"
-          title="Globaler Standard-Zeitraum für alle Kacheln"
-          aria-label="Zeitraum für alle Kacheln"
-        >
-          {TIMEFRAME_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-[var(--color-bg-deep,#051413)]">
-              {opt.label}
-            </option>
+      {/* Mittlerer Bereich: Breakpoints & Globale Filter (ab Tablet/Desktop inline, auf Smartphone im Filter-Sheet) */}
+      <div className="hidden md:flex min-w-0 max-w-full flex-wrap xl:flex-nowrap items-center gap-2">
+        {!isPreviewMode &&
+          (breakpointLocked ? (
+            <span
+              data-testid="list-mode-hint"
+              className="rounded border border-[var(--color-border)] px-2 py-1 text-xs text-[var(--color-text-soft)]"
+            >
+              Smartphone-Ansicht · Bearbeiten per Liste
+            </span>
+          ) : (
+            <BreakpointSelector
+              activeBreakpoint={activeBreakpoint}
+              onBreakpointChange={onBreakpointChange}
+            />
           ))}
-        </select>
+        {filterControls}
+      </div>
 
-        {/* Globaler Pipeline-Filter */}
-        <select
-          data-testid="global-pipeline-select"
-          value={config.globalPipeline ?? ''}
-          onChange={(e) => onGlobalFilterChange({ pipeline: e.target.value || undefined })}
-          className="h-8 rounded border border-[var(--color-border,#1b3d39)] bg-black/30 px-2 text-xs text-[var(--color-text-soft,#e6f3f1)] outline-none focus:border-primary"
-          title="Globale Pipeline für CRM-Kennzahlen"
-          aria-label="Pipeline für CRM-Kennzahlen"
+      {/* Rechter Bereich: Mobiler Filter-Schalter + Aktionen */}
+      <div className="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          data-testid="mobile-filters-button"
+          onClick={() => setMobileFiltersOpen(true)}
+          className="flex md:hidden h-8 items-center gap-1.5 rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs font-medium text-[var(--color-text-soft)] hover:text-text transition-colors"
+          aria-label="Filter öffnen"
+          aria-expanded={mobileFiltersOpen}
         >
-          {PIPELINE_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-[var(--color-bg-deep,#051413)]">
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Filter</span>
+        </button>
 
-        {/* Live / Pause & Zeitpunkt Menü */}
-        <TimeControlMenuV2
-          isLivePaused={isLivePaused}
-          onToggleLivePause={onToggleLivePause}
-          onResume={onResume}
+        <EditorTopBarActionsV2
+          canUndo={canUndo}
+          canRedo={canRedo}
+          onUndo={onUndo}
+          onRedo={onRedo}
+          isPreviewMode={isPreviewMode}
+          onTogglePreviewMode={onTogglePreviewMode}
+          isInspectorOpen={isInspectorOpen}
+          onToggleInspector={onToggleInspector}
+          isDirty={isDirty}
+          isSaving={isSaving}
+          onSave={onSave}
+          onCancel={onCancel}
+          readOnly={readOnly}
+          onOpenReport={onOpenReport}
+          kioskSlot={kioskSlot}
+          onOpenVersions={
+            onOpenVersions ? () => onOpenVersions({ isDirty, draftConfig: config }) : undefined
+          }
         />
       </div>
 
-      {/* Auftrag 171: Kiosk-Einstieg (auch Leseansicht), nur mit gespeichertem Dashboard */}
-      {currentStoredDashboard && dashboards && (
-        <KioskLaunchButton
-          currentDashboardId={currentStoredDashboard.id}
-          dashboards={dashboards}
-          disabledReason={
-            isDirty ? 'Erst speichern – der Kiosk zeigt den gespeicherten Stand' : null
-          }
-        />
-      )}
-
-      {/* Rechter Bereich: Aktionen (Undo/Redo, Versionen, Vorschau, Inspector, Abbrechen, Speichern) */}
-      <EditorTopBarActionsV2
-        canUndo={canUndo}
-        canRedo={canRedo}
-        onUndo={onUndo}
-        onRedo={onRedo}
-        isPreviewMode={isPreviewMode}
-        onTogglePreviewMode={onTogglePreviewMode}
-        isInspectorOpen={isInspectorOpen}
-        onToggleInspector={onToggleInspector}
-        isDirty={isDirty}
-        isSaving={isSaving}
-        onSave={onSave}
-        onCancel={onCancel}
-        readOnly={readOnly}
-        onOpenReport={onOpenReport}
-        onOpenVersions={
-          onOpenVersions ? () => onOpenVersions({ isDirty, draftConfig: config }) : undefined
-        }
-      />
+      {/* Mobiles Filter-Sheet (Auftrag 175 B5) */}
+      <MobileFilterSheetV2 open={mobileFiltersOpen} onClose={() => setMobileFiltersOpen(false)}>
+        {filterControls}
+      </MobileFilterSheetV2>
     </header>
   );
 }

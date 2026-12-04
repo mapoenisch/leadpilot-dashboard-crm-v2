@@ -146,7 +146,7 @@ function ValueTable({ dataset, caption }: { dataset: Dataset; caption: string })
           >
             <th
               scope="row"
-              className="py-[8px] text-left font-normal text-[var(--color-text-soft,#e6f3f1)]"
+              className="py-[8px] text-left font-normal text-[var(--color-text-soft)]"
             >
               {entry.label}
             </th>
@@ -167,7 +167,7 @@ function NumberView({ dataset }: { dataset: Dataset }) {
       <p className="m-0 text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
         {lead.label}
       </p>
-      <p className="m-0 font-mono text-[44px] font-bold leading-none text-[var(--color-text-primary,#fff)]">
+      <p className="m-0 font-mono text-[44px] font-bold leading-none text-[var(--color-text-primary)]">
         {formatDe(lead.value)}
         <span className="ml-[8px] text-[16px] font-medium text-[var(--color-text-muted)]">
           {dataset.unit}
@@ -276,10 +276,10 @@ export function DashboardDesignPreview({
       <div className="flex flex-col gap-[14px]">
         <header className="flex flex-wrap items-start justify-between gap-[10px]">
           <div className="min-w-0">
-            <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+            <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
               Vertrieb
             </p>
-            <h2 className="m-0 mt-[4px] text-[19px] font-semibold text-[var(--color-text-primary,#fff)]">
+            <h2 className="m-0 mt-[4px] text-[19px] font-semibold text-[var(--color-text-primary)]">
               {dataset.title}
             </h2>
             <p className="m-0 mt-[4px] text-[12px] text-[var(--color-text-muted)]">

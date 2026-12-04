@@ -109,7 +109,7 @@ export const TileThresholdBadge: React.FC<TileThresholdBadgeProps> = React.memo(
             tabIndex={0}
             title={alarmPauseReason ? `Alarm pausiert: ${alarmPauseReason}` : 'Alarm pausiert'}
             aria-label={alarmPauseReason ? `Alarm pausiert: ${alarmPauseReason}` : 'Alarm pausiert'}
-            className="inline-flex items-center justify-center p-0.5 rounded text-[var(--color-text-muted)] hover:text-white cursor-help select-none"
+            className="inline-flex items-center justify-center p-0.5 rounded text-[var(--color-text-muted)] hover:text-text cursor-help select-none"
           >
             <span
               data-testid="tile-alarm-indicator-paused"
@@ -131,7 +131,7 @@ export const TileThresholdBadge: React.FC<TileThresholdBadgeProps> = React.memo(
             aria-label={`Schwellenwert: ${text}`}
             title={text}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-none select-none cursor-help focus:outline-none focus:ring-1 focus:ring-primary',
+              'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-meta font-medium leading-none select-none cursor-help focus:outline-none focus:ring-1 focus:ring-primary',
               colorClasses,
             )}
           >

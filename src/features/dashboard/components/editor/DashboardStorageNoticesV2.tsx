@@ -31,7 +31,7 @@ export function DashboardStorageNoticesV2({
             type="button"
             data-testid="dismiss-fallback-notice"
             onClick={onClearFallbackNotice}
-            className="text-xs text-amber-300 hover:text-white"
+            className="text-xs text-amber-300 hover:text-text"
           >
             Ausblenden
           </button>
@@ -51,7 +51,7 @@ export function DashboardStorageNoticesV2({
             type="button"
             data-testid="dismiss-storage-error-notice"
             onClick={onClearStorageError}
-            className="text-xs text-rose-300 hover:text-white"
+            className="text-xs text-rose-300 hover:text-text"
           >
             Ausblenden
           </button>

@@ -201,7 +201,7 @@ export function DuplicateDashboardDialogV2({
     >
       <div
         data-testid="duplicate-dashboard-dialog"
-        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft)]"
       >
         {error && (
           <div
@@ -242,7 +242,7 @@ export function DuplicateDashboardDialogV2({
         {isReadOnly ? (
           <div
             role="note"
-            className="rounded border border-primary/30 bg-primary/10 p-2.5 text-xs text-[var(--color-text-soft,#e6f3f1)]"
+            className="rounded border border-primary/30 bg-primary/10 p-2.5 text-xs text-[var(--color-text-soft)]"
           >
             Team-Dashboards ohne Schreibrecht werden als persönliche Kopie dupliziert.
           </div>
@@ -264,7 +264,7 @@ export function DuplicateDashboardDialogV2({
                   setTargetValue(e.target.value);
                 }}
                 disabled={isSaving}
-                className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="personal">Persönlich</option>
                 {writableTeams.map((team) => (
@@ -295,10 +295,10 @@ export function DuplicateDashboardDialogV2({
               setTitle(e.target.value);
               setUserHasEditedTitle(true);
             }}
-            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-3 text-sm text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             autoFocus
           />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-meta text-muted-foreground">
             {title.length} / {MAX_DASHBOARD_TITLE_LENGTH} Zeichen
           </span>
         </div>

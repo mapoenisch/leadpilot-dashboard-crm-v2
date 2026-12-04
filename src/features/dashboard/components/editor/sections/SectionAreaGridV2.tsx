@@ -2,16 +2,16 @@
 // 12-Spalten-Raster für einen einzelnen Bereich (Sektion oder 'Ohne Sektion').
 // Kapselt useGridDragAndDrop und useGridKeyboard auf Bereichsebene.
 
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 import type { BreakpointKey, DashboardTileConfigV2 } from '../../../model/dashboardConfigV2';
 import type { TileMovement } from '../../../core/layoutCommands';
 import type { TileDataHook } from '../../LazyDashboardTile';
 import { CanvasTileCard } from '../canvas/CanvasTileCard';
-import { getBreakpointLayout, GRID_CONFIGS } from '../grid/gridEngine';
+import { GRID_CONFIGS } from '../grid/gridEngine';
 import { useGridDragAndDrop } from '../grid/useGridDragAndDrop';
 import { useGridKeyboard } from '../grid/useGridKeyboard';
-import { useTileMinSizes } from '../grid/tileMinSizes';
+import { useAutoLiftMinSizes, useTileMinSizes } from '../grid/tileMinSizes';
 import { getGridPlacementClasses } from '../grid/gridTailwindClasses';
 import { useAreaListMode } from '../canvas/editorListMode';
 
@@ -98,11 +98,15 @@ export function SectionAreaGridV2({
   const { cols } = GRID_CONFIGS[activeBreakpoint];
   const isMobile = activeBreakpoint === 'mobile';
 
-  // Überlappungsfreies Layout für diesen Bereich
-  const layout = useMemo(
-    () => getBreakpointLayout(tiles, activeBreakpoint),
-    [tiles, activeBreakpoint],
-  );
+  // Überlappungsfreies Layout für diesen Bereich (inkl. Mindestgrößen-Anhebung nach Auftrag 175)
+  const { layout, handleFitMinimum } = useAutoLiftMinSizes({
+    tiles,
+    breakpoint: activeBreakpoint,
+    containerRef,
+    isPreviewMode,
+    minSizes,
+    onCommitLayout,
+  });
 
   const gridLabel = areaTitle ? `Sektion ${areaTitle}` : 'Dashboard-Editor Arbeitsfläche';
 
@@ -173,7 +177,7 @@ export function SectionAreaGridV2({
                 onMoveTileToSection={onMoveTileToSection}
                 alarm={alarmRules ? alarmRules[tile.id] : undefined}
                 isDragArmed={armedTileId === tile.id}
-                onFitMinimum={minSizes.set}
+                onFitMinimum={handleFitMinimum}
                 listInfo={list.listMode ? list.infoFor(tile.id) : undefined}
                 onListMove={list.listMode ? list.moveTile : undefined}
                 onListResize={list.listMode ? list.resizeTile : undefined}

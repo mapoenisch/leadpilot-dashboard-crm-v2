@@ -1,6 +1,6 @@
 # Auftrag 175 – Executive Dashboard: lesbare Mindestskalierung, echte Vorschauwerte, heller Modus, Typo-Skala, ruhige Leseansicht
 
-**Status:** Offen. Builder: **Antigravity** (festgelegt von Marc am 03.12.2026). Detailauftrag geschrieben von Claude Code auf Basis von Audit und Critique. Prüfer: ein anderer Agent als Antigravity nach `CLAUDE.md` §4.1.
+**Status:** Umgesetzt (Builder-Gates grün, bereit für Review). Builder: **Antigravity** (festgelegt von Marc am 03.12.2026). Detailauftrag geschrieben von Claude Code auf Basis von Audit und Critique. Prüfer: ein anderer Agent als Antigravity nach `CLAUDE.md` §4.1.
 **Basis:** `main` nach Merge von PR #223 (Auftrag 174b) und PR #224 (`639fafde`). Branch `auftrag-175-dashboard-p1`.
 **Ziel:** Alle P1-Befunde aus dem Impeccable-Audit und der Impeccable-Critique vom 03.12.2026 beheben. Danach ist jede Kachel bei jeder Darstellung lesbar, die Vorschau zeigt glaubwürdige Werte, der helle Modus ist vollständig lesbar, Text folgt einer festen Größenskala und die Leseansicht zeigt keine Editor-Steuerung.
 **Herkunft der Befunde:** Audit (`.impeccable/audit/2026-12-03T18-09-35Z__src-features-dashboard.md`, 11/20) und Critique (`.impeccable/critique/2026-12-03T18-09-35Z__src-features-dashboard.md`, 25/40). Beide wurden auf der Editor-Vorschau `dashboard-vorschau.html?bereich=editor_v2` bei 1440, 768 und 390 px erstellt, in Editor und Leseansicht, Stand `f94ee7a2` (inhaltsgleich mit `main` für `src/features/dashboard`). Die Screenshots bleiben lokal.
@@ -44,13 +44,13 @@ Ohne Datenbank, wie in 174b T0:
 
 ## 3. Umsetzung in prüfbaren Schritten
 
-- [ ] **T0 – Vorher-Stand messen.** Harness `scripts/captureAuftrag175GateScreenshots.mjs` nach dem Vorbild von 174b. Gemessen werden kleinste Schrift je Kachel, Kontrast aller Textknoten in beiden Themes, Detektor-Zählwerte, Kopfhöhe bei 390 px und eine Werteliste der Vorschau. Vorher-Build `639fafde`.
-- [ ] **T1 – Einpassung mit Untergrenze (B1).** `tileFit.ts` und `TileFitBox.tsx` begrenzen den Faktor auf `TILE_FIT_MIN_SCALE`. Rückfall in der Reihenfolge (a)–(c) aus §1. Unit-Tests in `tileFit*.vitest.ts`, E2E-Messung in `e2e/dashboard-tile-fit-preview.spec.ts` (Mindestschrift).
-- [ ] **T2 – Vorschauwerte aus dem Katalog (B2).** `editorPreviewData.ts` und `previewLiveStore.ts` lesen Referenzwerte aus dem Katalog statt Konstanten. Unit-Test über alle aktiven Einträge.
-- [ ] **T3 – Farben nur über Tokens (B3).** `text-white` und `bg-black/x` im Dashboard-Bereich werden durch semantische Tokens ersetzt, Diagrammfarben über `THEME` bzw. CSS-Variablen. Hex-Fallbacks in `var(--token,#hex)` werden dort entfernt, wo sie angefasst werden. Kontrastmessung in beiden Themes.
-- [ ] **T4 – Typo-Skala (B4).** Größenstufen als Token bzw. im Tailwind-Theme festlegen, arbiträre `text-[…px]` im Dashboard-Bereich auf die Skala umstellen, Zeilenhöhen anpassen. Hervorhebung einer Hauptkennzahl nach §7.
-- [ ] **T5 – Leseansicht und Kopfleiste (B5).** `EditorTopBarV2` je nach Modus reduzieren, Menü „Mehr“, Button „Bearbeiten“, mobiles Filter-Sheet. Vorhandene E2E-Tests der Kopfleiste nachziehen.
-- [ ] **T6 – Gates und Doku.** Pflicht-Verifikation (`CLAUDE.md` §7), Screenshot-Matrix `docs/screenshots/auftrag-175/README.md` (1440/768/375, beide Themes, Editor und Leseansicht), Nachher-Messung mit dem T0-Harness, Impeccable-Nachlauf (`/impeccable audit` und `/impeccable critique` auf derselben Vorschau-URL, Scores und Befundzahlen im BUILD_LOG gegen 11/20 und 25/40), BUILD_LOG, `BUILD_PLAN.md` (aktueller Auftrag).
+- [x] **T0 – Vorher-Stand messen.** Harness `scripts/captureAuftrag175GateScreenshots.mjs` nach dem Vorbild von 174b. Gemessen werden kleinste Schrift je Kachel, Kontrast aller Textknoten in beiden Themes, Detektor-Zählwerte, Kopfhöhe bei 390 px und eine Werteliste der Vorschau. Vorher-Build `639fafde`.
+- [x] **T1 – Einpassung mit Untergrenze (B1).** `tileFit.ts` und `TileFitBox.tsx` begrenzen den Faktor auf `TILE_FIT_MIN_SCALE`. Rückfall in der Reihenfolge (a)–(c) aus §1. Unit-Tests in `tileFit*.vitest.ts`, E2E-Messung in `e2e/dashboard-tile-fit-preview.spec.ts` (Mindestschrift).
+- [x] **T2 – Vorschauwerte aus dem Katalog (B2).** `editorPreviewData.ts` und `previewLiveStore.ts` lesen Referenzwerte aus dem Katalog statt Konstanten. Unit-Test über alle aktiven Einträge.
+- [x] **T3 – Farben nur über Tokens (B3).** `text-white` und `bg-black/x` im Dashboard-Bereich werden durch semantische Tokens ersetzt, Diagrammfarben über `THEME` bzw. CSS-Variablen. Hex-Fallbacks in `var(--token,#hex)` werden dort entfernt, wo sie angefasst werden. Kontrastmessung in beiden Themes.
+- [x] **T4 – Typo-Skala (B4).** Größenstufen als Token bzw. im Tailwind-Theme festlegen, arbiträre `text-[…px]` im Dashboard-Bereich auf die Skala umstellen, Zeilenhöhen anpassen. Hervorhebung einer Hauptkennzahl nach §7.
+- [x] **T5 – Leseansicht und Kopfleiste (B5).** `EditorTopBarV2` je nach Modus reduzieren, Menü „Mehr“, Button „Bearbeiten“, mobiles Filter-Sheet. Vorhandene E2E-Tests der Kopfleiste nachziehen.
+- [x] **T6 – Gates und Doku.** Pflicht-Verifikation (`CLAUDE.md` §7), Screenshot-Matrix `docs/screenshots/auftrag-175/README.md` (1440/768/375, beide Themes, Editor und Leseansicht), Nachher-Messung mit dem T0-Harness, Impeccable-Nachlauf (`/impeccable audit` und `/impeccable critique` auf derselben Vorschau-URL, Scores und Befundzahlen im BUILD_LOG gegen 11/20 und 25/40), BUILD_LOG, `BUILD_PLAN.md` (aktueller Auftrag).
 
 ## 4. Ziel-Dateien (Einstiegspunkte)
 
@@ -80,4 +80,6 @@ Nach Review und Merge baut Marc die App neu (`npm run build:production`) und lie
 
 ## 7. Festlegungen des Builders
 
-_Wird bei der Umsetzung ergänzt (zum Beispiel Gestaltung der Hauptkennzahl, Kurzform je Darstellungsart, Liste begründeter Farbausnahmen)._
+- **Hauptkennzahl (B4):** `TileDisplayOptions.isPrimaryKpi?: boolean` in `dashboardConfigV2.ts`, umschaltbar im Inspector (`InspectorPresentationTab.tsx`, Checkbox „Als Hauptkennzahl hervorheben“). Hervorgehobene Kacheln erhalten `ring-1 ring-primary/50 bg-primary-soft/15` sowie das Badge `Hauptkennzahl` im Kopf.
+- **Kurzform-Fallback (B1c):** Greift erst nach verzögerter Prüfung (~120 ms), falls (a) Editor-Anhebung und (b) Leseansicht-Höhenanpassung den Inhalt bei `TILE_FIT_MIN_SCALE = 0,8` nicht unterbringen können. Zeigt den formatierten Kernwert (`22 px`) mit Direktlink „Details“ bzw. „Werte als Tabelle“.
+- **Dokumentierte Farbausnahmen (B3):** `bg-rose-600 ... text-white` in `AlarmBell.tsx:45`, `RemoveSectionDialog.tsx:46` und `AlarmSection.tsx:378` (weiße Schrift auf festem Warn-/Löschfarbton mit ausreichendem Kontrast in beiden Themes).

@@ -108,7 +108,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className={MUTED}>{label}</dt>
-      <dd className="m-0 mt-[2px] text-[14px] text-[var(--color-text-soft,#e6f3f1)] [overflow-wrap:anywhere]">
+      <dd className="m-0 mt-[2px] text-[14px] text-[var(--color-text-soft)] [overflow-wrap:anywhere]">
         {children}
       </dd>
     </div>
@@ -142,7 +142,7 @@ export function TileDetailContent({
         <header className="flex flex-wrap items-start justify-between gap-[10px]">
           <div className="min-w-0">
             {entry ? (
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
                 {DASHBOARD_CATEGORIES[entry.category]}
                 {isOverview ? ' · Übersicht' : ''}
               </p>
@@ -151,14 +151,14 @@ export function TileDetailContent({
               ref={headingRef}
               tabIndex={-1}
               data-testid="tile-detail-heading"
-              className="m-0 mt-[4px] break-words text-[22px] font-semibold text-[var(--color-text-primary,#fff)] outline-none flex items-center flex-wrap gap-2"
+              className="m-0 mt-[4px] break-words text-[22px] font-semibold text-[var(--color-text-primary)] outline-none flex items-center flex-wrap gap-2"
             >
               <span>{title}</span>
               {tile.query?.transformations && tile.query.transformations.length > 0 && (
                 <span
                   data-testid="tile-detail-transformed-hint"
                   title={formatTransformationSummary(tile.query.transformations)}
-                  className="rounded bg-white/10 px-1.5 py-0.5 text-xs font-normal text-slate-300 cursor-help"
+                  className="rounded bg-surface-raised px-1.5 py-0.5 text-xs font-normal text-slate-300 cursor-help"
                 >
                   umgeformt
                 </span>

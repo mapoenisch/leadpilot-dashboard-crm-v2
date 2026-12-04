@@ -201,7 +201,7 @@ export function ShareWithTeamDialogV2({
     >
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft)]"
       >
         {error && (
           <div
@@ -227,9 +227,9 @@ export function ShareWithTeamDialogV2({
         {/* Hinweisfeld (§2.1 Nr. 3) */}
         <div
           role="note"
-          className="rounded border border-primary/30 bg-primary/10 p-3 text-xs text-[var(--color-text-soft,#e6f3f1)]"
+          className="rounded border border-primary/30 bg-primary/10 p-3 text-xs text-[var(--color-text-soft)]"
         >
-          <p className="font-semibold text-white">Unabhängige Team-Kopie</p>
+          <p className="font-semibold text-text">Unabhängige Team-Kopie</p>
           <p className="mt-1">
             Das Team erhält eine eigene Kopie. Dein persönliches Dashboard bleibt bestehen; spätere
             Änderungen werden nicht abgeglichen.
@@ -238,7 +238,7 @@ export function ShareWithTeamDialogV2({
 
         {/* Teamauswahl */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={teamSelectId} className="text-xs font-semibold text-white">
+          <label htmlFor={teamSelectId} className="text-xs font-semibold text-text">
             Ziel-Team
           </label>
           {isLoadingTeams ? (
@@ -254,7 +254,7 @@ export function ShareWithTeamDialogV2({
               value={selectedTeamId}
               onChange={(e) => setSelectedTeamId(e.target.value)}
               disabled={isSaving}
-              className="w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             >
               {writableTeams.map((team) => (
                 <option key={team.id} value={team.id}>
@@ -267,7 +267,7 @@ export function ShareWithTeamDialogV2({
 
         {/* Titel der Kopie */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={titleInputId} className="text-xs font-semibold text-white">
+          <label htmlFor={titleInputId} className="text-xs font-semibold text-text">
             Name des Team-Dashboards
           </label>
           <input
@@ -278,10 +278,10 @@ export function ShareWithTeamDialogV2({
             onChange={(e) => setTitle(e.target.value)}
             maxLength={MAX_DASHBOARD_TITLE_LENGTH}
             disabled={isSaving}
-            className="w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-white placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-text placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             placeholder="Dashboard-Titel"
           />
-          <div className="flex justify-between text-[11px] text-muted-foreground">
+          <div className="flex justify-between text-meta text-muted-foreground">
             <span>Titel für alle Teammitglieder sichtbar</span>
             <span>
               {title.length}/{MAX_DASHBOARD_TITLE_LENGTH}

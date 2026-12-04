@@ -158,7 +158,7 @@ export function DepthLineChart({
                 x={AREA.left + historyZoneWidth / 2}
                 y={AREA.top + AREA.height / 2}
                 textAnchor="middle"
-                fontSize="11"
+                fontSize="14"
                 fill={THEME.neutral}
                 opacity="0.8"
               >
@@ -182,7 +182,7 @@ export function DepthLineChart({
                   x={AREA.left - 8}
                   y={y + 4}
                   textAnchor="end"
-                  fontSize="10"
+                  fontSize="14"
                   fill={THEME.neutral}
                 >
                   {formatValue ? formatAxis(tick) : formatDe(tick)}
@@ -248,7 +248,7 @@ export function DepthLineChart({
                     x={point.x}
                     y={baseline + 18}
                     textAnchor="middle"
-                    fontSize="10"
+                    fontSize="14"
                     fill={THEME.neutral}
                   >
                     {formatAxisTickLabel(point.label)}

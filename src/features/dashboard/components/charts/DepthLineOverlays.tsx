@@ -79,7 +79,7 @@ export function LineOverlayLayers({
           x={area.left + area.width + 8}
           y={baseline - (tick / second.max) * area.height + 4}
           textAnchor="start"
-          fontSize="10"
+          fontSize="14"
           fill={THEME.secondary}
           data-testid="depth-second-axis-tick"
         >
@@ -145,7 +145,7 @@ export function LineOverlayNotes({
   return (
     <ul
       data-testid="depth-line-notes"
-      className="m-0 flex list-none flex-col gap-[2px] p-0 text-[11px]"
+      className="m-0 flex list-none flex-col gap-[2px] p-0 text-meta"
     >
       {lines.map((line) => (
         <li

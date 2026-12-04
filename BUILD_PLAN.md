@@ -1,8 +1,8 @@
 # LeadPilot Dashboard-CRM — Bauplan
 
-**Stand:** 03.12.2026
+**Stand:** 04.12.2026
 
-**Aktueller Auftrag:** 175 – Dashboard-Editor: YAML-Ansicht im Versionsvergleich und Validierung exportierter Dashboards außerhalb der App (P17a, Detailauftrag `docs/auftraege/ANTIGRAVITY_AUFTRAG_175_YAML_DIFF_GIT_VALIDIERUNG.md`; Branch `auftrag-175-yaml-git-validierung`; Builder Antigravity). Zuvor abgeschlossen: 174b Kacheln ohne Scrollen (PR #223, gemergt) und Dependabot-Ignore (PR #224, gemergt).
+**Aktueller Auftrag:** 175 – Executive Dashboard: lesbare Mindestskalierung, echte Vorschauwerte, heller Modus, Typo-Skala, ruhige Leseansicht (Detailauftrag `docs/auftraege/ANTIGRAVITY_AUFTRAG_175_DASHBOARD_P1_LESBARKEIT_THEMING.md`; Branch `auftrag-175-dashboard-p1-impl`; Builder Antigravity). Zuvor abgeschlossen: 174b Kacheln ohne Scrollen (PR #223, gemergt), Dependabot-Ignore (PR #224, gemergt), 175 YAML-Diff & Git-Validierung (PR #230, gemergt) und 176 CodeQL-Security (PR #232, gemergt).
 
 **Entscheidung Marc 03.12.2026:** Freigabe zum Bau von Auftrag 175 (P17a).
 

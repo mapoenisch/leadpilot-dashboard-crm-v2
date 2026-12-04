@@ -277,7 +277,7 @@ export function DashboardGrid(props: DashboardGridProps) {
                     dropTarget.side === 'before' ? 'border-l-4' : 'border-r-4',
                   )}
                 >
-                  <span className="rounded bg-primary px-2.5 py-1 text-[11px] font-bold text-[var(--color-text-inverse)] shadow">
+                  <span className="rounded bg-primary px-2.5 py-1 text-meta font-bold text-[var(--color-text-inverse)] shadow">
                     Hier ablegen ({dropTarget.side === 'before' ? 'Davor' : 'Danach'})
                   </span>
                 </div>
@@ -304,7 +304,7 @@ export function DashboardGrid(props: DashboardGridProps) {
                         <GripVertical className="h-4 w-4 text-primary shrink-0" />
                         <span className="font-semibold text-xs">Verschieben</span>
                       </span>
-                      <span className="text-[11px] text-[var(--color-text-muted)] font-normal">
+                      <span className="text-meta text-[var(--color-text-muted)] font-normal">
                         · {position}
                       </span>
                     </div>

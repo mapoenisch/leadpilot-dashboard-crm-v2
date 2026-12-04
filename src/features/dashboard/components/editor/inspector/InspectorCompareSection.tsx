@@ -15,9 +15,9 @@ export interface InspectorCompareSectionProps {
 }
 
 const SELECT_CLASS =
-  'h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50';
-const OPTION_CLASS = 'bg-[var(--color-bg-deep,#051413)]';
-const HINT_CLASS = 'm-0 text-[10px] text-[var(--color-text-muted)]';
+  'h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50';
+const OPTION_CLASS = 'bg-[var(--color-bg-deep)]';
+const HINT_CLASS = 'm-0 text-meta text-[var(--color-text-muted)]';
 
 export function InspectorCompareSection({
   selectedTile,
@@ -52,9 +52,9 @@ export function InspectorCompareSection({
   return (
     <div
       data-testid="inspector-compare-section"
-      className="space-y-3 rounded border border-[var(--color-border,#1b3d39)] bg-black/20 p-2.5 text-xs"
+      className="space-y-3 rounded border border-[var(--color-border)] bg-surface p-2.5 text-xs"
     >
-      <div className="font-semibold text-white">Vergleichen</div>
+      <div className="font-semibold text-text">Vergleichen</div>
       {blocked ? (
         <p data-testid="inspector-compare-blocked" className={HINT_CLASS}>
           {blocked}
@@ -64,7 +64,7 @@ export function InspectorCompareSection({
       <div className="space-y-1">
         <label
           htmlFor="inspector-compare-select"
-          className="text-[11px] text-[var(--color-text-muted)]"
+          className="text-meta text-[var(--color-text-muted)]"
         >
           Vergleichszeitraum
         </label>
@@ -89,11 +89,8 @@ export function InspectorCompareSection({
         <p className={HINT_CLASS}>Nur belegte Historie; fehlende Zeiträume bleiben Lücken.</p>
       </div>
 
-      <div className="space-y-1 border-t border-white/5 pt-2">
-        <label
-          htmlFor="inspector-join-select"
-          className="text-[11px] text-[var(--color-text-muted)]"
-        >
+      <div className="space-y-1 border-t border-border pt-2">
+        <label htmlFor="inspector-join-select" className="text-meta text-[var(--color-text-muted)]">
           Zweite Reihe (gleiche Zeitpunkte)
         </label>
         <select
@@ -122,7 +119,7 @@ export function InspectorCompareSection({
           <>
             <label
               htmlFor="inspector-join-type"
-              className="text-[10px] text-[var(--color-text-muted)]"
+              className="text-meta text-[var(--color-text-muted)]"
             >
               Zeitpunkte
             </label>
@@ -145,15 +142,15 @@ export function InspectorCompareSection({
         ) : null}
       </div>
 
-      <div className="border-t border-white/5 pt-2">
-        <label className="flex cursor-pointer items-center gap-2 text-[11px] text-white">
+      <div className="border-t border-border pt-2">
+        <label className="flex cursor-pointer items-center gap-2 text-meta text-text">
           <input
             type="checkbox"
             data-testid="inspector-bands-toggle"
             disabled={Boolean(blocked)}
             checked={Boolean(query.bands)}
             onChange={onBands}
-            className="rounded border-[var(--color-border,#1b3d39)] bg-black/40 text-primary focus:ring-primary disabled:cursor-not-allowed"
+            className="rounded border-[var(--color-border)] bg-surface text-primary focus:ring-primary disabled:cursor-not-allowed"
           />
           <span>Erwartungsband (10.–90. Perzentil der letzten 8 Perioden)</span>
         </label>

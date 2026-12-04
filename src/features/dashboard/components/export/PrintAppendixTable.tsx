@@ -66,14 +66,12 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
   const decorations = (
     <>
       {isVeraltet && (
-        <span className="block text-[10px] text-amber-700 font-normal">
+        <span className="block text-meta text-amber-700 font-normal">
           Veraltet {stand ? `(${stand})` : ''}
         </span>
       )}
       {isDegradiert && (
-        <span className="block text-[10px] text-amber-700 font-normal">
-          Eingeschränkte Qualität
-        </span>
+        <span className="block text-meta text-amber-700 font-normal">Eingeschränkte Qualität</span>
       )}
     </>
   );
@@ -84,7 +82,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
       <tr key={tile.tileId} className="border-b border-red-100 bg-red-50/20">
         <td className="py-2 px-3 font-medium text-slate-900">{name}</td>
         <td className="py-2 px-3 text-slate-600">{category}</td>
-        <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+        <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
         <td className="py-2 px-3 text-slate-600">{layerCell}</td>
         <td className="py-2 px-3 text-slate-500">{timeBasis}</td>
         <td className={pipelineClass}>{pipeline}</td>
@@ -109,14 +107,14 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
               {name} <span className="text-slate-400 font-normal">({row.label})</span>
             </td>
             <td className="py-2 px-3 text-slate-600">{category}</td>
-            <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+            <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
             <td className="py-2 px-3 text-slate-600">{layerCell}</td>
             <td className={timeBasisClass}>{timeBasis}</td>
             <td className={pipelineClass}>{pipeline}</td>
             <td className="py-2 px-3 text-right font-semibold text-slate-900">
               {row.value}
               {row.notes.map((note) => (
-                <span key={note} className="block text-[10px] text-slate-500 font-normal">
+                <span key={note} className="block text-meta text-slate-500 font-normal">
                   {note}
                 </span>
               ))}
@@ -137,7 +135,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
               {name} <span className="text-slate-400 font-normal">({pt.label})</span>
             </td>
             <td className="py-2 px-3 text-slate-600">{category}</td>
-            <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+            <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
             <td className="py-2 px-3 text-slate-600">{layerCell}</td>
             <td className={timeBasisClass}>{timeBasis}</td>
             <td className={pipelineClass}>{pipeline}</td>
@@ -164,7 +162,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 {name} <span className="text-slate-500 font-normal">({metric.label})</span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -180,7 +178,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 {name} <span className="text-slate-500 font-normal">(Team: {u.role})</span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -195,7 +193,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 {name} <span className="text-slate-500 font-normal">(Engpass / Maßnahme)</span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -220,7 +218,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 </span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -243,7 +241,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 {name} <span className="text-slate-500 font-normal">({ev.title})</span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -265,7 +263,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
                 {name} <span className="text-slate-500 font-normal">({item.kpiId})</span>
               </td>
               <td className="py-2 px-3 text-slate-600">{category}</td>
-              <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+              <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
               <td className="py-2 px-3 text-slate-600">{layerCell}</td>
               <td className={timeBasisClass}>{timeBasis}</td>
               <td className={pipelineClass}>{pipeline}</td>
@@ -300,7 +298,7 @@ export const PrintAppendixRows: React.FC<PrintAppendixRowsProps> = ({
     <tr key={tile.tileId} className={`border-b ${rowClass}`}>
       <td className="py-2 px-3 font-medium text-slate-900">{name}</td>
       <td className="py-2 px-3 text-slate-600">{category}</td>
-      <td className="py-2 px-3 text-slate-600 font-mono text-[11px]">{tile.view}</td>
+      <td className="py-2 px-3 text-slate-600 font-mono text-meta">{tile.view}</td>
       <td className="py-2 px-3 text-slate-600">{layerCell}</td>
       <td className={timeBasisClass}>{timeBasis}</td>
       <td className={pipelineClass}>{pipeline}</td>

@@ -83,7 +83,7 @@ export function SectionHeaderV2({
         'group flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 transition-colors select-none',
         isActiveArea && !isPreviewMode
           ? 'border-primary bg-primary/10 shadow-sm'
-          : 'border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)]/70 hover:bg-[var(--color-bg-deep,#051413)]',
+          : 'border-[var(--color-border)] bg-[var(--color-bg-deep)]/70 hover:bg-[var(--color-bg-deep)]',
         className,
       )}
     >
@@ -99,7 +99,7 @@ export function SectionHeaderV2({
             onSelectActiveArea?.();
             onToggleCollapse();
           }}
-          className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+          className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
           title={isCollapsed ? 'Sektion ausklappen' : 'Sektion einklappen'}
         >
           {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
@@ -116,7 +116,7 @@ export function SectionHeaderV2({
               onChange={(e) => setTitleInput(e.target.value)}
               onKeyDown={handleKeyDown}
               onBlur={handleSaveTitle}
-              className="h-8 rounded border border-primary bg-black/60 px-2 text-sm font-semibold text-white focus:outline-none focus:ring-1 focus:ring-primary w-48 sm:w-64"
+              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text focus:outline-none focus:ring-1 focus:ring-primary w-48 sm:w-64"
             />
             <button
               type="button"
@@ -145,7 +145,7 @@ export function SectionHeaderV2({
           </div>
         ) : (
           <div className="flex items-center gap-2 truncate">
-            <h3 className="m-0 truncate text-sm font-semibold text-white tracking-wide">
+            <h3 className="m-0 truncate text-sm font-semibold text-text tracking-wide">
               {isPreviewMode ? (
                 <span data-testid={`section-title-${section.id}`}>{section.title}</span>
               ) : (
@@ -154,7 +154,7 @@ export function SectionHeaderV2({
                   data-testid={`section-title-${section.id}`}
                   onClick={() => onSelectActiveArea?.()}
                   onDoubleClick={() => setIsEditingTitle(true)}
-                  className="cursor-pointer text-left font-semibold text-white hover:text-primary transition-colors focus:outline-none focus:underline"
+                  className="cursor-pointer text-left font-semibold text-text hover:text-primary transition-colors focus:outline-none focus:underline"
                   title="Bereich auswählen (Doppelklick zum Umbenennen)"
                 >
                   {section.title}
@@ -170,7 +170,7 @@ export function SectionHeaderV2({
             {isActiveArea && !isPreviewMode && (
               <span
                 data-testid={`section-active-badge-${section.id}`}
-                className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-medium text-primary uppercase"
+                className="rounded bg-primary/20 px-1.5 py-0.5 text-badge font-medium text-primary uppercase"
               >
                 Aktiv
               </span>
@@ -190,7 +190,7 @@ export function SectionHeaderV2({
               type="button"
               data-testid={`section-rename-btn-${section.id}`}
               onClick={() => setIsEditingTitle(true)}
-              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
               title="Sektion umbenennen"
             >
               <Edit2 className="h-4 w-4" />
@@ -202,7 +202,7 @@ export function SectionHeaderV2({
               type="button"
               data-testid={`section-move-up-btn-${section.id}`}
               onClick={onMoveSectionUp}
-              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
               title="Sektion nach oben verschieben"
             >
               <ChevronUp className="h-4 w-4" />
@@ -214,7 +214,7 @@ export function SectionHeaderV2({
               type="button"
               data-testid={`section-move-down-btn-${section.id}`}
               onClick={onMoveSectionDown}
-              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white transition-colors"
+              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text transition-colors"
               title="Sektion nach unten verschieben"
             >
               <ChevronDown className="h-4 w-4" />

@@ -17,7 +17,7 @@ export function KioskAlarmIndicator() {
       {hasUnread && (
         <span
           data-testid="kiosk-alarm-count"
-          className="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-error)] px-1 text-[10px] font-bold leading-none text-white"
+          className="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-error)] px-1 text-badge font-bold leading-none text-text-inverse"
         >
           {display}
         </span>

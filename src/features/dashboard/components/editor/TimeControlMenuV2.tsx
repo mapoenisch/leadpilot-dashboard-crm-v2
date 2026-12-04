@@ -66,7 +66,7 @@ export function TimeControlMenuV2({
                 onToggleLivePause();
               }
             }}
-            className="ml-1 rounded border border-cyan-500/50 bg-cyan-900/60 px-2 py-0.5 text-[11px] font-medium text-cyan-100 hover:bg-cyan-800/80"
+            className="ml-1 rounded border border-cyan-500/50 bg-cyan-900/60 px-2 py-0.5 text-meta font-medium text-cyan-100 hover:bg-cyan-800/80"
           >
             Zurück zu Live
           </button>
@@ -81,7 +81,7 @@ export function TimeControlMenuV2({
             'flex h-8 items-center gap-1.5 rounded border px-2.5 text-xs font-medium transition-colors',
             isLivePaused
               ? 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
-              : 'border-[var(--color-border,#1b3d39)] bg-black/20 text-[var(--color-text-muted)] hover:text-white',
+              : 'border-[var(--color-border)] bg-surface text-[var(--color-text-muted)] hover:text-text',
           )}
           title={isLivePaused ? 'Live-Aktualisierung fortsetzen' : 'Live-Aktualisierung anhalten'}
         >
@@ -108,7 +108,7 @@ export function TimeControlMenuV2({
           'flex h-8 items-center gap-1.5 rounded border px-2.5 text-xs font-medium transition-colors',
           isTimePoint
             ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20'
-            : 'border-[var(--color-border,#1b3d39)] bg-black/20 text-[var(--color-text-muted)] hover:text-white',
+            : 'border-[var(--color-border)] bg-surface text-[var(--color-text-muted)] hover:text-text',
         )}
         title="Historischen Analysezeitpunkt wählen"
       >

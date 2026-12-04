@@ -24,12 +24,12 @@ export const PreviewBannerV2: React.FC<PreviewBannerV2Props> = ({
       data-testid="editor-v2-preview-banner"
       role="region"
       aria-label="Hinweis zur Vorschau"
-      className="flex min-h-7 flex-wrap items-center justify-between gap-2 border-b border-primary/20 bg-primary/10 px-4 py-1 text-[11px] text-primary select-none"
+      className="flex min-h-7 flex-wrap items-center justify-between gap-2 border-b border-primary/20 bg-primary/10 px-4 py-1 text-meta text-primary select-none"
     >
       <div className="flex items-center gap-2 min-w-0">
         <Badge
           variant="neutral"
-          className="border-primary/40 bg-primary/20 text-primary text-[10px] uppercase shrink-0"
+          className="border-primary/40 bg-primary/20 text-primary text-badge uppercase shrink-0"
         >
           Beta-Vorschau
         </Badge>

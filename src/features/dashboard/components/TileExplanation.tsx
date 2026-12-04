@@ -129,7 +129,7 @@ export function TileExplanationToggle({ children }: { children: ReactNode }) {
           // Verhindert, dass übergeordnete Kachel-Handler Enter/Space abfangen (Codex-Befund PR #223).
           if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
         }}
-        className="flex h-5 w-5 items-center justify-center rounded text-[var(--color-text-muted)] opacity-70 transition hover:bg-white/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="flex h-5 w-5 items-center justify-center rounded text-[var(--color-text-muted)] opacity-70 transition hover:bg-surface-raised hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ChevronDown
           aria-hidden="true"
@@ -144,7 +144,7 @@ export function TileExplanationToggle({ children }: { children: ReactNode }) {
               role="region"
               aria-label="Erläuterung"
               data-testid="tile-explanation"
-              className="fixed left-0 top-0 z-[60] flex flex-col gap-[4px] overflow-y-auto rounded-md border border-solid border-[var(--color-border-glass)] bg-[var(--color-bg-deep,#051413)] p-[10px] text-[12px] leading-snug text-[var(--color-text-muted)] shadow-modal [overflow-wrap:anywhere]"
+              className="fixed left-0 top-0 z-[60] flex flex-col gap-[4px] overflow-y-auto rounded-md border border-solid border-[var(--color-border-glass)] bg-[var(--color-bg-deep)] p-[10px] text-[12px] leading-snug text-[var(--color-text-muted)] shadow-modal [overflow-wrap:anywhere]"
             >
               {children}
             </div>,

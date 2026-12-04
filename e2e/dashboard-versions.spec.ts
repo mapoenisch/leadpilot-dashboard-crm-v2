@@ -270,6 +270,7 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Wiederherstellen Supabase
     await page.locator('[data-testid^="dashboard-item-"]', { hasText: dashboardTitle }).click();
     await expect(switcherBtn).toContainText(dashboardTitle);
 
+    await page.getByTestId('editor-more-menu-button').click();
     await page.getByTestId('editor-open-versions').click();
     await expect(panel).toBeVisible();
 
@@ -288,6 +289,7 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Wiederherstellen Supabase
     await expect(restoreDialog).not.toBeVisible();
 
     // Revision 4 ist jetzt aktuell
+    await page.getByTestId('editor-more-menu-button').click();
     await page.getByTestId('editor-open-versions').click();
     await expect(page.getByTestId('revision-item-4')).toBeVisible();
     await expect(

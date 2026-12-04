@@ -85,7 +85,7 @@ export function InspectorThresholdTab({
   if (!isSingleValue) {
     return (
       <div data-testid="tab-content-schwellenwerte" className="space-y-3 p-2">
-        <p className="text-xs text-[var(--color-text-muted)] bg-white/5 p-3 rounded border border-white/10">
+        <p className="text-xs text-[var(--color-text-muted)] bg-surface-raised p-3 rounded border border-border">
           {THRESHOLD_MESSAGES.nurEinzelwert}
         </p>
       </div>
@@ -128,7 +128,7 @@ export function InspectorThresholdTab({
 
   return (
     <div data-testid="tab-content-schwellenwerte" className="space-y-4">
-      <label className="flex items-center gap-2 text-xs text-white cursor-pointer select-none">
+      <label className="flex items-center gap-2 text-xs text-text cursor-pointer select-none">
         <input
           type="checkbox"
           data-testid="threshold-enable-toggle"
@@ -138,13 +138,13 @@ export function InspectorThresholdTab({
             setDraft((p) => ({ ...p, enabled: checked }));
             if (!checked) onTileThresholdChange(selectedTile.id, undefined);
           }}
-          className="rounded border-[var(--color-border,#1b3d39)]"
+          className="rounded border-[var(--color-border)]"
         />
         <span className="font-medium">Schwellenwert-Überwachung aktivieren</span>
       </label>
 
       {isEnabled && (
-        <div className="space-y-3 rounded-lg border border-white/10 bg-black/30 p-3">
+        <div className="space-y-3 rounded-lg border border-border bg-surface p-3">
           <ThresholdLegacyAlerts
             isLegacy={isLegacy}
             normalizedInitial={normalizedInitial}
@@ -158,7 +158,7 @@ export function InspectorThresholdTab({
           {isSavedUnitMismatch && currentThreshold && isThresholdRuleV2(currentThreshold) && (
             <div
               data-testid="threshold-unit-mismatch-notice"
-              className="rounded bg-amber-500/10 p-2 text-[11px] text-amber-300 border border-amber-500/20"
+              className="rounded bg-amber-500/10 p-2 text-meta text-amber-300 border border-amber-500/20"
             >
               {THRESHOLD_MESSAGES.einheitenWechsel(currentThreshold.einheit ?? '', unit)}
             </div>
@@ -193,7 +193,7 @@ export function InspectorThresholdTab({
             className={`w-full rounded py-1.5 text-xs font-semibold ${
               isValid
                 ? 'bg-primary text-black hover:bg-primary/90 cursor-pointer'
-                : 'bg-white/10 text-[var(--color-text-muted)] cursor-not-allowed opacity-50'
+                : 'bg-surface-raised text-[var(--color-text-muted)] cursor-not-allowed opacity-50'
             }`}
           >
             Übernehmen

@@ -136,7 +136,7 @@ export function DepthSparklineChart({
                   x={AREA.left - 8}
                   y={y + 3}
                   textAnchor="end"
-                  fontSize="9.5"
+                  fontSize="14"
                   fill={THEME.neutral}
                 >
                   {formatValue ? formatValue(tick) : formatDe(tick)}
@@ -154,7 +154,7 @@ export function DepthSparklineChart({
                 width="70"
                 height="20"
                 rx="10"
-                fill={deltaPositive ? 'rgba(0, 217, 198, 0.12)' : 'rgba(255, 122, 61, 0.12)'}
+                fill={deltaPositive ? 'var(--color-primary-soft)' : 'var(--color-warning-soft)'}
                 stroke={deltaPositive ? THEME.primary : THEME.warning}
                 strokeWidth="1"
               />
@@ -162,7 +162,7 @@ export function DepthSparklineChart({
                 x="35"
                 y="14"
                 textAnchor="middle"
-                fontSize="11"
+                fontSize="14"
                 fontWeight="600"
                 fontFamily="monospace"
                 fill={deltaPositive ? THEME.primary : THEME.warning}
@@ -205,7 +205,7 @@ export function DepthSparklineChart({
               cx={firstPoint.x}
               cy={firstPoint.y}
               r={3.5}
-              fill="#ffffff"
+              fill="var(--color-surface)"
               stroke={THEME.primary}
               strokeWidth="2"
             />
@@ -226,7 +226,7 @@ export function DepthSparklineChart({
                 cx={lastPoint.x}
                 cy={lastPoint.y}
                 r={4.5}
-                fill="#ffffff"
+                fill="var(--color-surface)"
                 stroke={THEME.primary}
                 strokeWidth="2.2"
               />
@@ -242,7 +242,7 @@ export function DepthSparklineChart({
                 cx={point.x}
                 cy={point.y}
                 r={active === point.index ? 6 : 2.5}
-                fill={active === point.index ? '#ffffff' : THEME.primary}
+                fill={active === point.index ? 'var(--color-surface)' : THEME.primary}
                 stroke={active === point.index ? THEME.primary : 'none'}
                 strokeWidth={active === point.index ? 2 : 0}
               />
@@ -250,7 +250,7 @@ export function DepthSparklineChart({
                 x={point.x}
                 y={baseline + 16}
                 textAnchor="middle"
-                fontSize="9.5"
+                fontSize="14"
                 fill={THEME.neutral}
               >
                 {point.label}
@@ -306,7 +306,7 @@ export function DepthSparklineChart({
                 : 'kein Zeitpunkt gewählt'
             }
             onChange={(event) => setActive(Number(event.target.value))}
-            className="min-w-0 flex-1 accent-[#00d9c6]"
+            className="min-w-0 flex-1 accent-primary"
           />
         </label>
       ) : null}

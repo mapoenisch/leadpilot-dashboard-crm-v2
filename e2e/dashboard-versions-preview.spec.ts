@@ -18,7 +18,8 @@ test.describe('Dashboard-Editor V2: Versionshistorie & Austausch Vorschau (P12)'
     });
     await expect(page.getByTestId('dashboard-editor-shell-v2')).toBeVisible({ timeout: 15000 });
 
-    // 2. Versionsbereich über Kopfleiste öffnen
+    // 2. Versionsbereich über Menü „Mehr“ in der Kopfleiste öffnen
+    await page.getByTestId('editor-more-menu-button').click();
     const versionsBtn = page.getByTestId('editor-open-versions');
     await expect(versionsBtn).toBeVisible();
     await versionsBtn.click();

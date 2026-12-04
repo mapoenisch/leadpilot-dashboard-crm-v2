@@ -53,15 +53,15 @@ export function RemoveSectionDialog({
     >
       <div
         data-testid="remove-section-dialog-content"
-        className="space-y-2 py-1 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="space-y-2 py-1 text-sm text-[var(--color-text-soft)]"
       >
         <p className="m-0">
-          Möchtest du die Sektion{' '}
-          <span className="font-semibold text-white">„{section.title}“</span> wirklich entfernen?
+          Möchtest du die Sektion <span className="font-semibold text-text">„{section.title}“</span>{' '}
+          wirklich entfernen?
         </p>
         <p className="m-0 text-xs text-[var(--color-text-muted)]">
           Die {tileLabel} erhalten und wandern nach{' '}
-          <span className="font-semibold text-white">„Ohne Sektion“</span>. Es wird keine Kachel
+          <span className="font-semibold text-text">„Ohne Sektion“</span>. Es wird keine Kachel
           gelöscht.
         </p>
       </div>

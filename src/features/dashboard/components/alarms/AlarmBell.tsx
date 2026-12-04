@@ -42,7 +42,7 @@ export const AlarmBell: React.FC<AlarmBellProps> = ({ to = '/dashboard/alarme', 
       {hasUnread && (
         <span
           data-testid="alarm-bell-badge"
-          className="absolute -top-1 -right-1 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white leading-none shadow-sm"
+          className="absolute -top-1 -right-1 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-rose-600 px-1 text-badge font-bold text-white leading-none shadow-sm"
         >
           {display}
         </span>

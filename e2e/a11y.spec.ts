@@ -230,6 +230,7 @@ const V2_VIEWS: Array<{
     key: 'editor_v2_versionen',
     url: `${V2}&versionen=1`,
     act: async (page) => {
+      await page.getByTestId('editor-more-menu-button').click();
       await page.getByTestId('editor-open-versions').click();
       await page.getByTestId('revision-history-panel').waitFor();
     },
@@ -254,6 +255,7 @@ const V2_VIEWS: Array<{
     key: 'editor_v2_report_dialog',
     url: V2,
     act: async (page) => {
+      await page.getByTestId('editor-more-menu-button').click();
       await page.getByTestId('editor-open-report').click();
       await page.getByRole('dialog').first().waitFor();
     },

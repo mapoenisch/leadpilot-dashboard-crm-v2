@@ -17,7 +17,7 @@ export function BreakpointSelector({
     <div
       data-testid="breakpoint-selector"
       className={cn(
-        'flex items-center rounded-md border border-[var(--color-border,#1b3d39)] bg-black/30 p-0.5',
+        'flex items-center rounded-md border border-[var(--color-border)] bg-surface p-0.5',
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function BreakpointSelector({
           'flex h-7 w-7 items-center justify-center rounded transition-colors',
           activeBreakpoint === 'desktop'
             ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-[var(--color-text-muted)] hover:text-white',
+            : 'text-[var(--color-text-muted)] hover:text-text',
         )}
         title="Desktop-Ansicht (12 Spalten)"
         aria-label="Desktop-Ansicht"
@@ -44,7 +44,7 @@ export function BreakpointSelector({
           'flex h-7 w-7 items-center justify-center rounded transition-colors',
           activeBreakpoint === 'tablet'
             ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-[var(--color-text-muted)] hover:text-white',
+            : 'text-[var(--color-text-muted)] hover:text-text',
         )}
         title="Tablet-Ansicht (6 Spalten)"
         aria-label="Tablet-Ansicht"
@@ -59,7 +59,7 @@ export function BreakpointSelector({
           'flex h-7 w-7 items-center justify-center rounded transition-colors',
           activeBreakpoint === 'mobile'
             ? 'bg-primary/20 text-primary font-semibold'
-            : 'text-[var(--color-text-muted)] hover:text-white',
+            : 'text-[var(--color-text-muted)] hover:text-text',
         )}
         title="Smartphone-Ansicht (1 Spalte)"
         aria-label="Smartphone-Ansicht"

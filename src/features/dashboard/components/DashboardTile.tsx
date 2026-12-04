@@ -20,7 +20,7 @@ import {
   TimeReference,
 } from './TileStatus';
 
-import { formatAsOf, NO_DATA, SOURCE_LABEL, timeLabel } from './tileFormat';
+import { formatAsOf, formatTileValue, NO_DATA, SOURCE_LABEL, timeLabel } from './tileFormat';
 import { TileStandLine } from '../time/TileStandLine';
 import { readTileStand } from '../time/useTimeControlledData';
 import { TileBody } from './TileBody';
@@ -55,6 +55,8 @@ export interface DashboardTileProps {
   fit?: boolean;
   /** Mit `fit`: Platzbedarf der ganzen Kachel bei Mindestfaktor (px). */
   onFitMinimum?: (minimum: TileFitMinimum) => void;
+  /** Auftrag 175 (B4): Hebt die Kachel als Hauptkennzahl des Dashboards hervor. */
+  isPrimaryKpi?: boolean;
 }
 
 /** Live-Kacheln: feste Höhe für bis zu drei Hinweiszeilen; mehr scrollt. */
@@ -94,6 +96,7 @@ export function DashboardTile({
   className,
   fit = false,
   onFitMinimum,
+  isPrimaryKpi = false,
 }: DashboardTileProps) {
   const transformations = tile.query?.transformations;
   const hasTransformations = Boolean(transformations && transformations.length > 0);
@@ -134,6 +137,34 @@ export function DashboardTile({
   // Auftrag 174b (K2/K3): Platzbedarf der Kachel = Bedarf des Inhalts + Kopf, Fuß, Abstände.
   // Codex-Befund PR #223: Kopf und Fuß bei jeder Messung neu hinzurechnen; nur Änderungen melden.
   const lastMinimum = useRef('');
+  const [compactFallback, setCompactFallback] = useState(false);
+  const compactTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    setCompactFallback(false);
+    if (compactTimerRef.current) {
+      clearTimeout(compactTimerRef.current);
+      compactTimerRef.current = null;
+    }
+  }, [tile.view, tile.size, data.state]);
+  useEffect(() => {
+    return () => {
+      if (compactTimerRef.current) clearTimeout(compactTimerRef.current);
+    };
+  }, []);
+  const handleOverflowAtMinimum = (overflows: boolean) => {
+    if (compactTimerRef.current) {
+      clearTimeout(compactTimerRef.current);
+      compactTimerRef.current = null;
+    }
+    if (!overflows) {
+      setCompactFallback(false);
+      return;
+    }
+    // Erst abwarten, ob (a) Editor-Anhebung oder (b) Leseansicht-Höhenanpassung greift.
+    compactTimerRef.current = setTimeout(() => {
+      setCompactFallback(true);
+    }, 120);
+  };
   // Über die gemeldete Fläche statt bodyRef: Beim ersten Messen ist der Ref noch nicht gesetzt.
   const handleBodyMinimum = (body: TileFitMinimum, box: HTMLElement) => {
     const bodyEl = box.closest<HTMLElement>('[data-testid="tile-body"]');
@@ -222,6 +253,7 @@ export function DashboardTile({
       className={cn(
         'w-full min-w-0 motion-reduce:transition-none',
         fit && 'flex h-full flex-col overflow-hidden',
+        isPrimaryKpi && 'ring-1 ring-primary/50 bg-primary-soft/15',
         className,
       )}
     >
@@ -235,17 +267,25 @@ export function DashboardTile({
         >
           <div className="min-w-0">
             {entry ? (
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
                 {DASHBOARD_CATEGORIES[entry.category]}
               </p>
             ) : null}
-            <h3 className="m-0 mt-[2px] break-words text-[15px] font-semibold leading-snug text-[var(--color-text-primary,#fff)] flex items-center flex-wrap gap-1.5">
+            <h3 className="m-0 mt-[2px] break-words text-body font-semibold text-[var(--color-text-primary)] flex items-center flex-wrap gap-1.5">
               <span>{title}</span>
+              {isPrimaryKpi && (
+                <span
+                  data-testid="tile-primary-badge"
+                  className="rounded bg-primary/15 px-1.5 py-0.5 text-badge font-semibold text-primary"
+                >
+                  Hauptkennzahl
+                </span>
+              )}
               {hasTransformations && (
                 <span
                   data-testid="tile-transformed-hint"
                   title={transformationSummary}
-                  className="rounded bg-white/10 px-1 py-0.5 text-[10px] font-medium text-slate-300 cursor-help"
+                  className="rounded bg-surface-raised px-1.5 py-0.5 text-meta font-medium text-text-muted cursor-help"
                 >
                   umgeformt
                 </span>
@@ -324,7 +364,48 @@ export function DashboardTile({
           )}
           data-testid="tile-body"
         >
-          {fit ? <TileFitBox onMinimum={handleBodyMinimum}>{body}</TileFitBox> : body}
+          {fit ? (
+            compactFallback &&
+            resolved &&
+            (data.state === 'bereit' || data.state === 'veraltet') ? (
+              <div
+                data-testid="tile-compact-fallback"
+                className="flex h-full flex-col justify-center gap-2 py-1"
+              >
+                <div
+                  data-testid="tile-primary-value"
+                  className="text-[22px] font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
+                >
+                  {resolved.value !== null && resolved.value !== undefined
+                    ? formatTileValue(resolved.value, resolved.unit, 'kompakt')
+                    : title}
+                </div>
+                <p className="m-0 text-[12px] leading-relaxed text-[var(--color-text-muted)]">
+                  Vollständige Darstellung unter{' '}
+                  <button
+                    type="button"
+                    disabled={detailsBlocked}
+                    onClick={() => {
+                      if (!detailsBlocked) onShowDetails(tile.tileId);
+                    }}
+                    className="underline decoration-primary/60 underline-offset-2 text-primary hover:text-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {tile.view === 'tabelle' ? 'Werte als Tabelle' : 'Details'}
+                  </button>
+                  .
+                </p>
+              </div>
+            ) : (
+              <TileFitBox
+                onMinimum={handleBodyMinimum}
+                onOverflowAtMinimum={handleOverflowAtMinimum}
+              >
+                {body}
+              </TileFitBox>
+            )
+          ) : (
+            body
+          )}
         </div>
 
         <footer
@@ -337,7 +418,7 @@ export function DashboardTile({
             <p
               id={`${idPrefix}-details-hint`}
               title={fit ? DETAILS_BLOCKED_HINT : undefined}
-              className={cn(MUTED, 'mr-auto', fit && 'min-w-0 flex-1 truncate text-[11px]')}
+              className={cn(MUTED, 'mr-auto', fit && 'min-w-0 flex-1 truncate text-meta')}
             >
               {DETAILS_BLOCKED_HINT}
             </p>

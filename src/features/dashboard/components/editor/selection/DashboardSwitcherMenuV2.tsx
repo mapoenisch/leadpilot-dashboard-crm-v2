@@ -126,23 +126,23 @@ export function DashboardSwitcherMenuV2({
           });
         }}
         className={cn(
-          'flex min-h-[44px] w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-white/5 focus:bg-white/10 focus:outline-none',
+          'flex min-h-[44px] w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-surface-raised focus:bg-surface-raised focus:outline-none',
           isCurrent && 'bg-primary/10 text-primary hover:bg-primary/15',
         )}
       >
         <div className="flex flex-col truncate pr-2">
           <div className="flex items-center gap-1.5 truncate">
-            <span className="truncate font-semibold text-white">{dash.title}</span>
+            <span className="truncate font-semibold text-text">{dash.title}</span>
             {!canWrite && (
               <span
                 data-testid="readonly-badge"
-                className="shrink-0 rounded border border-amber-500/30 bg-amber-500/10 px-1 py-0.5 text-[9px] font-medium text-amber-300"
+                className="shrink-0 rounded border border-amber-500/30 bg-amber-500/10 px-1 py-0.5 text-meta font-medium text-amber-300"
               >
                 Nur lesen
               </span>
             )}
           </div>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-meta text-muted-foreground">
             {dash.tileCount} {dash.tileCount === 1 ? 'Kachel' : 'Kacheln'} · {dash.sectionCount}{' '}
             {dash.sectionCount === 1 ? 'Sektion' : 'Sektionen'} ·{' '}
             {formatRelativeTime(dash.updatedAt)}
@@ -151,7 +151,7 @@ export function DashboardSwitcherMenuV2({
         {isCurrent && (
           <span
             data-testid="current-dashboard-badge"
-            className="flex shrink-0 items-center gap-1 rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-medium text-primary"
+            className="flex shrink-0 items-center gap-1 rounded bg-primary/20 px-1.5 py-0.5 text-meta font-medium text-primary"
           >
             <Check className="h-3 w-3" />
             <span>Geöffnet</span>
@@ -168,7 +168,7 @@ export function DashboardSwitcherMenuV2({
       aria-label="Dashboards"
       data-testid="dashboard-switcher-menu"
       onKeyDown={onKeyDown}
-      className="absolute left-0 top-full z-50 mt-1.5 flex w-[320px] max-w-[calc(100vw-24px)] flex-col rounded-lg border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-1.5 shadow-2xl backdrop-blur-md sm:w-[360px]"
+      className="absolute left-0 top-full z-50 mt-1.5 flex w-[320px] max-w-[calc(100vw-24px)] flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-1.5 shadow-2xl backdrop-blur-md sm:w-[360px]"
     >
       {errorText && (
         <div
@@ -183,7 +183,7 @@ export function DashboardSwitcherMenuV2({
       <div className="max-h-[280px] overflow-y-auto py-1">
         {/* Persönliche Dashboards */}
         <div role="group" aria-label="Persönliche Dashboards">
-          <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          <span className="px-2 text-badge font-bold uppercase tracking-wider text-muted-foreground">
             Meine Dashboards ({personalDashboards.length} von {MAX_PERSONAL_DASHBOARDS})
           </span>
 
@@ -210,9 +210,9 @@ export function DashboardSwitcherMenuV2({
               key={teamName}
               role="group"
               aria-label={`Team: ${teamName}`}
-              className="mt-2 border-t border-[var(--color-border,#1b3d39)]/50 pt-1.5"
+              className="mt-2 border-t border-[var(--color-border)]/50 pt-1.5"
             >
-              <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="px-2 text-badge font-bold uppercase tracking-wider text-muted-foreground">
                 Team: {teamName}
               </span>
               <div className="mt-1 flex flex-col gap-0.5">
@@ -228,7 +228,7 @@ export function DashboardSwitcherMenuV2({
 
       {/* Trennlinie & Aktionen (im Vorschau-Modus ausgeblendet) */}
       {!isPreviewMode && (
-        <div className="mt-1 flex flex-col border-t border-[var(--color-border,#1b3d39)] pt-1.5">
+        <div className="mt-1 flex flex-col border-t border-[var(--color-border)] pt-1.5">
           <button
             ref={(el) => {
               if (itemRefs.current) itemRefs.current[orderedDashboards.length] = el;
@@ -245,7 +245,7 @@ export function DashboardSwitcherMenuV2({
               'flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors',
               isNewDisabled
                 ? 'cursor-not-allowed opacity-50 text-muted-foreground'
-                : 'text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/5 hover:text-white focus:bg-white/10 focus:outline-none',
+                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none',
             )}
             title={
               isNewDisabled
@@ -257,7 +257,7 @@ export function DashboardSwitcherMenuV2({
             <div className="flex flex-col">
               <span>Neues Dashboard …</span>
               {isNewDisabled && (
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-meta text-muted-foreground">
                   Höchstens {MAX_PERSONAL_DASHBOARDS} persönliche Dashboards
                 </span>
               )}
@@ -270,7 +270,7 @@ export function DashboardSwitcherMenuV2({
               role="menuitem"
               data-testid="import-dashboard-menu-item"
               onClick={onOpenImportDialog}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/5 hover:text-white focus:bg-white/10 focus:outline-none"
+              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none"
             >
               <Upload className="h-4 w-4 text-primary" />
               <span>Aus Datei importieren …</span>
@@ -293,7 +293,7 @@ export function DashboardSwitcherMenuV2({
               'flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors',
               isDuplicateDisabled
                 ? 'cursor-not-allowed opacity-50 text-muted-foreground'
-                : 'text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/5 hover:text-white focus:bg-white/10 focus:outline-none',
+                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none',
             )}
             title={
               isDuplicateDisabled
@@ -305,7 +305,7 @@ export function DashboardSwitcherMenuV2({
             <div className="flex flex-col">
               <span>Dashboard duplizieren …</span>
               {isDuplicateDisabled && (
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-meta text-muted-foreground">
                   Höchstens {MAX_PERSONAL_DASHBOARDS} persönliche Dashboards
                 </span>
               )}
@@ -323,7 +323,7 @@ export function DashboardSwitcherMenuV2({
               onClick={() => {
                 onOpenShareDialog();
               }}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft,#e6f3f1)] hover:bg-white/5 hover:text-white focus:bg-white/10 focus:outline-none"
+              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none"
             >
               <Share2 className="h-4 w-4 text-primary" />
               <span>Mit Team teilen …</span>
@@ -360,7 +360,7 @@ export function DashboardSwitcherMenuV2({
             <div className="flex flex-col">
               <span>Dashboard löschen …</span>
               {isDeleteDisabled && deleteDisabledTooltip && (
-                <span className="text-[10px] text-muted-foreground">{deleteDisabledTooltip}</span>
+                <span className="text-meta text-muted-foreground">{deleteDisabledTooltip}</span>
               )}
             </div>
           </button>

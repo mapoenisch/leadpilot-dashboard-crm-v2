@@ -372,7 +372,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
             </p>
           ) : null}
         </div>
-        <div className="min-h-[240px] min-w-0 border-t border-[var(--color-border,#1b3d39)] pt-4">
+        <div className="min-h-[240px] min-w-0 border-t border-[var(--color-border)] pt-4">
           <h3 className="m-0 mb-2 text-[13px] font-medium text-[var(--color-text-primary,#ffffff)]">
             3 · Vorschau
           </h3>

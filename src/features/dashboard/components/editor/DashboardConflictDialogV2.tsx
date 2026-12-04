@@ -55,7 +55,7 @@ export function DashboardConflictDialogV2({
         </div>
       }
     >
-      <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]">
+      <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]">
         {error && (
           <div
             role="alert"

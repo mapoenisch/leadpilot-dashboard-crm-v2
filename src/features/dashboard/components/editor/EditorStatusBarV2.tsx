@@ -145,7 +145,7 @@ export function EditorStatusBarV2({
     <footer
       data-testid="editor-status-bar"
       className={cn(
-        'flex h-9 w-full flex-wrap items-center justify-between border-t border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#03100e)] px-4 text-xs text-[var(--color-text-muted,#789a95)] select-none',
+        'flex h-9 w-full flex-wrap items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-deep,#03100e)] px-4 text-xs text-[var(--color-text-muted,#789a95)] select-none',
         className,
       )}
     >
@@ -221,7 +221,7 @@ export function EditorStatusBarV2({
               ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
               : isBudgetWarning
                 ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                : 'text-[var(--color-text-soft,#e6f3f1)]',
+                : 'text-[var(--color-text-soft)]',
           )}
           title={`Maximal ${maxTiles} Kacheln pro Dashboard zulässig`}
         >
@@ -245,7 +245,7 @@ export function EditorStatusBarV2({
             {redoCount > 0 ? ` (+${redoCount})` : ''} • {formatByteSize(memoryBytes)}
           </span>
           {memoryWarning && (
-            <span className="rounded bg-amber-500/20 px-1 py-0.2 text-[10px] text-amber-300">
+            <span className="rounded bg-amber-500/20 px-1 py-0.2 text-meta text-amber-300">
               Budget &gt; 15 MB
             </span>
           )}

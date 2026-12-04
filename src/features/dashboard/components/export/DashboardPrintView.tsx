@@ -111,7 +111,7 @@ const DashboardPrintDocument: React.FC<
               <span className="block text-xs font-bold text-slate-900">
                 EXECUTIVE MANAGEMENT BRIEFING
               </span>
-              <span className="text-[11px] text-slate-500">Vertrauliches Dokument</span>
+              <span className="text-meta text-slate-500">Vertrauliches Dokument</span>
             </div>
           </div>
 
@@ -182,12 +182,12 @@ const DashboardPrintDocument: React.FC<
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {EXEC_KPIS_1.map((kpi, idx) => (
                 <div key={idx} className="print-card p-3 rounded border border-slate-200 bg-white">
-                  <span className="text-[11px] font-semibold text-slate-500 block truncate">
+                  <span className="text-meta font-semibold text-slate-500 block truncate">
                     {kpi.label}
                   </span>
                   <div className="mt-1 flex items-baseline justify-between">
                     <span className="text-lg font-black text-slate-900">{kpi.value}</span>
-                    <span className="text-[10px] text-slate-500 truncate ml-1">{kpi.note}</span>
+                    <span className="text-meta text-slate-500 truncate ml-1">{kpi.note}</span>
                   </div>
                 </div>
               ))}
@@ -208,7 +208,7 @@ const DashboardPrintDocument: React.FC<
         </div>
 
         {/* Deckblatt-Footer */}
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-meta text-slate-400">
           <span>LeadPilot Management Information System</span>
           <span>Seite 1 (Deckblatt)</span>
         </div>
@@ -281,7 +281,7 @@ const DashboardPrintDocument: React.FC<
             </table>
           </div>
 
-          <p className="mt-4 text-[11px] text-slate-400 leading-relaxed">
+          <p className="mt-4 text-meta text-slate-400 leading-relaxed">
             Hinweis: Ausgewiesene Werte basieren auf der jeweiligen Kennzahlen-Zeitbasis (Stichtag
             des Exports: {currentDate}; Live-Werte mit Verbindungsabbruch sind gesondert als
             veraltet samt ursprünglichem Messzeitpunkt ausgewiesen). Alle Daten unterliegen den
@@ -291,7 +291,7 @@ const DashboardPrintDocument: React.FC<
       )}
 
       {/* Globaler Druck-Footer */}
-      <footer className="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400">
+      <footer className="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-meta text-slate-400">
         <span>Vertraulich – Nur für interne Zwecke</span>
         <span>LeadPilot Enterprise CRM · {config.title}</span>
       </footer>

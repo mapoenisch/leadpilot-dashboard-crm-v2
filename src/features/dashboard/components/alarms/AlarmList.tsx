@@ -290,7 +290,7 @@ export const AlarmList: React.FC = () => {
           className="flex flex-col items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/5 py-12 px-4 text-center text-text"
         >
           <AlertTriangle className="h-8 w-8 text-rose-400 mb-2" />
-          <h4 className="m-0 text-sm font-semibold text-white">
+          <h4 className="m-0 text-sm font-semibold text-text">
             Fehler beim Laden der Alarm-Meldungen
           </h4>
           <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-sm">
@@ -313,7 +313,7 @@ export const AlarmList: React.FC = () => {
           className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-16 px-4 text-center text-text"
         >
           <Bell className="h-10 w-10 text-[var(--color-text-muted)] opacity-50 mb-2" />
-          <h4 className="m-0 text-sm font-semibold text-white">Keine Alarm-Meldungen</h4>
+          <h4 className="m-0 text-sm font-semibold text-text">Keine Alarm-Meldungen</h4>
           <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-sm">
             Für die aktuellen Filtereinstellungen liegen keine Alarmereignisse vor.
           </p>
@@ -349,7 +349,7 @@ export const AlarmList: React.FC = () => {
                 <p
                   data-testid="load-more-alarms-error"
                   role="alert"
-                  className="mt-2 text-[11px] text-rose-300"
+                  className="mt-2 text-meta text-rose-300"
                 >
                   Weitere Meldungen konnten nicht geladen werden.
                 </p>
@@ -360,7 +360,7 @@ export const AlarmList: React.FC = () => {
       )}
 
       {/* Aufbewahrungshinweis am Ende (§8) */}
-      <div className="pt-4 border-t border-border-soft text-center text-[11px] text-[var(--color-text-muted)]">
+      <div className="pt-4 border-t border-border-soft text-center text-meta text-[var(--color-text-muted)]">
         Meldungen älter als 12 Monate werden automatisch entfernt.
       </div>
 

@@ -126,7 +126,7 @@ export function ChartReadout({
       data-testid="chart-readout"
       tabIndex={stableHeight ? 0 : undefined}
       className={cn(
-        'm-0 text-[12px] leading-[1.4] text-[var(--color-text-muted)]',
+        'm-0 text-[14px] leading-[1.45] text-[var(--color-text-muted)]',
         stableHeight
           ? `${READOUT_STABLE_CLASS} outline-none focus-visible:ring-2 focus-visible:ring-primary`
           : 'min-h-[40px]',
@@ -134,7 +134,7 @@ export function ChartReadout({
     >
       {entry ? (
         <>
-          <span className="font-semibold text-[var(--color-text-primary,#fff)]">{entry.label}</span>
+          <span className="font-semibold text-[var(--color-text-primary)]">{entry.label}</span>
           {' · '}
           {isNull ? (
             <span className="font-medium text-[var(--color-text-muted)]">{gapText}</span>
@@ -170,9 +170,9 @@ export interface LegendButtonsProps {
 
 /** Gemeinsame Klassen: Legende und Platzhalter umbrechen dadurch gleich. */
 const LEGEND_CHIP_CLASS =
-  'inline-flex items-center gap-[6px] rounded-full border border-solid bg-transparent px-[10px] py-[4px] font-body text-[11.5px]';
+  'inline-flex items-center gap-[6px] rounded-full border border-solid bg-transparent px-[10px] py-[4px] font-body text-[14px]';
 export const SLIDER_ROW_CLASS =
-  'flex items-center gap-[10px] text-[11.5px] text-[var(--color-text-muted)]';
+  'flex items-center gap-[10px] text-[14px] text-[var(--color-text-muted)]';
 export const SLIDER_LABEL = 'Zeitpunkt wählen';
 /**
  * Dashboard-Kacheln (Auftrag 073): Beim Laden sind die Kategorien noch unbekannt. Legende und
@@ -211,7 +211,7 @@ export function ChartLayoutReserve({
       </div>
       <p
         className={cn(
-          'm-0 text-[12px] leading-[1.4]',
+          'm-0 text-[14px] leading-[1.45]',
           stableLegend ? READOUT_STABLE_CLASS : 'min-h-[40px]',
         )}
       >

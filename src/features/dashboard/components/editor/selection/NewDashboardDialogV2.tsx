@@ -211,7 +211,7 @@ export function NewDashboardDialogV2({
       <form
         data-testid="new-dashboard-dialog"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft)]"
       >
         {error && (
           <div
@@ -252,7 +252,7 @@ export function NewDashboardDialogV2({
                 setTargetValue(e.target.value);
               }}
               disabled={isSaving}
-              className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="personal">Persönlich</option>
               {writableTeams.map((team) => (
@@ -284,10 +284,10 @@ export function NewDashboardDialogV2({
               setUserHasEditedTitle(true);
             }}
             placeholder="Dashboard-Titel..."
-            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-3 text-sm text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             autoFocus
           />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-meta text-muted-foreground">
             {title.length} / {MAX_DASHBOARD_TITLE_LENGTH} Zeichen
           </span>
         </div>
@@ -322,16 +322,16 @@ export function NewDashboardDialogV2({
                     isSaving && 'cursor-not-allowed opacity-50',
                     isSelected
                       ? 'border-primary bg-primary/10 shadow-[0_0_12px_rgba(30,174,152,0.15)]'
-                      : 'border-[var(--color-border,#1b3d39)] bg-black/20 hover:border-primary/40 hover:bg-black/40',
+                      : 'border-[var(--color-border)] bg-surface hover:border-primary/40 hover:bg-surface',
                   )}
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="font-semibold text-white">{tpl.name}</span>
+                    <span className="font-semibold text-text">{tpl.name}</span>
                     <span className="line-clamp-2 text-xs text-muted-foreground">
                       {tpl.description}
                     </span>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-primary/80">
+                  <div className="mt-2 flex items-center justify-between text-meta text-primary/80">
                     <span>
                       {tpl.tileCount} {tpl.tileCount === 1 ? 'Kachel' : 'Kacheln'} ·{' '}
                       {tpl.sectionCount} {tpl.sectionCount === 1 ? 'Sektion' : 'Sektionen'}

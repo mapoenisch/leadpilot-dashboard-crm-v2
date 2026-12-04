@@ -99,7 +99,7 @@ export function TimePointDialogV2({
         tabIndex={-1}
         aria-label="Dialog schließen"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-default"
+        className="absolute inset-0 bg-surface-glass backdrop-blur-sm cursor-default"
       />
       <div
         ref={dialogRef}
@@ -108,9 +108,9 @@ export function TimePointDialogV2({
         aria-labelledby={titleId}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className="relative z-10 w-full max-w-md rounded-xl border border-[var(--color-border,#1b3d39)] bg-[var(--color-bg-deep,#051413)] p-5 text-[var(--color-text-soft,#e6f3f1)] shadow-2xl outline-none"
+        className="relative z-10 w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-5 text-[var(--color-text-soft)] shadow-2xl outline-none"
       >
-        <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 id={titleId} className="m-0 text-base font-semibold">
@@ -121,7 +121,7 @@ export function TimePointDialogV2({
             type="button"
             data-testid="close-time-point-dialog"
             onClick={onClose}
-            className="rounded p-1 text-[var(--color-text-muted)] hover:bg-white/10 hover:text-white"
+            className="rounded p-1 text-[var(--color-text-muted)] hover:bg-surface-raised hover:text-text"
             aria-label="Dialog schließen"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function TimePointDialogV2({
                   type="button"
                   data-testid={`time-point-preset-${preset.id}`}
                   onClick={() => onSelect(preset.at)}
-                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border,#1b3d39)] bg-black/30 px-3 py-2 text-xs font-medium text-[var(--color-text-soft,#e6f3f1)] transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-white"
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-surface px-3 py-2 text-xs font-medium text-[var(--color-text-soft)] transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-text"
                 >
                   <Calendar className="h-3.5 w-3.5 text-primary/80" aria-hidden="true" />
                   <span>{preset.label}</span>
@@ -149,7 +149,7 @@ export function TimePointDialogV2({
             </div>
           </div>
 
-          <div className="border-t border-[var(--color-border,#1b3d39)] pt-4">
+          <div className="border-t border-[var(--color-border)] pt-4">
             <label
               htmlFor="time-point-input"
               className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]"
@@ -167,10 +167,10 @@ export function TimePointDialogV2({
                   setDatetimeInput(e.target.value);
                   setError(null);
                 }}
-                className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-3 text-xs text-[var(--color-text-soft,#e6f3f1)] outline-none focus:border-primary"
+                className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
               />
               {error && (
-                <p data-testid="time-point-error" className="m-0 text-[11px] text-red-400">
+                <p data-testid="time-point-error" className="m-0 text-meta text-red-400">
                   {error}
                 </p>
               )}
@@ -178,11 +178,11 @@ export function TimePointDialogV2({
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end gap-2 border-t border-[var(--color-border,#1b3d39)] pt-3">
+        <div className="mt-6 flex justify-end gap-2 border-t border-[var(--color-border)] pt-3">
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-[var(--color-border,#1b3d39)] bg-transparent px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:text-white"
+            className="rounded border border-[var(--color-border)] bg-transparent px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:text-text"
           >
             Abbrechen
           </button>

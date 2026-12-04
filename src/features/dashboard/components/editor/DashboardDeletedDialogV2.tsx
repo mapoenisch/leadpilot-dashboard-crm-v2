@@ -49,10 +49,7 @@ export function DashboardDeletedDialogV2({
         </div>
       }
     >
-      <div
-        className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]"
-        role="alert"
-      >
+      <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]" role="alert">
         {error && (
           <div
             role="alert"

@@ -137,7 +137,7 @@ export function HeatmapChart({
                   x={MARGIN.left + col * (colWidth + GAP) + colWidth / 2}
                   y={MARGIN.top - 10}
                   textAnchor="middle"
-                  fontSize="10"
+                  fontSize="14"
                   fill={THEME.neutral}
                 >
                   {label}
@@ -152,7 +152,7 @@ export function HeatmapChart({
                 x={MARGIN.left - 8}
                 y={MARGIN.top + row * (rowHeight + GAP) + rowHeight / 2 + 4}
                 textAnchor="end"
-                fontSize="11"
+                fontSize="14"
                 fill={THEME.neutral}
               >
                 {rowLabel}
@@ -218,7 +218,7 @@ export function HeatmapChart({
       </p>
       <div
         data-testid="heatmap-legend"
-        className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--color-text-muted)]"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-[var(--color-text-muted)]"
       >
         <span className="flex items-center gap-1.5">
           <span>{show(grid.minValue)}</span>

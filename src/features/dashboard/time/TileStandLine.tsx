@@ -104,7 +104,7 @@ export function TileStandLine({ data, entry }: { data: TileData; entry?: ActiveC
     <p
       data-testid="tile-stand-line"
       title={entry.history.note}
-      className="m-0 mt-[2px] min-w-0 truncate text-[10.5px] leading-tight text-[var(--color-text-muted)]"
+      className="m-0 mt-[2px] min-w-0 truncate text-meta text-[var(--color-text-muted)]"
     >
       {text}
     </p>

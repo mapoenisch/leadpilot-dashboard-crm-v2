@@ -34,6 +34,8 @@ export interface TileDisplayOptions {
   valuePrefix?: string;
   valueSuffix?: string;
   decimalPlaces?: number;
+  /** Auftrag 175 (B4): Kennzeichnet die hervorgehobene Hauptkennzahl des Dashboards. */
+  isPrimaryKpi?: boolean;
   [key: string]: unknown;
 }
 

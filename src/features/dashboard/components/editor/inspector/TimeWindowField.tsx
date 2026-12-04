@@ -211,17 +211,17 @@ export function TimeWindowField({
         data-testid="inspector-window-preset-select"
         value={isCustomMode ? 'custom' : selectedPresetId}
         onChange={handlePresetChange}
-        className="h-8 w-full rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary"
+        className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
       >
-        <option value="standard" className="bg-[var(--color-bg-deep,#051413)]">
+        <option value="standard" className="bg-[var(--color-bg-deep)]">
           {defaultLabel}
         </option>
         {presets.map((p) => (
-          <option key={p.id} value={p.id} className="bg-[var(--color-bg-deep,#051413)]">
+          <option key={p.id} value={p.id} className="bg-[var(--color-bg-deep)]">
             {p.label}
           </option>
         ))}
-        <option value="custom" className="bg-[var(--color-bg-deep,#051413)]">
+        <option value="custom" className="bg-[var(--color-bg-deep)]">
           Eigenes Fenster…
         </option>
       </select>
@@ -240,7 +240,7 @@ export function TimeWindowField({
                 setCustomCountInput(raw);
                 validateAndApplyCustom(raw, customResolution);
               }}
-              className="h-8 w-24 rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary"
+              className="h-8 w-24 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
             />
             <select
               data-testid="inspector-window-custom-resolution"
@@ -250,17 +250,17 @@ export function TimeWindowField({
                 setCustomResolution(res);
                 validateAndApplyCustom(customCountInput, res);
               }}
-              className="h-8 flex-1 rounded border border-[var(--color-border,#1b3d39)] bg-black/40 px-2 text-xs text-white outline-none focus:border-primary"
+              className="h-8 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
             >
               {allowedResolutions.map((r) => (
-                <option key={r.value} value={r.value} className="bg-[var(--color-bg-deep,#051413)]">
+                <option key={r.value} value={r.value} className="bg-[var(--color-bg-deep)]">
                   {r.label}
                 </option>
               ))}
             </select>
           </div>
           {error && (
-            <p data-testid="inspector-window-error" className="m-0 text-[11px] text-red-400">
+            <p data-testid="inspector-window-error" className="m-0 text-meta text-red-400">
               {error}
             </p>
           )}

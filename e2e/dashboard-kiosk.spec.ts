@@ -134,7 +134,8 @@ test.describe('Kiosk – echte Sitzung (P15a)', () => {
     await page.goto('/dashboard');
     await expect(page.getByTestId('dashboard-editor-shell-v2')).toBeVisible({ timeout: 20_000 });
 
-    // Einstieg aus dem Editor
+    // Einstieg aus dem Editor (Menü „Mehr“)
+    await page.getByTestId('editor-more-menu-button').click();
     await page.getByTestId('kiosk-launch-button').click();
     await expect(page.getByTestId('kiosk-launch-dialog')).toBeVisible();
     await page.getByTestId('kiosk-launch-submit').click();

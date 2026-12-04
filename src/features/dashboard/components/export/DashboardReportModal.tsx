@@ -201,9 +201,7 @@ export function DashboardReportModal({
               <span className="truncate">{periodInfo.displayText}</span>
             </div>
             {!periodInfo.isEffective && periodInfo.note ? (
-              <p className="m-0 text-[11px] text-amber-600 dark:text-amber-400 leading-tight">
-                {periodInfo.note}
-              </p>
+              <p className="m-0 text-meta text-amber-600 dark:text-amber-400">{periodInfo.note}</p>
             ) : null}
           </div>
         </div>

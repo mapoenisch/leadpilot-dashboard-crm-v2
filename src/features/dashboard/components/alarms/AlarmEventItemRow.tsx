@@ -62,7 +62,7 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
 
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center flex-wrap gap-2 text-xs">
-              <span className="font-semibold text-white">{event.dashboardTitle}</span>
+              <span className="font-semibold text-text">{event.dashboardTitle}</span>
               <span className="text-[var(--color-text-muted)]">·</span>
               <Link
                 to={`/dashboard?id=${encodeURIComponent(event.dashboardId)}&kachel=${encodeURIComponent(event.tileId)}`}
@@ -77,16 +77,16 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
                     onMarkRead(event.id);
                   }
                 }}
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-primary hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-meta text-primary hover:underline"
                 title="Zur Kachel springen"
               >
                 <span>{event.tileId}</span>
                 <ExternalLink size={11} aria-hidden="true" />
               </Link>
               <span className="text-[var(--color-text-muted)]">·</span>
-              <span className="text-[11px] text-[var(--color-text-muted)]">{formattedDate}</span>
+              <span className="text-meta text-[var(--color-text-muted)]">{formattedDate}</span>
               {!event.gelesen && (
-                <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary">
+                <span className="rounded-full bg-primary/20 px-2 py-0.5 text-badge font-bold text-primary">
                   Neu
                 </span>
               )}
@@ -110,12 +110,12 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
 
             {/* Messwert & Grenze */}
             {event.messwert !== null && (
-              <div className="text-[11px] text-[var(--color-text-soft)]">
-                Messwert: <strong className="text-white">{event.messwert}</strong>{' '}
+              <div className="text-meta text-[var(--color-text-soft)]">
+                Messwert: <strong className="text-text">{event.messwert}</strong>{' '}
                 {event.einheit ?? ''}{' '}
                 {event.grenze !== null && (
                   <span>
-                    (Schwelle: <strong className="text-white">{event.grenze}</strong>)
+                    (Schwelle: <strong className="text-text">{event.grenze}</strong>)
                   </span>
                 )}
               </div>
@@ -125,7 +125,7 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
             {event.quittiertVon.length > 0 && (
               <div
                 data-testid="acknowledgement-list"
-                className="mt-2 space-y-1 border-t border-border-soft pt-2 text-[11px]"
+                className="mt-2 space-y-1 border-t border-border-soft pt-2 text-meta"
               >
                 <div className="font-medium text-[var(--color-text-soft)]">Quittiert von:</div>
                 {event.quittiertVon.map((ack, idx) => (
@@ -142,7 +142,7 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
                       })}
                       )
                       {ack.kommentar && (
-                        <span className="italic text-white"> — „{ack.kommentar}“</span>
+                        <span className="italic text-text"> — „{ack.kommentar}“</span>
                       )}
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
               type="button"
               data-testid="mark-event-read-btn"
               onClick={() => onMarkRead(event.id)}
-              className="rounded border border-border bg-transparent px-2.5 py-1 text-[11px] text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-white transition-colors cursor-pointer"
+              className="rounded border border-border bg-transparent px-2.5 py-1 text-meta text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text transition-colors cursor-pointer"
             >
               Als gelesen markieren
             </button>
@@ -170,7 +170,7 @@ export const AlarmEventItemRow: React.FC<AlarmEventItemRowProps> = ({
               type="button"
               data-testid={`alarm-ack-btn-${event.id}`}
               onClick={() => onOpenAcknowledge(event)}
-              className="flex items-center gap-1 rounded bg-surface-raised border border-white/10 px-2.5 py-1 text-[11px] font-semibold text-primary hover:bg-primary hover:text-black transition-colors cursor-pointer"
+              className="flex items-center gap-1 rounded bg-surface-raised border border-border px-2.5 py-1 text-meta font-semibold text-primary hover:bg-primary hover:text-black transition-colors cursor-pointer"
             >
               <MessageSquare size={12} />
               Quittieren
