@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { withMobileFilterSheet } from './helpers/mobileFilters';
 
 // Auftrag 164 (161R / P10b-2): E2E-Test für Analysezeitpunkt, Zeitfenster und Fadenkreuz-Kopplung.
 // Testet in der Vorschau /dashboard-vorschau.html?bereich=editor_v2:
@@ -52,14 +53,16 @@ test.describe('Dashboard-Editor V2: Zeitpunkt, Zeitfenster und Fadenkreuz (Auftr
     await expect(liveTile.getByTestId('depth-line-chart')).toBeVisible();
 
     // 2. Zeitpunkt setzen
-    const trigger = page.getByTestId('time-point-trigger');
-    await expect(trigger).toBeVisible();
-    await trigger.click();
+    await withMobileFilterSheet(page, async (scope) => {
+      const trigger = scope.getByTestId('time-point-trigger');
+      await expect(trigger).toBeVisible();
+      await trigger.click();
 
-    // Preset "gestern" wählen
-    const yesterdayPreset = page.getByTestId('time-point-preset-gestern');
-    await expect(yesterdayPreset).toBeVisible();
-    await yesterdayPreset.click();
+      // Preset "gestern" wählen
+      const yesterdayPreset = page.getByTestId('time-point-preset-gestern');
+      await expect(yesterdayPreset).toBeVisible();
+      await yesterdayPreset.click();
+    });
 
     // Banner "Ansicht zum ..." sichtbar
     const banner = page.getByTestId('time-point-banner');
