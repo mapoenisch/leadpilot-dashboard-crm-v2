@@ -10,7 +10,9 @@
  */
 
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import {
   buildIdempotencyKey,
@@ -245,17 +247,25 @@ assert(fs.existsSync(workflowPath), 'tools/n8n/live-kpi-ingest.workflow.json exi
 const workflowJson = JSON.parse(fs.readFileSync(workflowPath, 'utf8'));
 assert(Array.isArray(workflowJson.nodes), 'Workflow contains nodes array');
 
-const codeNode = workflowJson.nodes.find((n: any) => n.id === 'validate-prepare-node' || n.type === 'n8n-nodes-base.code');
+const webhook = workflowJson.nodes.find((n: any) => n.type === 'n8n-nodes-base.webhook');
+assert(!!webhook?.webhookId && webhook.parameters?.path === 'live-kpi-ingest' && webhook.parameters?.options?.rawBody === true,
+  'Webhook has a stable path and exposes the original request body');
+
+const codeNode = workflowJson.nodes.find((n: any) => n.name === 'Verify Ingress Signature');
 assert(!!codeNode, 'Workflow contains payload preparation node');
 assert(!codeNode.parameters?.jsCode?.includes('Number('), 'Workflow does not coerce value via Number()');
 assert(!codeNode.parameters?.jsCode?.includes("contractVersion || '1.0'"), 'Workflow does not default contractVersion');
 assert(!codeNode.parameters?.jsCode?.includes("qualityStatus || 'valid'"), 'Workflow does not default qualityStatus');
 assert(codeNode.parameters?.jsCode?.includes('rawPayload'), 'Workflow preserves and passes rawPayload');
 
-const postgresNode = workflowJson.nodes.find((n: any) => n.type === 'n8n-nodes-base.postgres');
-assert(!!postgresNode, 'Workflow uses native PostgreSQL node');
-assert(postgresNode.credentials?.postgres?.id === 'n8n_ingest_postgres', 'Postgres node uses n8n_ingest_postgres credentials');
-assert(postgresNode.parameters?.query?.includes('public.ingest_live_kpi_event($1::jsonb)'), 'Postgres node executes parameterized public.ingest_live_kpi_event($1::jsonb)');
+const postgresNodes = workflowJson.nodes.filter((n: any) => n.type === 'n8n-nodes-base.postgres');
+assert(postgresNodes.length === 2, 'Workflow uses two native PostgreSQL nodes');
+for (const node of postgresNodes) {
+  assert(node.credentials?.postgres?.id === 'n8n_ingest_postgres', 'Postgres node uses n8n_ingest_postgres credentials');
+  assert(!!node.parameters?.options?.queryReplacement, 'Postgres v2 node binds query parameters');
+}
+assert(postgresNodes.some((n: any) => n.parameters.query.includes('public.ingest_live_kpi_event($1::text, $2::jsonb)')), 'Workflow calls the sender-bound ingest RPC');
+assert(postgresNodes.some((n: any) => n.parameters.query.includes('public.claim_ingress_slot($1::text, NULL, $2::text, 120)')), 'Workflow calls the nonce claim RPC');
 
 const switchNode = workflowJson.nodes.find((n: any) => n.type === 'n8n-nodes-base.switch');
 assert(!!switchNode, 'Workflow branches via Switch node');
@@ -274,6 +284,59 @@ for (const [sourceNodeName, connObj] of Object.entries(workflowJson.connections 
   }
 }
 
+const ingressBranches = workflowJson.connections['Ingress Valid?'].main;
+assert(ingressBranches[0][0].node === 'Claim Nonce (Postgres)', 'Only verified ingress enters the nonce claim');
+assert(ingressBranches[1][0].node === 'KPI Reject?', 'Rejected ingress goes to the response branches');
+for (const [source, connections] of Object.entries(workflowJson.connections)) {
+  const targets = (connections as { main: { node: string }[][] }).main.flat();
+  assert(source === 'Ingress Valid?' || !targets.some(({ node }) => node === 'Claim Nonce (Postgres)'), 'No other branch can enter the nonce claim');
+  assert(source === 'Slot Status' || !targets.some(({ node }) => node === 'Execute Ingest RPC (Postgres)'), 'No other branch can enter the ingest RPC');
+}
+
+const signatureNode = new vm.Script(`(() => { ${codeNode.parameters.jsCode}\n})()`);
+const timestamp = new Date().toISOString();
+const nonce = crypto.randomUUID();
+const sender = 'contract-test';
+const testKey = crypto.randomBytes(32).toString('hex');
+const keyring = JSON.stringify({ [sender]: testKey, 'second-test': crypto.randomBytes(32).toString('hex') });
+const rawPayload = '{ "kpiId": "arr", "sourceSystem": "contract-test", "unit": "EUR", "value": 4300, "context": { "label": "Verträge" } }\n';
+const signature = crypto.createHmac('sha256', testKey)
+  .update(`${sender}.${timestamp}.${nonce}.${rawPayload}`)
+  .digest('hex');
+const headers = {
+  'x-leadpilot-sender': sender,
+  'x-leadpilot-timestamp': timestamp,
+  'x-leadpilot-nonce': nonce,
+  'x-leadpilot-signature': signature,
+};
+
+function verifyIngress(inputHeaders: Record<string, string>, body = rawPayload, configuredKeyring = keyring) {
+  return signatureNode.runInNewContext({
+    Buffer,
+    require: (module: string) => {
+      if (module === 'crypto') return crypto;
+      throw new Error('Unexpected module');
+    },
+    $env: { LEADPILOT_INGEST_SENDERS: configuredKeyring },
+    $input: { first: () => ({ json: { rawBase64: Buffer.from(body).toString('base64') } }) },
+    $: () => ({ first: () => ({ json: { headers: inputHeaders } }) }),
+  }, { timeout: 1000 })[0].json;
+}
+
+const accepted = verifyIngress(headers);
+assert(accepted.valid === true && accepted.rawPayload === rawPayload && accepted.sender === sender && accepted.nonce === nonce,
+  'A valid signature preserves the sender, nonce and exact JSON text');
+assert(verifyIngress({ ...headers, 'x-leadpilot-signature': '' }).code === 'INGEST_SIGNATURE_MISSING', 'Missing signature is rejected');
+assert(verifyIngress({ ...headers, 'x-leadpilot-signature': 'invalid' }).code === 'INGEST_SIGNATURE_INVALID', 'Malformed signature is rejected');
+assert(verifyIngress({ ...headers, 'x-leadpilot-sender': 'unregistered-test' }).code === 'INGEST_SENDER_UNKNOWN', 'Unregistered sender is rejected');
+assert(verifyIngress({ ...headers, 'x-leadpilot-sender': 'second-test' }).code === 'INGEST_SIGNATURE_INVALID', 'Signature cannot be used for a different sender');
+assert(verifyIngress(headers, rawPayload.trim()).code === 'INGEST_SIGNATURE_INVALID', 'Changing the signed JSON bytes invalidates the signature');
+try {
+  verifyIngress(headers, rawPayload, '');
+  assert(false, 'Unconfigured keyring must stop execution');
+} catch (error) {
+  assert(String(error).includes('INGEST_NOT_CONFIGURED'), 'Unconfigured keyring stops before any database node');
+}
 
 // -------------------------------------------------------------
 // 6. Differenzierter Secret-Audit

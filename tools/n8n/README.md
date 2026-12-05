@@ -126,16 +126,16 @@ Der Workflow prüft vor dem Postgres-Zugriff:
 - `X-LeadPilot-Signature` (HMAC-SHA-256 über `sender.timestamp.nonce.rawBody`)
 - Ausschluss von Organisationsfeldern im Body (`organizationId`, `organization_id`)
 
-1. In n8n **je Absender ein eigenes Crypto-Credential** `LeadPilot Ingest HMAC (in n8n anlegen)` vom Typ _HMAC Secret_ erstellen; Secret aus dem Passwortmanager (entspricht dem Eintrag im Function-Secret Keyring `LEADPILOT_INGEST_SENDERS`, niemals ins Repo).
-2. Dem Node `HMAC Sign Base` dieses Credential zuweisen (im Workflow-JSON als Platzhalter `id: null` markiert).
-3. Der Node `Claim Nonce (Postgres)` ruft `public.claim_ingress_slot($1::text, NULL, $2::text, 120)` mit der Nonce und dem Absender auf; das Rate-Limit greift je Absender.
-4. Ungültige Signatur / fehlender oder ungültiger Absender → 401, Replay → 401, Rate-Limit → 429, Body-Organisation oder fehlerhaftes Payload → 422, danach bestehender Ingest-Pfad (201/200/422).
+1. Auf einer dedizierten, selbst gehosteten n8n-Instanz `LEADPILOT_INGEST_SENDERS` aus dem Secret-Store als JSON-Objekt mit Absenderkennungen als Schlüsseln und einem eigenen HMAC-Secret je Absender injizieren. Die registrierten Kennungen müssen mit der Datenbank übereinstimmen. Schlüsselwerte gehören weder ins Workflow-JSON noch in die Ausführungsdaten.
+2. Der JavaScript-Code-Knoten braucht Zugriff auf diese Umgebungsvariable (`N8N_BLOCK_ENV_ACCESS_IN_NODE=false`) und auf das Node-Modul `crypto` (`NODE_FUNCTION_ALLOW_BUILTIN=crypto` im ausführenden Task Runner). Die Freigabe für Umgebungsvariablen gilt instanzweit. Verwende dafür eine Instanz mit ausschließlich vertrauenswürdigen Workflow-Editoren. Der Workflow stoppt vor jedem Datenbankaufruf, wenn das Absenderregister oder die Kryptografie nicht verfügbar ist.
+3. Nach erfolgreicher Prüfung der Originalbytes ruft `Claim Nonce (Postgres)` parametriert `public.claim_ingress_slot($1::text, NULL, $2::text, 120)` auf. Die Datenbank prüft die Einmaligkeit der Nonce und das Rate-Limit je Absender.
+4. Ungültige Signatur, unbekannter Absender, Replay oder Organisationsfeld im Body ergeben 401. Zu große Payloads ergeben 413, ungültige KPI-Daten 422 und das Rate-Limit 429. Der Ingest antwortet mit 201, 200 oder 422.
 
 ### C. Import & Ausführung des Ingest-Workflows
 
 1. Workflow `tools/n8n/live-kpi-ingest.workflow.json` in n8n importieren.
-2. Dem PostgreSQL-Node das Credential `LeadPilot PostgreSQL (n8n_ingest role)` zuweisen.
-3. Der Workflow nimmt Events via Webhook (`POST /webhook/live-kpi-ingest`) oder Manual Trigger entgegen, leitet das Rohpayload ohne Defaults oder Typ-Coercion weiter, ruft parametrisiert `SELECT public.ingest_live_kpi_event($1::text, $2::jsonb)` auf und verzweigt strikt nach:
+2. Beiden PostgreSQL-Knoten das Credential `LeadPilot PostgreSQL (n8n_ingest role)` zuweisen.
+3. Der Workflow nimmt Events über `POST /webhook/live-kpi-ingest` entgegen, prüft die Signatur und leitet das Rohpayload ohne Defaults oder Typkonvertierung an `SELECT public.ingest_live_kpi_event($1::text, $2::jsonb)` weiter. Mögliche Antworten sind
    - **Accepted (201):** Event neu angelegt.
    - **Duplicate (200):** Idempotent erkannt, kein zweiter Eintrag erzeugt.
    - **Rejected (422):** Validierungsfehler, sicher in `public.live_kpi_rejections` protokolliert (Kontextdaten werden deterministisch auf `'{}'::jsonb` gesetzt und nicht gespeichert).
