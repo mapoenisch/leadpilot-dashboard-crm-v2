@@ -63,7 +63,7 @@ export function SteppedFunnelChart({
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Stufenbreite aus Funnel-Daten)
                   style={{ width: `${widthPct}%` }}
                 >
-                  <span className="text-meta font-bold text-[var(--color-text)] [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+                  <span className="text-meta font-bold text-[var(--white)] [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                     {formatChartMetric(stage.count, unit)}
                   </span>
                   {stage.value !== undefined && (

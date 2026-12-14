@@ -99,7 +99,7 @@ export function LocationPage() {
         {/* Bildunterschrift / Headerzeile */}
         <div className="px-[24px] py-[16px] bg-[rgba(6,22,20,0.95)] border-t border-solid border-t-[rgba(0,217,198,0.2)] flex flex-wrap items-center justify-between gap-[12px]">
           <div>
-            <h3 className="m-0 font-display text-body font-bold text-[var(--color-text)]">
+            <h3 className="m-0 font-display text-body font-bold text-[var(--white)]">
               Unternehmenssitz · Augustusplatz 9
             </h3>
             <p className="mt-[3px] mr-0 mb-0 ml-0 text-body-sm text-[#9BB2B0]">
@@ -149,7 +149,7 @@ export function LocationPage() {
             </div>
 
             <div className="px-[16px] py-[12px] bg-[rgba(6,22,20,0.95)] border-t border-solid border-t-[rgba(0,217,198,0.15)] flex items-center justify-between">
-              <h4 className="m-0 text-body-sm font-semibold text-[var(--color-text)] font-display">
+              <h4 className="m-0 text-body-sm font-semibold text-[var(--white)] font-display">
                 {station.title}
               </h4>
               {/* Auftrag 083 / F15: Karte ist in beiden Themes dunkel, daher fester heller Grauton. */}

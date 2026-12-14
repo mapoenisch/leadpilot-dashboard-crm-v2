@@ -162,8 +162,8 @@ export function Depth3dDonutChart({
                 textAnchor="middle"
                 fontSize="24"
                 fontWeight="700"
-                // Codex PR #74: Die Aussparung ist in beiden Themes dunkel – die Summe bleibt hell.
-                fill="var(--color-text)"
+                // Codex PR #74/Review #251: Die Aussparung ist in beiden Themes dunkel – die Summe bleibt hell.
+                fill="var(--white)"
                 fontFamily="var(--font-mono, monospace)"
               >
                 {formatDe(total)}
@@ -174,7 +174,8 @@ export function Depth3dDonutChart({
                 y={GEOMETRY.cy + 20}
                 textAnchor="middle"
                 fontSize="14"
-                fill={MANAGEMENT_CHART_THEME.colors.neutral}
+                fill="var(--white)"
+                fillOpacity="0.75"
               >
                 {unit && unit !== '%' ? `${unit} gesamt` : 'gesamt'}
               </text>

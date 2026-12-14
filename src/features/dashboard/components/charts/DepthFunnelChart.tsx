@@ -159,7 +159,7 @@ export function DepthFunnelChart({
                     textAnchor="start"
                     fontSize="14"
                     fontWeight="500"
-                    fill="var(--color-text)"
+                    fill="var(--white)"
                   >
                     <title>{stage.label}</title>
                     {shortenLabel(stage.label, 20)}
@@ -173,7 +173,7 @@ export function DepthFunnelChart({
                     fontSize="14"
                     fontWeight="600"
                     fontFamily="monospace"
-                    fill="var(--color-text)"
+                    fill="var(--white)"
                   >
                     {formatValue
                       ? formatValue(stage.value)
