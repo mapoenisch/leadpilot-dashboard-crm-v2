@@ -73,7 +73,15 @@ test.describe('Dashboard-Editor V2: Umstellung vorbereiten (P16a)', () => {
 
     // 6. Barrierefreiheit (Axe) in beiden Themes
     for (const theme of ['dark', 'light']) {
-      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      await page.evaluate(async (t) => {
+        document.documentElement.setAttribute('data-theme', t);
+        await Promise.all(
+          document
+            .getAnimations()
+            .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+            .map((animation) => animation.finished.catch(() => undefined)),
+        );
+      }, theme);
       const results = await new AxeBuilder({ page })
         .include('[data-testid="rollout-prep-page"]')
         .analyze();
