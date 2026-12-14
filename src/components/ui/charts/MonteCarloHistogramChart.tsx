@@ -102,7 +102,7 @@ export function MonteCarloHistogramChart({
               {/* Bar Polygon */}
               <div
                 className={cn(
-                  'w-full rounded-[4px_4px_0_0] border border-solid [transition:height_250ms_ease,background_150ms_ease]',
+                  'w-full rounded-[4px_4px_0_0] border border-solid transition-[height,background-color] duration-200 ease-out motion-reduce:transition-[background-color]',
                   isMedianBucket
                     ? 'border-[var(--color-accent)] shadow-[0_0_10px_rgba(0,229,255,0.35)] [background:linear-gradient(180deg,var(--color-accent)_0%,rgba(0,229,255,0.4)_100%)]'
                     : isHovered

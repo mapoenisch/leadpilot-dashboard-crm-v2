@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :where(button, a, [role='button'], input, select, summary) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 /* 067J / G56: Fonts lokal aus /fonts (keine externen Requests, PR-ASSET-14). */
 @font-face {
   font-family: 'Inter';
@@ -211,16 +218,6 @@ body {
   overflow-x: hidden;
 }
 
-button,
-a,
-[role='button'],
-input,
-select,
-summary {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
 a {
   color: var(--color-primary);
   text-decoration: none;
@@ -280,6 +277,9 @@ a {
   }
   .pulse-live {
     animation: none !important;
+  }
+  [data-resources-root] * {
+    transition-duration: 0.01ms !important;
   }
 }
 

@@ -23,6 +23,9 @@ describe('SimpleChart', () => {
 
     const { container } = render(<SimpleChart config={config} />);
     expect(container.firstChild).toBeInTheDocument();
+    const segmentPaths = container.querySelectorAll('svg path');
+    expect(segmentPaths.length).toBeGreaterThan(0);
+    expect(segmentPaths[0]).toHaveClass('motion-reduce:![transform:none]');
   });
 
   it('renders bar chart with multiple datasets and legend', () => {

@@ -42,5 +42,6 @@ describe('routePages (branch: Lazy-Mapping)', () => {
       name: 'Internal Resources & Dokumentenbibliothek',
     });
     expect(heading).toBeInTheDocument();
+    expect(heading.closest('[data-resources-root="true"]')).not.toBeNull();
   });
 });

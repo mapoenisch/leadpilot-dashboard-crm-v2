@@ -53,7 +53,7 @@ export function SteppedFunnelChart({
               <div className="flex min-w-0 flex-1 items-center gap-[10px]">
                 <div
                   className={cn(
-                    'box-border flex h-[32px] min-w-[60px] items-center justify-between rounded-sm border border-solid px-[10px] py-0 [transition:width_300ms_ease]',
+                    'box-border flex h-[32px] min-w-[60px] items-center justify-between rounded-sm border border-solid px-[10px] py-0 transition-[width] duration-200 ease-out motion-reduce:transition-none',
                     stage.isBottleneck
                       ? 'border-[var(--color-warning)] shadow-[0_0_10px_rgba(255,122,61,0.25)] [background:linear-gradient(90deg,rgba(255,122,61,0.4)_0%,rgba(255,122,61,0.85)_100%)]'
                       : isLast
