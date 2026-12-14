@@ -40,16 +40,40 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             <stop offset="100%" stopColor="#FF9900" stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="topoGradMarketing" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="var(--color-text-muted)" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="var(--color-text-muted)" stopOpacity="0.04" />
+            <stop
+              offset="0%"
+              stopColor="color-mix(in srgb, var(--white) 62%, transparent)"
+              stopOpacity="0.2"
+            />
+            <stop
+              offset="100%"
+              stopColor="color-mix(in srgb, var(--white) 62%, transparent)"
+              stopOpacity="0.04"
+            />
           </linearGradient>
           <linearGradient id="topoGradPipeline" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="var(--color-primary-hover)" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="var(--color-primary-hover)" stopOpacity="0.04" />
+            <stop
+              offset="0%"
+              stopColor="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
+              stopOpacity="0.2"
+            />
+            <stop
+              offset="100%"
+              stopColor="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
+              stopOpacity="0.04"
+            />
           </linearGradient>
           <linearGradient id="topoGradLeadPilot" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.1" />
+            <stop
+              offset="0%"
+              stopColor="color-mix(in srgb, var(--color-primary) 45%, white)"
+              stopOpacity="0.35"
+            />
+            <stop
+              offset="100%"
+              stopColor="color-mix(in srgb, var(--color-primary) 45%, white)"
+              stopOpacity="0.1"
+            />
           </linearGradient>
 
           <marker
@@ -60,7 +84,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             refY="3"
             orient="auto"
           >
-            <path d="M0,0 L0,6 L8,3 z" fill="var(--color-primary)" />
+            <path d="M0,0 L0,6 L8,3 z" fill="color-mix(in srgb, var(--color-primary) 45%, white)" />
           </marker>
         </defs>
 
@@ -87,7 +111,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             stroke="var(--color-border)"
             strokeWidth="1.5"
           />
-          <circle cx="-45" cy="0" r="4" fill="var(--color-text-muted)" />
+          <circle cx="-45" cy="0" r="4" fill="color-mix(in srgb, var(--white) 62%, transparent)" />
           <text
             x="-32"
             y="4"
@@ -123,7 +147,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
         <path
           d="M 430 310 C 500 280 620 200 650 125"
           fill="none"
-          stroke="var(--color-text-muted)"
+          stroke="color-mix(in srgb, var(--white) 62%, transparent)"
           strokeWidth="1.5"
           strokeDasharray="4 4"
           opacity="0.7"
@@ -131,7 +155,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
         <text
           x="560"
           y="200"
-          fill="var(--color-text-muted)"
+          fill="color-mix(in srgb, var(--white) 62%, transparent)"
           fontSize="9.5"
           fontFamily="var(--font-mono, monospace)"
         >
@@ -142,7 +166,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
         <path
           d="M 380 305 Q 430 270 480 250"
           fill="none"
-          stroke="var(--color-primary)"
+          stroke="color-mix(in srgb, var(--color-primary) 45%, white)"
           strokeWidth="3"
           markerEnd="url(#topoRouteArrow)"
         />
@@ -152,15 +176,15 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           width="145"
           height="20"
           rx="4"
-          fill="var(--color-primary)"
+          fill="color-mix(in srgb, var(--color-primary) 45%, white)"
           fillOpacity="0.15"
-          stroke="var(--color-primary)"
+          stroke="color-mix(in srgb, var(--color-primary) 45%, white)"
           strokeWidth="1"
         />
         <text
           x="386"
           y="274"
-          fill="var(--color-primary)"
+          fill="color-mix(in srgb, var(--color-primary) 45%, white)"
           fontSize="10"
           fontFamily="var(--font-mono, monospace)"
           fontWeight="700"
@@ -211,7 +235,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             x="155"
             y="102"
             textAnchor="middle"
-            fill="var(--color-text-muted)"
+            fill="color-mix(in srgb, var(--white) 62%, transparent)"
             fontSize="10.5"
             fontFamily="var(--font-mono, monospace)"
           >
@@ -224,7 +248,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           <polygon
             points="570,120 740,120 760,70 590,70"
             fill="url(#topoGradMarketing)"
-            stroke="var(--color-text-muted)"
+            stroke="color-mix(in srgb, var(--white) 62%, transparent)"
             strokeWidth="1.5"
           />
           <rect
@@ -234,13 +258,13 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             height="16"
             rx="3"
             fill="#141E26"
-            stroke="var(--color-text-muted)"
+            stroke="color-mix(in srgb, var(--white) 62%, transparent)"
             strokeWidth="1"
           />
           <text
             x="590"
             y="67"
-            fill="var(--color-text-muted)"
+            fill="color-mix(in srgb, var(--white) 62%, transparent)"
             fontSize="9"
             fontFamily="var(--font-mono, monospace)"
             fontWeight="700"
@@ -262,7 +286,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             x="665"
             y="112"
             textAnchor="middle"
-            fill="var(--color-text-muted)"
+            fill="color-mix(in srgb, var(--white) 62%, transparent)"
             fontSize="10.5"
             fontFamily="var(--font-mono, monospace)"
           >
@@ -275,7 +299,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           <polygon
             points="90,300 250,300 270,250 110,250"
             fill="url(#topoGradPipeline)"
-            stroke="var(--color-primary-hover)"
+            stroke="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
             strokeWidth="1.5"
           />
           <rect
@@ -285,13 +309,13 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             height="16"
             rx="3"
             fill="#141E26"
-            stroke="var(--color-primary-hover)"
+            stroke="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
             strokeWidth="1"
           />
           <text
             x="110"
             y="247"
-            fill="var(--color-primary-hover)"
+            fill="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
             fontSize="9"
             fontFamily="var(--font-mono, monospace)"
             fontWeight="700"
@@ -313,7 +337,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             x="180"
             y="292"
             textAnchor="middle"
-            fill="var(--color-text-muted)"
+            fill="color-mix(in srgb, var(--white) 62%, transparent)"
             fontSize="10.5"
             fontFamily="var(--font-mono, monospace)"
           >
@@ -326,7 +350,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           <polygon
             points="440,260 670,260 700,185 470,185"
             fill="url(#topoGradLeadPilot)"
-            stroke="var(--color-primary)"
+            stroke="color-mix(in srgb, var(--color-primary) 45%, white)"
             strokeWidth="2"
           />
           <rect
@@ -335,7 +359,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             width="175"
             height="20"
             rx="4"
-            fill="var(--color-primary)"
+            fill="color-mix(in srgb, var(--color-primary) 45%, white)"
             stroke="#004D40"
             strokeWidth="1"
           />
@@ -353,7 +377,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             x="570"
             y="215"
             textAnchor="middle"
-            fill="var(--color-primary)"
+            fill="color-mix(in srgb, var(--color-primary) 45%, white)"
             fontSize="15"
             fontWeight="800"
             fontFamily="var(--font-display)"
