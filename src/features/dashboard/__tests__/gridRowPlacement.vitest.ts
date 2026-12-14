@@ -18,8 +18,9 @@ const globalCss = readFileSync(
   fileURLToPath(new URL('../../../../src/styles/global.css', import.meta.url)),
   'utf8',
 );
-const gridRowStart = (tailwindConfigJs as { theme: { extend: { gridRowStart: Record<string, string> } } })
-  .theme.extend.gridRowStart;
+const gridRowStart = (
+  tailwindConfigJs as { theme: { extend: { gridRowStart: Record<string, string> } } }
+).theme.extend.gridRowStart;
 
 describe('Rasterzeilen (K6)', () => {
   it('jede Startzeile bis zur Obergrenze hat eine Tailwind-Klasse', () => {
