@@ -252,7 +252,7 @@ export function NewDashboardDialogV2({
                 setTargetValue(e.target.value);
               }}
               disabled={isSaving}
-              className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-text outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="personal">Persönlich</option>
               {writableTeams.map((team) => (
@@ -284,7 +284,7 @@ export function NewDashboardDialogV2({
               setUserHasEditedTitle(true);
             }}
             placeholder="Dashboard-Titel..."
-            className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-sm text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-sm text-text outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             autoFocus
           />
           <span className="text-meta text-muted-foreground">

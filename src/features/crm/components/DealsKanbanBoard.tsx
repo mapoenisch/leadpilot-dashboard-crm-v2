@@ -144,7 +144,7 @@ export function DealsKanbanBoard({
 
       {/* Horizontales Kanban-Spalten-Layout */}
       <div
-        className="flex gap-3.5 overflow-x-auto pb-4 pt-1 w-full min-w-0 scrollbar-thin focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-lg"
+        className="flex gap-3.5 overflow-x-auto pb-4 pt-1 w-full min-w-0 scrollbar-thin focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-lg"
         tabIndex={0}
         aria-label="Kanban Board Spalten"
       >

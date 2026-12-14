@@ -232,7 +232,7 @@ function KioskPlaceholder(props: KioskBodyProps) {
           type="button"
           data-testid="kiosk-retry"
           onClick={props.listStatus === 'fehler' ? props.onRetryList : props.onRetryLoad}
-          className="min-h-[44px] rounded-md border border-[var(--color-border)] bg-transparent px-4 text-[var(--color-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+          className="min-h-[44px] rounded-md border border-[var(--color-border)] bg-transparent px-4 text-[var(--color-text)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
         >
           Erneut versuchen
         </button>

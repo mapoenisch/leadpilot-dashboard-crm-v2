@@ -132,7 +132,7 @@ export const AlarmAcknowledgeDialog: React.FC<AlarmAcknowledgeDialogProps> = ({
               onChange={(e) => setComment(e.target.value)}
               placeholder="z. B. Ursache analysiert, Ticket #123 angelegt..."
               maxLength={300}
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-xs text-text placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-xs text-text placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:ring-1 focus:ring-primary"
             />
           </div>
 

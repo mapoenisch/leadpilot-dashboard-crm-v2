@@ -126,7 +126,7 @@ export function DashboardSwitcherMenuV2({
           });
         }}
         className={cn(
-          'flex min-h-[44px] w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-surface-raised focus:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+          'flex min-h-[44px] w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-surface-raised focus:bg-surface-raised focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
           isCurrent && 'bg-primary/10 text-primary hover:bg-primary/15',
         )}
       >
@@ -151,7 +151,7 @@ export function DashboardSwitcherMenuV2({
         {isCurrent && (
           <span
             data-testid="current-dashboard-badge"
-            className="flex shrink-0 items-center gap-1 rounded bg-primary/20 px-1.5 py-0.5 text-meta font-medium text-primary"
+            className="flex shrink-0 items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-meta font-medium text-primary"
           >
             <Check className="h-3 w-3" />
             <span>Geöffnet</span>
@@ -245,7 +245,7 @@ export function DashboardSwitcherMenuV2({
               'flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors',
               isNewDisabled
                 ? 'cursor-not-allowed opacity-50 text-muted-foreground'
-                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
             )}
             title={
               isNewDisabled
@@ -270,7 +270,7 @@ export function DashboardSwitcherMenuV2({
               role="menuitem"
               data-testid="import-dashboard-menu-item"
               onClick={onOpenImportDialog}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Upload className="h-4 w-4 text-primary" />
               <span>Aus Datei importieren …</span>
@@ -293,7 +293,7 @@ export function DashboardSwitcherMenuV2({
               'flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors',
               isDuplicateDisabled
                 ? 'cursor-not-allowed opacity-50 text-muted-foreground'
-                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                : 'text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
             )}
             title={
               isDuplicateDisabled
@@ -323,7 +323,7 @@ export function DashboardSwitcherMenuV2({
               onClick={() => {
                 onOpenShareDialog();
               }}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors text-[var(--color-text-soft)] hover:bg-surface-raised hover:text-text focus:bg-surface-raised focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Share2 className="h-4 w-4 text-primary" />
               <span>Mit Team teilen …</span>
@@ -352,7 +352,7 @@ export function DashboardSwitcherMenuV2({
               'flex min-h-[44px] w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs transition-colors',
               isDeleteDisabled
                 ? 'cursor-not-allowed opacity-50 text-muted-foreground'
-                : 'text-error hover:bg-error/10 focus:bg-error/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-error',
+                : 'text-error hover:bg-error/10 focus:bg-error/15 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-error',
             )}
             title={deleteDisabledTooltip}
           >

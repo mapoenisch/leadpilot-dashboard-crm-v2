@@ -371,7 +371,7 @@ export function PersonalExecutiveDashboard() {
           ref={headingRef}
           tabIndex={-1}
           data-testid="dashboard-heading"
-          className="m-0 text-[18px] font-semibold text-[var(--color-text-primary)] outline-none focus:ring-2 focus:ring-primary"
+          className="m-0 text-[18px] font-semibold text-[var(--color-text-primary)] outline-hidden focus:ring-2 focus:ring-primary"
         >
           Executive Dashboard
         </h2>

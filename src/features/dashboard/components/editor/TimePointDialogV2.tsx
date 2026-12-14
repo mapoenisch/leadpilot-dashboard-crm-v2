@@ -108,7 +108,7 @@ export function TimePointDialogV2({
         aria-labelledby={titleId}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className="relative z-10 w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-5 text-[var(--color-text-soft)] shadow-2xl outline-none"
+        className="relative z-10 w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-5 text-[var(--color-text-soft)] shadow-2xl outline-hidden"
       >
         <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div className="flex items-center gap-2">
@@ -167,7 +167,7 @@ export function TimePointDialogV2({
                   setDatetimeInput(e.target.value);
                   setError(null);
                 }}
-                className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
+                className="h-9 w-full rounded border border-[var(--color-border)] bg-surface px-3 text-xs text-[var(--color-text-soft)] outline-hidden focus:border-primary"
               />
               {error && (
                 <p data-testid="time-point-error" className="m-0 text-meta text-red-400">

@@ -59,7 +59,7 @@ export function DepthFlaechen({
         role="region"
         aria-label={regionLabel}
         tabIndex={0}
-        className="overflow-x-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="overflow-x-auto rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
       >
         <svg
           viewBox={`0 0 ${W} ${H}`}

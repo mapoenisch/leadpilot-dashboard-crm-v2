@@ -265,7 +265,7 @@ export function DashboardReportModal({
             onChange={(e) => setCommentary(e.target.value)}
             placeholder="Strategische Einschätzungen oder Erläuterungen, die prominent auf dem Deckblatt gedruckt werden sollen …"
             data-testid="report-commentary-input"
-            className="w-full rounded-lg border border-border bg-[var(--color-surface)] p-2.5 text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/40 resize-y"
+            className="w-full rounded-lg border border-border bg-[var(--color-surface)] p-2.5 text-sm text-[var(--color-text-primary)] focus:outline-hidden focus:ring-2 focus:ring-primary/40 resize-y"
           />
         </div>
 

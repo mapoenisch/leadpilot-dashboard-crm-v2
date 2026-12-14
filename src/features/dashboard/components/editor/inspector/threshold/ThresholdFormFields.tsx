@@ -131,7 +131,7 @@ function ThresholdNumberInput({
           }}
           aria-invalid={Boolean(errorMsg)}
           aria-describedby={errorMsg ? `threshold-error-${fieldKey}` : undefined}
-          className={`h-7 w-full rounded border px-2 text-xs text-text outline-none focus-visible:ring-2 focus-visible:ring-primary bg-surface ${
+          className={`h-7 w-full rounded border px-2 text-xs text-text outline-hidden focus-visible:ring-2 focus-visible:ring-primary bg-surface ${
             errorMsg
               ? 'border-rose-500 ring-1 ring-rose-500/50'
               : isCritical

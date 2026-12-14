@@ -166,7 +166,7 @@ export function AdminAlarmsPage() {
           </p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-surface/40 overflow-x-auto shadow-sm">
+        <div className="rounded-xl border border-border bg-surface/40 overflow-x-auto shadow-xs">
           <table className="w-full text-left text-xs text-text border-collapse">
             <thead>
               <tr className="border-b border-border bg-surface-raised text-[11px] font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
@@ -277,7 +277,7 @@ export function AdminAlarmsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-dialog-title"
-            className="w-full max-w-sm rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 shadow-2xl text-xs space-y-3 outline-none"
+            className="w-full max-w-sm rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 shadow-2xl text-xs space-y-3 outline-hidden"
           >
             <h3 id="delete-dialog-title" className="m-0 text-sm font-semibold text-white">
               Alarmregel löschen?

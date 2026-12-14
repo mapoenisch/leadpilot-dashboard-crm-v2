@@ -60,7 +60,7 @@ export function ScrollableChart({ label, children }: { label: string; children: 
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="overflow-x-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="overflow-x-auto rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
     >
       {children}
     </div>
@@ -128,7 +128,7 @@ export function ChartReadout({
       className={cn(
         'm-0 text-[14px] leading-[1.45] text-[var(--color-text-muted)]',
         stableHeight
-          ? `${READOUT_STABLE_CLASS} outline-none focus-visible:ring-2 focus-visible:ring-primary`
+          ? `${READOUT_STABLE_CLASS} outline-hidden focus-visible:ring-2 focus-visible:ring-primary`
           : 'min-h-[40px]',
       )}
     >
@@ -265,7 +265,7 @@ export function LegendButtons({
             onClick={() => onSelect(index)}
             className={cn(
               LEGEND_CHIP_CLASS,
-              'outline-none transition-[border-color,color] duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-primary',
+              'outline-hidden transition-[border-color,color] duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-primary',
               active
                 ? 'border-primary text-primary'
                 : 'border-border text-[var(--color-text-muted)] hover:border-primary',

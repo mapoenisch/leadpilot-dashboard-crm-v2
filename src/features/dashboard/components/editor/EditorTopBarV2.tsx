@@ -179,7 +179,7 @@ export function EditorTopBarV2({
         data-testid="global-timeframe-select"
         value={config.globalTimeframe}
         onChange={(e) => onGlobalFilterChange({ timeframe: e.target.value })}
-        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
+        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-hidden focus:border-primary"
         title="Globaler Standard-Zeitraum für alle Kacheln"
         aria-label="Zeitraum für alle Kacheln"
       >
@@ -195,7 +195,7 @@ export function EditorTopBarV2({
         data-testid="global-pipeline-select"
         value={config.globalPipeline ?? ''}
         onChange={(e) => onGlobalFilterChange({ pipeline: e.target.value || undefined })}
-        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-none focus:border-primary"
+        className="h-8 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-[var(--color-text-soft)] outline-hidden focus:border-primary"
         title="Globale Pipeline für CRM-Kennzahlen"
         aria-label="Pipeline für CRM-Kennzahlen"
       >
@@ -306,7 +306,7 @@ export function EditorTopBarV2({
               onChange={(e: ChangeEvent<HTMLInputElement>) => setTitleInput(e.target.value)}
               onBlur={handleTitleSubmit}
               onKeyDown={handleTitleKeyDown}
-              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text outline-none focus:ring-1 focus:ring-primary"
+              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text outline-hidden focus:ring-1 focus:ring-primary"
             />
           ) : readOnly ? (
             <div

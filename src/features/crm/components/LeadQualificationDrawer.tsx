@@ -421,7 +421,7 @@ export function LeadQualificationDrawer({
             readOnly={isViewer}
             disabled={isViewer || qualificationLocked}
             placeholder="Ergebnisse des Erstgesprächs, relevante Stakeholder oder nächste Schritte notieren..."
-            className="w-full p-2.5 text-[13px] bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-primary transition-colors resize-none disabled:opacity-60"
+            className="w-full p-2.5 text-[13px] bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary transition-colors resize-none disabled:opacity-60"
           />
         </div>
       </div>

@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@config "../../tailwind.config.js";
+@source inline("row-start-{1..200}");
+
+/* Tailwind 4 stellt space-y-* auf `> :not(:last-child)` mit margin-block-end um.
+   Tailwind 3 setzte margin-top auf alle Folgegeschwister (`~ :not([hidden])`).
+   Bei absolut positionierten oder versteckten ersten Kindern verschiebt das
+   Layouts (Editor-Canvas: 32 px Abstand vor dem Raster fehlten). Hier die
+   v3-Semantik für alle im Projekt genutzten Werte wiederherstellen. Die
+   Neutralisierung von v4s margin-block-end läuft über :where, damit eine
+   eigene margin-Utility am Kind weiterhin gewinnt. */
+@layer utilities {
+  :where([class*='space-y-']) > :not(:last-child) {
+    margin-bottom: 0;
+  }
+  .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: calc(var(--spacing) * 0.5); }
+  .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-1); }
+  .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: calc(var(--spacing) * 1.5); }
+  .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-2); }
+  .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: calc(var(--spacing) * 2.5); }
+  .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-3); }
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-4); }
+  .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-5); }
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: var(--space-6); }
+}
 
 @layer base {
   :where(button, a, [role='button'], input, select, summary) {
@@ -203,6 +227,16 @@
   --shadow-glow-orange: 0 0 20px rgba(255, 122, 61, .22);
 }
 
+@layer base {
+  /* v3 lief ohne Preflight: `border` ohne `border-solid` zeichnete nur bei
+     Formularelementen (UA-Style). Tailwind 4 initialisiert --tw-border-style
+     auf solid; für Nicht-Formularelemente zurück auf none, damit Geometrie und
+     Darstellung dem v3-Stand entsprechen. border-solid & Co. bleiben wirksam. */
+  :where(:not(button, input, select, textarea)) {
+    --tw-border-style: none;
+  }
+}
+@layer base {
 * {
   box-sizing: border-box;
   margin: 0;
@@ -246,6 +280,7 @@ a {
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-text-muted);
   }
+}
 }
 
 /* Animations */
@@ -311,22 +346,11 @@ a {
 }
 
 /* Accessibility Focus Visible */
+@layer base {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
-
-/* Screen Reader Only */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
 }
 
 /* Number Stepper spinner removal */

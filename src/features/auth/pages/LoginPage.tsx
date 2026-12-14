@@ -105,7 +105,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@leadpilot.io"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-none focus:border-primary transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-hidden focus:border-primary transition-colors"
               />
             </div>
           </div>
@@ -126,7 +126,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-none focus:border-primary transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-hidden focus:border-primary transition-colors"
               />
             </div>
           </div>

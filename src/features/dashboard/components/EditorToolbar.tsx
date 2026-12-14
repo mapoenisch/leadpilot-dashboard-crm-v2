@@ -133,7 +133,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                   onClick={props.onSave}
                   className={cn(
                     'flex items-center gap-1.5 shrink-0',
-                    props.dirty && 'ring-1 ring-primary/40 shadow-sm',
+                    props.dirty && 'ring-1 ring-primary/40 shadow-xs',
                   )}
                 >
                   <Save className="h-3.5 w-3.5" aria-hidden="true" />
@@ -315,7 +315,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                       key={preset.id}
                       role="menuitem"
                       type="button"
-                      className="flex w-full flex-col rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--color-surface-hover,#183935)] focus:bg-[var(--color-surface-hover,#183935)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex w-full flex-col rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--color-surface-hover,#183935)] focus:bg-[var(--color-surface-hover,#183935)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                       onClick={() => {
                         setPresetMenuOpen(false);
                         onApplyPreset?.(preset.id);

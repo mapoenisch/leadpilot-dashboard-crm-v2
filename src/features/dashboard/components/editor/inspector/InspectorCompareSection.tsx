@@ -15,7 +15,7 @@ export interface InspectorCompareSectionProps {
 }
 
 const SELECT_CLASS =
-  'h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50';
+  'h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50';
 const OPTION_CLASS = 'bg-[var(--color-bg-deep)]';
 const HINT_CLASS = 'm-0 text-meta text-[var(--color-text-muted)]';
 

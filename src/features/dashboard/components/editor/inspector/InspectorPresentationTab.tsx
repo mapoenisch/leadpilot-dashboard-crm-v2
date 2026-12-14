@@ -67,7 +67,7 @@ export function InspectorPresentationTab({
           onChange={(e: ChangeEvent<HTMLInputElement>) => setTitleInput(e.target.value)}
           onBlur={handleTitleBlur}
           maxLength={80}
-          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs text-text outline-none focus:border-primary"
+          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs text-text outline-hidden focus:border-primary"
         />
       </div>
 

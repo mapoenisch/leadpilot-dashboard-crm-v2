@@ -257,7 +257,7 @@ function TileInspectorContent({
               const val = e.target.value === '' ? null : e.target.value;
               onMoveTileToSection?.(selectedTile.id, val);
             }}
-            className="h-7 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary truncate cursor-pointer"
+            className="h-7 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary truncate cursor-pointer"
           >
             <option value="">Ohne Sektion</option>
             {config.sections.map((sec) => (

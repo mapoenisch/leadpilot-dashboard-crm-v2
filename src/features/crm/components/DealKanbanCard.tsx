@@ -192,7 +192,7 @@ export function DealKanbanCard({
       onDragStart={handleDragStart}
       onDragEnd={onDragEnd}
       className={cn(
-        'group relative flex flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3.5 backdrop-blur-md shadow-sm transition-[border-color,box-shadow,opacity,transform] duration-150 ease-out motion-reduce:transition-[border-color,box-shadow,opacity]',
+        'group relative flex flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3.5 backdrop-blur-md shadow-xs transition-[border-color,box-shadow,opacity,transform] duration-150 ease-out motion-reduce:transition-[border-color,box-shadow,opacity]',
         isMovable
           ? 'hover:border-primary/50 hover:shadow-md cursor-grab active:cursor-grabbing'
           : 'cursor-default',
@@ -229,7 +229,7 @@ export function DealKanbanCard({
               disabled={isLocked}
               aria-label={`${deal.dealName}: Phase ändern`}
               aria-expanded={menuOpen}
-              className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-hover hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex h-6 w-6 items-center justify-center rounded text-[var(--color-text-muted)] hover:bg-surface-hover hover:text-text focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <MoreVertical size={13} aria-hidden="true" />
             </button>

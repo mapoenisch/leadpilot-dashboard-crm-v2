@@ -56,7 +56,7 @@ function pauseText(reason: KioskPauseReason, intervalSec: number, total: number)
 }
 
 const BUTTON =
-  'inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-md border border-[var(--color-border)] bg-transparent px-2.5 text-[var(--kiosk-text-small)] text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]';
+  'inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-md border border-[var(--color-border)] bg-transparent px-2.5 text-[var(--kiosk-text-small)] text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]';
 
 export function KioskStatusBar(props: KioskStatusBarProps) {
   const {

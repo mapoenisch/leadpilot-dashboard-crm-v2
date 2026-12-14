@@ -83,7 +83,7 @@ export const MetricToken: React.FC<MetricTokenProps> = ({
   const ownClassName =
     `facelift-metric-token flex flex-col justify-between box-border rounded-md border border-solid ` +
     `${toneClasses.borderClass} ${toneClasses.bgClass} ${sizeClasses.paddingClass} ` +
-    `transition-[border-color_0.2s_ease,background-color_0.2s_ease]${className ? ` ${className}` : ''}`;
+    `transition-colors duration-200${className ? ` ${className}` : ''}`;
 
   return (
     <div className={ownClassName}>

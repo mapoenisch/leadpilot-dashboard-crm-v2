@@ -30,7 +30,7 @@ export const FunnelBottleneckAlert = memo(function FunnelBottleneckAlert({
           aria-label="Pipeline-Status"
           data-testid="funnel-unknown-duration-alert"
           className={cn(
-            'flex items-center gap-3 rounded-xl border border-solid border-border bg-surface-raised p-4 text-xs text-text shadow-sm',
+            'flex items-center gap-3 rounded-xl border border-solid border-border bg-surface-raised p-4 text-xs text-text shadow-xs',
             className,
           )}
         >
@@ -49,7 +49,7 @@ export const FunnelBottleneckAlert = memo(function FunnelBottleneckAlert({
       <aside
         aria-label="Pipeline-Status"
         className={cn(
-          'flex items-center gap-3 rounded-xl border border-solid border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-text shadow-sm',
+          'flex items-center gap-3 rounded-xl border border-solid border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-text shadow-xs',
           className,
         )}
       >
@@ -76,7 +76,7 @@ export const FunnelBottleneckAlert = memo(function FunnelBottleneckAlert({
       aria-label="Vertriebs-Engpass identifiziert"
       data-testid="funnel-bottleneck-alert"
       className={cn(
-        'relative overflow-hidden rounded-xl border border-solid border-[#FF7A3D]/40 bg-[#FF7A3D]/10 p-4 shadow-sm md:p-5',
+        'relative overflow-hidden rounded-xl border border-solid border-[#FF7A3D]/40 bg-[#FF7A3D]/10 p-4 shadow-xs md:p-5',
         className,
       )}
     >

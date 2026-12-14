@@ -131,7 +131,7 @@ export const TileThresholdBadge: React.FC<TileThresholdBadgeProps> = React.memo(
             aria-label={`Schwellenwert: ${text}`}
             title={text}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-meta font-medium leading-none select-none cursor-help focus:outline-none focus:ring-1 focus:ring-primary',
+              'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-meta font-medium leading-none select-none cursor-help focus:outline-hidden focus:ring-1 focus:ring-primary',
               colorClasses,
             )}
           >

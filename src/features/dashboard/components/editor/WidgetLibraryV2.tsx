@@ -218,7 +218,7 @@ export function WidgetLibraryV2({
             placeholder="Kennzahl oder Kategorie suchen…"
             value={searchQuery}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
-            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface pl-8 pr-3 text-xs text-text placeholder-[var(--color-text-muted)] outline-none focus:border-primary"
+            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface pl-8 pr-3 text-xs text-text placeholder-[var(--color-text-muted)] outline-hidden focus:border-primary"
           />
         </div>
       </div>

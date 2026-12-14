@@ -188,7 +188,7 @@ export function InspectorTransformationSection({
                       onChange={(e) =>
                         handleUpdateStep(idx, { art: 'umbenennen', name: e.target.value })
                       }
-                      className="h-7 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+                      className="h-7 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
                     />
                     <p className="text-meta text-[var(--color-text-muted)] m-0">
                       Ändert nur den Anzeigenamen einer Serie oder des Werts.
@@ -212,7 +212,7 @@ export function InspectorTransformationSection({
                           handleUpdateStep(idx, { art: 'einheit_umrechnen', von, zu });
                         }
                       }}
-                      className="h-7 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+                      className="h-7 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
                     >
                       {UNIT_CONVERSIONS.map((c) => (
                         <option
@@ -246,7 +246,7 @@ export function InspectorTransformationSection({
                           const val = Math.max(2, Math.min(30, parseInt(e.target.value, 10) || 2));
                           handleUpdateStep(idx, { art: 'gleitender_durchschnitt', fenster: val });
                         }}
-                        className="h-7 w-20 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+                        className="h-7 w-20 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
                       />
                       <span className="text-meta text-[var(--color-text-muted)]">Punkte</span>
                     </div>

@@ -16,7 +16,7 @@ export interface TabsProps {
 }
 
 const tabVariants = cva(
-  'bg-transparent border-0 border-b-2 border-solid px-[16px] py-[10px] font-body text-[13.5px] cursor-pointer flex items-center gap-[6px] whitespace-nowrap transition-[color,border-color] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-t-sm box-border',
+  'bg-transparent border-0 border-b-2 border-solid px-[16px] py-[10px] font-body text-[13.5px] cursor-pointer flex items-center gap-[6px] whitespace-nowrap transition-[color,border-color] duration-150 ease-out outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-t-sm box-border',
   {
     variants: {
       active: {

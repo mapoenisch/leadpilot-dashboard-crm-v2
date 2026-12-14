@@ -211,7 +211,7 @@ export function TimeWindowField({
         data-testid="inspector-window-preset-select"
         value={isCustomMode ? 'custom' : selectedPresetId}
         onChange={handlePresetChange}
-        className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+        className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
       >
         <option value="standard" className="bg-[var(--color-bg-deep)]">
           {defaultLabel}
@@ -240,7 +240,7 @@ export function TimeWindowField({
                 setCustomCountInput(raw);
                 validateAndApplyCustom(raw, customResolution);
               }}
-              className="h-8 w-24 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+              className="h-8 w-24 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
             />
             <select
               data-testid="inspector-window-custom-resolution"
@@ -250,7 +250,7 @@ export function TimeWindowField({
                 setCustomResolution(res);
                 validateAndApplyCustom(customCountInput, res);
               }}
-              className="h-8 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary"
+              className="h-8 flex-1 rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary"
             >
               {allowedResolutions.map((r) => (
                 <option key={r.value} value={r.value} className="bg-[var(--color-bg-deep)]">

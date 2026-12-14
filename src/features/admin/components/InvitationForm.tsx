@@ -88,7 +88,7 @@ export function InvitationForm({ onInvitationCreated }: InvitationFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="kollege@unternehmen.de"
-            className="w-full bg-background-deep border border-solid border-border rounded px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-primary"
+            className="w-full bg-background-deep border border-solid border-border rounded px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary"
             disabled={isSubmitting}
           />
         </div>
@@ -101,7 +101,7 @@ export function InvitationForm({ onInvitationCreated }: InvitationFormProps) {
             id="invite-role"
             value={role}
             onChange={(e) => setRole(e.target.value as OrganizationRole)}
-            className="w-full bg-background-deep border border-solid border-border rounded px-3 py-2 text-sm text-text focus:outline-none focus:border-primary"
+            className="w-full bg-background-deep border border-solid border-border rounded px-3 py-2 text-sm text-text focus:outline-hidden focus:border-primary"
             disabled={isSubmitting}
           >
             <option value="viewer">Viewer (Nur Lesezugriff)</option>

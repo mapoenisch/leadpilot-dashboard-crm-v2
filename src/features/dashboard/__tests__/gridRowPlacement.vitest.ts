@@ -1,6 +1,9 @@
 // Auftrag 174b (K6, K7): Rasterzeilen jenseits von 13 und Säulenachse ab 0.
+// Tailwind 4: kein resolveConfig/safelist mehr – Konfiguration direkt prüfen und
+// die Laufzeit-Klassen über die @source-inline-Direktive in global.css absichern.
 
-import resolveConfig from 'tailwindcss/resolveConfig';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- Tailwind-Konfiguration ist JavaScript ohne Typdeklaration.
 import tailwindConfigJs from '../../../../tailwind.config.js';
@@ -10,26 +13,27 @@ import {
   rowStartClass,
 } from '../components/editor/grid/gridTailwindClasses';
 import { niceSignedScale } from '../components/charts/depthGeometry';
-import type { Config } from 'tailwindcss';
 
-const tailwindConfig = tailwindConfigJs as Config & { safelist: Array<{ pattern: RegExp }> };
+const globalCss = readFileSync(
+  fileURLToPath(new URL('../../../../src/styles/global.css', import.meta.url)),
+  'utf8',
+);
+const gridRowStart = (
+  tailwindConfigJs as { theme: { extend: { gridRowStart: Record<string, string> } } }
+).theme.extend.gridRowStart;
 
 describe('Rasterzeilen (K6)', () => {
   it('jede Startzeile bis zur Obergrenze hat eine Tailwind-Klasse', () => {
-    const theme = resolveConfig(tailwindConfig).theme as { gridRowStart: Record<string, string> };
     for (let row = 1; row <= GRID_MAX_ROW_START; row++) {
       expect(rowStartClass(row)).toBe(`row-start-${row}`);
-      expect(theme.gridRowStart[String(row)]).toBe(String(row));
+    }
+    for (let row = 14; row <= GRID_MAX_ROW_START; row++) {
+      expect(gridRowStart[String(row)]).toBe(String(row));
     }
   });
 
-  it('die safelist erzeugt die zur Laufzeit gebildeten Klassen', () => {
-    const entry = tailwindConfig.safelist[0];
-    if (!entry) throw new Error('safelist fehlt');
-    for (const row of [1, 13, 14, 99, 100, 200]) {
-      expect(entry.pattern.test(`row-start-${row}`)).toBe(true);
-    }
-    expect(entry.pattern.test('row-start-201')).toBe(false);
+  it('die @source-inline-Direktive erzeugt die zur Laufzeit gebildeten Klassen', () => {
+    expect(globalCss).toContain(`@source inline("row-start-{1..${GRID_MAX_ROW_START}}");`);
   });
 
   it('eine Kachel ab Zeile 14 behält ihre feste Startzeile', () => {

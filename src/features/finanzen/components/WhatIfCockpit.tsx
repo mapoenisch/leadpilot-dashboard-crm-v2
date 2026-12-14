@@ -103,7 +103,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
               className={cn(
                 'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,box-shadow] cursor-pointer',
                 isSelected
-                  ? 'border-[#00D9C6] bg-[#00D9C6]/10 text-[#00D9C6] shadow-sm'
+                  ? 'border-[#00D9C6] bg-[#00D9C6]/10 text-[#00D9C6] shadow-xs'
                   : 'border-border bg-slate-800/40 text-text hover:bg-slate-700/50',
               )}
               title={preset.description}
@@ -277,7 +277,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
         {/* Kachel 1: Ziel-ARR */}
         <div
           data-testid="card-target-arr"
-          className="rounded-lg border border-[#00D9C6]/30 bg-[#00D9C6]/5 p-4 shadow-sm"
+          className="rounded-lg border border-[#00D9C6]/30 bg-[#00D9C6]/5 p-4 shadow-xs"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#00D9C6]">
             <DollarSign size={16} aria-hidden="true" />
@@ -301,7 +301,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
         {/* Kachel 2: Net New ARR */}
         <div
           data-testid="card-net-arr"
-          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-sm"
+          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-xs"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-sky-400">
             <TrendingUp size={16} aria-hidden="true" />
@@ -320,7 +320,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
         {/* Kachel 3: Kundenbestand */}
         <div
           data-testid="card-customers"
-          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-sm"
+          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-xs"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-purple-400">
             <Users size={16} aria-hidden="true" />
@@ -335,7 +335,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
         {/* Kachel 4: CAC & Payback */}
         <div
           data-testid="card-cac-payback"
-          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-sm"
+          className="rounded-lg border border-border bg-slate-800/40 p-4 shadow-xs"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-amber-400">
             <Clock size={16} aria-hidden="true" />

@@ -151,7 +151,7 @@ export function TileDetailContent({
               ref={headingRef}
               tabIndex={-1}
               data-testid="tile-detail-heading"
-              className="m-0 mt-[4px] break-words text-[22px] font-semibold text-[var(--color-text-primary)] outline-none flex items-center flex-wrap gap-2"
+              className="m-0 mt-[4px] break-words text-[22px] font-semibold text-[var(--color-text-primary)] outline-hidden flex items-center flex-wrap gap-2"
             >
               <span>{title}</span>
               {tile.query?.transformations && tile.query.transformations.length > 0 && (

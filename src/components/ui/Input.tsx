@@ -35,7 +35,7 @@ const inputIconVariants = cva(
 );
 
 const inputFieldVariants = cva(
-  'w-full bg-surface border-[1.5px] border-solid rounded-md text-text outline-none box-border transition-[border-color_150ms_ease-in-out,box-shadow_150ms_ease-in-out] [font-family:inherit]',
+  'w-full bg-surface border-[1.5px] border-solid rounded-md text-text outline-hidden box-border transition-[border-color_150ms_ease-in-out,box-shadow_150ms_ease-in-out] [font-family:inherit]',
   {
     variants: {
       size: {
