@@ -171,7 +171,6 @@ export function RolloutPrepPreview() {
   const service = useMemo(() => createInMemoryRolloutService(buildRolloutPreviewRows()), []);
   return (
     <main className="min-h-screen bg-[var(--color-bg)] px-4 py-8 text-[var(--color-text)] sm:px-8">
-      <h1 className="sr-only">Vorschau Umstellung vorbereiten</h1>
       <RolloutPrepPage
         service={service}
         editorRolloutService={PREVIEW_EDITOR_ROLLOUT}

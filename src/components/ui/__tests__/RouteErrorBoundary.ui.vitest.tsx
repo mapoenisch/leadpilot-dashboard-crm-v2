@@ -33,6 +33,8 @@ describe('RouteErrorBoundary', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByText('Fehler beim Laden der Seite')).toBeInTheDocument();
+    expect(screen.getByText(/unerwarteter Fehler aufgetreten/)).toBeInTheDocument();
+    expect(screen.getByText('Technische Details')).toBeInTheDocument();
     expect(screen.getByText('Explosion im Test')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Erneut versuchen' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Zurück zum Dashboard' })).toBeInTheDocument();

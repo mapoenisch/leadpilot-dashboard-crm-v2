@@ -35,7 +35,7 @@ const selectRootVariants = cva('flex flex-col gap-[5px] font-body relative', {
 });
 
 const selectTriggerVariants = cva(
-  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[all_150ms_ease] outline-none',
+  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[all_150ms_ease] outline-none focus-visible:ring-2 focus-visible:ring-primary',
   {
     variants: {
       size: {
@@ -135,6 +135,7 @@ export function Select({
   const generatedId = useId();
   const selectId = customId || `select-${generatedId.replace(/:/g, '')}`;
   const listboxId = `listbox-${selectId}`;
+  const errorId = error ? `${selectId}-error` : undefined;
 
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
@@ -230,6 +231,8 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? listboxId : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId}
         aria-activedescendant={
           isOpen && highlightedIndex >= 0 ? `${selectId}-option-${highlightedIndex}` : undefined
         }
@@ -309,7 +312,11 @@ export function Select({
         </ul>
       )}
 
-      {error && <span className="text-[12px] text-error">{error}</span>}
+      {error && (
+        <span id={errorId} className="text-[12px] text-error">
+          {error}
+        </span>
+      )}
     </div>
   );
 }

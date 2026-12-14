@@ -94,7 +94,7 @@ describe('DashboardTile Zustände', () => {
     expect(slot.className).toContain('h-[56px]');
     expect(slot.className).toContain('overflow-y-auto');
     expect(slot).toHaveAttribute('tabindex', '0');
-    expect(slot).toHaveAttribute('aria-label', 'Hinweise zur Datenqualität');
+    expect(slot).toHaveAttribute('aria-label', 'Hinweise zur Datenqualität: ARR');
   });
 
   it('sagt die Rückkehr zu aktuellen Daten an', () => {

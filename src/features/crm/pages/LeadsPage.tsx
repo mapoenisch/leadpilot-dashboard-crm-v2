@@ -217,6 +217,7 @@ export function LeadsPage() {
     <div className="flex flex-col gap-[var(--space-6)] max-w-full min-w-0">
       <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
         <SectionHeader
+          headingLevel="h1"
           eyebrow="CRM & Pipeline"
           title="Leads & Kontakte"
           description="Mandantenspezifischer CRM-Datenbestand mit automatisiertem ICP-Lead-Scoring, Qualifizierungs-Workflow und CSV-Export."

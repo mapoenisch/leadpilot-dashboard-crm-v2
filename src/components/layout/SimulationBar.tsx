@@ -80,7 +80,7 @@ export function SimulationBar() {
               role="radio"
               aria-checked={simState.speed === s}
               onClick={() => handleSpeed(s)}
-              className={`border-0 rounded-full cursor-pointer outline-none text-[11px] font-semibold py-[2px] px-[7px] ${simState.speed === s ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
+              className={`border-0 rounded-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary text-[11px] font-semibold py-[2px] px-[7px] ${simState.speed === s ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
             >
               {s}x
             </button>

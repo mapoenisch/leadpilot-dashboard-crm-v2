@@ -240,6 +240,10 @@ export function DashboardTile({
             ? 'Wert wieder aktuell.'
             : '';
 
+  const showCompactFallback = Boolean(
+    fit && compactFallback && resolved && (data.state === 'bereit' || data.state === 'veraltet'),
+  );
+
   return (
     <Card
       variant="glass"
@@ -334,7 +338,11 @@ export function DashboardTile({
                 className: NOTICE_SLOT_CLASS,
                 // Überläuft der Platz (beide Hinweise in einer schmalen Kachel): per Tastatur scrollbar.
                 ...(warned
-                  ? { role: 'region', tabIndex: 0, 'aria-label': 'Hinweise zur Datenqualität' }
+                  ? {
+                      role: 'group',
+                      tabIndex: 0,
+                      'aria-label': `Hinweise zur Datenqualität: ${title}`,
+                    }
                   : {}),
               }
             : // Auftrag 091: ohne Inhalt kein leerer Flex-Eintrag (sonst 8 px Abstand zu viel).
@@ -367,17 +375,9 @@ export function DashboardTile({
           {fit ? (
             <>
               <div
-                aria-hidden={
-                  compactFallback &&
-                  resolved &&
-                  (data.state === 'bereit' || data.state === 'veraltet')
-                    ? true
-                    : undefined
-                }
+                aria-hidden={showCompactFallback || undefined}
                 className={
-                  compactFallback &&
-                  resolved &&
-                  (data.state === 'bereit' || data.state === 'veraltet')
+                  showCompactFallback
                     ? 'pointer-events-none invisible absolute inset-0'
                     : 'h-full w-full'
                 }
@@ -389,9 +389,7 @@ export function DashboardTile({
                   {body}
                 </TileFitBox>
               </div>
-              {compactFallback &&
-              resolved &&
-              (data.state === 'bereit' || data.state === 'veraltet') ? (
+              {showCompactFallback && resolved ? (
                 <TileCompactFallback
                   value={resolved.value}
                   unit={resolved.unit}

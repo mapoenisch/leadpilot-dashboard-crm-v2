@@ -162,7 +162,9 @@ export function Modal({
             ×
           </button>
         </div>
-        <div className="p-5 overflow-y-auto overflow-x-hidden flex-auto min-h-0">{children}</div>
+        <div className="p-5 overflow-y-auto overflow-x-hidden overscroll-contain flex-auto min-h-0">
+          {children}
+        </div>
         {footer && (
           <div className="px-5 py-4 bg-background-deep border-t border-solid border-[var(--color-border-soft)] flex justify-end items-center gap-3 shrink-0 flex-wrap">
             {footer}

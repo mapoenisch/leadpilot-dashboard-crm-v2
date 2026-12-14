@@ -53,9 +53,12 @@ export function Header({
               {categoryLabel} /
             </span>
           )}
-          <h1 className="m-0 font-display text-[17px] font-semibold text-text whitespace-nowrap overflow-hidden text-ellipsis">
+          <p
+            data-testid="header-view-title"
+            className="m-0 font-display text-[17px] font-semibold text-text whitespace-nowrap overflow-hidden text-ellipsis"
+          >
             {currentViewTitle}
-          </h1>
+          </p>
         </div>
       </div>
 

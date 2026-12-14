@@ -363,6 +363,7 @@ export function PersonalExecutiveDashboard() {
 
   return (
     <div className="flex w-full flex-col gap-[var(--space-4,16px)]">
+      <h1 className="sr-only">Executive Dashboard</h1>
       {/* Auftrag 089 (Paket E): Die Kopfzeile nennt Bereich und Seite bereits – hier nur noch eine
           kompakte Zeile statt Bereichszeile, großer Überschrift und Einleitung. */}
       <header className="flex flex-wrap items-baseline gap-x-[12px] gap-y-[4px]">

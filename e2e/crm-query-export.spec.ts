@@ -458,7 +458,7 @@ async function clickNav(page: Page, name: RegExp): Promise<void> {
 }
 
 async function expectHeading(page: Page, title: RegExp): Promise<void> {
-  await expect(page.locator('header h1').first()).toHaveText(title, { timeout: 5000 });
+  await expect(page.getByTestId('header-view-title').first()).toHaveText(title, { timeout: 5000 });
 }
 
 test.describe('CRM Pipeline: Zustände und Navigation (Auftrag 084, F12)', () => {

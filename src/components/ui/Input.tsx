@@ -123,6 +123,9 @@ export function Input({
   const inputId = id ?? `input-${generatedId.replace(/:/g, '')}`;
   const hasError = !!error;
   const hasIcon = leadingIcon !== undefined && leadingIcon !== null;
+  const hasMessage = Boolean((typeof error === 'string' && error.length > 0) || helperText);
+  const messageId = hasMessage ? `${inputId}-hint` : undefined;
+  const describedBy = [rest['aria-describedby'], messageId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className={cn(inputRootVariants())}>
@@ -147,6 +150,7 @@ export function Input({
           value={value}
           onChange={onChange}
           disabled={disabled}
+          aria-invalid={hasError ? true : rest['aria-invalid']}
           onFocus={(e) => {
             setFocused(true);
             rest.onFocus?.(e);
@@ -160,11 +164,12 @@ export function Input({
             inputPaddingVariants({ size: sizeVariant, hasIcon }),
           )}
           {...rest}
+          aria-describedby={describedBy}
         />
       </div>
-      {(helperText || error) && (
-        <span className={cn(inputHelperVariants({ error: hasError }))}>
-          {typeof error === 'string' ? error : helperText}
+      {hasMessage && (
+        <span id={messageId} className={cn(inputHelperVariants({ error: hasError }))}>
+          {typeof error === 'string' && error.length > 0 ? error : helperText}
         </span>
       )}
     </div>

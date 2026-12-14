@@ -1,4 +1,5 @@
 import React from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { logger } from '@/services/logger';
@@ -53,15 +54,28 @@ export class RouteErrorBoundary extends React.Component<
             variant="glass"
             className="flex w-full max-w-[560px] flex-col items-center gap-4 text-center"
           >
-            <div className="w-[48px] h-[48px] rounded-full bg-[rgba(239,68,68,0.15)] text-error text-[24px] flex items-center justify-center">
-              ⚠️
+            <div
+              aria-hidden="true"
+              className="w-[48px] h-[48px] rounded-full bg-[rgba(239,68,68,0.15)] text-error flex items-center justify-center"
+            >
+              <AlertTriangle size={24} />
             </div>
 
             <h2 className="text-[20px] font-semibold text-text m-0">Fehler beim Laden der Seite</h2>
 
-            <p className="text-sm m-0 leading-[1.5]">
-              {this.state.error?.message || 'Ein unerwarteter Fehler ist aufgetreten.'}
+            <p className="text-sm m-0 leading-[1.5] text-[var(--color-text-muted)]">
+              Beim Anzeigen dieser Ansicht ist ein unerwarteter Fehler aufgetreten. Bitte versuche
+              es erneut oder kehre zum Dashboard zurück.
             </p>
+
+            {this.state.error?.message ? (
+              <details className="w-full rounded-md border border-border-soft bg-background-deep px-3 py-2 text-left text-xs text-[var(--color-text-muted)]">
+                <summary className="cursor-pointer font-medium text-text">
+                  Technische Details
+                </summary>
+                <p className="mt-2 mb-0 font-mono break-words">{this.state.error.message}</p>
+              </details>
+            ) : null}
 
             <div className="flex flex-wrap gap-3 justify-center mt-2">
               <Button variant="primary" size="md" onClick={this.handleRetry}>

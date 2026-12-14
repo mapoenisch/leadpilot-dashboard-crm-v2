@@ -90,7 +90,11 @@ describe('Select', () => {
       />,
     );
 
-    expect(screen.getByRole('combobox')).toBeDisabled();
-    expect(screen.getByText('Fehlerhafte Auswahl')).toBeInTheDocument();
+    const trigger = screen.getByRole('combobox');
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    const errEl = screen.getByText('Fehlerhafte Auswahl');
+    expect(errEl).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-describedby', errEl.id);
   });
 });

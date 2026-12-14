@@ -177,6 +177,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
       <div className="flex flex-col gap-[var(--space-6)] max-w-full min-w-0">
         <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
           <SectionHeader
+            headingLevel="h1"
             eyebrow="CRM & Pipeline"
             title="Aktivitäten-Historie"
             description="Lückenloser Aktivitäten- und Ereignisstrom für Lead-Interaktionen, Statusübergänge und Vertriebsaktivitäten."
@@ -199,6 +200,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
       <div className="flex flex-col gap-[var(--space-6)] max-w-full min-w-0">
         <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
           <SectionHeader
+            headingLevel="h1"
             eyebrow="CRM & Pipeline"
             title="Aktivitäten-Historie"
             description="Lückenloser Aktivitäten- und Ereignisstrom für Lead-Interaktionen, Statusübergänge und Vertriebsaktivitäten."
@@ -221,6 +223,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
       {/* 1. Page Header */}
       <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
         <SectionHeader
+          headingLevel="h1"
           eyebrow="CRM & Pipeline"
           title="Aktivitäten-Historie"
           description="Lückenloser Aktivitäten- und Ereignisstrom für Lead-Interaktionen, Statusübergänge und Vertriebsaktivitäten."

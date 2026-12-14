@@ -7,6 +7,7 @@ export interface SectionHeaderProps {
   title: string;
   description?: string;
   actions?: React.ReactNode;
+  headingLevel?: 'h1' | 'h2';
 }
 
 // SectionHeader hat keine Stil-Varianten (Bedingungen sind Inhalte, kein
@@ -15,7 +16,14 @@ const sectionHeaderRootVariants = cva(
   'flex items-end justify-between gap-5 flex-wrap mb-2 min-w-0 w-full',
 );
 
-export function SectionHeader({ eyebrow, title, description, actions }: SectionHeaderProps) {
+export function SectionHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+  headingLevel = 'h2',
+}: SectionHeaderProps) {
+  const HeadingTag = headingLevel;
   return (
     <div className={cn('section-header-root', sectionHeaderRootVariants())}>
       <div className="min-w-0 flex-auto [overflow-wrap:anywhere]">
@@ -24,9 +32,9 @@ export function SectionHeader({ eyebrow, title, description, actions }: SectionH
             {eyebrow}
           </div>
         )}
-        <h2 className="section-header-title m-0 font-display text-[26px] font-semibold text-text tracking-[-0.02em] [overflow-wrap:anywhere] [word-break:break-word]">
+        <HeadingTag className="section-header-title m-0 font-display text-[26px] font-semibold text-text tracking-[-0.02em] [overflow-wrap:anywhere] [word-break:break-word]">
           {title}
-        </h2>
+        </HeadingTag>
         {description && (
           <p className="mt-[6px] mr-0 mb-0 ml-0 text-[var(--color-text-muted)] text-[14px] max-w-[640px] [overflow-wrap:anywhere] [word-break:break-word]">
             {description}

@@ -6,7 +6,8 @@ import { Header } from '../Header';
 describe('Header', () => {
   it('renders current view title and category label', () => {
     render(<Header currentViewTitle="Executive Dashboard" categoryLabel="Übersicht" />);
-    expect(screen.getByRole('heading', { name: 'Executive Dashboard' })).toBeInTheDocument();
+    expect(screen.getByTestId('header-view-title')).toHaveTextContent('Executive Dashboard');
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
     expect(screen.getByText('Übersicht /')).toBeInTheDocument();
     expect(screen.queryByTestId('logout-button')).not.toBeInTheDocument();
   });

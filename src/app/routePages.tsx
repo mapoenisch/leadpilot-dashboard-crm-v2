@@ -211,10 +211,17 @@ const GrowthDriversPage = React.lazy(() =>
   })),
 );
 
-// 11. Internal Resources (Schutzbereich: dynamischer Import)
+// 11. Internal Resources (Schutzbereich: dynamischer Import; h1-Wrapper außerhalb von src/features/resources/)
 const InternalResourcesView = React.lazy(() =>
   import('@/features/resources/InternalResourcesView').then((m) => ({
-    default: m.InternalResourcesView,
+    default: function InternalResourcesRoutePage() {
+      return (
+        <>
+          <h1 className="sr-only">Internal Resources &amp; Dokumentenbibliothek</h1>
+          <m.InternalResourcesView />
+        </>
+      );
+    },
   })),
 );
 
