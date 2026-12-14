@@ -1,5 +1,8 @@
 # ANTIGRAVITY AUFTRAG 021 — Frontend-Design-Optimierung (voller Durchlauf)
 
+> **STATUS: VERWORFEN (Marc, 14.12.2026) — wird nicht mehr gebaut.**
+> Ersetzt durch die Wellen-Aufträge ab 180 (Welle 1 Barrierefreiheit, 181 Motion, 182 Typografie/Tokens …) nach `LeadPilot UI-Roadmap Welle 3-6`. Die liegengebliebene Arbeit ist als lokaler WIP-Commit `wip(021a)` gesichert, nicht gepusht. Diese Datei wird nur noch als Historie behalten.
+
 **Phase:** 5 (Post-V1.1) · **Gate:** G5
 **Referenz:** `readme.md` (LeadPilot Design System), `guidelines/*.html`, `tokens/*.css`, `src/styles/global.css`
 **Voraussetzung:** V1.1.0 + AUFTRAG 020 abgeschlossen, `npm run verify` 25/25.
