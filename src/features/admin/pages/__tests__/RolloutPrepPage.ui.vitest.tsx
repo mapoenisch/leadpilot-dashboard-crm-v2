@@ -38,6 +38,9 @@ describe('RolloutPrepPage', () => {
   it('zeigt jede Klasse, offene Entscheidungen und verfallene Entscheidung', async () => {
     render(<RolloutPrepPage service={createInMemoryRolloutService(buildRolloutPreviewRows())} />);
     await screen.findByTestId('rollout-list');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Umstellung vorbereiten' }),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('rollout-class-u-gleich')).toHaveTextContent('Gleich');
     expect(screen.getByTestId('rollout-class-u-v1')).toHaveTextContent('Alter Editor geändert');
     expect(screen.getByTestId('rollout-class-u-beide')).toHaveTextContent('Beide geändert');

@@ -99,10 +99,10 @@ export function RolloutPrepPage({
   return (
     <div data-testid="rollout-prep-page" className="mx-auto max-w-5xl space-y-5">
       <header className="border-b border-border pb-4">
-        <h2 className="m-0 flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--color-text)]">
+        <h1 className="m-0 flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--color-text)]">
           <ArrowLeftRight className="h-5 w-5 text-primary" aria-hidden="true" />
           Umstellung vorbereiten
-        </h2>
+        </h1>
         <p className="m-0 mt-1 max-w-3xl text-xs text-[var(--color-text-muted)]">
           Vergleicht für jeden Nutzer den Stand im alten Editor mit seiner Pilotkopie im neuen
           Editor. Ohne Entscheidung wird nichts übernommen. Übernehmen legt eine neue Revision an;

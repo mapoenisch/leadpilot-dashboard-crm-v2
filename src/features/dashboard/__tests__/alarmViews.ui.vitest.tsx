@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AlarmList } from '../components/alarms/AlarmList';
+import { DashboardAlarmsPage } from '../pages/DashboardAlarmsPage';
 import { AdminAlarmsPage } from '@/features/admin/pages/AdminAlarmsPage';
 import { useUnreadAlarmCount } from '../hooks/useUnreadAlarmCount';
 import type {
@@ -366,6 +367,9 @@ describe('Alarm Views & useUnreadAlarmCount (Auftrag 168 / P13c)', () => {
         </MemoryRouter>,
       );
 
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Alarm-Verwaltung (Organisation)' }),
+      ).toBeDefined();
       expect(screen.getByText('Vertrieb V2')).toBeDefined();
       expect(screen.getByText('ex@firma.de')).toBeDefined();
 
@@ -386,6 +390,16 @@ describe('Alarm Views & useUnreadAlarmCount (Auftrag 168 / P13c)', () => {
       await waitFor(() => {
         expect(mockDeleteRule).toHaveBeenCalledWith('rule-orphan-1');
       });
+    });
+
+    it('rendert auf DashboardAlarmsPage eine h1-Hauptüberschrift', () => {
+      mockSessionRole = 'manager';
+      render(
+        <MemoryRouter>
+          <DashboardAlarmsPage />
+        </MemoryRouter>,
+      );
+      expect(screen.getByRole('heading', { level: 1, name: 'Dashboard-Alarme' })).toBeDefined();
     });
   });
 });
