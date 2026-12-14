@@ -121,8 +121,8 @@ export const OrganisationScaffold: React.FC = () => {
         >
           <defs>
             <linearGradient id="scaffoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#00D9C6" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#00D9C6" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -142,7 +142,7 @@ export const OrganisationScaffold: React.FC = () => {
             <path
               d={pathD}
               fill="none"
-              stroke="var(--color-primary, #00D9C6)"
+              stroke="var(--color-primary, var(--color-primary))"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -156,14 +156,14 @@ export const OrganisationScaffold: React.FC = () => {
                 cx={p.x}
                 cy={p.y}
                 r="4"
-                fill="var(--color-primary, #00D9C6)"
+                fill="var(--color-primary, var(--color-primary))"
                 stroke="var(--color-surface)"
                 strokeWidth="1.5"
               />
               <text
                 x={p.x}
                 y={p.y - 8}
-                fill="var(--color-primary, #00D9C6)"
+                fill="var(--color-primary, var(--color-primary))"
                 fontSize="10"
                 fontWeight="700"
                 textAnchor="middle"

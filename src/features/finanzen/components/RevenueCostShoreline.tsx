@@ -162,8 +162,8 @@ export const RevenueCostShoreline: React.FC = () => {
         >
           <defs>
             <linearGradient id="gapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FF7A3D" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#00D9C6" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.1" />
             </linearGradient>
           </defs>
 
@@ -201,7 +201,7 @@ export const RevenueCostShoreline: React.FC = () => {
           <path
             d={costPathD}
             fill="none"
-            stroke="var(--color-accent, #FF7A3D)"
+            stroke="var(--color-accent, var(--color-accent))"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -211,7 +211,7 @@ export const RevenueCostShoreline: React.FC = () => {
           <path
             d={revPathD}
             fill="none"
-            stroke="var(--color-primary, #00D9C6)"
+            stroke="var(--color-primary, var(--color-primary))"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -230,14 +230,14 @@ export const RevenueCostShoreline: React.FC = () => {
                   cx={costPt.x}
                   cy={costPt.y}
                   r="5"
-                  fill="var(--color-accent, #FF7A3D)"
+                  fill="var(--color-accent, var(--color-accent))"
                   stroke="var(--color-surface)"
                   strokeWidth="2"
                 />
                 <text
                   x={costPt.x}
                   y={costPt.y - 10}
-                  fill="var(--color-accent, #FF7A3D)"
+                  fill="var(--color-accent, var(--color-accent))"
                   fontSize="11"
                   fontWeight="700"
                   textAnchor="middle"
@@ -251,14 +251,14 @@ export const RevenueCostShoreline: React.FC = () => {
                   cx={revPt.x}
                   cy={revPt.y}
                   r="5"
-                  fill="var(--color-primary, #00D9C6)"
+                  fill="var(--color-primary, var(--color-primary))"
                   stroke="var(--color-surface)"
                   strokeWidth="2"
                 />
                 <text
                   x={revPt.x}
                   y={revPt.y + 18}
-                  fill="var(--color-primary, #00D9C6)"
+                  fill="var(--color-primary, var(--color-primary))"
                   fontSize="11"
                   fontWeight="700"
                   textAnchor="middle"

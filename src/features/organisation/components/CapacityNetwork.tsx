@@ -165,7 +165,7 @@ export const CapacityNetwork: React.FC = () => {
                     cy={node.cy}
                     r={nodeRadius + 6}
                     fill="none"
-                    stroke="#FF7A3D"
+                    stroke="var(--color-accent)"
                     strokeWidth="1.5"
                     strokeDasharray="3 3"
                     opacity="0.8"
@@ -178,7 +178,7 @@ export const CapacityNetwork: React.FC = () => {
                   cy={node.cy}
                   r={nodeRadius}
                   fill={isOrange ? 'rgba(255, 122, 61, 0.16)' : 'rgba(0, 217, 198, 0.12)'}
-                  stroke={isOrange ? '#FF7A3D' : '#00D9C6'}
+                  stroke={isOrange ? 'var(--color-accent)' : 'var(--color-primary)'}
                   strokeWidth="2"
                 />
 
@@ -186,7 +186,7 @@ export const CapacityNetwork: React.FC = () => {
                 <text
                   x={node.cx}
                   y={node.cy + 4}
-                  fill={isOrange ? '#FF7A3D' : '#00D9C6'}
+                  fill={isOrange ? 'var(--color-accent)' : 'var(--color-primary)'}
                   fontSize="12"
                   fontWeight="700"
                   fontFamily="var(--font-mono)"
@@ -212,7 +212,7 @@ export const CapacityNetwork: React.FC = () => {
                   <text
                     x={node.cx}
                     y={node.cy > 100 ? node.cy + nodeRadius + 28 : node.cy - nodeRadius - 20}
-                    fill="#FF7A3D"
+                    fill="var(--color-accent)"
                     fontSize="10"
                     fontWeight="700"
                     textAnchor="middle"
@@ -238,12 +238,12 @@ export const CapacityNetwork: React.FC = () => {
           return (
             <article
               key={node.roleName}
-              className={`rounded-[8px] border border-solid flex flex-col gap-[8px] min-w-0 box-border p-[14px] ${isOrange ? 'border-[#FF7A3D] border-t-4 border-t-[#FF7A3D] bg-[rgba(255,122,61,0.04)]' : 'border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)]'}`}
+              className={`rounded-[8px] border border-solid flex flex-col gap-[8px] min-w-0 box-border p-[14px] ${isOrange ? 'border-[var(--color-accent)] border-t-4 border-t-[var(--color-accent)] bg-[rgba(255,122,61,0.04)]' : 'border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)]'}`}
             >
               <div className="flex justify-between items-center flex-wrap gap-[4px]">
                 <strong className="text-body-sm text-text">{node.roleName}</strong>
                 <span
-                  className={`font-mono text-meta font-bold ${isOrange ? 'text-[#FF7A3D]' : 'text-[#00D9C6]'}`}
+                  className={`font-mono text-meta font-bold ${isOrange ? 'text-[var(--color-accent)]' : 'text-[var(--color-primary)]'}`}
                 >
                   {node.fteStr}
                 </span>
@@ -257,7 +257,7 @@ export const CapacityNetwork: React.FC = () => {
               {node.bottlenecks.map((bText, idx) => (
                 <div
                   key={idx}
-                  className="rounded border border-solid border-[rgba(255,122,61,0.3)] bg-[rgba(255,122,61,0.12)] text-badge leading-[1.35] text-[#FF7A3D] mt-[4px] px-[8px] py-[6px]"
+                  className="rounded border border-solid border-[rgba(255,122,61,0.3)] bg-[rgba(255,122,61,0.12)] text-badge leading-[1.35] text-[var(--color-accent)] mt-[4px] px-[8px] py-[6px]"
                 >
                   {bText}
                 </div>

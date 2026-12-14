@@ -116,7 +116,8 @@ describe('Auftrag 083 / F15 – Theme-Tokens', () => {
     }
   });
 
-  it('helle Markentöne erreichen auf neutralen Flächen und ihrer Soft-Fläche mindestens 4.5:1', () => {    const neutral = {
+  it('helle Markentöne erreichen auf neutralen Flächen und ihrer Soft-Fläche mindestens 4.5:1', () => {
+    const neutral = {
       bg: light('--charcoal'),
       'bg-deep': light('--color-bg-deep'),
       surface: light('--surface'),
@@ -161,7 +162,10 @@ describe('Auftrag 182 – semantische Overlay-/Subtle-Tokens', () => {
     (token) => {
       const text = darkToken('--white')!;
       for (const base of [darkToken('--charcoal')!, darkToken('--surface')!]) {
-        expect(contrast(text, over(darkToken(token)!, base)), `${token} über ${base}`).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrast(text, over(darkToken(token)!, base)),
+          `${token} über ${base}`,
+        ).toBeGreaterThanOrEqual(4.5);
       }
     },
   );
@@ -171,7 +175,10 @@ describe('Auftrag 182 – semantische Overlay-/Subtle-Tokens', () => {
     (token) => {
       const text = light('--color-text');
       for (const base of [lightToken('--charcoal')!, lightToken('--surface')!]) {
-        expect(contrast(text, over(lightToken(token)!, base)), `${token} über ${base}`).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrast(text, over(lightToken(token)!, base)),
+          `${token} über ${base}`,
+        ).toBeGreaterThanOrEqual(4.5);
       }
     },
   );

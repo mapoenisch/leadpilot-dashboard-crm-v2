@@ -149,7 +149,8 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
                       'inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-badge font-bold',
                       isPositive &&
                         'border border-emerald-500/30 bg-emerald-500/15 text-emerald-400',
-                      isNegative && 'border border-[#FF7A3D]/30 bg-[#FF7A3D]/15 text-[#FF7A3D]',
+                      isNegative &&
+                        'border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/15 text-[var(--color-accent)]',
                       !isPositive &&
                         !isNegative &&
                         'border border-border-subtle bg-surface-elevated text-text-muted',

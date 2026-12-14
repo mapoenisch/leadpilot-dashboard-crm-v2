@@ -13,7 +13,7 @@ export const VolkerDayTimeline: React.FC = () => {
       {/* Header mit Hero Statement */}
       <div className="timeline-header flex flex-col gap-[8px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(124,239,230,0.25)] bg-[rgba(124,239,230,0.12)] text-badge font-bold tracking-[0.05em] uppercase text-[var(--cyan-light,#7CEFE6)] px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(124,239,230,0.25)] bg-[rgba(124,239,230,0.12)] text-badge font-bold tracking-[0.05em] uppercase text-[var(--cyan-light,var(--color-primary-hover))] px-[8px] py-[2px]">
             ARBEITSMOMENTE IM VERTRIEB
           </span>
           <span className="text-meta text-[var(--color-text-muted)]">

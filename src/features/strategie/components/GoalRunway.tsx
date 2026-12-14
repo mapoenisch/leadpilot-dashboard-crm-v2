@@ -171,7 +171,7 @@ export const GoalRunway: React.FC = () => {
                     {/* Zielwert 2026 */}
                     <div className="flex flex-col gap-[2px] min-w-0 items-start bg-[rgba(0,217,198,0.05)] border border-solid border-[rgba(0,217,198,0.2)] px-[10px] py-[8px] rounded-[6px] [overflow-wrap:anywhere]">
                       <div className="flex items-center gap-[6px] flex-wrap">
-                        <span className="text-badge font-bold px-[5px] py-[1px] rounded-[3px] text-[#001A17] bg-[var(--color-primary,#00D9C6)]">
+                        <span className="text-badge font-bold px-[5px] py-[1px] rounded-[3px] text-[#001A17] bg-[var(--color-primary,var(--color-primary))]">
                           ZIEL 2026
                         </span>
                         <span className="text-badge text-primary font-semibold">Zielstation</span>

@@ -40,8 +40,8 @@ const CHART_SAMPLE = {
   type: 'bar' as const,
   labels: ['Q1', 'Q2', 'Q3', 'Q4'],
   datasets: [
-    { label: 'A', data: [49, 53, 56, 58], color: '#00D9C6' },
-    { label: 'B', data: [38, 41, 44, 47], color: '#FF7A3D' },
+    { label: 'A', data: [49, 53, 56, 58], color: 'var(--color-primary)' },
+    { label: 'B', data: [38, 41, 44, 47], color: 'var(--color-accent)' },
   ],
 };
 

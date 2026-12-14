@@ -29,7 +29,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
     <div className="what-if-tornado-wrapper w-full" data-testid="what-if-tornado-chart">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <ArrowRightLeft size={14} className="text-[#00D9C6]" aria-hidden="true" />
+          <ArrowRightLeft size={14} className="text-[var(--color-primary)]" aria-hidden="true" />
           <span className="text-xs text-text-muted">
             Sensitivitäts-Tornado (ARR-Delta bei ±20 % Hebel-Veränderung)
           </span>
@@ -56,7 +56,9 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
         {/* Kopf-Legende */}
         <div className="grid grid-cols-[140px_1fr_2px_1fr] border-b border-border/80 pb-1.5 text-badge text-text-muted">
           <span>Hebel</span>
-          <span className="pr-3 text-right text-[#FF7A3D]">◀ Ungünstiger Fall (Downside)</span>
+          <span className="pr-3 text-right text-[var(--color-accent)]">
+            ◀ Ungünstiger Fall (Downside)
+          </span>
           <span className="bg-slate-600" />
           <span className="pl-3 text-emerald-400">Günstiger Fall (Upside) ▶</span>
         </div>
@@ -98,8 +100,8 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                 >
                   <defs>
                     <linearGradient id={`grad-unfav-${item.key}`} x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#FF7A3D" />
-                      <stop offset="100%" stopColor="#FF9A66" />
+                      <stop offset="0%" stopColor="var(--color-accent)" />
+                      <stop offset="100%" stopColor="var(--color-accent-hover)" />
                     </linearGradient>
                   </defs>
                   <rect
@@ -135,7 +137,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                 >
                   <defs>
                     <linearGradient id={`grad-fav-${item.key}`} x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#00D9C6" />
+                      <stop offset="0%" stopColor="var(--color-primary)" />
                       <stop offset="100%" stopColor="#3DDC97" />
                     </linearGradient>
                   </defs>
@@ -182,7 +184,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                   <td className="px-2.5 py-1.5 text-text">
                     {row.currentValue.toLocaleString('de-DE')} {row.unit}
                   </td>
-                  <td className="px-2.5 py-1.5 text-[#FF7A3D]">
+                  <td className="px-2.5 py-1.5 text-[var(--color-accent)]">
                     {formatEuro(row.unfavorableArrDelta)} ({row.unfavorableChange} →{' '}
                     {row.unfavorableValue.toLocaleString('de-DE')} {row.unit})
                   </td>
@@ -190,7 +192,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                     {formatEuro(row.favorableArrDelta)} ({row.favorableChange} →{' '}
                     {row.favorableValue.toLocaleString('de-DE')} {row.unit})
                   </td>
-                  <td className="px-2.5 py-1.5 font-semibold text-[#00D9C6]">
+                  <td className="px-2.5 py-1.5 font-semibold text-[var(--color-primary)]">
                     {formatEuro(row.swing)}
                   </td>
                 </tr>

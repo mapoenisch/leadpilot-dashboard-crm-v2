@@ -27,7 +27,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Deckungsbeitrag je Kunde/Monat',
       secondaryVal: margin,
       secondarySub: 'Bruttomarge (FY 2025)',
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
     },
     {
       id: 'payback',
@@ -37,7 +37,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Amortisation (Gesamtkosten)',
       secondaryVal: flCac,
       secondarySub: `Gesamtkosten pro Neukunde (Marketing: ${mktCac})`,
-      color: '#7CEFE6',
+      color: 'var(--color-primary-hover)',
     },
     {
       id: 'retention',
@@ -57,7 +57,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Monatlicher Erlösverlauf 2026',
       secondaryVal: ltv,
       secondarySub: 'LTV (Lifetime Value)',
-      color: '#FF7A3D',
+      color: 'var(--color-accent)',
     },
   ];
 

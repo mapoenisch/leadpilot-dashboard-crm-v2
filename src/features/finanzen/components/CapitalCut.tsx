@@ -36,7 +36,7 @@ export const CapitalCut: React.FC = () => {
       amountText: anlageRow[1],
       val: parseVal(anlageRow[1]),
       share: ((parseVal(anlageRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
       subItems: [getBilanzRow(BILANZ.aktiva, 1), getBilanzRow(BILANZ.aktiva, 2)],
     },
     {
@@ -44,7 +44,7 @@ export const CapitalCut: React.FC = () => {
       amountText: umlaufRow[1],
       val: parseVal(umlaufRow[1]),
       share: ((parseVal(umlaufRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#7CEFE6',
+      color: 'var(--color-primary-hover)',
       subItems: [
         getBilanzRow(BILANZ.aktiva, 4),
         getBilanzRow(BILANZ.aktiva, 5),
@@ -56,7 +56,7 @@ export const CapitalCut: React.FC = () => {
       amountText: rapAktivaRow[1],
       val: parseVal(rapAktivaRow[1]),
       share: ((parseVal(rapAktivaRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#A7B0BA',
+      color: 'var(--color-text-muted)',
       subItems: [] as BilanzRow[],
     },
   ];
@@ -73,7 +73,7 @@ export const CapitalCut: React.FC = () => {
       amountText: ekRow[1],
       val: parseVal(ekRow[1]),
       share: ((parseVal(ekRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
       subItems: [
         getBilanzRow(BILANZ.passiva, 1),
         getBilanzRow(BILANZ.passiva, 2),
@@ -94,7 +94,7 @@ export const CapitalCut: React.FC = () => {
       amountText: verbRow[1],
       val: parseVal(verbRow[1]),
       share: ((parseVal(verbRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#FF7A3D',
+      color: 'var(--color-accent)',
       subItems: [
         getBilanzRow(BILANZ.passiva, 7),
         getBilanzRow(BILANZ.passiva, 8),
@@ -106,7 +106,7 @@ export const CapitalCut: React.FC = () => {
       amountText: rapPassivaRow[1],
       val: parseVal(rapPassivaRow[1]),
       share: ((parseVal(rapPassivaRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#A7B0BA',
+      color: 'var(--color-text-muted)',
       subItems: [] as BilanzRow[],
     },
   ];

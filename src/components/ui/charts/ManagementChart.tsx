@@ -195,7 +195,7 @@ export const ManagementChart: React.FC<ManagementChartProps> = ({
               dot={{ r: 3, fill: s.color || MANAGEMENT_CHART_THEME.colors.primary, strokeWidth: 0 }}
               activeDot={{
                 r: 5,
-                fill: '#FFFFFF',
+                fill: 'var(--color-text)',
                 stroke: s.color || MANAGEMENT_CHART_THEME.colors.primary,
                 strokeWidth: 2,
               }}
@@ -211,12 +211,12 @@ export const ManagementChart: React.FC<ManagementChartProps> = ({
       <AreaChart data={data} margin={{ top: 12, right: 12, left: -14, bottom: 4 }}>
         <defs>
           <linearGradient id={cyanGradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#00D9C6" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#00D9C6" stopOpacity={0.0} />
+            <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0.0} />
           </linearGradient>
           <linearGradient id={orangeGradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#FF7A3D" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#FF7A3D" stopOpacity={0.0} />
+            <stop offset="5%" stopColor="var(--color-accent)" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="var(--color-accent)" stopOpacity={0.0} />
           </linearGradient>
         </defs>
         <CartesianGrid
@@ -278,7 +278,7 @@ export const ManagementChart: React.FC<ManagementChartProps> = ({
               strokeWidth={2}
               fill={grad}
               dot={{ r: 3, fill: color, strokeWidth: 0 }}
-              activeDot={{ r: 5, fill: '#FFFFFF', stroke: color, strokeWidth: 2 }}
+              activeDot={{ r: 5, fill: 'var(--color-text)', stroke: color, strokeWidth: 2 }}
               isAnimationActive={false}
             />
           );

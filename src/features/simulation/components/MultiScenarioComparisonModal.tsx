@@ -296,7 +296,12 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
                 const arrRow = comparisonResult.kpiMatrix.find(
                   (k) => k.kpiId === 'arr' || k.kpiId === 'liveARR',
                 );
-                const palette = ['#00D9C6', '#00E5FF', '#4ECCA3', '#FF7A3D'];
+                const palette = [
+                  'var(--color-primary)',
+                  '#00E5FF',
+                  '#4ECCA3',
+                  'var(--color-accent)',
+                ];
                 const chartSeries = comparisonResult.versions.map((v, i) => {
                   const item = allVersions.find((av) => av.version.id === v.id);
                   const finalArr = arrRow?.valuesByVersionId[v.id]?.median ?? 411840;
@@ -305,7 +310,9 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
                     id: v.id,
                     name: `${item?.scenarioName || 'Szenario'} v${v.versionNumber}`,
                     isReference: isRef,
-                    color: isRef ? '#00D9C6' : (palette[(i + 1) % palette.length] ?? '#4ECCA3'),
+                    color: isRef
+                      ? 'var(--color-primary)'
+                      : (palette[(i + 1) % palette.length] ?? '#4ECCA3'),
                     points: [
                       { tick: 0, value: 411840 },
                       { tick: 10, value: Math.round(411840 + (finalArr - 411840) * 0.32) },

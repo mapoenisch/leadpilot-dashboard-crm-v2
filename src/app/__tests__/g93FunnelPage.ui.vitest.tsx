@@ -79,7 +79,9 @@ describe('G93 Sales Funnel als HTML-Seite', () => {
     const farben = new Set(
       Array.from(quartale.querySelectorAll('li rect')).map((r) => r.getAttribute('fill')),
     );
-    expect(farben).toEqual(new Set(['var(--funnel-silber)', '#00D9C6', '#62EDE2', '#FF7A3D']));
+    expect(farben).toEqual(
+      new Set(['var(--funnel-silber)', 'var(--color-primary)', '#62EDE2', 'var(--color-accent)']),
+    );
     // Tabelle: alle Stufen, Ø/Monat und Conversion als Pills.
     for (const row of FUNNEL.rows) {
       expect(screen.getAllByText(row[0] ?? '').length).toBeGreaterThanOrEqual(1);

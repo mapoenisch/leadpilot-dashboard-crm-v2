@@ -54,7 +54,7 @@ describe('Diagrammwerte: Textton außen, Weiß innen', () => {
   it('Ring: Summe in der dunklen Aussparung bleibt weiß', () => {
     const { container } = render(<Depth3dDonutChart {...PROPS} />);
     const sum = boldTexts(container)[0];
-    expect(sum?.getAttribute('fill')).toBe('#ffffff');
+    expect(sum?.getAttribute('fill')).toBe('var(--color-text)');
   });
 });
 

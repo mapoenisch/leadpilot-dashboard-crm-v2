@@ -16,10 +16,10 @@ const BRANCHE_STYLES: Record<
   string,
   { color: string; symbol: string; shape: 'circle' | 'rect' | 'diamond' | 'triangle' }
 > = {
-  Maschinenbau: { color: '#00D9C6', symbol: '●', shape: 'circle' },
-  'IT & Software': { color: '#7CEFE6', symbol: '■', shape: 'rect' },
-  Großhandel: { color: '#FF7A3D', symbol: '◆', shape: 'diamond' },
-  Agenturen: { color: '#FF9A66', symbol: '▲', shape: 'triangle' },
+  Maschinenbau: { color: 'var(--color-primary)', symbol: '●', shape: 'circle' },
+  'IT & Software': { color: 'var(--color-primary-hover)', symbol: '■', shape: 'rect' },
+  Großhandel: { color: 'var(--color-accent)', symbol: '◆', shape: 'diamond' },
+  Agenturen: { color: 'var(--color-accent-hover)', symbol: '▲', shape: 'triangle' },
 };
 
 export const CustomerPortfolio: React.FC = () => {
@@ -235,7 +235,7 @@ export const CustomerPortfolio: React.FC = () => {
             }
 
             const style = BRANCHE_STYLES[c.branche] || {
-              color: '#00D9C6',
+              color: 'var(--color-primary)',
               symbol: '●',
               shape: 'circle',
             };

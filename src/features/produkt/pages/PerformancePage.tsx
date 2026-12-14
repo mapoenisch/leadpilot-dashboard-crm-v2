@@ -40,7 +40,7 @@ const ICONS: LucideIcon[] = [Server, Users, Database, Brain, Zap, Headphones];
 const churnTone: Tone[] = ['orange', 'orange', 'cyan', 'neutral'];
 const FARBEN: Record<string, string> = {
   '#00D9C6': 'var(--color-primary)',
-  '#FF7A3D': 'var(--orange)',
+  '#FF7A3D': 'var(--color-accent)',
 };
 
 function formatProzent(value: number): string {

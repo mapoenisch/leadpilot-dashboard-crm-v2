@@ -23582,3 +23582,28 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 
 
+
+## 2026-12-14 — Auftrag 182a: Welle 3 – Typografie & Tokens (Teil a)
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_182_TYPOGRAFIE_TOKENS.md](auftraege/ANTIGRAVITY_AUFTRAG_182_TYPOGRAFIE_TOKENS.md). Builder: SubQ Savant (OpenCode). Branch: `auftrag-182-typografie-tokens`. Basis-Commit: `f35b748f`.
+- **Umsetzung:**
+  1. **Semantische Tokens:** [global.css](src/styles/global.css) definiert `--color-surface-subtle`, `--color-surface-hover`, `--color-backdrop`, `--color-danger-hover` und `--color-input-bg` in `:root` **und** `[data-theme='light']`; 14 verbliebene Streu-Fallbacks (`var(--color-surface-subtle, rgba(…))` u. ä.) in Features sind auf die Tokens umgestellt. `Modal`/`Drawer` nutzen `--color-backdrop`, `Button` (danger-hover), `Input`/`Select` (`--color-input-bg`).
+  2. **Typo-Skala:** zwei benannte Stufen ergänzt – `--text-body-sm` (13 px) und `--text-kpi-tile` (20 px) – plus Tailwind-Mapping (`text-body-sm`, `text-kpi-tile`); Mapping-Politik in [docs/dashboard/TYPO_SKALA.md](dashboard/TYPO_SKALA.md).
+  3. **Migration aller arbiträren Schriftgrößen:** 903 `text-[Npx]`-Vorkommen in 155 Dateien auf die Skala abgebildet (Batch 1: `src/components/**`; Batch 2: `overview`, `dashboard`, `crm`, `simulation`; Batch 3: alle übrigen Features, `src/domain`, `src/app`). `text-[Npx]` = 0.
+  4. **Typo-Guard:** [checkTypeScale.mjs](scripts/checkTypeScale.mjs) + [typeScaleBaseline.json](scripts/typeScaleBaseline.json) (jetzt leer) + [Unit-Test](scripts/__tests__/checkTypeScale.vitest.ts) + `npm run lint:type-scale` + CI-Schritt im Lint-Job.
+  5. **Chart-/SVG-Hex, Teil a:** 290 der 520 rohen `#hex`-Werte (Markenfarben und Neutraltöne: Cyan, Orange, Mint, Grau, Weiß) durch `var(--color-…)` ersetzt und die daraus abgeleiteten Test-Erwartungen angepasst (u. a. `g93FunnelPage`, `chartValueColor`).
+  6. **`border-t-4`-Muster:** einheitlich 4-px-Top-Akzent mit Semantik `primary`/`accent`/`warning` in `SaasMotor`, `CapitalCut`, `SlaSwimlane`, `CapacityNetwork`; rohes `#FF7A3D` in `CapacityNetwork` durch `border-accent`/`bg-accent-soft`-Ableitung ersetzt.
+  7. **Kontrast-Absicherung:** [themeContrast.vitest.ts](src/styles/__tests__/themeContrast.vitest.ts) prüft die neuen Tokens in beiden Themes (AA ≥ 4,5:1 für Text auf `surface-subtle`/`surface-hover`) und dass keine Streu-Fallbacks zurückkehren.
+- **Offen (182b):** restliche 230 `#hex` in 73 Dateien (überwiegend kategoriale Chart-Paletten ohne Token-Äquivalent, z. B. `#ff9900`, `#94a3b8`, `#8b5cf6`), Screenshot-Matrix 1440/768/375 und die Neuerzeugung der Linux-Visual-Baselines über `update-visual-baselines.yml`.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler/Warnungen)
+  - `npm run format:check` (alle Dateien Prettier-konform)
+  - `npm run lint:type-scale` (Baseline leer, 0 Treffer)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, Suppressions unverändert im Budget)
+  - `npm test` (501/501 Dateien, 3853/3853 Tests bestanden)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS **173,47 kB** / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Schutzbereichs-Diff:** `git diff f35b748f -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Freigabestatus:** Lokal grün; Visual-Baselines und unabhängiges Review auf GitHub offen.

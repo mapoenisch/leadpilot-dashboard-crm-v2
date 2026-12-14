@@ -57,13 +57,13 @@ export function SteppedFunnelChart({
                     stage.isBottleneck
                       ? 'border-[var(--color-warning)] shadow-[0_0_10px_rgba(255,122,61,0.25)] [background:linear-gradient(90deg,rgba(255,122,61,0.4)_0%,rgba(255,122,61,0.85)_100%)]'
                       : isLast
-                        ? 'border-[var(--color-primary)] [background:linear-gradient(90deg,rgba(0,217,198,0.5)_0%,#00D9C6_100%)]'
+                        ? 'border-[var(--color-primary)] [background:linear-gradient(90deg,rgba(0,217,198,0.5)_0%,var(--color-primary)_100%)]'
                         : 'border-[rgba(0,217,198,0.3)] [background:linear-gradient(90deg,rgba(0,217,198,0.25)_0%,rgba(0,217,198,0.6)_100%)]',
                   )}
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Stufenbreite aus Funnel-Daten)
                   style={{ width: `${widthPct}%` }}
                 >
-                  <span className="text-meta font-bold text-[#FFFFFF] [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+                  <span className="text-meta font-bold text-[var(--color-text)] [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                     {formatChartMetric(stage.count, unit)}
                   </span>
                   {stage.value !== undefined && (

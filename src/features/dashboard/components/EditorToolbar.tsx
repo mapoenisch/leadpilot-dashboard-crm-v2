@@ -321,7 +321,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                         onApplyPreset?.(preset.id);
                       }}
                     >
-                      <span className="font-semibold text-[var(--color-text-primary,#ffffff)]">
+                      <span className="font-semibold text-[var(--color-text-primary,var(--color-text))]">
                         {preset.name}
                       </span>
                       <span className="text-meta text-[var(--color-text-muted,#8faea9)] line-clamp-2 mt-0.5 leading-snug">

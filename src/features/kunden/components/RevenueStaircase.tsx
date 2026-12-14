@@ -37,7 +37,7 @@ export const RevenueStaircase: React.FC = () => {
       anteil: row3.anteil, // 15 %
       kunden: '10 Kunden',
       arr: data3, // 42000
-      color: color3, // #FF9A66
+      color: color3, // var(--color-accent-hover)
       kumuliertArr: 42000,
     },
     {
@@ -46,7 +46,7 @@ export const RevenueStaircase: React.FC = () => {
       anteil: row2.anteil, // 21 %
       kunden: '14 Kunden',
       arr: data2, // 78960
-      color: color2, // #FF7A3D
+      color: color2, // var(--color-accent)
       kumuliertArr: 42000 + 78960, // 120960
     },
     {
@@ -55,7 +55,7 @@ export const RevenueStaircase: React.FC = () => {
       anteil: row1.anteil, // 27 %
       kunden: '18 Kunden',
       arr: data1, // 112320
-      color: color1, // #7CEFE6
+      color: color1, // var(--color-primary-hover)
       kumuliertArr: 120960 + 112320, // 233280
     },
     {
@@ -64,7 +64,7 @@ export const RevenueStaircase: React.FC = () => {
       anteil: row0.anteil, // 36 %
       kunden: '24 Kunden',
       arr: data0, // 178560
-      color: color0, // #00D9C6
+      color: color0, // var(--color-primary)
       kumuliertArr: 233280 + 178560, // 411840
     },
   ];

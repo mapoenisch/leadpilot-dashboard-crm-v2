@@ -76,7 +76,14 @@ export const CHART_WETTBEWERB = {
     {
       label: 'Marktanteil Europa (%)',
       data: [29.4, 23.5, 11.3, 8.5, 1.6, 0.1],
-      colors: ['#A7B0BA', '#A7B0BA', '#A7B0BA', '#A7B0BA', '#7CEFE6', '#00D9C6'],
+      colors: [
+        'var(--color-text-muted)',
+        'var(--color-text-muted)',
+        'var(--color-text-muted)',
+        'var(--color-text-muted)',
+        'var(--color-primary-hover)',
+        'var(--color-primary)',
+      ],
     },
   ],
 };

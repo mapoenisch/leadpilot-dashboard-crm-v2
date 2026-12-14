@@ -26,7 +26,9 @@ function renderDeltaPill(delta: number | null) {
       className={cn(
         'inline-flex items-center rounded-full px-2 py-0.5 text-badge font-bold tracking-tight',
         isPositive && 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-        !isPositive && !isZero && 'bg-[#FF7A3D]/15 text-[#FF7A3D] border border-[#FF7A3D]/30',
+        !isPositive &&
+          !isZero &&
+          'bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/30',
         isZero && 'bg-surface-elevated text-text-muted border border-border-subtle',
       )}
     >
@@ -42,7 +44,11 @@ function renderDeltaCount(delta: number) {
     <span
       className={cn(
         'font-mono text-xs font-semibold',
-        isPositive ? 'text-emerald-400' : delta < 0 ? 'text-[#FF7A3D]' : 'text-text-muted',
+        isPositive
+          ? 'text-emerald-400'
+          : delta < 0
+            ? 'text-[var(--color-accent)]'
+            : 'text-text-muted',
       )}
     >
       {sign}
@@ -88,7 +94,7 @@ export const FunnelDeltaTable = memo(function FunnelDeltaTable({
         wert: <span className="font-mono text-xs text-text">{euroStr}</span>,
         conversion: <Chip strong>{liveQuoteStr}</Chip>,
         hebel: s.hebel ? (
-          <span className="text-badge font-semibold text-[#FF7A3D]">{s.hebel}</span>
+          <span className="text-badge font-semibold text-[var(--color-accent)]">{s.hebel}</span>
         ) : (
           <span className="text-text-muted">—</span>
         ),

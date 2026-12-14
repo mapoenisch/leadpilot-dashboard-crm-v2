@@ -77,7 +77,7 @@ export const IcpFitMap: React.FC = () => {
           {/* AUSLÖSENDE TRIGGER (Auslöser 1–3 in Quellreihenfolge) */}
           <div className="icp-triggers-card rounded-md border border-solid border-[rgba(124,239,230,0.24)] bg-[rgba(124,239,230,0.04)] p-[var(--space-4,16px)] flex flex-col gap-[var(--space-3,12px)] min-w-0 box-border [overflow-wrap:anywhere]">
             <div className="flex items-center justify-between flex-wrap gap-[8px]">
-              <strong className="text-body-sm tracking-[0.02em] text-[var(--cyan-light,#7CEFE6)]">
+              <strong className="text-body-sm tracking-[0.02em] text-[var(--cyan-light,var(--color-primary-hover))]">
                 Auslösende Trigger im Vertrieb
               </strong>
               <span className="text-badge text-[var(--color-text-muted)]">
@@ -91,7 +91,7 @@ export const IcpFitMap: React.FC = () => {
                   key={idx}
                   className="icp-trigger-item flex items-start gap-[10px] rounded-[6px] border border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] bg-surface min-w-0 box-border [overflow-wrap:anywhere] px-[10px] py-[8px]"
                 >
-                  <span className="shrink-0 inline-flex items-center justify-center rounded text-badge font-bold bg-[rgba(124,239,230,0.12)] text-[var(--cyan-light,#7CEFE6)] px-[6px] py-[2px]">
+                  <span className="shrink-0 inline-flex items-center justify-center rounded text-badge font-bold bg-[rgba(124,239,230,0.12)] text-[var(--cyan-light,var(--color-primary-hover))] px-[6px] py-[2px]">
                     Auslöser {idx + 1}
                   </span>
                   <span className="text-meta leading-[1.35] text-text [overflow-wrap:anywhere]">

@@ -56,7 +56,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
       {/* Kopfbereich */}
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#00D9C6]">
+          <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
             <Sparkles size={14} aria-hidden="true" />
             Interaktive Szenario-Simulation
           </div>
@@ -103,7 +103,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
               className={cn(
                 'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,box-shadow] cursor-pointer',
                 isSelected
-                  ? 'border-[#00D9C6] bg-[#00D9C6]/10 text-[#00D9C6] shadow-xs'
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)] shadow-xs'
                   : 'border-border bg-slate-800/40 text-text hover:bg-slate-700/50',
               )}
               title={preset.description}
@@ -132,7 +132,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
                 'text-xs font-bold',
                 params.churnRate <= BASELINE_PARAMS.churnRate
                   ? 'text-emerald-400'
-                  : 'text-[#FF7A3D]',
+                  : 'text-[var(--color-accent)]',
               )}
             >
               {params.churnRate.toLocaleString('de-DE')} %
@@ -147,7 +147,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             value={params.churnRate}
             onChange={(e) => handleParamChange('churnRate', Number(e.target.value))}
             aria-label="Monatlicher Churn in Prozent"
-            className="w-full accent-[#00D9C6] cursor-pointer"
+            className="w-full accent-[var(--color-primary)] cursor-pointer"
           />
           <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>1,0 %</span>
@@ -171,7 +171,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
                 'text-xs font-bold',
                 params.salesCycleDays <= BASELINE_PARAMS.salesCycleDays
                   ? 'text-emerald-400'
-                  : 'text-[#FF7A3D]',
+                  : 'text-[var(--color-accent)]',
               )}
             >
               {params.salesCycleDays} Tage
@@ -186,7 +186,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             value={params.salesCycleDays}
             onChange={(e) => handleParamChange('salesCycleDays', Number(e.target.value))}
             aria-label="Sales Cycle in Tagen"
-            className="w-full accent-[#00D9C6] cursor-pointer"
+            className="w-full accent-[var(--color-primary)] cursor-pointer"
           />
           <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>20 Tage</span>
@@ -209,8 +209,8 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
               className={cn(
                 'text-xs font-bold',
                 params.marketingBudget >= BASELINE_PARAMS.marketingBudget
-                  ? 'text-[#00D9C6]'
-                  : 'text-[#FF7A3D]',
+                  ? 'text-[var(--color-primary)]'
+                  : 'text-[var(--color-accent)]',
               )}
             >
               {params.marketingBudget.toLocaleString('de-DE')} €
@@ -225,7 +225,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             value={params.marketingBudget}
             onChange={(e) => handleParamChange('marketingBudget', Number(e.target.value))}
             aria-label="Marketing-Budget pro Jahr in Euro"
-            className="w-full accent-[#00D9C6] cursor-pointer"
+            className="w-full accent-[var(--color-primary)] cursor-pointer"
           />
           <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>30.000 €</span>
@@ -247,7 +247,9 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
               data-testid="val-winrate"
               className={cn(
                 'text-xs font-bold',
-                params.winRate >= BASELINE_PARAMS.winRate ? 'text-emerald-400' : 'text-[#FF7A3D]',
+                params.winRate >= BASELINE_PARAMS.winRate
+                  ? 'text-emerald-400'
+                  : 'text-[var(--color-accent)]',
               )}
             >
               {params.winRate.toLocaleString('de-DE')} %
@@ -262,7 +264,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             value={params.winRate}
             onChange={(e) => handleParamChange('winRate', Number(e.target.value))}
             aria-label="Win-Rate in Prozent"
-            className="w-full accent-[#00D9C6] cursor-pointer"
+            className="w-full accent-[var(--color-primary)] cursor-pointer"
           />
           <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>6,0 %</span>
@@ -277,9 +279,9 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
         {/* Kachel 1: Ziel-ARR */}
         <div
           data-testid="card-target-arr"
-          className="rounded-lg border border-[#00D9C6]/30 bg-[#00D9C6]/5 p-4 shadow-xs"
+          className="rounded-lg border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/5 p-4 shadow-xs"
         >
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#00D9C6]">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--color-primary)]">
             <DollarSign size={16} aria-hidden="true" />
             <span>Ziel-ARR (M12)</span>
           </div>
@@ -289,7 +291,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
           <div
             className={cn(
               'text-xs font-semibold',
-              result.deltaArr >= 0 ? 'text-emerald-400' : 'text-[#FF7A3D]',
+              result.deltaArr >= 0 ? 'text-emerald-400' : 'text-[var(--color-accent)]',
             )}
           >
             {result.deltaArr >= 0 ? '+' : ''}

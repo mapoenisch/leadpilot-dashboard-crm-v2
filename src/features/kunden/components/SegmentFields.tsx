@@ -8,7 +8,12 @@ export const SegmentFields: React.FC = () => {
   // [178560, 112320, 78960, 42000]
   const dataset = CHART_SEGMENT.datasets[0] ?? {
     data: [178560, 112320, 78960, 42000],
-    colors: ['#00D9C6', '#7CEFE6', '#FFB800', '#FF9A66'],
+    colors: [
+      'var(--color-primary)',
+      'var(--color-primary-hover)',
+      '#FFB800',
+      'var(--color-accent-hover)',
+    ],
   };
   const arrValues = dataset.data;
   const totalArr = arrValues.reduce((sum, val) => sum + val, 0); // 411.840 €
@@ -31,7 +36,7 @@ export const SegmentFields: React.FC = () => {
   const segments = SEGMENTE.rows.map((row, idx) => {
     const arr = arrValues[idx] ?? 0;
     const arrShare = arrShares[idx] ?? { label: '0 %', num: 0 };
-    const color = dataset.colors[idx] ?? '#00D9C6';
+    const color = dataset.colors[idx] ?? 'var(--color-primary)';
     const kundenCount = row.charakter.split(' · ')[0] ?? ''; // z. B. "24 Kunden"
 
     return {
@@ -88,19 +93,19 @@ export const SegmentFields: React.FC = () => {
           {/* Maschinenbau: 43,35 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-maschinenbau flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[190px] ${selectedIdx === 0 ? 'border-2 border-[#00D9C6]' : 'border border-[rgba(0,217,198,0.3)]'} bg-[rgba(0,217,198,0.08)] flex-[43.35_1_0%]`}
+            className={`segment-field segment-field-maschinenbau flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[190px] ${selectedIdx === 0 ? 'border-2 border-[var(--color-primary)]' : 'border border-[rgba(0,217,198,0.3)]'} bg-[rgba(0,217,198,0.08)] flex-[43.35_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 0 ? null : 0)}
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-badge font-bold uppercase text-[#00D9C6] bg-[rgba(0,217,198,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[var(--color-primary)] bg-[rgba(0,217,198,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg0.arrShare}
                 </span>
                 <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg0.kundenAnteil}
                 </span>
               </div>
-              <h4 className="font-bold text-[#00D9C6] text-[1.1rem] mt-[8px] mb-[2px] mx-0">
+              <h4 className="font-bold text-[var(--color-primary)] text-[1.1rem] mt-[8px] mb-[2px] mx-0">
                 {seg0.name}
               </h4>
               <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
@@ -114,26 +119,28 @@ export const SegmentFields: React.FC = () => {
                   {seg0.arrFormatted}
                 </strong>
               </div>
-              <span className="text-meta font-semibold text-[#00D9C6]">{seg0.kundenCount}</span>
+              <span className="text-meta font-semibold text-[var(--color-primary)]">
+                {seg0.kundenCount}
+              </span>
             </div>
           </button>
 
           {/* Agenturen: 10,20 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-agenturen flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[12px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[110px] ${selectedIdx === 3 ? 'border-2 border-[#FF9A66]' : 'border border-[rgba(255,154,102,0.3)]'} bg-[rgba(255,154,102,0.08)] flex-[10.20_1_0%]`}
+            className={`segment-field segment-field-agenturen flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[12px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[110px] ${selectedIdx === 3 ? 'border-2 border-[var(--color-accent-hover)]' : 'border border-[rgba(255,154,102,0.3)]'} bg-[rgba(255,154,102,0.08)] flex-[10.20_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 3 ? null : 3)}
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-badge font-bold uppercase text-[#FF9A66] bg-[rgba(255,154,102,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[var(--color-accent-hover)] bg-[rgba(255,154,102,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg3.arrShare}
                 </span>
                 <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg3.kundenAnteil}
                 </span>
               </div>
-              <h4 className="font-bold text-[#FF9A66] text-[0.95rem] mt-[4px] mb-[2px] mx-0">
+              <h4 className="font-bold text-[var(--color-accent-hover)] text-[0.95rem] mt-[4px] mb-[2px] mx-0">
                 {seg3.name}
               </h4>
             </div>
@@ -144,7 +151,9 @@ export const SegmentFields: React.FC = () => {
                   {seg3.arrFormatted}
                 </strong>
               </div>
-              <span className="text-badge font-semibold text-[#FF9A66]">{seg3.kundenCount}</span>
+              <span className="text-badge font-semibold text-[var(--color-accent-hover)]">
+                {seg3.kundenCount}
+              </span>
             </div>
           </button>
         </div>
@@ -154,19 +163,19 @@ export const SegmentFields: React.FC = () => {
           {/* IT / Software: 27,27 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-it-software flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[150px] ${selectedIdx === 1 ? 'border-2 border-[#7CEFE6]' : 'border border-[rgba(124,239,230,0.3)]'} bg-[rgba(124,239,230,0.08)] flex-[27.27_1_0%]`}
+            className={`segment-field segment-field-it-software flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[150px] ${selectedIdx === 1 ? 'border-2 border-[var(--color-primary-hover)]' : 'border border-[rgba(124,239,230,0.3)]'} bg-[rgba(124,239,230,0.08)] flex-[27.27_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 1 ? null : 1)}
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-badge font-bold uppercase text-[#7CEFE6] bg-[rgba(124,239,230,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[var(--color-primary-hover)] bg-[rgba(124,239,230,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg1.arrShare}
                 </span>
                 <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg1.kundenAnteil}
                 </span>
               </div>
-              <h4 className="font-bold text-[#7CEFE6] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
+              <h4 className="font-bold text-[var(--color-primary-hover)] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
                 {seg1.name}
               </h4>
               <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
@@ -180,26 +189,28 @@ export const SegmentFields: React.FC = () => {
                   {seg1.arrFormatted}
                 </strong>
               </div>
-              <span className="text-meta font-semibold text-[#7CEFE6]">{seg1.kundenCount}</span>
+              <span className="text-meta font-semibold text-[var(--color-primary-hover)]">
+                {seg1.kundenCount}
+              </span>
             </div>
           </button>
 
           {/* Großhandel: 19,17 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-grosshandel flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[14px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[130px] ${selectedIdx === 2 ? 'border-2 border-[#FF7A3D]' : 'border border-[rgba(255,122,61,0.3)]'} bg-[rgba(255,122,61,0.08)] flex-[19.17_1_0%]`}
+            className={`segment-field segment-field-grosshandel flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[14px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[130px] ${selectedIdx === 2 ? 'border-2 border-[var(--color-accent)]' : 'border border-[rgba(255,122,61,0.3)]'} bg-[rgba(255,122,61,0.08)] flex-[19.17_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 2 ? null : 2)}
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-badge font-bold uppercase text-[#FF7A3D] bg-[rgba(255,122,61,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[var(--color-accent)] bg-[rgba(255,122,61,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg2.arrShare}
                 </span>
                 <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg2.kundenAnteil}
                 </span>
               </div>
-              <h4 className="font-bold text-[#FF7A3D] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
+              <h4 className="font-bold text-[var(--color-accent)] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
                 {seg2.name}
               </h4>
               <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
@@ -213,7 +224,9 @@ export const SegmentFields: React.FC = () => {
                   {seg2.arrFormatted}
                 </strong>
               </div>
-              <span className="text-meta font-semibold text-[#FF7A3D]">{seg2.kundenCount}</span>
+              <span className="text-meta font-semibold text-[var(--color-accent)]">
+                {seg2.kundenCount}
+              </span>
             </div>
           </button>
         </div>

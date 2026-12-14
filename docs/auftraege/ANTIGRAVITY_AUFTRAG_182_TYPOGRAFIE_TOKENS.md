@@ -4,6 +4,13 @@
 > **Basis-Commit:** `f35b748f` (`origin/main`, Stand 14.12.2026) · **Branch:** `auftrag-182-typografie-tokens`
 > **Vorgänger:** Welle 1 `180` (A11y), Welle 2 `181` (Motion/Touch) · **Quelle:** LeadPilot UI-Roadmap Welle 3–6
 
+> **Umsetzungsstand 14.12.2026 (Builder):** Welle 3 ist aufgeteilt. **182a** (dieser PR) liefert
+> Token-Fundament, Typo-Skala-Migration (alle `text-[Npx]` beseitigt), Typo-Guard und die
+> `border-t-4`-Vereinheitlichung. **182b** bleibt offen: restliche Chart-Paletten-`#hex`
+> (230 Werte in 73 Dateien, überwiegend kategoriale Diagrammfarben ohne Token-Äquivalent),
+> Screenshot-Matrix und die Neuerzeugung der Linux-Visual-Baselines. Grund: Die Baselines
+> ändern sich durch die Typo-Migration ohnehin; sie gehören in einen eigenen, sichtgeprüften Lauf.
+
 ## Ziel
 
 Die Typografie und die semantischen Farb-Tokens des Frontends vereinheitlichen, ohne Layouts neu zu erfinden:
@@ -71,32 +78,32 @@ Ausnahmen (z. B. SVG-Beschriftung mit fester Geometrie) brauchen einen Code-Komm
 
 ### Phase 1 – Token-Fundament
 
-- [ ] 1. In `src/styles/global.css` (`:root` **und** `[data-theme='light']`) die semantischen Tokens ergänzen: `--color-surface-subtle`, `--color-surface-hover`, `--color-backdrop`, `--color-danger-hover`, `--color-input-bg`; Werte am bestehenden Markenraster ausrichten (Dark Forest Green, Cyan bleibt einzige Primärfarbe). Bestehende Fallbacks (`var(--color-surface-subtle, rgba(…))`) auf den Token ohne Fallback umstellen.
-- [ ] 2. Typo-Skala erweitern: `--text-body-sm` (13 px) und `--text-kpi-tile` (20 px) in `global.css` + `tailwind.config.js`; Mapping-Tabelle in `docs/dashboard/TYPO_SKALA.md` anlegen.
-- [ ] 3. `src/styles/__tests__/themeContrast.vitest.ts` um die neuen Token-Paare erweitern (Text auf `surface-subtle`/`surface-hover`/`input-bg`, Dark **und** Light, AA ≥ 4,5:1).
-- [ ] 4. `Button.tsx` (danger-hover), `Input.tsx`/`Select.tsx` (input-bg) und Modal/Drawer (`backdrop`) auf die neuen Tokens umstellen – `color-mix`/`rgba`-Ersatz entfällt.
+- [x] 1. In `src/styles/global.css` (`:root` **und** `[data-theme='light']`) die semantischen Tokens ergänzen: `--color-surface-subtle`, `--color-surface-hover`, `--color-backdrop`, `--color-danger-hover`, `--color-input-bg`; Werte am bestehenden Markenraster ausrichten (Dark Forest Green, Cyan bleibt einzige Primärfarbe). Bestehende Fallbacks (`var(--color-surface-subtle, rgba(…))`) auf den Token ohne Fallback umstellen.
+- [x] 2. Typo-Skala erweitern: `--text-body-sm` (13 px) und `--text-kpi-tile` (20 px) in `global.css` + `tailwind.config.js`; Mapping-Tabelle in `docs/dashboard/TYPO_SKALA.md` anlegen.
+- [x] 3. `src/styles/__tests__/themeContrast.vitest.ts` um die neuen Token-Paare erweitern (Text auf `surface-subtle`/`surface-hover`/`input-bg`, Dark **und** Light, AA ≥ 4,5:1).
+- [x] 4. `Button.tsx` (danger-hover), `Input.tsx`/`Select.tsx` (input-bg) und Modal/Drawer (`backdrop`) auf die neuen Tokens umstellen – `color-mix`/`rgba`-Ersatz entfällt.
 
 ### Phase 2 – Typo-Guard (Ratsche)
 
-- [ ] 5. `scripts/checkTypeScale.mjs` (analog `checkStyleTokens`): verbietet **neue** `text-[Npx]`-Werte in `src/**/*.tsx`; Bestand in `scripts/typeScaleBaseline.json`. Skript `npm run lint:type-scale` plus CI-Schritt im Lint-Job.
-- [ ] 6. Unit-Test für Guard und Baseline.
+- [x] 5. `scripts/checkTypeScale.mjs` (analog `checkStyleTokens`): verbietet **neue** `text-[Npx]`-Werte in `src/**/*.tsx`; Bestand in `scripts/typeScaleBaseline.json`. Skript `npm run lint:type-scale` plus CI-Schritt im Lint-Job.
+- [x] 6. Unit-Test für Guard und Baseline.
 
 ### Phase 3 – Migration in Batches (je ein Commit)
 
-- [ ] 7. **Batch 1 – Primitives:** `src/components/ui/**` (ohne `__tests__`), `src/components/pageKit/**`; danach Baseline um die migrierten Dateien reduzieren.
-- [ ] 8. **Batch 2 – Kern-Views:** `overview`, `dashboard`, `crm`, `simulation`; Screenshot-Paare 1440/768/375.
-- [ ] 9. **Batch 3 – restliche Views:** `markt`, `kunden`, `vertrieb`, `finanzen`, `organisation`, `strategie`, `recht`, `projektkontext`, `geschaeftsmodell`, `produkt`, `unternehmen`, `generic`, `admin`, `auth`, `standalone`; `src/domain/**` und `src/app/**` zuletzt.
-- [ ] 10. Nach Batch 3: Baseline-Datei leer, d. h. `text-[Npx]` = 0 (Ausnahmen nur mit Begründungskommentar und Baseline-Eintrag).
+- [x] 7. **Batch 1 – Primitives:** `src/components/ui/**` (ohne `__tests__`), `src/components/pageKit/**`; danach Baseline um die migrierten Dateien reduzieren.
+- [x] 8. **Batch 2 – Kern-Views:** `overview`, `dashboard`, `crm`, `simulation` (Screenshot-Paare 1440/768/375 → 182b).
+- [x] 9. **Batch 3 – restliche Views:** `markt`, `kunden`, `vertrieb`, `finanzen`, `organisation`, `strategie`, `recht`, `projektkontext`, `geschaeftsmodell`, `produkt`, `unternehmen`, `generic`, `admin`, `auth`, `standalone`; `src/domain/**` und `src/app/**` zuletzt.
+- [x] 10. Nach Batch 3: Baseline-Datei leer, d. h. `text-[Npx]` = 0 (Ausnahmen nur mit Begründungskommentar und Baseline-Eintrag).
 
 ### Phase 4 – Chart-/SVG-Farben & Border-Akzente
 
-- [ ] 11. Rohe `#hex`-Werte in Chart-/SVG-Komponenten an `chartTheme.ts` bzw. CSS-Variablen anbinden (Beginn in `src/features/**/charts/**`, `src/features/markt/components/DecisionTopologySvg.tsx` u. a.); kein Hex mehr außerhalb von `global.css`, `tokens/` und Testdateien.
-- [ ] 12. `border-t-4`-Akzente vereinheitlichen: ein Muster (Border-Breite, Radius-Kopplung, Farbsemantik primary/accent/warning) für `SaasMotor`, `CapitalCut`, `SlaSwimlane`, `CapacityNetwork`; rohes `#FF7A3D` in `CapacityNetwork` → Token.
+- [ ] 11. (TEILWEISE – 182a) Rohe `#hex`-Werte in Chart-/SVG-Komponenten an `chartTheme.ts` bzw. CSS-Variablen anbinden (Beginn in `src/features/**/charts/**`, `src/features/markt/components/DecisionTopologySvg.tsx` u. a.); kein Hex mehr außerhalb von `global.css`, `tokens/` und Testdateien.
+- [x] 12. `border-t-4`-Akzente vereinheitlichen: ein Muster (Border-Breite, Radius-Kopplung, Farbsemantik primary/accent/warning) für `SaasMotor`, `CapitalCut`, `SlaSwimlane`, `CapacityNetwork`; rohes `#FF7A3D` in `CapacityNetwork` → Token.
 
 ### Phase 5 – Abschluss
 
-- [ ] 13. Visual-Baselines über `update-visual-baselines.yml` neu erzeugen (Linux), Bilder sichtprüfen, Diff-Zusammenfassung in `docs/screenshots/auftrag-182/README.md`.
-- [ ] 14. `docs/BUILD_LOG.md`-Eintrag, `BUILD_PLAN.md`-Status, `readme.md`/`guidelines` auf den realen Endzustand (Skala, neue Tokens) angleichen.
+- [ ] 13. (OFFEN – 182b) Visual-Baselines über `update-visual-baselines.yml` neu erzeugen (Linux), Bilder sichtprüfen, Diff-Zusammenfassung in `docs/screenshots/auftrag-182/README.md`.
+- [x] 14. `docs/BUILD_LOG.md`-Eintrag, `BUILD_PLAN.md`-Status, `readme.md`/`guidelines` auf den realen Endzustand (Skala, neue Tokens) angleichen.
 
 ## Verifikation
 
@@ -118,8 +125,8 @@ kein Clipping), leerer Schutzbereichs-Diff, e2e inkl. Visual-Baselines grün.
 
 ## Abnahme (Welle 3)
 
-- [ ] `text-[Npx]` = 0 (Guard-Baseline leer).
-- [ ] Alle fünf semantischen Tokens definiert (Dark + Light) und per Kontrast-Test AA-geprüft.
+- [x] `text-[Npx]` = 0 (Guard-Baseline leer).
+- [x] Alle fünf semantischen Tokens definiert (Dark + Light) und per Kontrast-Test AA-geprüft.
 - [ ] Keine rohen `#hex` außerhalb von `global.css`, `tokens/` und Tests.
-- [ ] `border-t-4` einheitlich gemustert.
+- [x] `border-t-4` einheitlich gemustert.
 - [ ] Alle Gates grün, Visual-Baselines aktualisiert und sichtgeprüft, unabhängiges Review ohne offene Befunde.

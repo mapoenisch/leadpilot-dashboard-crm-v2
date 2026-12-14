@@ -63,7 +63,7 @@ export const SwotCompass: React.FC = () => {
         'Partner- und Empfehlungskanal mit günstigstem CAC (492 €) gezielt skalieren',
         'Guided Trial Onboarding Flow zur Erhöhung der Trial-to-Paid Rate (18 % → 26 %) einführen',
       ],
-      borderCol: 'var(--cyan-light, #7CEFE6)',
+      borderCol: 'var(--cyan-light, var(--color-primary-hover))',
       bgCol: 'rgba(124, 239, 230, 0.05)',
     },
     {
@@ -97,7 +97,7 @@ export const SwotCompass: React.FC = () => {
       : id === 'weaknesses'
         ? 'border-[var(--color-error,#FF4D4D)]'
         : id === 'opportunities'
-          ? 'border-[var(--cyan-light,#7CEFE6)]'
+          ? 'border-[var(--cyan-light,var(--color-primary-hover))]'
           : 'border-[var(--color-accent,#FF9900)]';
   const quadBgClass = (id: string) =>
     id === 'strengths'
@@ -113,7 +113,7 @@ export const SwotCompass: React.FC = () => {
       : id === 'weaknesses'
         ? 'text-[var(--color-error,#FF4D4D)]'
         : id === 'opportunities'
-          ? 'text-[var(--cyan-light,#7CEFE6)]'
+          ? 'text-[var(--cyan-light,var(--color-primary-hover))]'
           : 'text-[var(--color-accent,#FF9900)]';
 
   return (

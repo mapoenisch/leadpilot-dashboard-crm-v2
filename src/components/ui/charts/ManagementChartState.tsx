@@ -33,8 +33,8 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
       <div
         className={
           isError
-            ? 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(255,122,61,0.12)] text-[#FF7A3D]'
-            : 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(0,217,198,0.08)] text-[#00D9C6]'
+            ? 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(255,122,61,0.12)] text-[var(--color-accent)]'
+            : 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(0,217,198,0.08)] text-[var(--color-primary)]'
         }
       >
         {isError ? <AlertTriangle size={18} /> : <Database size={18} />}

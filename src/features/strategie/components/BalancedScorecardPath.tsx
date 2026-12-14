@@ -15,15 +15,23 @@ interface BSCStep {
 // G39 Welle 4: Akzentfarben je Stufe als Klassen-Lookup (alle vier Werte
 // zur Build-Zeit bekannt — kein style-Prop nötig, Entscheidung 2).
 const STEP_ACCENT: Record<number, { border: string; badge: string; label: string }> = {
-  1: { border: 'border-l-[#00D9C6]', badge: 'bg-[#00D9C6]', label: 'text-[#00D9C6]' },
+  1: {
+    border: 'border-l-[var(--color-primary)]',
+    badge: 'bg-[var(--color-primary)]',
+    label: 'text-[var(--color-primary)]',
+  },
   2: { border: 'border-l-[#38BDF8]', badge: 'bg-[#38BDF8]', label: 'text-[#38BDF8]' },
   3: { border: 'border-l-[#FFB800]', badge: 'bg-[#FFB800]', label: 'text-[#FFB800]' },
-  4: { border: 'border-l-[#FF7A3D]', badge: 'bg-[#FF7A3D]', label: 'text-[#FF7A3D]' },
+  4: {
+    border: 'border-l-[var(--color-accent)]',
+    badge: 'bg-[var(--color-accent)]',
+    label: 'text-[var(--color-accent)]',
+  },
 };
 const STEP_ACCENT_FALLBACK = {
-  border: 'border-l-[#00D9C6]',
-  badge: 'bg-[#00D9C6]',
-  label: 'text-[#00D9C6]',
+  border: 'border-l-[var(--color-primary)]',
+  badge: 'bg-[var(--color-primary)]',
+  label: 'text-[var(--color-primary)]',
 };
 
 export const BalancedScorecardPath: React.FC = () => {
