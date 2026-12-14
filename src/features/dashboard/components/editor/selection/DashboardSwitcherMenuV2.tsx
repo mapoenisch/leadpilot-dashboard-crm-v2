@@ -151,7 +151,7 @@ export function DashboardSwitcherMenuV2({
         {isCurrent && (
           <span
             data-testid="current-dashboard-badge"
-            className="flex shrink-0 items-center gap-1 rounded bg-primary/20 px-1.5 py-0.5 text-meta font-medium text-primary"
+            className="flex shrink-0 items-center gap-1 rounded bg-primary/15 px-1.5 py-0.5 text-meta font-medium text-primary"
           >
             <Check className="h-3 w-3" />
             <span>Geöffnet</span>
