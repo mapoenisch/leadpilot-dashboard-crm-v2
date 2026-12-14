@@ -39,7 +39,9 @@ describe('Select', () => {
     const trigger = screen.getByRole('combobox');
     await user.click(trigger);
 
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+    expect(listbox).toHaveClass('origin-top');
     const option3 = screen.getByRole('option', { name: /Option 3/i });
     await user.click(option3);
 

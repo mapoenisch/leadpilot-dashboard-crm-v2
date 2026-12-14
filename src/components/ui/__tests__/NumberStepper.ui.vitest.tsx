@@ -44,6 +44,9 @@ describe('NumberStepper', () => {
 
     const incBtn = screen.getByRole('button', { name: 'Wert erhöhen' });
     const decBtn = screen.getByRole('button', { name: 'Wert verringern' });
+    expect(incBtn).toHaveClass('hover:bg-primary-soft', 'active:scale-[0.97]');
+    fireEvent.mouseEnter(incBtn);
+    expect(incBtn.getAttribute('style')).toBeNull();
 
     await user.click(incBtn);
     expect(handleChange).toHaveBeenCalledWith(15);

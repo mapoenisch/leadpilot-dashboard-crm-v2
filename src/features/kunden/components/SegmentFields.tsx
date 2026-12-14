@@ -88,7 +88,7 @@ export const SegmentFields: React.FC = () => {
           {/* Maschinenbau: 43,35 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-maschinenbau flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[all_0.15s_ease] [overflow-wrap:anywhere] min-h-[190px] ${selectedIdx === 0 ? 'border-2 border-[#00D9C6]' : 'border border-[rgba(0,217,198,0.3)]'} bg-[rgba(0,217,198,0.08)] flex-[43.35_1_0%]`}
+            className={`segment-field segment-field-maschinenbau flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[190px] ${selectedIdx === 0 ? 'border-2 border-[#00D9C6]' : 'border border-[rgba(0,217,198,0.3)]'} bg-[rgba(0,217,198,0.08)] flex-[43.35_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 0 ? null : 0)}
           >
             <div>
@@ -123,7 +123,7 @@ export const SegmentFields: React.FC = () => {
           {/* Agenturen: 10,20 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-agenturen flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[12px] transition-[all_0.15s_ease] [overflow-wrap:anywhere] min-h-[110px] ${selectedIdx === 3 ? 'border-2 border-[#FF9A66]' : 'border border-[rgba(255,154,102,0.3)]'} bg-[rgba(255,154,102,0.08)] flex-[10.20_1_0%]`}
+            className={`segment-field segment-field-agenturen flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[12px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[110px] ${selectedIdx === 3 ? 'border-2 border-[#FF9A66]' : 'border border-[rgba(255,154,102,0.3)]'} bg-[rgba(255,154,102,0.08)] flex-[10.20_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 3 ? null : 3)}
           >
             <div>
@@ -158,7 +158,7 @@ export const SegmentFields: React.FC = () => {
           {/* IT / Software: 27,27 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-it-software flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[all_0.15s_ease] [overflow-wrap:anywhere] min-h-[150px] ${selectedIdx === 1 ? 'border-2 border-[#7CEFE6]' : 'border border-[rgba(124,239,230,0.3)]'} bg-[rgba(124,239,230,0.08)] flex-[27.27_1_0%]`}
+            className={`segment-field segment-field-it-software flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid p-[16px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[150px] ${selectedIdx === 1 ? 'border-2 border-[#7CEFE6]' : 'border border-[rgba(124,239,230,0.3)]'} bg-[rgba(124,239,230,0.08)] flex-[27.27_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 1 ? null : 1)}
           >
             <div>
@@ -193,7 +193,7 @@ export const SegmentFields: React.FC = () => {
           {/* Großhandel: 19,17 % ARR */}
           <button
             type="button"
-            className={`segment-field segment-field-grosshandel flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[14px] transition-[all_0.15s_ease] [overflow-wrap:anywhere] min-h-[130px] ${selectedIdx === 2 ? 'border-2 border-[#FF7A3D]' : 'border border-[rgba(255,122,61,0.3)]'} bg-[rgba(255,122,61,0.08)] flex-[19.17_1_0%]`}
+            className={`segment-field segment-field-grosshandel flex flex-col justify-between text-left cursor-pointer box-border min-w-0 rounded-[8px] border-solid px-[16px] py-[14px] transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow] [overflow-wrap:anywhere] min-h-[130px] ${selectedIdx === 2 ? 'border-2 border-[#FF7A3D]' : 'border border-[rgba(255,122,61,0.3)]'} bg-[rgba(255,122,61,0.08)] flex-[19.17_1_0%]`}
             onClick={() => setSelectedIdx(selectedIdx === 2 ? null : 2)}
           >
             <div>

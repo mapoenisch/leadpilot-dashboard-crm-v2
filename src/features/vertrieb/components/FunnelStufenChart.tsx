@@ -110,7 +110,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
                 <div
                   data-leer={breite === 0 ? 'true' : undefined}
                   className={cn(
-                    'funnel-stufe box-border flex h-[24px] shrink-0 items-center transition-all duration-300',
+                    'funnel-stufe box-border flex h-[24px] shrink-0 items-center transition-[width,background-color,border-color] duration-200 ease-out motion-reduce:transition-[background-color,border-color]',
                     innen ? 'px-3' : 'px-0',
                     stufe.hebel
                       ? 'funnel-stufe--hebel'

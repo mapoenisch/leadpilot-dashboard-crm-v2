@@ -23542,3 +23542,28 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Lösung:** Seitentitel in [DashboardAlarmsPage.tsx](src/features/dashboard/pages/DashboardAlarmsPage.tsx), [AdminAlarmsPage.tsx](src/features/admin/pages/AdminAlarmsPage.tsx) und [RolloutPrepPage.tsx](src/features/admin/pages/RolloutPrepPage.tsx) bei identischem Styling von `<h2>` auf `<h1>` umgestellt; die redundante `sr-only`-`<h1>` in [RolloutPrepPreview.tsx](src/features/dashboard/preview/RolloutPrepPreview.tsx) entfernt, sodass auch in der Vorschau genau eine `<h1>` gerendert wird. Abgesichert durch `h1`-Assertions in `alarmViews.ui.vitest.tsx` und `RolloutPrepPage.ui.vitest.tsx`.
 - **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint` (0 Warnungen), `npm run format:check`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0), `npm test -- --maxWorkers=4` (500/500 Dateien, 3841/3841 Tests), `npm run verify` (Suiten 001–025), `npm run build` und `npx size-limit` (Initial-JS 173,29 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün. Schutzbereichs-Diff gegen `d8db2232` leer.
 
+## 2026-12-14 — Auftrag 181: Welle 2 – Motion, Micro-Interactions & Touch-Sicherheit
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_181_MOTION_TOUCH.md](auftraege/ANTIGRAVITY_AUFTRAG_181_MOTION_TOUCH.md). Builder: Antigravity. Branch: `auftrag-181-motion-touch`. Basis-Commit: `1d326702`.
+- **Umsetzung:**
+  1. **Button & Press-Feedback:** [Button.tsx](src/components/ui/Button.tsx) von `useState(hover)` und `onMouseEnter`/`onMouseLeave` auf reine CSS-`:hover`-Varianten umgestellt; `transition-[background-color,border-color,color,transform] duration-150 ease-out` sowie aktives Press-Feedback (`active:scale-[0.97]`, unter `motion-reduce:active:scale-100`) ergänzt. Weitere Segmented-/Karten-Buttons (`WhatIfCockpit`, `FunnelSourceToggle`, `TileQuickSizeSelector`, `NewDashboardDialogV2`, `NumberStepper`, `SegmentFields`, `OperationsHub`, `PerformancePulse`, `SourceDecisionFlow`) mit `active:scale-[0.97]`/`[0.98]` ausgestattet.
+  2. **Abbau aller `transition-all`:** Sämtliche 28 `transition-all` / `transition-[all...]`-Vorkommen in UI-Primitives und Feature-Modulen (`Card`, `NavItem`, `Tabs`, `Select`, `WhatIfCockpit`, `LeadQualificationDrawer`, `DealKanbanCard`, `KanbanColumn`, `SegmentFields`, `FunnelSourceToggle`, `FunnelStufenChart`, `DashboardGrid`, `TileQuickSizeSelector`, `TileResizeHandle`, `DepthGaugeChart`, `ChartReadout`, `SectionAreaGridV2`, `EditorCanvasV2`, `CanvasTileCard`, `WidgetLibraryV2`, `NewDashboardDialogV2`, `DashboardSwitcherV2`) durch explizite Properties und `ease-out` (≤ 200 ms) ersetzt (`0` verbliebene `transition-all` in `src/`).
+  3. **Inline-Hover-Styles in CSS überführt:** `onMouseEnter`/`onMouseLeave`-Style-Mutationen in `NavItem.tsx`, `Table.tsx`, `Modal.tsx`, `NumberStepper.tsx`, `OperationsHub.tsx`, `PerformancePulse.tsx` und `SourceDecisionFlow.tsx` entfernt und durch CSS-/Tailwind-Hover-Klassen ersetzt (`src/features/resources/` blieb als Schutzbereich unberührt).
+  4. **Pointer-Gating, Touch & `transform-origin`:** [tailwind.config.js](tailwind.config.js) aktiviert `future: { hoverOnlyWhenSupported: true }`; [global.css](src/styles/global.css) und [pageKit.css](src/components/pageKit/pageKit.css) fassen CSS-`:hover`-Regeln in `@media (hover: hover) and (pointer: fine)` ein, setzen `touch-action: manipulation` und `-webkit-tap-highlight-color: transparent` auf interaktiven Basis-Elementen und definieren `--duration-fast`/`--ease-out`; Popover-Menüs (`Select.tsx`, `DealKanbanCard.tsx`, `EditorToolbar.tsx`, `DashboardSwitcherMenuV2.tsx`, `EditorTopBarActionsV2.tsx`) setzen passende `origin-*`-Anker.
+  5. **Differenziertes `prefers-reduced-motion`:** [global.css](src/styles/global.css) hebt das pauschale `transition-duration: 0.01ms !important` auf `*` auf, sodass schnelle Farb-/Opacity-Quittungen erhalten bleiben, während Keyframe-Animationen, `scroll-behavior`, `.pulse-live`/`.live-kpi-pulse` und alle räumlichen/Größen-Transitions (`motion-reduce:transition-none` bzw. `motion-reduce:transition-[...]`) bei reduzierter Bewegung deaktiviert werden.
+  6. **Ungenutzte Dependency entfernt:** `framer-motion` aus [package.json](package.json), `package-lock.json` und [vite.config.ts](vite.config.ts) (`manualChunks`) entfernt.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler/Warnungen)
+  - `npm run format:check` (alle Dateien Prettier-konform)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, alle Budgets im Ziel)
+  - `npm run verify:licenses` (207 Produktionspakete, alle mit erlaubter Lizenz)
+  - `npm test -- --maxWorkers=4` (500/500 Dateien, 3841/3841 Tests bestanden)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS **163,94 kB** / 180 kB — −9,35 kB durch Entfernung von `framer-motion`-Metadaten/Lockfile-Bereinigung und CSS-Refactor, größter Chunk 79,41 kB / 250 kB)
+- **UI-/Motion-Nachweis:** [Screenshot-Matrix](screenshots/auftrag-181/README.md) auf `1440 / 768 / 375 px` (`editor_v2`, `testkachel`, `/login`) mit 0 px horizontalem Überlauf, `touch-action: manipulation`, differenziertem Reduced-Motion-Verhalten und verifiziertem Pointer- vs. Touch-Media-Query-Gating.
+- **Schutzbereichs-Diff:** `git diff 1d326702 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Freigabestatus:** Lokal grün; unabhängiges Review und GitHub-Gates nach Push/PR noch offen.
+
+

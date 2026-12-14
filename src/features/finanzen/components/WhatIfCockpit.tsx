@@ -73,7 +73,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
           onClick={handleReset}
           disabled={isBaseline}
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium transition-all',
+            'inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium transition-[background-color,border-color,color,opacity,transform] duration-150 ease-out active:scale-[0.98] disabled:active:scale-100 motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,opacity]',
             isBaseline
               ? 'cursor-not-allowed opacity-40 text-text-muted'
               : 'cursor-pointer bg-slate-800/60 text-text hover:bg-slate-700/60',
@@ -101,7 +101,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
               data-testid={`preset-btn-${key}`}
               onClick={() => handleSelectPreset(key)}
               className={cn(
-                'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer',
+                'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,box-shadow] cursor-pointer',
                 isSelected
                   ? 'border-[#00D9C6] bg-[#00D9C6]/10 text-[#00D9C6] shadow-sm'
                   : 'border-border bg-slate-800/40 text-text hover:bg-slate-700/50',

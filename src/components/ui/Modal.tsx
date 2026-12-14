@@ -155,9 +155,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Dialog schließen"
-            className="bg-transparent border-0 text-[var(--color-text-muted)] text-[22px] cursor-pointer leading-none px-[8px] py-[4px] rounded-sm flex items-center justify-center"
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+            className="bg-transparent border-0 text-[var(--color-text-muted)] hover:text-primary transition-colors duration-150 ease-out text-[22px] cursor-pointer leading-none px-[8px] py-[4px] rounded-sm flex items-center justify-center"
           >
             ×
           </button>

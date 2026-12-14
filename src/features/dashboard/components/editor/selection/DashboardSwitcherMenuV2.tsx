@@ -168,7 +168,7 @@ export function DashboardSwitcherMenuV2({
       aria-label="Dashboards"
       data-testid="dashboard-switcher-menu"
       onKeyDown={onKeyDown}
-      className="absolute left-0 top-full z-50 mt-1.5 flex w-[320px] max-w-[calc(100vw-24px)] flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-1.5 shadow-2xl backdrop-blur-md sm:w-[360px]"
+      className="absolute left-0 top-full z-50 mt-1.5 flex w-[320px] max-w-[calc(100vw-24px)] origin-top-left flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-1.5 shadow-2xl backdrop-blur-md sm:w-[360px]"
     >
       {errorText && (
         <div

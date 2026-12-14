@@ -20,17 +20,20 @@ export interface ChartConfig {
   datasets: ChartDataset[];
 }
 
-const chartBarWidthVariants = cva('max-w-[36px] rounded-t-[3px] transition-[height_300ms_ease]', {
-  variants: {
-    multi: {
-      true: 'w-[16px]',
-      false: 'w-[28px]',
+const chartBarWidthVariants = cva(
+  'max-w-[36px] rounded-t-[3px] transition-[height] duration-200 ease-out motion-reduce:transition-none',
+  {
+    variants: {
+      multi: {
+        true: 'w-[16px]',
+        false: 'w-[28px]',
+      },
+    },
+    defaultVariants: {
+      multi: false,
     },
   },
-  defaultVariants: {
-    multi: false,
-  },
-});
+);
 
 export function SimpleChart({ config, height = 220 }: { config: ChartConfig; height?: number }) {
   if (!config || !config.labels || !config.datasets || config.datasets.length === 0) {

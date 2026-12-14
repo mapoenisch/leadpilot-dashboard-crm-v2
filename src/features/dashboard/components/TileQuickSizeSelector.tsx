@@ -52,7 +52,7 @@ export function TileQuickSizeSelector({
             aria-pressed={isCurrent}
             title={disReason ?? `${SIZE_LABEL[sz]} (${SHORT_SIZES[sz]})`}
             className={cn(
-              'rounded px-2 py-0.5 text-meta font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[26px]',
+              'rounded px-2 py-0.5 text-meta font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] disabled:active:scale-100 motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[26px]',
               isCurrent
                 ? 'bg-primary text-[var(--color-text-inverse)] font-bold shadow-sm'
                 : isAllowed

@@ -45,9 +45,6 @@ export default defineConfig(({ mode }) => {
             if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-vendor')) {
               return 'recharts-vendor';
             }
-            if (id.includes('framer-motion')) {
-              return 'framer-motion-vendor';
-            }
             return 'vendor';
           },
         },

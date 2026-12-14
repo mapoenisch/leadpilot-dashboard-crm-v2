@@ -260,7 +260,7 @@ export function DashboardGrid(props: DashboardGridProps) {
               onDragOver={editing ? onDragOver : undefined}
               onDrop={editing ? onDrop : undefined}
               className={cn(
-                'relative flex min-w-0 flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-150',
+                'relative flex min-w-0 flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[opacity,transform,box-shadow] duration-150 ease-out motion-reduce:transition-[opacity,box-shadow]',
                 editing && !locked && 'cursor-grab active:cursor-grabbing',
                 SPAN[tile.size] ?? SPAN.klein,
                 isTarget && 'ring-2 ring-primary ring-offset-2 ring-offset-background',

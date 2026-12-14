@@ -142,7 +142,7 @@ export function Drawer({
         aria-describedby={descriptionId}
         tabIndex={-1}
         className={cn(
-          'fixed top-0 bottom-0 z-10 flex flex-col bg-surface border-solid border-border shadow-2xl w-full outline-none transition-transform duration-200 ease-out',
+          'fixed top-0 bottom-0 z-10 flex flex-col bg-surface border-solid border-border shadow-2xl w-full outline-none transition-transform duration-200 ease-out motion-reduce:transition-none',
           position === 'right' ? 'right-0 border-l' : 'left-0 border-r',
           widthClass,
         )}

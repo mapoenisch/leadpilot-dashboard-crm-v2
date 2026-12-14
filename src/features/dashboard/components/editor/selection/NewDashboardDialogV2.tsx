@@ -318,7 +318,7 @@ export function NewDashboardDialogV2({
                     setSelectedTemplateId(tpl.id);
                   }}
                   className={cn(
-                    'flex min-h-[92px] flex-col justify-between rounded-lg border p-3 text-left transition-all',
+                    'flex min-h-[92px] flex-col justify-between rounded-lg border p-3 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] disabled:active:scale-100 motion-reduce:active:scale-100 motion-reduce:transition-[border-color,background-color,box-shadow]',
                     isSaving && 'cursor-not-allowed opacity-50',
                     isSelected
                       ? 'border-primary bg-primary/10 shadow-[0_0_12px_rgba(30,174,152,0.15)]'

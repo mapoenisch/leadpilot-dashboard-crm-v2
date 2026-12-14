@@ -77,7 +77,7 @@ export function KanbanColumn({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
-        'flex flex-col min-w-[280px] max-w-[320px] flex-1 rounded-xl border border-border bg-surface/50 p-3 backdrop-blur-sm transition-all duration-150',
+        'flex flex-col min-w-[280px] max-w-[320px] flex-1 rounded-xl border border-border bg-surface/50 p-3 backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-150 ease-out',
         isWon && 'border-t-2 border-t-primary',
         isLost && 'border-t-2 border-t-[var(--color-text-muted)]',
         !isWon && !isLost && 'border-t-2 border-t-accent',

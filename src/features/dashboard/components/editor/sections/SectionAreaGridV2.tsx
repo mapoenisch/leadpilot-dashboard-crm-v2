@@ -130,7 +130,7 @@ export function SectionAreaGridV2({
         data-area-id={areaId ?? 'unsectioned'}
         data-edit-mode={list.listMode ? 'liste' : 'raster'}
         className={cn(
-          'w-full relative transition-all motion-reduce:transition-none grid',
+          'w-full relative transition-[opacity,border-color] duration-150 ease-out motion-reduce:transition-none grid',
           isMobile
             ? 'grid-cols-1 auto-rows-auto gap-3'
             : activeBreakpoint === 'tablet'
@@ -144,7 +144,7 @@ export function SectionAreaGridV2({
           <div
             data-testid="canvas-drag-ghost"
             className={cn(
-              'pointer-events-none rounded-xl border-2 border-dashed border-primary bg-primary/15 shadow-xl z-20 min-h-[80px] transition-all duration-75',
+              'pointer-events-none rounded-xl border-2 border-dashed border-primary bg-primary/15 shadow-xl z-20 min-h-[80px] transition-[transform,opacity] duration-75 ease-out motion-reduce:transition-none',
               getGridPlacementClasses(activeGhost.position, isMobile),
             )}
           />

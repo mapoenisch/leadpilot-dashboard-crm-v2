@@ -148,7 +148,7 @@ export function EditorTopBarActionsV2({
             <div
               role="menu"
               data-testid="editor-more-menu"
-              className="absolute right-0 top-full z-50 mt-1.5 flex min-w-[180px] flex-col gap-1 rounded-lg border border-[var(--color-border)] bg-background-deep p-1.5 shadow-xl"
+              className="absolute right-0 top-full z-50 mt-1.5 flex min-w-[180px] origin-top-right flex-col gap-1 rounded-lg border border-[var(--color-border)] bg-background-deep p-1.5 shadow-xl"
             >
               {kioskSlot && (
                 <div className="[&>button]:w-full [&>button]:justify-start [&>button]:border-0 [&>button]:bg-transparent [&>button:hover]:bg-surface-raised">

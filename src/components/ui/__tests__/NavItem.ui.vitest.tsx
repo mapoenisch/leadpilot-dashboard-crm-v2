@@ -46,11 +46,16 @@ describe('NavItem', () => {
     expect(link).toHaveAttribute('href', '/crm/leads');
   });
 
-  it('handles mouse hover events', () => {
-    render(<NavItem label="Hover" dataTestId="hover-item" active={false} />);
+  it('applies CSS hover class only when inactive without inline style mutation', () => {
+    const { rerender } = render(<NavItem label="Hover" dataTestId="hover-item" active={false} />);
     const item = screen.getByTestId('hover-item');
+    expect(item).toHaveClass('hover:bg-[var(--color-surface-raised)]');
     fireEvent.mouseEnter(item);
-    fireEvent.mouseLeave(item);
-    expect(item).toBeInTheDocument();
+    expect(item.getAttribute('style')).toBeNull();
+
+    rerender(<NavItem label="Hover" dataTestId="hover-item" active={true} />);
+    expect(screen.getByTestId('hover-item')).not.toHaveClass(
+      'hover:bg-[var(--color-surface-raised)]',
+    );
   });
 });

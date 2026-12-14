@@ -83,11 +83,7 @@ export function Table<T extends object>({
             rows.map((row, i) => (
               <tr
                 key={(cellValue(row, 'id') as string | number | undefined) || i}
-                className="border-b border-solid border-[var(--color-border-soft)] transition-[background_150ms_ease]"
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)')
-                }
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                className="border-b border-solid border-[var(--color-border-soft)] transition-colors duration-150 ease-out hover:bg-[rgba(255,255,255,0.02)]"
               >
                 {columns.map((col) => (
                   <td key={col.key} className="py-3 px-4 text-text whitespace-nowrap">
