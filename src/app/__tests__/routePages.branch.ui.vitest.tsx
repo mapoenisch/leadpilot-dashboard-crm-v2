@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { ROUTE_PAGES, ROUTE_PAGE_ENTRIES } from '../routePages';
 
 describe('routePages (branch: Lazy-Mapping)', () => {
@@ -26,5 +28,19 @@ describe('routePages (branch: Lazy-Mapping)', () => {
       expect(ids).toContain(id);
     }
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('rendert auf der Ressourcen-Route eine Hauptüberschrift außerhalb des Schutzbereichs', async () => {
+    const ResourcesRoute = ROUTE_PAGES['s-kampagne-internal'];
+    render(
+      <Suspense fallback={null}>
+        <ResourcesRoute />
+      </Suspense>,
+    );
+    const heading = await screen.findByRole('heading', {
+      level: 1,
+      name: 'Internal Resources & Dokumentenbibliothek',
+    });
+    expect(heading).toBeInTheDocument();
   });
 });

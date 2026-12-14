@@ -23530,3 +23530,9 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Schutzbereichs-Diff:** `git diff d8db2232 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
 - **Freigabestatus:** Lokal grün; unabhängiges Review und GitHub-Gates nach Push/PR noch offen.
 
+### Nacharbeit Codex-Review Runde 1 auf PR #241 (Befund `PRRT_kwDOUS1-179e82082c3a4bdb`)
+
+- **Befund (P2, behoben):** `src/components/layout/Header.tsx:58` — Auf `/resources/materials` fehlte nach Umstellung des App-Chrome-Headers auf `<p>` eine `<h1>`-Hauptüberschrift, weil `src/features/resources/InternalResourcesView.tsx` weiterhin `SectionHeader` (`h2`) nutzt.
+- **Lösung:** Da `src/features/resources/**` Schutzbereich nach `CLAUDE.md` §6 ist, kapselt [routePages.tsx](src/app/routePages.tsx) den Lazy-Import von `InternalResourcesView` als `InternalResourcesRoutePage` mit `<h1 className="sr-only">Internal Resources & Dokumentenbibliothek</h1>` — ohne Eingriff in `src/features/resources/**` und ohne Pixeländerung. Abgesichert durch neuen Unit-Test in `src/app/__tests__/routePages.branch.ui.vitest.tsx`.
+- **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint` (0 Warnungen), `npm run format:check`, `npm run verify:quality-budget` (`inlineStyles:src/` = 0), `npm test -- --maxWorkers=4` (500/500 Dateien, 3840/3840 Tests), `npm run verify` (Suiten 001–025), `npm run build` und `npx size-limit` (Initial-JS 173,28 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün. Schutzbereichs-Diff gegen `d8db2232` leer.
+
