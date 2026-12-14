@@ -27,13 +27,23 @@ describe('Input', () => {
 
   it('renders error message and helper text', () => {
     const { rerender } = render(<Input label="Feld" helperText="Zusatzinfo" />);
-    expect(screen.getByText('Zusatzinfo')).toBeInTheDocument();
+    const input = screen.getByLabelText('Feld');
+    const helper = screen.getByText('Zusatzinfo');
+    expect(helper).toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-describedby', helper.id);
+    expect(input).not.toHaveAttribute('aria-invalid');
 
     rerender(<Input label="Feld" error="Ungültige Eingabe" />);
-    expect(screen.getByText('Ungültige Eingabe')).toBeInTheDocument();
+    const errEl = screen.getByText('Ungültige Eingabe');
+    expect(errEl).toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAttribute('aria-describedby', errEl.id);
 
     rerender(<Input label="Feld" error={true} helperText="Fallback Info" />);
-    expect(screen.getByText('Fallback Info')).toBeInTheDocument();
+    const fallbackEl = screen.getByText('Fallback Info');
+    expect(fallbackEl).toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAttribute('aria-describedby', fallbackEl.id);
   });
 
   it('renders leading icon and focus/blur styles', () => {

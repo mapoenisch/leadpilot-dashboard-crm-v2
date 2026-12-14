@@ -9,7 +9,7 @@ import { SimulationBar } from '../SimulationBar';
 describe('Layout-Supplement (characterization)', () => {
   it('Header ohne optionale Props zeigt nur Titel und Profil', () => {
     render(<Header currentViewTitle="Nur Titel" />);
-    expect(screen.getByRole('heading', { name: 'Nur Titel' })).toBeInTheDocument();
+    expect(screen.getByTestId('header-view-title')).toHaveTextContent('Nur Titel');
     expect(screen.queryByRole('button', { name: 'Hauptmenü umschalten' })).toBeNull();
     expect(screen.queryByRole('button', { name: /hellen Design|dunklen Design/ })).toBeNull();
     expect(screen.queryByText('Marc Pönisch')).not.toBeInTheDocument();

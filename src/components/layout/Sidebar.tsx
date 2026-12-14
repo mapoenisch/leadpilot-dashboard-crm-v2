@@ -205,7 +205,9 @@ export function Sidebar({
                       />
                       <span>{cat.label}</span>
                     </div>
-                    <span className="text-[10px] opacity-70">{isOpen ? '▲' : '▼'}</span>
+                    <span aria-hidden="true" className="text-[10px] opacity-70">
+                      {isOpen ? '▲' : '▼'}
+                    </span>
                   </button>
 
                   {isOpen && (

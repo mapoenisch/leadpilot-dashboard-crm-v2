@@ -60,6 +60,7 @@ export function LocationPage() {
   return (
     <div className="unternehmen-v2-container flex flex-col gap-[28px] w-full">
       <SectionHeader
+        headingLevel="h1"
         eyebrow="Unternehmen · Standort"
         title={STANDORT.title}
         description={STANDORT.address}

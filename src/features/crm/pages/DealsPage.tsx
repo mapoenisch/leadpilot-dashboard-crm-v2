@@ -202,6 +202,7 @@ export function DealsPage() {
 
   return (
     <div className="flex flex-col gap-[var(--space-6)] max-w-full min-w-0">
+      <h1 className="sr-only">Deal Pipeline</h1>
       {/* 1. Page Header mit Ansichtsumschalter */}
       <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
         <SectionHeader

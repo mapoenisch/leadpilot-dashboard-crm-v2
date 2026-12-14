@@ -217,6 +217,7 @@ export function CompaniesPage() {
       {/* 1. Page Header */}
       <div className="flex items-start justify-between flex-wrap gap-[var(--space-3)]">
         <SectionHeader
+          headingLevel="h1"
           eyebrow="CRM & Pipeline"
           title="Unternehmen (Accounts)"
           description="Mandantenspezifische Übersicht der B2B-Unternehmen (Accounts) mit serverseitiger Paginierung und Export."

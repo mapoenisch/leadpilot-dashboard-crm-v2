@@ -171,7 +171,7 @@ export function Drawer({
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto overflow-x-hidden flex-auto min-h-0 flex flex-col gap-4">
+        <div className="p-5 overflow-y-auto overflow-x-hidden overscroll-contain flex-auto min-h-0 flex flex-col gap-4">
           {children}
         </div>
 

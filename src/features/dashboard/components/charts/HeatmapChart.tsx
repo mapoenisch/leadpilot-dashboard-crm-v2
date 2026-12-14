@@ -183,7 +183,7 @@ export function HeatmapChart({
                       isActive && hasFocus ? THEME.secondary : cell.isNull ? THEME.border : 'none'
                     }
                     strokeWidth={isActive && hasFocus ? 2 : 1}
-                    className="cursor-pointer outline-none"
+                    className="cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                     onFocus={() => {
                       setActive({ row, col });
                       setHasFocus(true);

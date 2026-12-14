@@ -176,6 +176,7 @@ export function DashboardTileDetailPage() {
       className="flex w-full min-w-0 flex-col gap-[var(--space-6,24px)]"
       data-testid="tile-detail-page"
     >
+      <h1 className="sr-only">Kachel-Details</h1>
       {editorChoice.v2 === 'laden' ? (
         <DashboardEditorChoiceLoading />
       ) : editorChoice.v2 ? (

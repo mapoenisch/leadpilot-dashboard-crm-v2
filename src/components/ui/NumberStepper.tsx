@@ -87,7 +87,7 @@ const stepperButtonVariants = cva(
 );
 
 const stepperInputVariants = cva(
-  'flex-1 min-w-[60px] bg-transparent border-0 text-text font-mono font-semibold text-center outline-none',
+  'flex-1 min-w-[60px] bg-transparent border-0 text-text font-mono font-semibold text-center outline-none focus-visible:ring-2 focus-visible:ring-primary',
   {
     variants: {
       size: {

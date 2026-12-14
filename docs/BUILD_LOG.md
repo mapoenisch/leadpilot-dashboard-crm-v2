@@ -23508,3 +23508,25 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Ursache:** Der GitHub-Job `test` verwendete drei Deno-Prüfungen mit Annahmen über die entfernten HMAC- und Vergleichsknoten. Der erste lokale Builder-Lauf hatte den separaten Deno-Schritt aus CI ausgelassen. Die drei Fehlschläge wurden mit dem CI-Testbefehl lokal reproduziert.
 - **Korrektur:** Der Testaufbau signiert die synthetischen Testdaten und führt den tatsächlichen Code-Knoten aus. Die Strukturprüfung prüft die einzige erlaubte Verbindung zu jedem Knoten der Ingest-Kette sowie die gebundenen SQL-Parameter. Der Test für zu große Anfragen prüft weiterhin die Abweisungsroute und den fehlenden Datenbankpfad.
 - **Lokaler Nachweis:** Deno-Typecheck und alle 86 Deno-Tests, der Live-KPI-Vertragscheck und alle 25 Integritätssuiten bestanden. Der Coverage-Lauf bestand mit 3.839 Tests in 500 Dateien und 80,15 % Branch-Coverage. TypeScript, Build, Lint der geänderten Testdatei und die beiden Dependency-Audits bestanden ebenfalls. Der Schutzbereichs-Diff ist leer. Die Freigabe erfolgt am neuen PR-Head über die GitHub-Pflichtchecks und ein unabhängiges Review.
+
+## 2026-12-14 — Auftrag 180: Welle 1 – Barrierefreiheit (Headings, Landmarks, Fokus & Formulare)
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_180_A11Y_HAERTUNG.md](auftraege/ANTIGRAVITY_AUFTRAG_180_A11Y_HAERTUNG.md). Builder: Antigravity. Branch: `auftrag-180-a11y-haertung`. Basis-Commit: `d8db2232`.
+- **Umsetzung:**
+  1. **Genau eine `<h1>` pro Seite:** [Header.tsx](src/components/layout/Header.tsx) rendert den Ansichtstitel als `<p data-testid="header-view-title">` statt `<h1>`; [SectionHeader.tsx](src/components/ui/SectionHeader.tsx) unterstützt `headingLevel="h1"` (genutzt in `LeadsPage`, `CompaniesPage`, `ActivitiesView`, `LocationPage`, `NotFoundPage`); operative Seiten ohne sichtbare `<h1>` (`PersonalExecutiveDashboard`, `DashboardTileDetailPage`, `DealsPage`, `LiveDashboardView`) tragen `<h1 className="sr-only">`.
+  2. **Eindeutige Landmark-/Region-Namen:** [DashboardTile.tsx](src/features/dashboard/components/DashboardTile.tsx) setzt `role="group"` mit titelbezogenem `aria-label` (`Hinweise zur Datenqualität: ${title}`) statt doppelter `role="region"`-Landmarks.
+  3. **Sichtbarer Fokus-Ersatz:** `focus-visible:ring-2 focus-visible:ring-primary` (bzw. `focus-visible:outline` für SVG-Zellen in `HeatmapChart.tsx`) in `NavItem`, `Tabs`, `Select`, `NumberStepper`, `SimulationBar`, `LiveDashboardView`, `ConfiguratorAdvanced`, `ThresholdFormFields`, `EditorToolbar`, `DashboardSwitcherMenuV2` und `DealsKanbanBoard` ergänzt.
+  4. **Formular-Verknüpfung & Dialog-Containment:** `Input.tsx` und `Select.tsx` setzen `aria-invalid` und `aria-describedby` auf Helper-/Fehlermeldungen; `Modal.tsx` und `Drawer.tsx` erhalten `overscroll-contain`; `RouteErrorBoundary.tsx` ersetzt `⚠️` durch Lucide `AlertTriangle` und kapselt technische Fehlerdetails im `<details>`-Element; `Sidebar.tsx` markiert `▲`/`▼` als `aria-hidden="true"`.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler/Warnungen)
+  - `npm run format:check` (alle Dateien Prettier-konform)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, alle Budgets im Ziel)
+  - `npm test -- --maxWorkers=4` (500/500 Dateien, 3839/3839 Tests bestanden)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS 173,24 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **UI-/Axe-Nachweis:** [Screenshot-Matrix](screenshots/auftrag-180/README.md) auf `1440 / 768 / 375 px` mit 0 px horizontalem Überlauf, 0 Axe-Verletzungen auf `editor_v2` und `/login` sowie abgebautem `Hinweise zur Datenqualität`-Landmark-Konflikt auf `testkachel`.
+- **Schutzbereichs-Diff:** `git diff d8db2232 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Freigabestatus:** Lokal grün; unabhängiges Review und GitHub-Gates nach Push/PR noch offen.
+

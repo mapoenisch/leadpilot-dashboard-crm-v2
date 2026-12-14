@@ -7,6 +7,7 @@ export function NotFoundPage() {
   return (
     <div className="flex flex-col gap-[var(--space-6)] max-w-[800px]">
       <SectionHeader
+        headingLevel="h1"
         eyebrow="Fehler 404"
         title="Seite nicht gefunden"
         description="Die angeforderte URL existiert nicht oder wurde verschoben."
