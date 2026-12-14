@@ -12,6 +12,7 @@
  * Gilt in Bereichen mit `data-touch-scope` (Editor-Hülle, Alarmliste, Versionsverlauf).
  */
 
+@layer base {
 :where([data-touch-scope]) :where(button, select, input, textarea) {
   background-color: transparent;
   color: inherit;
@@ -19,6 +20,7 @@
   border-width: 0;
   border-style: solid;
   border-color: var(--color-border);
+}
 }
 
 :where([data-touch-scope]) :where(select) option {

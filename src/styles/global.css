@@ -206,6 +206,9 @@
 }
 
 @layer base {
+*, ::before, ::after {
+  --tw-border-style: none;
+}
 * {
   box-sizing: border-box;
   margin: 0;
