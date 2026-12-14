@@ -20,7 +20,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
   return (
     <div>
       <div className="flex justify-between items-center mb-[var(--space-2)]">
-        <h4 className="m-0 text-[15px] font-semibold text-text">
+        <h4 className="m-0 text-body font-semibold text-text">
           Aktive Maßnahmen im aktuellen Szenario-Entwurf
         </h4>
         <StatusChip variant="neutral" label={`${draftMeasures.length} Maßnahmen`} size="sm" />
@@ -31,7 +31,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
           <Alert variant="warning" title="Konfliktwarnung (MULTIPLE_SET)">
             <ul className="m-0 pl-[var(--space-4)]">
               {detectedConflicts.map((c, i) => (
-                <li key={i} className="text-[12px]">
+                <li key={i} className="text-meta">
                   {c.message}
                 </li>
               ))}
@@ -42,7 +42,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
 
       {draftMeasures.length === 0 ? (
         <Card padding="var(--space-3)">
-          <div className="text-center text-[13px] p-[var(--space-2)] text-[var(--color-text-muted)]">
+          <div className="text-center text-body-sm p-[var(--space-2)] text-[var(--color-text-muted)]">
             Noch keine Maßnahmen für diesen Szenario-Entwurf angelegt.
           </div>
         </Card>
@@ -56,7 +56,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
                 <div className="flex justify-between items-start flex-wrap gap-[8px]">
                   <div>
                     <div className="flex items-center gap-[var(--space-2)] flex-wrap">
-                      <span className="font-semibold text-[14px] text-text">{m.name}</span>
+                      <span className="font-semibold text-sm text-text">{m.name}</span>
                       <StatusChip variant="cyan" label={`Start: Tick #${m.startTick}`} size="sm" />
                       {m.rampUpTicks ? (
                         <StatusChip
@@ -76,7 +76,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
                       )}
                     </div>
                     {m.description && (
-                      <div className="text-[12px] mt-[4px] text-[var(--color-text-muted)]">
+                      <div className="text-meta mt-[4px] text-[var(--color-text-muted)]">
                         {m.description}
                       </div>
                     )}
@@ -96,7 +96,7 @@ export const MeasureActiveList: React.FC<MeasureActiveListProps> = ({
                         return (
                           <span
                             key={idx}
-                            className="rounded border border-solid border-border-soft bg-background-deep text-[11.5px] px-[8px] py-[2px]"
+                            className="rounded border border-solid border-border-soft bg-background-deep text-badge px-[8px] py-[2px]"
                           >
                             <strong>{def?.label || c.parameter}:</strong> {modeLabel} {valFormatted}
                           </span>

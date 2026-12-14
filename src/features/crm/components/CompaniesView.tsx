@@ -53,7 +53,7 @@ export function CompaniesView({ companies, loading }: CompaniesViewProps) {
     {
       key: 'domain',
       label: 'Domain',
-      render: (r) => <span className="font-mono text-[12.5px] text-primary">{r.domain}</span>,
+      render: (r) => <span className="font-mono text-meta text-primary">{r.domain}</span>,
     },
     {
       key: 'industry',
@@ -87,39 +87,39 @@ export function CompaniesView({ companies, loading }: CompaniesViewProps) {
       {/* 2. KPI Cards */}
       <div className="crm-v2-kpi-grid">
         <Card variant="glass" featured>
-          <div className="text-[13px] text-[var(--color-text-muted)]">Unternehmen (Accounts)</div>
-          <div className="font-display text-[28px] font-bold my-[4px] text-primary">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Unternehmen (Accounts)</div>
+          <div className="font-display text-kpi font-bold my-[4px] text-primary">
             {companies.length}
           </div>
-          <div className="text-[12px] text-success">100 % valide Domains</div>
+          <div className="text-meta text-success">100 % valide Domains</div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Mitarbeiter Gesamt</div>
-          <div className="font-display text-[28px] font-semibold my-[4px] text-text">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Mitarbeiter Gesamt</div>
+          <div className="font-display text-kpi font-semibold my-[4px] text-text">
             {totalEmployees.toLocaleString('de-DE')} MA
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Ø {avgEmployees} MA je Account
           </div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Branchenvielfalt</div>
-          <div className="font-display text-[28px] font-semibold my-[4px] text-text">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Branchenvielfalt</div>
+          <div className="font-display text-kpi font-semibold my-[4px] text-text">
             {industryOptions.length - 1}
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Schwerpunkt: Maschinenbau & IT
           </div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Daten-Herkunft</div>
-          <div className="font-display text-[18px] font-bold mt-[8px] mb-[4px] text-accent">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Daten-Herkunft</div>
+          <div className="font-display text-dash-title font-bold mt-[8px] mb-[4px] text-accent">
             CRM-Daten
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             PostgreSQL / CRM-Repository
           </div>
         </Card>

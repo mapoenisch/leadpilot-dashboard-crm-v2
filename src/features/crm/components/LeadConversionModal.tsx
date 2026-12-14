@@ -148,18 +148,18 @@ export function LeadConversionModal({
         {errorMsg && (
           <div
             role="alert"
-            className="flex items-center gap-2 p-3 rounded-md bg-error/10 border border-error/30 text-error text-[13px]"
+            className="flex items-center gap-2 p-3 rounded-md bg-error/10 border border-error/30 text-error text-body-sm"
           >
             <AlertCircle size={16} />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <div className="p-3 rounded-md bg-[rgba(var(--color-primary-rgb,59,130,246),0.06)] border border-primary/20 text-[13px] flex flex-col gap-1">
+        <div className="p-3 rounded-md bg-[rgba(var(--color-primary-rgb,59,130,246),0.06)] border border-primary/20 text-body-sm flex flex-col gap-1">
           <div className="font-medium text-text">
             Kontakt: <strong className="text-primary">{fullName}</strong>
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Unternehmen: {companyName} · Qualifizierte Lead-Konvertierung in die operative Pipeline.
           </div>
         </div>
@@ -167,7 +167,7 @@ export function LeadConversionModal({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="deal-name-input"
-            className="text-[13px] font-medium text-[var(--color-text-muted)]"
+            className="text-body-sm font-medium text-[var(--color-text-muted)]"
           >
             Deal-Titel
           </label>
@@ -185,7 +185,7 @@ export function LeadConversionModal({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="deal-amount-input"
-              className="text-[13px] font-medium text-[var(--color-text-muted)]"
+              className="text-body-sm font-medium text-[var(--color-text-muted)]"
             >
               Geschätzter Betrag (€)
             </label>
@@ -216,7 +216,7 @@ export function LeadConversionModal({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="deal-close-date-input"
-            className="text-[13px] font-medium text-[var(--color-text-muted)]"
+            className="text-body-sm font-medium text-[var(--color-text-muted)]"
           >
             Voraussichtliches Abschlussdatum
           </label>

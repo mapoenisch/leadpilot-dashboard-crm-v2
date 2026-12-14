@@ -163,15 +163,15 @@ export const KpiTimeSeriesChartSection: React.FC<KpiTimeSeriesChartSectionProps>
     <Card padding="var(--space-5)">
       <div className="flex justify-between items-center flex-wrap gap-[var(--space-3)] mb-[var(--space-3)]">
         <div>
-          <h4 className="m-0 text-[15px] text-text">
+          <h4 className="m-0 text-body text-text">
             Zeitreihen-Verlauf & Unsicherheitsband (P10 · P50 Median · P90)
           </h4>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Visualisiert die zeitliche Entwicklung über alle Ticks. Der Stand der Unternehmensdaten
             (31.12.2025) ist als unveränderlicher Startpunkt bei Tick 0 fixiert.
           </span>
         </div>
-        <div className="flex gap-[12px] text-[12px] items-center flex-wrap">
+        <div className="flex gap-[12px] text-meta items-center flex-wrap">
           <span className="flex items-center gap-[4px]">
             <span className="block w-[12px] h-[12px] rounded-[2px] border border-solid border-[rgba(0,229,255,0.4)] bg-[rgba(0,229,255,0.15)]" />
             P10–P90 Band
@@ -354,7 +354,7 @@ export const KpiTimeSeriesChartSection: React.FC<KpiTimeSeriesChartSectionProps>
 
           {/* Hovered Tick Details Bar */}
           {hoveredTick !== null && (
-            <div className="rounded border border-solid border-border bg-background-deep flex justify-between text-[12px] mt-[10px] px-[12px] py-[8px]">
+            <div className="rounded border border-solid border-border bg-background-deep flex justify-between text-meta mt-[10px] px-[12px] py-[8px]">
               <span>
                 <strong>Tick #{hoveredTick}</strong>
               </span>
@@ -385,10 +385,10 @@ export const KpiTimeSeriesChartSection: React.FC<KpiTimeSeriesChartSectionProps>
       {completedRuns.length > 0 && (
         <div className="border-0 border-t border-solid border-border-soft mt-[16px] pt-[12px]">
           <div className="flex justify-between items-center mb-[8px]">
-            <span className="text-[12.5px] font-semibold text-text">
+            <span className="text-meta font-semibold text-text">
               Einzel-Run Overlays (Maximal 5 auswählbar, Entscheidungen 1300–1301):
             </span>
-            <span className="text-[11px] text-[var(--color-text-muted)]">
+            <span className="text-badge text-[var(--color-text-muted)]">
               {selectedRunIds.length} / 5 ausgewählt
             </span>
           </div>

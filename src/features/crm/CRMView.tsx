@@ -29,7 +29,7 @@ export function CRMView({ activeSubView = 's-leads' }: CRMViewProps) {
     <div className="flex flex-col gap-[var(--space-4,16px)] w-full">
       {/* Auftrag 067O / Gate G61: Globale Provenienz- & Frische-Kopfzeile für CRM-Seiten */}
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-solid border-[var(--color-border-subtle)]">
-        <span className="text-[12px] font-medium text-[var(--color-text-dim)]">
+        <span className="text-meta font-medium text-[var(--color-text-dim)]">
           CRM-Quellenwahrheit & Datenfrische
         </span>
         <DataSourceStatus variant="compact" provenance={provenance} isLoading={isLoading} />

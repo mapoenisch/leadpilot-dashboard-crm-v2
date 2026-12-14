@@ -286,7 +286,7 @@ export function DashboardGrid(props: DashboardGridProps) {
                 <div className="flex flex-col gap-1">
                   <div
                     data-testid="tile-edit-bar"
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-primary/60 bg-surface/90 px-3 py-1.5 text-[12px] text-[var(--color-text-muted)] shadow-xs select-none"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-primary/60 bg-surface/90 px-3 py-1.5 text-meta text-[var(--color-text-muted)] shadow-xs select-none"
                   >
                     <div className="flex flex-1 min-w-0 items-center gap-1.5 [overflow-wrap:anywhere]">
                       <span

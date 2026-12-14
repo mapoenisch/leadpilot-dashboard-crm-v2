@@ -15,7 +15,7 @@ export function DetailChunkError({ onReload = () => window.location.reload() }) 
   const back = () => (location.key !== 'default' ? navigate(-1) : navigate('/dashboard'));
   return (
     <Card variant="glass" data-testid="tile-detail-chunk-error">
-      <div role="alert" className="flex flex-wrap items-center gap-[10px] text-[14px]">
+      <div role="alert" className="flex flex-wrap items-center gap-[10px] text-sm">
         <span>{DETAIL_CHUNK_ERROR_TEXT}</span>
         <Button size="sm" onClick={onReload}>
           Erneut laden
@@ -32,7 +32,7 @@ export function DetailChunkError({ onReload = () => window.location.reload() }) 
 export function DashboardChunkError({ onReload = () => window.location.reload() }) {
   return (
     <Card variant="glass" data-testid="dashboard-chunk-error">
-      <div role="alert" className="flex flex-wrap items-center gap-[10px] text-[14px]">
+      <div role="alert" className="flex flex-wrap items-center gap-[10px] text-sm">
         <span>{DASHBOARD_CHUNK_ERROR_TEXT}</span>
         <Button size="sm" onClick={onReload}>
           Erneut laden

@@ -75,7 +75,7 @@ export function LeadScoreBadge({
 
   const badgeContent = (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-medium font-mono border transition-colors cursor-pointer select-none ${colorStyles}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-meta font-medium font-mono border transition-colors cursor-pointer select-none ${colorStyles}`}
       onClick={(e) => {
         if (onClick) {
           e.stopPropagation();
@@ -115,14 +115,14 @@ export function LeadScoreBadge({
                 ? 'translate(-50%, -100%)'
                 : 'translateX(-50%)';
             }}
-            className="fixed w-64 p-2.5 rounded-md bg-[var(--color-surface,#18181b)] text-[var(--color-text,#f4f4f5)] border border-[var(--color-border,#27272a)] shadow-xl text-[11px] leading-relaxed z-50 pointer-events-none font-sans font-normal"
+            className="fixed w-64 p-2.5 rounded-md bg-[var(--color-surface,#18181b)] text-[var(--color-text,#f4f4f5)] border border-[var(--color-border,#27272a)] shadow-xl text-badge leading-relaxed z-50 pointer-events-none font-sans font-normal"
           >
             <span className="block font-semibold mb-1 text-primary">
               {result.icon} {result.tierLabel} ({result.totalScore} Pkt)
             </span>
             <span className="flex flex-col gap-1">
               {result.breakdown.map((b) => (
-                <span key={b.key} className="flex justify-between items-center text-[10.5px]">
+                <span key={b.key} className="flex justify-between items-center text-badge">
                   <span className="text-[var(--color-text-muted)] truncate mr-2">{b.label}:</span>
                   <span className="font-mono font-medium text-text whitespace-nowrap">
                     +{b.points} Pkt
@@ -130,7 +130,7 @@ export function LeadScoreBadge({
                 </span>
               ))}
             </span>
-            <span className="block text-[10px] text-[var(--color-text-muted)] mt-1.5 pt-1 border-t border-[var(--color-border,#27272a)] italic">
+            <span className="block text-badge text-[var(--color-text-muted)] mt-1.5 pt-1 border-t border-[var(--color-border,#27272a)] italic">
               Klick öffnet Qualifizierungs-Cockpit
             </span>
           </span>,

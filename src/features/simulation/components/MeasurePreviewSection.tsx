@@ -51,7 +51,7 @@ const previewColumns: Column<MeasureKpiDelta>[] = [
             {sign}
             {row.delta.toLocaleString('de-DE')} {row.unit}
           </Badge>
-          <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+          <span className="font-mono text-badge text-[var(--color-text-muted)]">
             ({sign}
             {row.deltaPercent}%)
           </span>
@@ -71,7 +71,7 @@ export const MeasurePreviewSection: React.FC<MeasurePreviewSectionProps> = ({
 }) => {
   return (
     <Card padding="var(--space-3)">
-      <div className="text-[12px] font-semibold uppercase mb-[8px] text-primary">
+      <div className="text-meta font-semibold uppercase mb-[8px] text-primary">
         5. Side-Effect-Freie Wirkungsvorschau
       </div>
       <div className="flex gap-[var(--space-3)] items-center flex-wrap">
@@ -84,7 +84,7 @@ export const MeasurePreviewSection: React.FC<MeasurePreviewSectionProps> = ({
         >
           {isPreviewing ? 'Simuliere Wirkungsvorschau...' : '⚡ Wirkungsvorschau simulieren'}
         </Button>
-        <span className="text-[12px] text-[var(--color-text-muted)]">
+        <span className="text-meta text-[var(--color-text-muted)]">
           (Führt 2 identische Seed-Läufe aus, vergleicht KPI-Deltas, speichert 0 Runs/Versionen)
         </span>
       </div>
@@ -102,7 +102,7 @@ export const MeasurePreviewSection: React.FC<MeasurePreviewSectionProps> = ({
           <Alert variant="warning" title="Konfliktwarnungen erkannt">
             <ul className="m-0 pl-[var(--space-4)]">
               {previewConflicts.map((conf, idx) => (
-                <li key={idx} className="text-[12px]">
+                <li key={idx} className="text-meta">
                   {conf.message}
                 </li>
               ))}

@@ -187,10 +187,10 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
           <div className="flex flex-col gap-[var(--space-3)]">
             <div className="flex justify-between items-center flex-wrap gap-[8px]">
               <div>
-                <h4 className="m-0 text-[15px] font-bold text-text">
+                <h4 className="m-0 text-body font-bold text-text">
                   ZONE 1: Szenario-Auswahl (2 bis maximal 4 Versionen)
                 </h4>
-                <p className="text-[12px] text-[var(--color-text-muted)] mt-[4px] mb-0 mr-0 ml-0">
+                <p className="text-meta text-[var(--color-text-muted)] mt-[4px] mb-0 mr-0 ml-0">
                   Entscheidung 851: Maximal 4 Szenarien gleichzeitig. Wählen Sie eine
                   Referenz-Baseline für relative Differenzen.
                 </p>
@@ -219,7 +219,7 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
                       onChange={() => handleToggleVersion(item.version.id)}
                       label={
                         <span
-                          className={`text-[13px] ${isSelected ? 'font-bold text-text' : 'font-normal text-[var(--color-text-muted)]'}`}
+                          className={`text-body-sm ${isSelected ? 'font-bold text-text' : 'font-normal text-[var(--color-text-muted)]'}`}
                         >
                           {item.scenarioName} (v{item.version.versionNumber})
                         </span>
@@ -258,7 +258,7 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
             {/* ========================================================================= */}
             <div className="flex flex-col gap-[var(--space-4)]">
               <div className="flex justify-between items-center flex-wrap gap-[8px]">
-                <h4 className="m-0 text-[15px] font-bold text-text">
+                <h4 className="m-0 text-body font-bold text-text">
                   ZONE 2: Ergebnis-Deltas & Trajektorien
                 </h4>
                 <StatusChip
@@ -270,7 +270,7 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
 
               {/* Executive Summary Banner */}
               <div className="rounded border border-solid border-primary bg-primary-soft px-[var(--space-4)] py-[var(--space-3)]">
-                <div className="font-bold text-[13.5px] text-primary">
+                <div className="font-bold text-body-sm text-primary">
                   {comparisonResult.summaryText}
                 </div>
               </div>

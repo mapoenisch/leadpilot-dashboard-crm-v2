@@ -76,7 +76,7 @@ export function TileBody({
     const hint = `Für ${formatBerlinDateTime(stand.analysisAt)} ist kein Stand gespeichert.`;
     return (
       <div className={cn('flex flex-col items-start justify-center gap-[6px]', heightClass)}>
-        <p data-testid="tile-no-data" className="m-0 text-[13px] text-[var(--color-text-muted)]">
+        <p data-testid="tile-no-data" className="m-0 text-body-sm text-[var(--color-text-muted)]">
           {hint}
         </p>
       </div>
@@ -109,7 +109,7 @@ export function TileBody({
           if (event.currentTarget.isConnected) loadingHadFocus.current = false;
         }}
         className={cn(
-          'flex items-center rounded-md text-[13px] text-[var(--color-text-muted)] outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
+          'flex items-center rounded-md text-body-sm text-[var(--color-text-muted)] outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
           heightClass,
         )}
       >
@@ -124,7 +124,7 @@ export function TileBody({
     const blockedContent = (
       <>
         <InlineStateBadge data={data} />
-        <p data-testid={testId} className="m-0 text-[13px] text-[var(--color-text-muted)]">
+        <p data-testid={testId} className="m-0 text-body-sm text-[var(--color-text-muted)]">
           {text}
         </p>
       </>

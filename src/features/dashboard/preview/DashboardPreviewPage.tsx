@@ -82,7 +82,7 @@ export function DashboardPreviewPage({
 
   if (new URLSearchParams(search).get('bereich') === 'umstellung') {
     return (
-      <Suspense fallback={<p className="m-0 p-4 text-[13px]">Vorschau wird geladen …</p>}>
+      <Suspense fallback={<p className="m-0 p-4 text-body-sm">Vorschau wird geladen …</p>}>
         <RolloutPrepPreview />
       </Suspense>
     );
@@ -92,7 +92,7 @@ export function DashboardPreviewPage({
     return (
       <main className="min-h-screen bg-[var(--color-bg)] px-4 py-8 text-[var(--color-text)] sm:px-8">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6">
-          <Suspense fallback={<p className="m-0 text-[13px]">Muster werden geladen …</p>}>
+          <Suspense fallback={<p className="m-0 text-body-sm">Muster werden geladen …</p>}>
             <DesignPatternPreview />
           </Suspense>
         </div>
@@ -108,7 +108,7 @@ export function DashboardPreviewPage({
           <>
             <nav
               aria-label="Vorschau-Bereiche"
-              className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-3 text-[13px]"
+              className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-3 text-body-sm"
             >
               <span className="font-medium text-[var(--color-text-muted)]">Bereiche:</span>
               <a
@@ -129,12 +129,12 @@ export function DashboardPreviewPage({
               >
                 Zur Testkachel (Designprobe) ↓
               </a>
-              <a href="?bereich=editor" className="text-[12px] text-primary hover:underline">
+              <a href="?bereich=editor" className="text-meta text-primary hover:underline">
                 V1-Editor →
               </a>
               <a
                 href="?bereich=editor_v2"
-                className="ml-auto rounded-md border border-primary bg-primary/20 px-2.5 py-1 text-[12px] font-semibold text-primary hover:bg-primary/30"
+                className="ml-auto rounded-md border border-primary bg-primary/20 px-2.5 py-1 text-meta font-semibold text-primary hover:bg-primary/30"
               >
                 Neuer V2-Editor (P05) →
               </a>
@@ -143,8 +143,8 @@ export function DashboardPreviewPage({
               <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
                 Executive Dashboard · Designprobe
               </p>
-              <h1 className="m-0 text-[24px] font-semibold">Testkachel</h1>
-              <p className="m-0 max-w-[720px] text-[13px] text-[var(--color-text-muted)]">
+              <h1 className="m-0 text-kpi font-semibold">Testkachel</h1>
+              <p className="m-0 max-w-[720px] text-body-sm text-[var(--color-text-muted)]">
                 Darstellung oben umschalten, Größe unten wählen. Mit der Maus über das Diagramm
                 fahren oder die Schaltflächen unter dem Diagramm nutzen. Alle Werte sind
                 Beispieldaten.

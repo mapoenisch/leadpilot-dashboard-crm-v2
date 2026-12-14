@@ -131,7 +131,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
       key: 'date',
       label: 'Zeitpunkt / Datum',
       render: (r) => (
-        <span className="font-mono text-[12px] text-[var(--color-text-muted)]">{r.date}</span>
+        <span className="font-mono text-meta text-[var(--color-text-muted)]">{r.date}</span>
       ),
     },
     {
@@ -152,13 +152,13 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
     {
       key: 'details',
       label: 'Beschreibung & Details',
-      render: (r) => <span className="text-[13px] text-text">{r.details}</span>,
+      render: (r) => <span className="text-body-sm text-text">{r.details}</span>,
     },
     {
       key: 'actor',
       label: 'Ausgeführt durch',
       render: (r) => (
-        <span className="text-[12px] text-[var(--color-text-muted)]">
+        <span className="text-meta text-[var(--color-text-muted)]">
           {r.actor} · {r.channel}
         </span>
       ),
@@ -248,35 +248,33 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
       {/* 2. KPI Cards */}
       <div className="crm-v2-kpi-grid">
         <Card variant="glass" featured>
-          <div className="text-[13px] text-[var(--color-text-muted)]">Aktivitäten erfasst</div>
-          <div className="font-display text-[28px] font-bold my-[4px] text-primary">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Aktivitäten erfasst</div>
+          <div className="font-display text-kpi font-bold my-[4px] text-primary">
             {combinedActivities.length}
           </div>
-          <div className="text-[12px] text-success">Aus den CRM-Daten</div>
+          <div className="text-meta text-success">Aus den CRM-Daten</div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Aktivster Kanal</div>
-          <div className="font-display text-[24px] font-semibold my-[4px] text-text">
-            {topChannel}
-          </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">Aus den CRM-Daten</div>
+          <div className="text-body-sm text-[var(--color-text-muted)]">Aktivster Kanal</div>
+          <div className="font-display text-kpi font-semibold my-[4px] text-text">{topChannel}</div>
+          <div className="text-meta text-[var(--color-text-muted)]">Aus den CRM-Daten</div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Aktivitätstypen</div>
-          <div className="font-display text-[28px] font-semibold my-[4px] text-text">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Aktivitätstypen</div>
+          <div className="font-display text-kpi font-semibold my-[4px] text-text">
             {typeOptions.length - 1} Typen
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">Aus den CRM-Daten</div>
+          <div className="text-meta text-[var(--color-text-muted)]">Aus den CRM-Daten</div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Compliance & Log</div>
-          <div className="font-display text-[18px] font-bold mt-[8px] mb-[4px] text-success">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Compliance & Log</div>
+          <div className="font-display text-dash-title font-bold mt-[8px] mb-[4px] text-success">
             100 % DSGVO-konform
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Hosting in Frankfurt am Main
           </div>
         </Card>
@@ -330,7 +328,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
               <div className="crm-v2-mobile-card">
                 {/* Priorisierung gemäß Spezifikation: Zeitpunkt & Typ, Bezug/Akteur, Details, Status */}
                 <div className="crm-v2-mobile-card-header">
-                  <span className="crm-v2-mobile-card-title font-mono text-[12.5px] text-primary">
+                  <span className="crm-v2-mobile-card-title font-mono text-meta text-primary">
                     {r.date}
                   </span>
                   <Badge variant={isWon ? 'cyan' : isCall ? 'orange' : 'neutral'}>{r.type}</Badge>
@@ -345,7 +343,7 @@ export function ActivitiesView({ extraHeader }: ActivitiesViewProps = {}) {
                     {r.actor} · {r.channel}
                   </span>
                 </div>
-                <div className="border-0 border-t border-dashed border-border-soft text-[12.5px] text-text px-0 py-[4px]">
+                <div className="border-0 border-t border-dashed border-border-soft text-meta text-text px-0 py-[4px]">
                   {r.details}
                 </div>
                 <div className="crm-v2-mobile-card-row">

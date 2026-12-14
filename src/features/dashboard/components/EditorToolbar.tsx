@@ -178,7 +178,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                 ) : null}
               </>
             )}
-            <span className="min-h-[20px] min-w-0 truncate text-[13px] text-[var(--color-text-muted)]">
+            <span className="min-h-[20px] min-w-0 truncate text-body-sm text-[var(--color-text-muted)]">
               {editing && SHORT_STATUS[status] ? (
                 <>
                   <span aria-hidden="true" className="md:hidden">
@@ -220,7 +220,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
           ) : null}
         </div>
         {!editing && !props.canStart && props.startBlockedReason ? (
-          <p className="m-0 text-[13px] text-[var(--color-text-muted)]">
+          <p className="m-0 text-body-sm text-[var(--color-text-muted)]">
             {props.startBlockedReason}
           </p>
         ) : null}
@@ -324,7 +324,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                       <span className="font-semibold text-[var(--color-text-primary,#ffffff)]">
                         {preset.name}
                       </span>
-                      <span className="text-[12px] text-[var(--color-text-muted,#8faea9)] line-clamp-2 mt-0.5 leading-snug">
+                      <span className="text-meta text-[var(--color-text-muted,#8faea9)] line-clamp-2 mt-0.5 leading-snug">
                         {preset.description}
                       </span>
                     </button>
@@ -346,12 +346,12 @@ export function EditorToolbar(props: EditorToolbarProps) {
           </div>
           <p
             data-testid="editor-draft-hint"
-            className="m-0 text-[12px] text-[var(--color-text-muted)]"
+            className="m-0 text-meta text-[var(--color-text-muted)]"
           >
             Änderungen liegen in der Arbeitskopie, gespeichert wird erst mit „Speichern“.
           </p>
           {props.atMax ? (
-            <p className="m-0 text-[13px] text-[var(--color-text-muted)]">
+            <p className="m-0 text-body-sm text-[var(--color-text-muted)]">
               Das Dashboard hat die höchste Kachelanzahl erreicht.
             </p>
           ) : null}

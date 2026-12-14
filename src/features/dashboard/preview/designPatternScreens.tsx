@@ -48,10 +48,10 @@ const STUFEN = [
 function MiniKpi({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-solid border-border bg-surface p-3">
-      <span className="text-[12px] text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
+      <span className="text-meta text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
         {label}
       </span>
-      <span className="font-mono text-[22px] font-bold leading-none text-[var(--color-text-primary)]">
+      <span className="font-mono text-kpi-tile font-bold leading-none text-[var(--color-text-primary)]">
         {value}
       </span>
     </div>
@@ -67,14 +67,14 @@ export function MobileHomePattern() {
       className="mx-auto flex w-full max-w-[375px] flex-col gap-3 rounded-2xl border border-solid border-border bg-[var(--color-bg)] p-4"
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="m-0 text-[18px] font-semibold text-[var(--color-text-primary)] [overflow-wrap:anywhere]">
+        <h3 className="m-0 text-dash-title font-semibold text-[var(--color-text-primary)] [overflow-wrap:anywhere]">
           Executive Dashboard
         </h3>
         <Button size="sm" variant="secondary" className="min-h-[44px]">
           Filter
         </Button>
       </header>
-      <p className="m-0 text-[12px] text-[var(--color-text-muted)]">{QUELLE}</p>
+      <p className="m-0 text-meta text-[var(--color-text-muted)]">{QUELLE}</p>
       <div className="grid grid-cols-1 gap-2 min-[300px]:grid-cols-2">
         <MiniKpi label="Leads" value={formatAnzahl(FY.leads)} />
         <MiniKpi label="SQL" value={formatAnzahl(FY.sql)} />
@@ -100,10 +100,10 @@ export function FunnelPattern() {
         <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
           Vertrieb · Funnel
         </p>
-        <h3 className="m-0 text-[22px] font-semibold text-[var(--color-text-primary)]">
+        <h3 className="m-0 text-kpi-tile font-semibold text-[var(--color-text-primary)]">
           Sales Funnel 2025
         </h3>
-        <p className="m-0 text-[12px] text-[var(--color-text-muted)]">{QUELLE}</p>
+        <p className="m-0 text-meta text-[var(--color-text-muted)]">{QUELLE}</p>
       </header>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[3fr_2fr]">
         <Frame id="funnel-stufen" title="Stufen im Geschäftsjahr" meta="Anzahl je Stufe, FY 2025">
@@ -130,9 +130,9 @@ export function FunnelPattern() {
             tabIndex={0}
             className="max-w-full overflow-x-auto"
           >
-            <table className="w-full border-collapse text-[13px]">
+            <table className="w-full border-collapse text-body-sm">
               <thead>
-                <tr className="text-left text-[12px] text-[var(--color-text-muted)]">
+                <tr className="text-left text-meta text-[var(--color-text-muted)]">
                   <th className="py-2 font-medium">Stufe</th>
                   <th className="py-2 text-right font-medium">FY 2025</th>
                   <th className="py-2 text-right font-medium">Conversion</th>
@@ -161,7 +161,7 @@ export function FunnelPattern() {
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Frame id="funnel-lang" title={LANGER_TITEL} meta={QUELLE}>
-          <p className="m-0 text-[13px] text-[var(--color-text-primary)]">
+          <p className="m-0 text-body-sm text-[var(--color-text-primary)]">
             {formatAnzahl(FY.neukunden)} Neukunden aus {formatAnzahl(FY.angebote)} Angeboten · Win
             Rate {formatQuote(FY.neukunden, FY.angebote)}
           </p>
@@ -187,7 +187,7 @@ export function EditorPattern() {
     <div data-testid="muster-editor" data-muster className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-primary px-3 py-1">
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             ⠿ Ziehen zum Verschieben · Position 2 von 6
           </span>
           <Button
@@ -211,7 +211,7 @@ export function EditorPattern() {
               <li key={label}>
                 <button
                   type="button"
-                  className={`min-h-[44px] w-full rounded-md border-0 bg-transparent px-3 text-left text-[13px] hover:bg-[var(--color-bg)] ${label === 'Entfernen' ? 'text-error' : 'text-[var(--color-text)]'}`}
+                  className={`min-h-[44px] w-full rounded-md border-0 bg-transparent px-3 text-left text-body-sm hover:bg-[var(--color-bg)] ${label === 'Entfernen' ? 'text-error' : 'text-[var(--color-text)]'}`}
                 >
                   {label}
                 </button>
@@ -228,7 +228,7 @@ export function EditorPattern() {
         aria-label="Kachel bearbeiten"
         className="flex min-w-0 flex-col gap-3 rounded-xl border border-solid border-border bg-surface p-4"
       >
-        <h3 className="m-0 text-[15px] font-semibold text-[var(--color-text-primary)]">
+        <h3 className="m-0 text-body font-semibold text-[var(--color-text-primary)]">
           Kachel bearbeiten
         </h3>
         <div role="group" aria-label="Bereiche" className="flex flex-wrap gap-1">
@@ -247,7 +247,7 @@ export function EditorPattern() {
         </div>
         <div
           aria-live="polite"
-          className="min-h-[120px] text-[13px] text-[var(--color-text-muted)]"
+          className="min-h-[120px] text-body-sm text-[var(--color-text-muted)]"
         >
           {tab === 'Kennzahl' ? 'Kennzahl suchen und wählen, z. B. „Neukunden“.' : null}
           {tab === 'Darstellung' ? 'Zahl, Säulen, Balken, Ring … und Größe der Kachel.' : null}
@@ -257,7 +257,7 @@ export function EditorPattern() {
             : null}
         </div>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-0 border-t border-solid border-border bg-surface pt-3">
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Änderungen liegen in der Arbeitskopie, gespeichert wird erst mit „Speichern“.
           </span>
           <div className="flex flex-wrap gap-2">

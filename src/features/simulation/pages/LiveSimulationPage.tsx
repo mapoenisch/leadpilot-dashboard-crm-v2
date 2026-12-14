@@ -23,7 +23,7 @@ function WorkerProgressBadge() {
       data-testid="worker-progress"
       role="status"
       aria-live="polite"
-      className="px-[12px] py-[6px] text-[12px] text-primary"
+      className="px-[12px] py-[6px] text-meta text-primary"
     >
       {BADGE_TEXT[runProgress.status]}:{' '}
       <span data-testid="worker-progress-units">

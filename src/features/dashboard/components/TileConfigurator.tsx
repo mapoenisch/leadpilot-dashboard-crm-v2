@@ -225,7 +225,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
       escapeActive={escapeActive}
       footer={
         <div className="flex flex-col gap-2">
-          <p className="m-0 text-[12px] text-[var(--color-text-muted)]">
+          <p className="m-0 text-meta text-[var(--color-text-muted)]">
             {editing ? 'Die Änderung' : 'Die Kachel'} landet zunächst in der Arbeitskopie.
             Gespeichert wird erst mit „Speichern“ im Editor.
           </p>
@@ -267,7 +267,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
                   categories={usedCategories}
                   onChange={setCategory}
                 />
-                <p role="status" className="m-0 text-[12px] text-[var(--color-text-muted)]">
+                <p role="status" className="m-0 text-meta text-[var(--color-text-muted)]">
                   {matches.length === 1 ? '1 Treffer' : `${matches.length} Treffer`}
                 </p>
                 <div className="max-h-[240px] overflow-y-auto">
@@ -303,7 +303,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
                 </Group>
                 <p
                   role="status"
-                  className="m-0 min-h-[18px] text-[12px] text-[var(--color-text-muted)]"
+                  className="m-0 min-h-[18px] text-meta text-[var(--color-text-muted)]"
                 >
                   {sizeNote}
                 </p>
@@ -357,7 +357,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
           <p
             role="status"
             data-testid="combination-status"
-            className="m-0 min-h-[18px] text-[12px] text-[var(--color-text-muted)] [overflow-wrap:anywhere]"
+            className="m-0 min-h-[18px] text-meta text-[var(--color-text-muted)] [overflow-wrap:anywhere]"
           >
             {comboNote}
           </p>
@@ -373,7 +373,7 @@ export default function TileConfigurator(props: TileConfiguratorProps) {
           ) : null}
         </div>
         <div className="min-h-[240px] min-w-0 border-t border-[var(--color-border)] pt-4">
-          <h3 className="m-0 mb-2 text-[13px] font-medium text-[var(--color-text-primary,#ffffff)]">
+          <h3 className="m-0 mb-2 text-body-sm font-medium text-[var(--color-text-primary,#ffffff)]">
             3 · Vorschau
           </h3>
           {valid && candidate && entry ? (

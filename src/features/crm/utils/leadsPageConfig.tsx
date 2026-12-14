@@ -68,21 +68,21 @@ export function buildContactColumns(options: {
           {`${String(r.firstName ?? '')} ${String(r.lastName ?? '')}`.trim()}
         </strong>
         {Boolean(r.isQualified) && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-success font-medium">
+          <span className="inline-flex items-center gap-1 text-badge text-success font-medium">
             <CheckCircle2 size={12} /> Qualifiziert
           </span>
         )}
       </div>
     )),
-    col('email', 'E-Mail', (r) => bSpan(r.email, 'font-mono text-[12.5px] text-primary')),
+    col('email', 'E-Mail', (r) => bSpan(r.email, 'font-mono text-meta text-primary')),
     col('jobTitle', 'Jobbezeichnung', (r) => bBadge(r.jobTitle)),
     col('companyId', 'Unternehmen', (r) => (
       <div className="flex flex-col gap-0.5">
-        <span className="text-[12.5px] font-medium text-text">
+        <span className="text-meta font-medium text-text">
           {String(r.companyName ?? r.companyId ?? '')}
         </span>
         {Boolean(r.industry) && (
-          <span className="text-[11px] text-[var(--color-text-muted)]">
+          <span className="text-badge text-[var(--color-text-muted)]">
             {String(r.industry)} · {String(r.city || 'DACH')}
           </span>
         )}
@@ -105,7 +105,7 @@ export function buildContactColumns(options: {
         <Button
           variant="secondary"
           size="sm"
-          className={`text-[11.5px] px-2 py-0.5 h-7 ${
+          className={`text-badge px-2 py-0.5 h-7 ${
             r.isQualified ? 'border-success text-success' : ''
           }`}
           onClick={() => options.onSelectLead(r)}
@@ -120,7 +120,7 @@ export function buildContactColumns(options: {
 
 export const COL_COMPANIES: CrmColumn<R>[] = [
   col('name', 'Unternehmensname', (r) => bStrong(r.name)),
-  col('domain', 'Domain', (r) => bSpan(r.domain, 'font-mono text-[12.5px] text-primary')),
+  col('domain', 'Domain', (r) => bSpan(r.domain, 'font-mono text-meta text-primary')),
   col('industry', 'Branche', (r) => bBadge(r.industry)),
   col('city', 'Stadt'),
   col('employeeCount', 'Mitarbeiter', (r) => bBadge(`${r.employeeCount || 0} MA`, 'neutral')),
@@ -131,7 +131,7 @@ export const COL_DEALS: CrmColumn<R>[] = [
     <div className="flex flex-col gap-0.5">
       <strong className="text-text">{String(r.dealName ?? '')}</strong>
       {Boolean(r.isConverted) && (
-        <span className="inline-flex items-center gap-1 text-[11px] text-primary font-medium">
+        <span className="inline-flex items-center gap-1 text-badge text-primary font-medium">
           Neu aus Lead konvertiert
         </span>
       )}

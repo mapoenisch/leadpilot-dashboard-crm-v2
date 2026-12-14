@@ -19,7 +19,7 @@ export function DetailStatus(props: { kind: keyof typeof STATUS_TEXT; onReload?:
       {/* Gleiche Mindesthöhe wie Kopf und Kennzahlen der fertigen Seite: kein Sprung nach dem Laden. */}
       <div
         role={props.kind === 'fehler' ? 'alert' : 'status'}
-        className="flex min-h-[160px] flex-wrap items-center gap-[10px] text-[14px] text-[var(--color-text-muted)]"
+        className="flex min-h-[160px] flex-wrap items-center gap-[10px] text-sm text-[var(--color-text-muted)]"
       >
         <span>{STATUS_TEXT[props.kind]}</span>
         {props.onReload ? (
@@ -43,11 +43,11 @@ export function DetailMissingTile({ onBack }: { onBack: () => void }) {
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="m-0 text-[20px] font-semibold text-[var(--color-text-primary)] outline-hidden"
+          className="m-0 text-kpi-tile font-semibold text-[var(--color-text-primary)] outline-hidden"
         >
           Kachel nicht gefunden
         </h2>
-        <p role="status" className="m-0 text-[14px] text-[var(--color-text-muted)]">
+        <p role="status" className="m-0 text-sm text-[var(--color-text-muted)]">
           {MISSING_TILE_TEXT} Vielleicht wurde sie entfernt oder der Link ist veraltet.
         </p>
         <Button size="sm" onClick={onBack}>

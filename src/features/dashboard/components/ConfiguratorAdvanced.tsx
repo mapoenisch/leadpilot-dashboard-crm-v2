@@ -18,13 +18,13 @@ export function AdvancedSettings(props: {
   const panelId = useId();
   return (
     <section aria-labelledby={`${panelId}-titel`} className="flex min-w-0 flex-col gap-3">
-      <h3 id={`${panelId}-titel`} className="m-0 text-[13px] font-medium">
+      <h3 id={`${panelId}-titel`} className="m-0 text-body-sm font-medium">
         <button
           type="button"
           aria-expanded={props.open}
           aria-controls={panelId}
           onClick={props.onToggle}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[13px] font-medium text-[var(--color-text)]"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-body-sm font-medium text-[var(--color-text)]"
         >
           <span aria-hidden="true">{props.open ? '▾' : '▸'}</span>
           Erweiterte Einstellungen
@@ -45,7 +45,7 @@ export function Step(props: { title: string; children: ReactNode }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-      <h3 id={id} className="m-0 text-[13px] font-medium">
+      <h3 id={id} className="m-0 text-body-sm font-medium">
         {props.title}
       </h3>
       {props.children}

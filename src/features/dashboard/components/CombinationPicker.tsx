@@ -45,7 +45,7 @@ export function CombinationPicker({ name, firstId, selectedId, onPick }: Combina
         ))}
       </Group>
       {blocked.length > 0 ? (
-        <details data-testid="combination-blocked" className="mt-2 text-[12px]">
+        <details data-testid="combination-blocked" className="mt-2 text-meta">
           <summary className="min-h-[44px] cursor-pointer text-[var(--color-text-muted)]">
             Nicht kombinierbar ({blocked.length})
           </summary>

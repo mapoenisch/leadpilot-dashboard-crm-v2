@@ -187,15 +187,15 @@ export function DashboardEditorPreview({
   return (
     <section aria-labelledby="editor-vorschau" className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="editor-vorschau" className="m-0 text-[20px] font-semibold">
+        <h2 id="editor-vorschau" className="m-0 text-kpi-tile font-semibold">
           Dashboard-Arbeitsbereich
         </h2>
         <Badge variant="mint" size="sm">
           {EDITOR_PREVIEW_NOTICE}
         </Badge>
       </header>
-      <fieldset className="m-0 flex flex-wrap items-center gap-3 rounded-xl border border-solid border-border p-3 text-[13px]">
-        <legend className="px-1 text-[12px] text-[var(--color-text-muted)]">
+      <fieldset className="m-0 flex flex-wrap items-center gap-3 rounded-xl border border-solid border-border p-3 text-body-sm">
+        <legend className="px-1 text-meta text-[var(--color-text-muted)]">
           Teststeuerung: nächstes Speichern
         </legend>
         {(Object.keys(NEXT_SAVE_LABEL) as NextSave[]).map((mode) => (
