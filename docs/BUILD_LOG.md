@@ -23622,3 +23622,7 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 - **P2 (`LocationPage.tsx`, helle Kennzeichnungen auf dunklen Bildkarten):** `--color-text-muted` und `--color-primary` werden im Light-Theme dunkel, die Karten bleiben aber dauerhaft dunkel. **Behoben:** „FIKTIV“, „FIKTIVE VISUALISIERUNG“ (2×) und „MIETOBJEKT“ nutzen jetzt feste helle Vordergrundfarben (`color-mix` auf `--white`/`--color-primary`); die themeabhängigen Stellen derselben Seite (Adresse, Detailtitel, Icon-Boxen) bleiben auf Tokens.
 - Die in Runde 1 und 2 gemeldeten Befunde (twMerge-Slots, Tooltip-Kontrast, Alpha-Ableitung, Ringaussparung) sind auf diesem Head bereits behoben und verifiziert.
+
+### Nacharbeit Review #251 – Runde 4 (Reviewed Commit `75ebc6e2`)
+
+- **P2 (`finanzenData.ts`, Farbzuordnungen der Chart-Verbraucher):** Nach der Migration der Domain-Paletten auf `var(...)` liefen die String-Maps `FARBEN[...]` in [UnitEconomicsPage.tsx](src/features/finanzen/pages/UnitEconomicsPage.tsx) und [PerformancePage.tsx](src/features/produkt/pages/PerformancePage.tsx) ins Leere und fielen alle auf `var(--color-primary)` zurück. **Behoben:** Maps auf die semantischen Schlüssel umgestellt (inkl. `--color-primary-hover`), sodass die Reihen wieder unterscheidbar sind.

@@ -46,8 +46,8 @@ const ICONS: LucideIcon[] = [
   ShieldCheck,
 ];
 const FARBEN: Record<string, string> = {
-  '#FF7A3D': 'var(--color-accent)',
-  '#7CEFE6': 'color-mix(in srgb, var(--color-primary) 45%, white)',
+  'var(--color-accent)': 'var(--color-accent)',
+  'var(--color-primary-hover)': 'color-mix(in srgb, var(--color-primary) 45%, white)',
 };
 const farbeVon = (color: string | undefined): string =>
   (color ? FARBEN[color] : undefined) ?? 'var(--color-primary)';
