@@ -79,7 +79,7 @@ export function LocationPage() {
           />
 
           {/* Overline-Label: FIKTIVE VISUALISIERUNG */}
-          <div className="absolute top-[14px] left-[14px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.45)] rounded-[4px] px-[9px] py-[4px] font-mono text-badge font-bold text-[var(--color-primary)] tracking-[0.08em] uppercase z-[2]">
+          <div className="absolute top-[14px] left-[14px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.45)] rounded-[4px] px-[9px] py-[4px] font-mono text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] tracking-[0.08em] uppercase z-[2]">
             FIKTIVE VISUALISIERUNG
           </div>
 
@@ -107,7 +107,7 @@ export function LocationPage() {
             </p>
           </div>
 
-          <span className="text-badge font-mono px-[9px] py-[3px] rounded-[4px] bg-[rgba(0,217,198,0.1)] text-[var(--color-primary)] border border-solid border-[rgba(0,217,198,0.3)] font-bold">
+          <span className="text-badge font-mono px-[9px] py-[3px] rounded-[4px] bg-[rgba(0,217,198,0.1)] text-[color-mix(in_srgb,var(--color-primary)_55%,white)] border border-solid border-[rgba(0,217,198,0.3)] font-bold">
             MIETOBJEKT
           </span>
         </div>
@@ -131,7 +131,7 @@ export function LocationPage() {
               />
 
               {/* Overline-Label */}
-              <div className="absolute top-[10px] left-[10px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.4)] rounded-[3px] px-[7px] py-[3px] font-mono text-badge font-bold text-[var(--color-primary)] tracking-[0.06em] uppercase z-[2]">
+              <div className="absolute top-[10px] left-[10px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.4)] rounded-[3px] px-[7px] py-[3px] font-mono text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] tracking-[0.06em] uppercase z-[2]">
                 FIKTIVE VISUALISIERUNG
               </div>
 
@@ -153,7 +153,9 @@ export function LocationPage() {
                 {station.title}
               </h4>
               {/* Auftrag 083 / F15: Karte ist in beiden Themes dunkel, daher fester heller Grauton. */}
-              <span className="text-badge font-mono text-[var(--color-text-muted)]">FIKTIV</span>
+              <span className="text-badge font-mono text-[color-mix(in_srgb,var(--white)_70%,transparent)]">
+                FIKTIV
+              </span>
             </div>
           </div>
         ))}
