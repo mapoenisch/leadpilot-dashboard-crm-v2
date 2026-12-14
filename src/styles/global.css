@@ -206,9 +206,15 @@
 }
 
 @layer base {
-*, ::before, ::after {
-  --tw-border-style: none;
+  /* v3 lief ohne Preflight: `border` ohne `border-solid` zeichnete nur bei
+     Formularelementen (UA-Style). Tailwind 4 initialisiert --tw-border-style
+     auf solid; für Nicht-Formularelemente zurück auf none, damit Geometrie und
+     Darstellung dem v3-Stand entsprechen. border-solid & Co. bleiben wirksam. */
+  :where(:not(button, input, select, textarea)) {
+    --tw-border-style: none;
+  }
 }
+@layer base {
 * {
   box-sizing: border-box;
   margin: 0;
