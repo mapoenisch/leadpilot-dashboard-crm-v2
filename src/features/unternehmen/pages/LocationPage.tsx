@@ -183,26 +183,26 @@ export function LocationPage() {
           <div className="flex justify-between items-center flex-wrap gap-[8px]">
             <div className="flex items-center gap-[8px]">
               <span className="inline-block w-[8px] h-[8px] rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary)]" />
-              <span className="text-badge font-bold tracking-[0.08em] text-[var(--color-primary)] font-mono">
+              <span className="text-badge font-bold tracking-[0.08em] text-[color-mix(in_srgb,var(--color-primary)_55%,white)] font-mono">
                 HEADQUARTERS // STANDORTDATEN
               </span>
             </div>
-            <div className="flex items-center text-badge text-[var(--color-text-muted)] font-mono bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[8px] py-[2px] rounded-[4px]">
+            <div className="flex items-center text-badge text-[color-mix(in_srgb,var(--white)_70%,transparent)] font-mono bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[8px] py-[2px] rounded-[4px]">
               VERTRAGSDATEN
             </div>
           </div>
 
           {/* Address Block */}
           <div className="flex items-center gap-[16px] flex-wrap">
-            <div className="w-[44px] h-[44px] rounded-[8px] bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.4)] flex items-center justify-center text-[var(--color-primary)] shadow-[0_0_16px_rgba(0,217,198,0.2)] shrink-0">
+            <div className="w-[44px] h-[44px] rounded-[8px] bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.4)] flex items-center justify-center text-[color-mix(in_srgb,var(--color-primary)_55%,white)] shadow-[0_0_16px_rgba(0,217,198,0.2)] shrink-0">
               <Building size={22} />
             </div>
 
             <div className="flex flex-col gap-[2px]">
-              <div className="text-badge text-[var(--color-text-muted)] font-mono">
+              <div className="text-badge text-[color-mix(in_srgb,var(--white)_70%,transparent)] font-mono">
                 OFFIZIELLE ANSCHRIFT
               </div>
-              <h3 className="m-0 text-kpi-tile font-bold text-[var(--color-text)] font-display tracking-[-0.01em]">
+              <h3 className="m-0 text-kpi-tile font-bold text-[var(--white)] font-display tracking-[-0.01em]">
                 {STANDORT.address}
               </h3>
             </div>
@@ -239,21 +239,21 @@ export function LocationPage() {
               >
                 {/* Top: Icon & Tag */}
                 <div className="flex justify-between items-center">
-                  <div className="w-[34px] h-[34px] rounded-[6px] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.25)] flex items-center justify-center text-[var(--color-primary)]">
+                  <div className="w-[34px] h-[34px] rounded-[6px] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.25)] flex items-center justify-center text-[color-mix(in_srgb,var(--color-primary)_55%,white)]">
                     <Icon size={17} />
                   </div>
-                  <span className="text-badge font-bold text-[var(--color-primary-hover)] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[7px] py-[2px] rounded-[4px] font-mono">
+                  <span className="text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[7px] py-[2px] rounded-[4px] font-mono">
                     {tag}
                   </span>
                 </div>
 
                 {/* Key */}
-                <div className="text-badge font-bold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
+                <div className="text-badge font-bold text-[color-mix(in_srgb,var(--white)_70%,transparent)] uppercase tracking-[0.04em]">
                   {key}
                 </div>
 
                 {/* Value */}
-                <div className="text-body-sm font-semibold text-[var(--color-text)] leading-[1.5]">
+                <div className="text-body-sm font-semibold text-[var(--white)] leading-[1.5]">
                   {val}
                 </div>
               </div>
