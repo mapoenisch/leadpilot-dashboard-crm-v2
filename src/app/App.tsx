@@ -75,7 +75,7 @@ function RouteFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="p-[2rem] text-[14px] text-[var(--color-text-muted,#94a3b8)]"
+      className="p-[2rem] text-sm text-[var(--color-text-muted,#94a3b8)]"
     >
       Ansicht wird geladen …
     </div>
@@ -109,7 +109,7 @@ export function App() {
                           <div
                             role="status"
                             aria-live="polite"
-                            className="p-[2rem] text-[14px] text-[var(--color-text-muted,#94a3b8)]"
+                            className="p-[2rem] text-sm text-[var(--color-text-muted,#94a3b8)]"
                           >
                             Anmeldung wird geladen …
                           </div>
@@ -204,7 +204,7 @@ export function App() {
                                 <div
                                   role="status"
                                   aria-live="polite"
-                                  className="p-[2rem] text-[14px] text-[var(--color-text-muted,#94a3b8)]"
+                                  className="p-[2rem] text-sm text-[var(--color-text-muted,#94a3b8)]"
                                 >
                                   Ansicht wird geladen …
                                 </div>

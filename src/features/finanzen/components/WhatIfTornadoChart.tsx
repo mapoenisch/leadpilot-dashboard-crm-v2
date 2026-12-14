@@ -37,7 +37,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-[11px] text-text-muted hover:text-text cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-badge text-text-muted hover:text-text cursor-pointer"
           aria-expanded={showTable}
           aria-label={showTable ? 'Tabelle verbergen' : 'Wertetabelle einblenden'}
         >
@@ -54,7 +54,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
       {/* Tornado Diagramm-Container */}
       <div className="flex flex-col gap-3 rounded-lg border border-border bg-slate-900/40 p-3.5">
         {/* Kopf-Legende */}
-        <div className="grid grid-cols-[140px_1fr_2px_1fr] border-b border-border/80 pb-1.5 text-[11px] text-text-muted">
+        <div className="grid grid-cols-[140px_1fr_2px_1fr] border-b border-border/80 pb-1.5 text-badge text-text-muted">
           <span>Hebel</span>
           <span className="pr-3 text-right text-[#FF7A3D]">◀ Ungünstiger Fall (Downside)</span>
           <span className="bg-slate-600" />
@@ -80,7 +80,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
               {/* Spalte 1: Label und aktueller Wert */}
               <div className="flex flex-col pr-2">
                 <span className="font-semibold text-text">{item.label}</span>
-                <span className="text-[11px] text-text-muted">
+                <span className="text-badge text-text-muted">
                   Ist: {item.currentValue.toLocaleString('de-DE')} {item.unit}
                 </span>
               </div>
@@ -111,8 +111,8 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                     fill={`url(#grad-unfav-${item.key})`}
                   />
                 </svg>
-                <span className="pointer-events-none absolute right-3 flex items-center gap-1 text-[11px] font-semibold text-white drop-shadow-xs">
-                  <span className="text-[10px] font-normal opacity-90">
+                <span className="pointer-events-none absolute right-3 flex items-center gap-1 text-badge font-semibold text-white drop-shadow-xs">
+                  <span className="text-badge font-normal opacity-90">
                     ({item.unfavorableChange})
                   </span>
                   <span>{formatEuro(item.unfavorableArrDelta)}</span>
@@ -148,9 +148,9 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                     fill={`url(#grad-fav-${item.key})`}
                   />
                 </svg>
-                <span className="pointer-events-none absolute left-3 flex items-center gap-1 text-[11px] font-semibold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                <span className="pointer-events-none absolute left-3 flex items-center gap-1 text-badge font-semibold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                   <span>{formatEuro(item.favorableArrDelta)}</span>
-                  <span className="text-[10px] font-normal opacity-90">
+                  <span className="text-badge font-normal opacity-90">
                     ({item.favorableChange})
                   </span>
                 </span>

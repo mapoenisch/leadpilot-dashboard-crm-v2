@@ -30,10 +30,10 @@ export function OrganisationStructure() {
         {/* Header / Titelzeile */}
         <div className="border-0 border-b border-solid border-[rgba(255,255,255,0.07)] w-full flex items-center justify-between flex-wrap gap-[var(--space-2)] pb-[var(--space-3)]">
           <div>
-            <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-primary">
+            <span className="text-badge font-semibold tracking-[0.08em] uppercase text-primary">
               Organigramm · Unternehmensdaten
             </span>
-            <h2 className="font-display text-[17px] font-semibold text-text mt-[2px] mb-0 mr-0 ml-0">
+            <h2 className="font-display text-dash-title font-semibold text-text mt-[2px] mb-0 mr-0 ml-0">
               Funktionale Organisation & Führungsspanne
             </h2>
           </div>
@@ -80,10 +80,10 @@ export function OrganisationStructure() {
             className="flex items-center justify-between flex-wrap gap-[var(--space-3)] border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.04)] px-[var(--space-4)] py-[var(--space-3)]"
           >
             <div className="flex items-center gap-[var(--space-3)] flex-wrap">
-              <span className="font-display font-semibold text-[15px] text-text">{total.role}</span>
+              <span className="font-display font-semibold text-body text-text">{total.role}</span>
               <Badge variant="cyan">{total.fte}</Badge>
             </div>
-            <span className="text-[13px] text-[var(--color-text-muted)]">{total.staffing}</span>
+            <span className="text-body-sm text-[var(--color-text-muted)]">{total.staffing}</span>
           </Card>
         </div>
       </div>

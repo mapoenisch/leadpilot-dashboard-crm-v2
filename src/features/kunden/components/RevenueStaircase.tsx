@@ -93,10 +93,10 @@ export const RevenueStaircase: React.FC = () => {
       <div className="staircase-header flex justify-between items-start flex-wrap gap-[8px]">
         <div>
           <div className="flex items-center gap-[8px] flex-wrap">
-            <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.04em] uppercase px-[8px] py-[2px]">
+            <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.04em] uppercase px-[8px] py-[2px]">
               UMSATZ-STAFFEL
             </span>
-            <span className="text-[12px] text-[var(--color-text-muted)]">
+            <span className="text-meta text-[var(--color-text-muted)]">
               Kumulativer ARR-Stufenaufbau der Branchensegmente
             </span>
           </div>
@@ -106,8 +106,8 @@ export const RevenueStaircase: React.FC = () => {
         </div>
 
         <div className="rounded-[6px] border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.08)] text-right px-[10px] py-[4px]">
-          <span className="block text-[11px] text-[var(--color-text-muted)]">Gesamtsumme ARR</span>
-          <strong className="font-display text-[15px] text-primary">411.840 €</strong>
+          <span className="block text-badge text-[var(--color-text-muted)]">Gesamtsumme ARR</span>
+          <strong className="font-display text-body text-primary">411.840 €</strong>
         </div>
       </div>
 
@@ -131,7 +131,7 @@ export const RevenueStaircase: React.FC = () => {
               {/* Stufen-Header */}
               <div className="flex justify-between items-center flex-wrap gap-[4px]">
                 <span
-                  className="text-[11px] font-bold rounded px-[6px] py-[2px]"
+                  className="text-badge font-bold rounded px-[6px] py-[2px]"
                   // G39 Welle 2: Badge in Stufenfarbe (Domain-Daten).
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Stufenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
                   style={{
@@ -141,24 +141,24 @@ export const RevenueStaircase: React.FC = () => {
                 >
                   Stufe 0{idx + 1}
                 </span>
-                <span className="text-[11px] text-[var(--color-text-muted)]">
+                <span className="text-badge text-[var(--color-text-muted)]">
                   Kundenanteil: {step.anteil}
                 </span>
               </div>
 
               {/* Name & Kunden */}
               <div>
-                <h5 className="font-bold text-[13.5px] text-text mt-[2px] mb-0 mr-0 ml-0">
+                <h5 className="font-bold text-body-sm text-text mt-[2px] mb-0 mr-0 ml-0">
                   {step.name}
                 </h5>
-                <span className="text-[12px] text-[var(--color-text-muted)]">{step.kunden}</span>
+                <span className="text-meta text-[var(--color-text-muted)]">{step.kunden}</span>
               </div>
 
               {/* Segmentbeitrag */}
               <div className="border-0 border-t border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] flex justify-between items-baseline flex-wrap gap-[4px] pt-[4px]">
-                <span className="text-[11px] text-[var(--color-text-muted)]">Segmentbeitrag:</span>
+                <span className="text-badge text-[var(--color-text-muted)]">Segmentbeitrag:</span>
                 <strong
-                  className="text-[13px]"
+                  className="text-body-sm"
                   // G39 Welle 2: Wert in Stufenfarbe (Domain-Daten).
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Stufenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
                   style={{ color: step.color }}
@@ -169,8 +169,8 @@ export const RevenueStaircase: React.FC = () => {
 
               {/* Kumulierter ARR */}
               <div className="flex justify-between items-baseline flex-wrap gap-[4px]">
-                <span className="text-[11px] text-[var(--color-text-muted)]">Kumulierter ARR:</span>
-                <strong className="font-display text-[14px] text-text">
+                <span className="text-badge text-[var(--color-text-muted)]">Kumulierter ARR:</span>
+                <strong className="font-display text-sm text-text">
                   {step.kumuliertArr.toLocaleString('de-DE')} €
                 </strong>
               </div>
@@ -187,7 +187,7 @@ export const RevenueStaircase: React.FC = () => {
                   }}
                 />
               </div>
-              <span className="text-[10.5px] text-right text-[var(--color-text-muted)]">
+              <span className="text-badge text-right text-[var(--color-text-muted)]">
                 {stepPercent} % vom Gesamt-ARR
               </span>
             </div>

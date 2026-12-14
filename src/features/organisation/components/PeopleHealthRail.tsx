@@ -31,17 +31,17 @@ export const PeopleHealthRail: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
             PEOPLE HEALTH
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Organisations- & Personalkennzahlen im Überblick
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           People-Health-Leiste & Kennzahlenprofil
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Übersicht der zentralen personalwirtschaftlichen Messgrößen{dateText}.
         </p>
       </div>
@@ -50,7 +50,7 @@ export const PeopleHealthRail: React.FC = () => {
       <div
         role="note"
         aria-label="Neutralitätshinweis"
-        className="rounded-md border border-solid border-border bg-[rgba(255,255,255,0.02)] flex items-center gap-[10px] flex-wrap text-[12px] leading-[1.4] text-[var(--color-text-muted)] px-[14px] py-[10px]"
+        className="rounded-md border border-solid border-border bg-[rgba(255,255,255,0.02)] flex items-center gap-[10px] flex-wrap text-meta leading-[1.4] text-[var(--color-text-muted)] px-[14px] py-[10px]"
       >
         <span className="font-bold text-text">ℹ️ Hinweis:</span>
         <span>Kennzahlen im Überblick; keine nachgewiesenen Wirkzusammenhänge.</span>
@@ -67,7 +67,7 @@ export const PeopleHealthRail: React.FC = () => {
               key={m.label}
               className={`rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] flex flex-col justify-between gap-[8px] min-w-0 box-border [overflow-wrap:anywhere] break-words p-[14px] ${isFluktuation ? 'border-l-4 border-l-[var(--color-warning,#FFB800)]' : isAufwand ? 'border-l-4 border-l-[var(--color-primary,#00D9C6)]' : ''}`}
             >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.04em] [overflow-wrap:anywhere] text-[var(--color-text-muted)]">
+              <span className="text-badge font-semibold uppercase tracking-[0.04em] [overflow-wrap:anywhere] text-[var(--color-text-muted)]">
                 {m.label}
               </span>
 

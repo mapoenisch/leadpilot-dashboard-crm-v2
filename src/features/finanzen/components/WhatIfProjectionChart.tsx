@@ -83,7 +83,7 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-[11px] text-text-muted hover:text-text cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-badge text-text-muted hover:text-text cursor-pointer"
           aria-expanded={showTable}
           aria-label={showTable ? 'Tabelle verbergen' : 'Wertetabelle einblenden'}
         >

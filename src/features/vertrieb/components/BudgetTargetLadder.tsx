@@ -111,17 +111,17 @@ export const BudgetTargetLadder: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-[11px] font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
+          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-badge font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
             BUDGET-ZU-ZIEL-LEITER
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Prüfbare Kette: Budget ➔ MQL ➔ SQL ➔ Neukunden
           </span>
         </div>
         <h3 className="m-0 text-[clamp(1.1rem,4vw,1.25rem)] font-bold text-text font-display [overflow-wrap:anywhere]">
           Wachstumspfad: Mitteleinsatz bis Neukundenabschluss
         </h3>
-        <p className="m-0 text-[13px] text-[var(--color-text-muted)] leading-[1.5]">
+        <p className="m-0 text-body-sm text-[var(--color-text-muted)] leading-[1.5]">
           Durchgängige Nachverfolgung der Zielkette vom Marketing-Spend über qualifizierte Kontakte
           bis zum Neukundenwachstum auf {targetCustomersMo} Abschlüsse/Monat im Januar 2027.
         </p>
@@ -136,42 +136,42 @@ export const BudgetTargetLadder: React.FC = () => {
           >
             {/* Sprossen-Header */}
             <div className="flex justify-between items-center flex-wrap gap-[4px]">
-              <span className="text-[11px] font-bold text-primary tracking-[0.04em]">
+              <span className="text-badge font-bold text-primary tracking-[0.04em]">
                 SPROSSE {rung.step} VON 4
               </span>
-              <span className="text-[10px] font-semibold px-[6px] py-[2px] rounded-[4px] bg-[rgba(255,255,255,0.06)] text-[var(--color-text-muted)] uppercase">
+              <span className="text-badge font-semibold px-[6px] py-[2px] rounded-[4px] bg-[rgba(255,255,255,0.06)] text-[var(--color-text-muted)] uppercase">
                 {rung.badge}
               </span>
             </div>
 
             <div>
-              <h4 className="m-0 text-[14px] text-text font-bold">{rung.title}</h4>
+              <h4 className="m-0 text-sm text-text font-bold">{rung.title}</h4>
             </div>
 
             {/* Ist 2025 Block */}
             <div className="px-[12px] py-[10px] rounded-[6px] bg-[rgba(255,255,255,0.03)] border border-solid border-border flex flex-col gap-[2px] min-w-0">
-              <span className="text-[10px] text-[var(--color-text-muted)] uppercase font-semibold">
+              <span className="text-badge text-[var(--color-text-muted)] uppercase font-semibold">
                 Ist FY 2025
               </span>
-              <span className="text-[15px] font-bold text-text">{rung.metricCurrent}</span>
-              <span className="text-[11px] text-[var(--color-text-muted)]">
+              <span className="text-body font-bold text-text">{rung.metricCurrent}</span>
+              <span className="text-badge text-[var(--color-text-muted)]">
                 {rung.metricCurrentSub}
               </span>
             </div>
 
             {/* Ziel Jan. 2027 Block */}
             <div className="px-[12px] py-[10px] rounded-[6px] bg-[rgba(0,217,198,0.06)] border border-solid border-[rgba(0,217,198,0.25)] flex flex-col gap-[2px] min-w-0">
-              <span className="text-[10px] text-primary uppercase font-semibold">
+              <span className="text-badge text-primary uppercase font-semibold">
                 Zielplanung Jan. 2027
               </span>
-              <span className="text-[15px] font-bold text-primary">{rung.metricTarget}</span>
-              <span className="text-[11px] text-[var(--color-text-muted)]">
+              <span className="text-body font-bold text-primary">{rung.metricTarget}</span>
+              <span className="text-badge text-[var(--color-text-muted)]">
                 {rung.metricTargetSub}
               </span>
             </div>
 
             {/* Conversion / Kriterium */}
-            <div className="mt-auto pt-[10px] border-t border-solid border-border text-[11px] text-[var(--color-text-muted)] leading-[1.4]">
+            <div className="mt-auto pt-[10px] border-t border-solid border-border text-badge text-[var(--color-text-muted)] leading-[1.4]">
               <strong className="text-text">Verknüpfung:</strong> {rung.conversionOrRule}
             </div>
           </article>
@@ -180,10 +180,10 @@ export const BudgetTargetLadder: React.FC = () => {
 
       {/* Parallele Testversionen-/Self-Service-Notiz (außerhalb der linearen Kette) */}
       <div className="px-[14px] py-[12px] rounded-[var(--radius-md,8px)] border border-solid border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.02)] flex items-start gap-[10px] min-w-0">
-        <span className="text-[16px]">ℹ️</span>
+        <span className="text-body">ℹ️</span>
         <div className="flex flex-col gap-[3px] min-w-0">
-          <strong className="text-[12px] text-text">Parallele Testversionen (Self-Service)</strong>
-          <span className="text-[12px] text-[var(--color-text-muted)] leading-[1.4]">
+          <strong className="text-meta text-text">Parallele Testversionen (Self-Service)</strong>
+          <span className="text-meta text-[var(--color-text-muted)] leading-[1.4]">
             Im FY 2025 wurden {testsRow[5]} Testversionen gestartet (Ø {testsRow[6]} / Monat,{' '}
             {testsRow[7]}). Da dieser Wert parallel zum vertrieblichen Qualifizierungspfad (
             {sqlRow[5]} SQL) verläuft und Self-Service-Nutzer einschließt, wird er als flankierender

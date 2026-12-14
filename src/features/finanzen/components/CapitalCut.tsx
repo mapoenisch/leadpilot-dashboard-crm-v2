@@ -138,17 +138,17 @@ export const CapitalCut: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
             KAPITAL-SCHNITT
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Mittelverwendung (Aktiva) ↔ Finanzierung (Passiva)
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           Bilanzschnitt: Herkunft & Verwendung der Mittel (GJ 2025)
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Gleichwertige Gegenüberstellung von investiertem Vermögen und Kapitalstruktur bei einer
           Bilanzsumme von {totalAktivaRow[1]}.
         </p>
@@ -164,12 +164,12 @@ export const CapitalCut: React.FC = () => {
         <article className="rounded-md border border-solid border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-center flex-wrap gap-[6px]">
             <div>
-              <span className="text-[10px] font-bold uppercase text-primary">LINKE HÄLFTE</span>
-              <h4 className="mt-[2px] mb-0 mr-0 ml-0 text-[15px] font-bold text-text">
+              <span className="text-badge font-bold uppercase text-primary">LINKE HÄLFTE</span>
+              <h4 className="mt-[2px] mb-0 mr-0 ml-0 text-body font-bold text-text">
                 Mittelverwendung (Aktiva)
               </h4>
             </div>
-            <strong className="text-[16px] text-primary">{totalAktivaRow[1]}</strong>
+            <strong className="text-body text-primary">{totalAktivaRow[1]}</strong>
           </div>
 
           {/* Proportionaler Balken */}
@@ -205,18 +205,18 @@ export const CapitalCut: React.FC = () => {
                       // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Bilanzposition), siehe Auftrag 055 Entscheidung 2
                       style={{ backgroundColor: sec.color }}
                     />
-                    <span className="text-[12px] font-semibold text-text">{sec.title}</span>
+                    <span className="text-meta font-semibold text-text">{sec.title}</span>
                   </div>
                   <div className="flex items-center gap-[6px]">
-                    <strong className="text-[13px] text-text">{sec.amountText}</strong>
-                    <span className="text-[11px] text-[var(--color-text-muted)]">
+                    <strong className="text-body-sm text-text">{sec.amountText}</strong>
+                    <span className="text-badge text-[var(--color-text-muted)]">
                       ({sec.share} %)
                     </span>
                   </div>
                 </div>
 
                 {sec.subItems.length > 0 && (
-                  <div className="flex flex-col gap-[2px] pl-[14px] text-[11px] text-[var(--color-text-muted)]">
+                  <div className="flex flex-col gap-[2px] pl-[14px] text-badge text-[var(--color-text-muted)]">
                     {sec.subItems.map((sub, i) => (
                       <div key={i} className="flex justify-between">
                         <span>{sub[0].trim()}</span>
@@ -234,12 +234,12 @@ export const CapitalCut: React.FC = () => {
         <article className="rounded-md border border-solid border-border border-t-4 border-t-accent bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-center flex-wrap gap-[6px]">
             <div>
-              <span className="text-[10px] font-bold uppercase text-accent">RECHTE HÄLFTE</span>
-              <h4 className="mt-[2px] mb-0 mr-0 ml-0 text-[15px] font-bold text-text">
+              <span className="text-badge font-bold uppercase text-accent">RECHTE HÄLFTE</span>
+              <h4 className="mt-[2px] mb-0 mr-0 ml-0 text-body font-bold text-text">
                 Finanzierung (Passiva)
               </h4>
             </div>
-            <strong className="text-[16px] text-accent">{totalPassivaRow[1]}</strong>
+            <strong className="text-body text-accent">{totalPassivaRow[1]}</strong>
           </div>
 
           {/* Proportionaler Balken */}
@@ -275,18 +275,18 @@ export const CapitalCut: React.FC = () => {
                       // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Bilanzposition), siehe Auftrag 055 Entscheidung 2
                       style={{ backgroundColor: sec.color }}
                     />
-                    <span className="text-[12px] font-semibold text-text">{sec.title}</span>
+                    <span className="text-meta font-semibold text-text">{sec.title}</span>
                   </div>
                   <div className="flex items-center gap-[6px]">
-                    <strong className="text-[13px] text-text">{sec.amountText}</strong>
-                    <span className="text-[11px] text-[var(--color-text-muted)]">
+                    <strong className="text-body-sm text-text">{sec.amountText}</strong>
+                    <span className="text-badge text-[var(--color-text-muted)]">
                       ({sec.share} %)
                     </span>
                   </div>
                 </div>
 
                 {sec.subItems.length > 0 && (
-                  <div className="flex flex-col gap-[2px] pl-[14px] text-[11px] text-[var(--color-text-muted)]">
+                  <div className="flex flex-col gap-[2px] pl-[14px] text-badge text-[var(--color-text-muted)]">
                     {sec.subItems.map((sub, i) => (
                       <div key={i} className="flex justify-between">
                         <span>{sub[0].trim()}</span>

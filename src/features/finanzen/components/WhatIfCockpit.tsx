@@ -149,7 +149,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             aria-label="Monatlicher Churn in Prozent"
             className="w-full accent-[#00D9C6] cursor-pointer"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-text-muted">
+          <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>1,0 %</span>
             <span>Basis: 2,8 %</span>
             <span>4,5 %</span>
@@ -188,7 +188,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             aria-label="Sales Cycle in Tagen"
             className="w-full accent-[#00D9C6] cursor-pointer"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-text-muted">
+          <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>20 Tage</span>
             <span>Basis: 38 Tage</span>
             <span>60 Tage</span>
@@ -227,7 +227,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             aria-label="Marketing-Budget pro Jahr in Euro"
             className="w-full accent-[#00D9C6] cursor-pointer"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-text-muted">
+          <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>30.000 €</span>
             <span>Basis: 65.000 €</span>
             <span>150.000 €</span>
@@ -264,7 +264,7 @@ export const WhatIfCockpit: React.FC<WhatIfCockpitProps> = ({ initialParams }) =
             aria-label="Win-Rate in Prozent"
             className="w-full accent-[#00D9C6] cursor-pointer"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-text-muted">
+          <div className="mt-1 flex justify-between text-badge text-text-muted">
             <span>6,0 %</span>
             <span>Basis: 12,0 %</span>
             <span>24,0 %</span>

@@ -11,7 +11,7 @@ export interface FunnelBottleneckAlertProps {
 }
 
 const UnknownDurationNote = ({ count }: { count: number }) => (
-  <p className="mt-2 text-[11px] text-text-muted" data-testid="funnel-unknown-duration">
+  <p className="mt-2 text-badge text-text-muted" data-testid="funnel-unknown-duration">
     {count} Deals ohne bekannte Verweildauer (vor v3.1 angelegt).
   </p>
 );
@@ -94,7 +94,7 @@ export const FunnelBottleneckAlert = memo(function FunnelBottleneckAlert({
                 {primaryBottleneck.stageName}“
               </span>
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full border border-solid border-[#FF7A3D]/30 bg-[#FF7A3D]/15 px-2 py-0.5 text-[10.5px] font-semibold text-[#FF7A3D]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-solid border-[#FF7A3D]/30 bg-[#FF7A3D]/15 px-2 py-0.5 text-badge font-semibold text-[#FF7A3D]">
               <Clock size={11} aria-hidden="true" />
               Plan: {primaryBottleneck.planDays} Tage (Schwelle: {primaryBottleneck.thresholdDays}{' '}
               d)
@@ -109,7 +109,7 @@ export const FunnelBottleneckAlert = memo(function FunnelBottleneckAlert({
 
           {bottlenecks.length > 1 && (
             <div className="mt-3 border-t border-solid border-[#FF7A3D]/20 pt-2.5">
-              <span className="text-[11px] font-semibold text-text-muted">
+              <span className="text-badge font-semibold text-text-muted">
                 Weitere erkannte Verzögerungen ({bottlenecks.length - 1}):
               </span>
               <ul className="mt-1 list-none space-y-1 p-0 text-xs text-text-muted">

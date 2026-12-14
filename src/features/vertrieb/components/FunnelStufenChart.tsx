@@ -60,7 +60,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
             return (
               <div
                 className={cn(
-                  'flex flex-wrap items-center gap-1.5 text-[12px] font-bold leading-tight',
+                  'flex flex-wrap items-center gap-1.5 text-meta font-bold leading-tight',
                   innen
                     ? 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)]'
                     : 'text-[var(--color-text-primary)]',
@@ -69,7 +69,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
                 <span>
                   Ist: {formatAnzahl(stufe.liveCount)} {stufe.einheit}
                 </span>
-                <span className="opacity-75 text-[11px] font-normal">
+                <span className="opacity-75 text-badge font-normal">
                   (Plan: {formatAnzahl(stufe.planCount)})
                 </span>
               </div>
@@ -79,7 +79,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
           return (
             <span
               className={cn(
-                'whitespace-nowrap text-[12.5px] font-bold',
+                'whitespace-nowrap text-meta font-bold',
                 innen
                   ? 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55)]'
                   : 'text-[var(--color-text-primary)]',
@@ -87,7 +87,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
             >
               {formatAnzahl(stufe.count)} {stufe.einheit}
               {mode === 'live' && stufe.amountEuro && stufe.amountEuro > 0 ? (
-                <span className="ml-1.5 text-[11px] font-semibold opacity-90">
+                <span className="ml-1.5 text-badge font-semibold opacity-90">
                   ({stufe.amountEuro.toLocaleString('de-DE')} €)
                 </span>
               ) : null}
@@ -98,13 +98,11 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
         return (
           <li key={stufe.name} className="flex flex-col gap-1">
             <div className="grid grid-cols-1 items-center gap-x-3 gap-y-1 sm:grid-cols-[130px_minmax(0,1fr)]">
-              <div className="flex min-w-0 flex-col text-[12px] leading-tight">
+              <div className="flex min-w-0 flex-col text-meta leading-tight">
                 <strong className="break-words text-[var(--color-text-primary)]">
                   {stufe.name}
                 </strong>
-                <span className="text-[11px] text-[var(--color-text-muted)]">
-                  Stufe {index + 1}
-                </span>
+                <span className="text-badge text-[var(--color-text-muted)]">Stufe {index + 1}</span>
               </div>
               <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
                 <div
@@ -125,7 +123,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
                 </div>
                 {innen ? null : renderWert()}
                 {stufe.hebel ? (
-                  <span className="funnel-hebel inline-flex items-center gap-1.5 rounded-full border border-solid px-2.5 py-0.5 text-[11.5px] font-semibold">
+                  <span className="funnel-hebel inline-flex items-center gap-1.5 rounded-full border border-solid px-2.5 py-0.5 text-badge font-semibold">
                     <AlertTriangle size={12} aria-hidden="true" />
                     {stufe.hebel}
                   </span>
@@ -135,10 +133,10 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
 
             {naechste ? (
               <div className="flex flex-wrap items-center gap-2 sm:pl-[142px]">
-                <span className="text-[10px] text-primary opacity-70" aria-hidden="true">
+                <span className="text-badge text-primary opacity-70" aria-hidden="true">
                   •
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-solid border-border-soft bg-background-deep px-2 py-0.5 text-[11px] text-[var(--color-text-muted)]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-solid border-border-soft bg-background-deep px-2 py-0.5 text-badge text-[var(--color-text-muted)]">
                   <span>Conversion: </span>
                   <strong className="funnel-quote text-text">
                     {stufe.conversionText ?? formatQuote(naechste.count, stufe.count)}
@@ -148,7 +146,7 @@ export function FunnelStufenChart({ stufen, mode = 'plan' }: FunnelStufenChartPr
                 {mode === 'vergleich' && hasDelta && (
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-[10.5px] font-bold',
+                      'inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-badge font-bold',
                       isPositive &&
                         'border border-emerald-500/30 bg-emerald-500/15 text-emerald-400',
                       isNegative && 'border border-[#FF7A3D]/30 bg-[#FF7A3D]/15 text-[#FF7A3D]',

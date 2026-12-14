@@ -152,7 +152,7 @@ export function MembersPage() {
       render: (m) => (
         <div className="flex flex-col">
           <span className="font-medium text-text">{m.email}</span>
-          <span className="text-[11px] text-[var(--color-text-muted)]">ID: {m.userId}</span>
+          <span className="text-badge text-[var(--color-text-muted)]">ID: {m.userId}</span>
         </div>
       ),
     },

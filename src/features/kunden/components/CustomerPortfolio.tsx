@@ -86,10 +86,10 @@ export const CustomerPortfolio: React.FC = () => {
       {/* Header */}
       <div className="portfolio-header flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
             PORTFOLIO-RAUMKARTE
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             2D-Portfolio nach ARR und aktiven Nutzern
           </span>
         </div>
@@ -98,7 +98,7 @@ export const CustomerPortfolio: React.FC = () => {
           {TOP10.title}
         </h3>
 
-        <div className="flex gap-[8px] flex-wrap items-center text-[12px] text-[var(--color-text-muted)] [overflow-wrap:break-word] break-words">
+        <div className="flex gap-[8px] flex-wrap items-center text-meta text-[var(--color-text-muted)] [overflow-wrap:break-word] break-words">
           <span>
             Tatsächlicher Wertebereich:{' '}
             <strong>
@@ -365,13 +365,13 @@ export const CustomerPortfolio: React.FC = () => {
       </div>
 
       {/* Form- & Farblegende (Nicht nur farbcodiert!) */}
-      <div className="portfolio-legend flex justify-between items-center flex-wrap gap-[12px] rounded-[6px] border border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] bg-[rgba(255,255,255,0.03)] text-[12px] px-[12px] py-[8px]">
+      <div className="portfolio-legend flex justify-between items-center flex-wrap gap-[12px] rounded-[6px] border border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] bg-[rgba(255,255,255,0.03)] text-meta px-[12px] py-[8px]">
         <div className="flex gap-[16px] flex-wrap items-center">
           <strong className="text-text">Legende Branchen:</strong>
           {Object.entries(BRANCHE_STYLES).map(([branche, s]) => (
             <div key={branche} className="flex items-center gap-[6px]">
               <span
-                className="text-[14px] leading-[1]"
+                className="text-sm leading-[1]"
                 // G39 Welle 2: Symbolfarbe aus Domain-Daten (BRANCHE_STYLES).
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Domain-Daten), siehe Auftrag 055 Entscheidung 2
                 style={{ color: s.color }}
@@ -386,7 +386,7 @@ export const CustomerPortfolio: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowTable(!showTable)}
-          className="rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.1)] cursor-pointer font-semibold text-[11.5px] text-primary px-[10px] py-[4px]"
+          className="rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.1)] cursor-pointer font-semibold text-badge text-primary px-[10px] py-[4px]"
         >
           {showTable ? 'Tabelle ausblenden' : 'Tabelle anzeigen'}
         </button>

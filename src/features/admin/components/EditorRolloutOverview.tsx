@@ -106,13 +106,13 @@ export function EditorRolloutOverview({
         </div>
       </dl>
       {data.offeneEntscheidungen > 0 && data.stufe > 0 && (
-        <p className="m-0 mt-2 text-[11px] text-[var(--color-text-muted)]">
+        <p className="m-0 mt-2 text-badge text-[var(--color-text-muted)]">
           Nutzer mit offener oder verfallener Entscheidung bleiben im alten Editor, bis unten
           entschieden ist.
         </p>
       )}
       {data.notiz && (
-        <p className="m-0 mt-2 text-[11px] text-[var(--color-text-muted)]">Notiz: {data.notiz}</p>
+        <p className="m-0 mt-2 text-badge text-[var(--color-text-muted)]">Notiz: {data.notiz}</p>
       )}
     </section>
   );

@@ -151,17 +151,17 @@ export const BalancedScorecardPath: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-[11px] font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
+          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-badge font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
             BALANCED SCORECARD
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Kausale Wirkungskette nach Kaplan & Norton
           </span>
         </div>
         <h3 className="m-0 text-[clamp(1.1rem,4vw,1.25rem)] font-bold text-text font-display [overflow-wrap:anywhere]">
           Wirkungsbahn: Lernen → Prozesse → Kunde → Finanzen
         </h3>
-        <p className="m-0 text-[13px] text-[var(--color-text-muted)] leading-[1.5]">
+        <p className="m-0 text-body-sm text-[var(--color-text-muted)] leading-[1.5]">
           Strukturierte Kausalkette der Steuerungsdimensionen: Vom Befähigen der Organisation über
           optimierte Kernprozesse bis zur Kundenzufriedenheit und finanziellen Tragfähigkeit.
         </p>
@@ -191,17 +191,17 @@ export const BalancedScorecardPath: React.FC = () => {
                 <div className="flex items-center justify-between flex-wrap gap-[8px]">
                   <div className="flex items-center gap-[8px] flex-wrap">
                     <span
-                      className={`inline-flex items-center justify-center w-[22px] h-[22px] rounded-full text-[11px] font-extrabold text-[#001A17] ${accent.badge}`}
+                      className={`inline-flex items-center justify-center w-[22px] h-[22px] rounded-full text-badge font-extrabold text-[#001A17] ${accent.badge}`}
                     >
                       {step.stepNumber}
                     </span>
                     <span
-                      className={`text-[11px] font-bold tracking-[0.04em] uppercase ${accent.label}`}
+                      className={`text-badge font-bold tracking-[0.04em] uppercase ${accent.label}`}
                     >
                       {step.badgeText}
                     </span>
                   </div>
-                  <strong className="text-[14px] text-text">{step.perspective.name}</strong>
+                  <strong className="text-sm text-text">{step.perspective.name}</strong>
                 </div>
 
                 {/* KPIs der Perspektive */}
@@ -209,7 +209,7 @@ export const BalancedScorecardPath: React.FC = () => {
                   {kpiItems.map((kpi, kIdx) => (
                     <div
                       key={kIdx}
-                      className="px-[10px] py-[6px] rounded-[6px] bg-[rgba(255,255,255,0.02)] border border-solid border-border text-[12.5px] text-text font-medium [overflow-wrap:anywhere] box-border min-w-0"
+                      className="px-[10px] py-[6px] rounded-[6px] bg-[rgba(255,255,255,0.02)] border border-solid border-border text-meta text-text font-medium [overflow-wrap:anywhere] box-border min-w-0"
                     >
                       {kpi}
                     </div>
@@ -224,8 +224,8 @@ export const BalancedScorecardPath: React.FC = () => {
                   aria-label={`Wirkungsübergang von ${step.nextConnector.fromName} nach ${step.nextConnector.toName}`}
                   className="bsc-connector-box"
                 >
-                  <span className="text-[18px] text-primary shrink-0 leading-[1]">⬇</span>
-                  <p className="m-0 text-[12px] text-[var(--color-text-muted)] leading-[1.45] [overflow-wrap:anywhere]">
+                  <span className="text-dash-title text-primary shrink-0 leading-[1]">⬇</span>
+                  <p className="m-0 text-meta text-[var(--color-text-muted)] leading-[1.45] [overflow-wrap:anywhere]">
                     <strong className="text-text">Kausalitätsbrücke: </strong>
                     {step.nextConnector.causeEffectStatement}
                   </p>

@@ -58,10 +58,10 @@ export const SegmentFields: React.FC = () => {
       {/* Header */}
       <div className="segment-header flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
             HINGUCKER-GRAFIK · TREEMAP
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Segment-Felder nach ARR-Flächengröße (Basis: 411.840 € Gesamt-ARR)
           </span>
         </div>
@@ -70,7 +70,7 @@ export const SegmentFields: React.FC = () => {
           {SEGMENTE.title}
         </h3>
 
-        <div className="flex gap-[12px] flex-wrap items-center text-[12px] text-[var(--color-text-muted)]">
+        <div className="flex gap-[12px] flex-wrap items-center text-meta text-[var(--color-text-muted)]">
           <span>
             Flächengrößen = <strong>ARR-Umsatzbeitrag (100 %)</strong>
           </span>
@@ -93,30 +93,28 @@ export const SegmentFields: React.FC = () => {
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-[11px] font-bold uppercase text-[#00D9C6] bg-[rgba(0,217,198,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[#00D9C6] bg-[rgba(0,217,198,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg0.arrShare}
                 </span>
-                <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">
+                <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg0.kundenAnteil}
                 </span>
               </div>
               <h4 className="font-bold text-[#00D9C6] text-[1.1rem] mt-[8px] mb-[2px] mx-0">
                 {seg0.name}
               </h4>
-              <p className="m-0 text-[12px] leading-[1.35] text-[var(--color-text-muted)]">
+              <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
                 {seg0.charakter}
               </p>
             </div>
             <div className="border-0 border-t border-solid border-[rgba(0,217,198,0.15)] flex justify-between items-end flex-wrap gap-[6px] pt-[8px]">
               <div>
-                <span className="block text-[11px] text-[var(--color-text-muted)]">
-                  Segment-ARR
-                </span>
+                <span className="block text-badge text-[var(--color-text-muted)]">Segment-ARR</span>
                 <strong className="font-display text-[1.25rem] text-text">
                   {seg0.arrFormatted}
                 </strong>
               </div>
-              <span className="text-[12px] font-semibold text-[#00D9C6]">{seg0.kundenCount}</span>
+              <span className="text-meta font-semibold text-[#00D9C6]">{seg0.kundenCount}</span>
             </div>
           </button>
 
@@ -128,10 +126,10 @@ export const SegmentFields: React.FC = () => {
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-[11px] font-bold uppercase text-[#FF9A66] bg-[rgba(255,154,102,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[#FF9A66] bg-[rgba(255,154,102,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg3.arrShare}
                 </span>
-                <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">
+                <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg3.kundenAnteil}
                 </span>
               </div>
@@ -141,14 +139,12 @@ export const SegmentFields: React.FC = () => {
             </div>
             <div className="border-0 border-t border-solid border-[rgba(255,154,102,0.15)] flex justify-between items-end flex-wrap gap-[6px] pt-[6px]">
               <div>
-                <span className="block text-[10.5px] text-[var(--color-text-muted)]">
-                  Segment-ARR
-                </span>
+                <span className="block text-badge text-[var(--color-text-muted)]">Segment-ARR</span>
                 <strong className="font-display text-[1.05rem] text-text">
                   {seg3.arrFormatted}
                 </strong>
               </div>
-              <span className="text-[11.5px] font-semibold text-[#FF9A66]">{seg3.kundenCount}</span>
+              <span className="text-badge font-semibold text-[#FF9A66]">{seg3.kundenCount}</span>
             </div>
           </button>
         </div>
@@ -163,30 +159,28 @@ export const SegmentFields: React.FC = () => {
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-[11px] font-bold uppercase text-[#7CEFE6] bg-[rgba(124,239,230,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[#7CEFE6] bg-[rgba(124,239,230,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg1.arrShare}
                 </span>
-                <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">
+                <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg1.kundenAnteil}
                 </span>
               </div>
               <h4 className="font-bold text-[#7CEFE6] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
                 {seg1.name}
               </h4>
-              <p className="m-0 text-[12px] leading-[1.35] text-[var(--color-text-muted)]">
+              <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
                 {seg1.charakter}
               </p>
             </div>
             <div className="border-0 border-t border-solid border-[rgba(124,239,230,0.15)] flex justify-between items-end flex-wrap gap-[6px] pt-[8px]">
               <div>
-                <span className="block text-[11px] text-[var(--color-text-muted)]">
-                  Segment-ARR
-                </span>
+                <span className="block text-badge text-[var(--color-text-muted)]">Segment-ARR</span>
                 <strong className="font-display text-[1.2rem] text-text">
                   {seg1.arrFormatted}
                 </strong>
               </div>
-              <span className="text-[12px] font-semibold text-[#7CEFE6]">{seg1.kundenCount}</span>
+              <span className="text-meta font-semibold text-[#7CEFE6]">{seg1.kundenCount}</span>
             </div>
           </button>
 
@@ -198,37 +192,35 @@ export const SegmentFields: React.FC = () => {
           >
             <div>
               <div className="flex justify-between items-start flex-wrap gap-[6px]">
-                <span className="text-[11px] font-bold uppercase text-[#FF7A3D] bg-[rgba(255,122,61,0.15)] rounded px-[6px] py-[2px]">
+                <span className="text-badge font-bold uppercase text-[#FF7A3D] bg-[rgba(255,122,61,0.15)] rounded px-[6px] py-[2px]">
                   ARR-Fläche: {seg2.arrShare}
                 </span>
-                <span className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">
+                <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   Kundenanteil: {seg2.kundenAnteil}
                 </span>
               </div>
               <h4 className="font-bold text-[#FF7A3D] text-[1.05rem] mt-[6px] mb-[2px] mx-0">
                 {seg2.name}
               </h4>
-              <p className="m-0 text-[12px] leading-[1.35] text-[var(--color-text-muted)]">
+              <p className="m-0 text-meta leading-[1.35] text-[var(--color-text-muted)]">
                 {seg2.charakter}
               </p>
             </div>
             <div className="border-0 border-t border-solid border-[rgba(255,122,61,0.15)] flex justify-between items-end flex-wrap gap-[6px] pt-[6px]">
               <div>
-                <span className="block text-[11px] text-[var(--color-text-muted)]">
-                  Segment-ARR
-                </span>
+                <span className="block text-badge text-[var(--color-text-muted)]">Segment-ARR</span>
                 <strong className="font-display text-[1.15rem] text-text">
                   {seg2.arrFormatted}
                 </strong>
               </div>
-              <span className="text-[12px] font-semibold text-[#FF7A3D]">{seg2.kundenCount}</span>
+              <span className="text-meta font-semibold text-[#FF7A3D]">{seg2.kundenCount}</span>
             </div>
           </button>
         </div>
       </div>
 
       {/* Legende */}
-      <div className="segment-legend flex justify-between items-start flex-wrap gap-[10px] border-0 border-t border-solid border-border-soft pt-[var(--space-2,8px)] text-[12px] min-w-0">
+      <div className="segment-legend flex justify-between items-start flex-wrap gap-[10px] border-0 border-t border-solid border-border-soft pt-[var(--space-2,8px)] text-meta min-w-0">
         <div className="flex gap-[12px] flex-wrap min-w-0">
           {segments.map((seg, i) => (
             <div
@@ -246,7 +238,7 @@ export const SegmentFields: React.FC = () => {
                 <span className="block text-text [overflow-wrap:anywhere] break-words">
                   {seg.name}
                 </span>
-                <strong className="block text-[11px] text-[var(--color-text-muted)] [overflow-wrap:anywhere] break-words">
+                <strong className="block text-badge text-[var(--color-text-muted)] [overflow-wrap:anywhere] break-words">
                   {seg.arrShare} ARR ({seg.arrFormatted})
                 </strong>
               </div>

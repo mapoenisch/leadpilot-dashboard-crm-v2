@@ -94,17 +94,17 @@ export const CapacityNetwork: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
             KAPAZITÄTSNETZWERK
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Rollenübersicht – keine dokumentierten Prozessübergaben
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           Kapazitätsnetz der Organisation & Engpass-Topografie
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Rein visuelle Anordnung der Funktionsbereiche. Keine dokumentierten Beziehungen oder
           Prozessübergaben.
         </p>
@@ -113,10 +113,10 @@ export const CapacityNetwork: React.FC = () => {
       {/* Visuelles 2D-Netzwerk (SVG) */}
       <div className="w-full rounded-md border border-solid border-border bg-[rgba(255,255,255,0.02)] box-border px-[8px] py-[12px]">
         <div className="flex justify-between items-center flex-wrap gap-[4px] mb-[8px] px-[8px]">
-          <span className="text-[11px] font-bold uppercase text-primary">
+          <span className="text-badge font-bold uppercase text-primary">
             ORGANISATIONSNETZWERK & ENGPASSSTELLEN
           </span>
-          <span className="text-[11px] text-[var(--color-text-muted)]">
+          <span className="text-badge text-[var(--color-text-muted)]">
             Rollenübersicht – keine dokumentierten Prozessübergaben
           </span>
         </div>
@@ -241,15 +241,15 @@ export const CapacityNetwork: React.FC = () => {
               className={`rounded-[8px] border border-solid flex flex-col gap-[8px] min-w-0 box-border p-[14px] ${isOrange ? 'border-[#FF7A3D] border-t-4 border-t-[#FF7A3D] bg-[rgba(255,122,61,0.04)]' : 'border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)]'}`}
             >
               <div className="flex justify-between items-center flex-wrap gap-[4px]">
-                <strong className="text-[13px] text-text">{node.roleName}</strong>
+                <strong className="text-body-sm text-text">{node.roleName}</strong>
                 <span
-                  className={`font-mono text-[12px] font-bold ${isOrange ? 'text-[#FF7A3D]' : 'text-[#00D9C6]'}`}
+                  className={`font-mono text-meta font-bold ${isOrange ? 'text-[#FF7A3D]' : 'text-[#00D9C6]'}`}
                 >
                   {node.fteStr}
                 </span>
               </div>
 
-              <div className="text-[11px] leading-[1.4] text-[var(--color-text-muted)]">
+              <div className="text-badge leading-[1.4] text-[var(--color-text-muted)]">
                 {node.detail}
               </div>
 
@@ -257,7 +257,7 @@ export const CapacityNetwork: React.FC = () => {
               {node.bottlenecks.map((bText, idx) => (
                 <div
                   key={idx}
-                  className="rounded border border-solid border-[rgba(255,122,61,0.3)] bg-[rgba(255,122,61,0.12)] text-[11px] leading-[1.35] text-[#FF7A3D] mt-[4px] px-[8px] py-[6px]"
+                  className="rounded border border-solid border-[rgba(255,122,61,0.3)] bg-[rgba(255,122,61,0.12)] text-badge leading-[1.35] text-[#FF7A3D] mt-[4px] px-[8px] py-[6px]"
                 >
                   {bText}
                 </div>
