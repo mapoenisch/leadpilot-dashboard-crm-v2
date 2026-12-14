@@ -163,7 +163,7 @@ export const ChannelInvestmentRoute: React.FC = () => {
           return (
             <article
               key={ch.name}
-              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] px-[14px] py-[12px] flex flex-col gap-[10px] min-w-0"
+              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle)] px-[14px] py-[12px] flex flex-col gap-[10px] min-w-0"
             >
               <div className="route-step-grid">
                 {/* 1. Kanal & Bewertung */}

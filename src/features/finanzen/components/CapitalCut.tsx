@@ -161,7 +161,7 @@ export const CapitalCut: React.FC = () => {
         aria-label="Mittelverwendung und Finanzierung"
       >
         {/* LINKE HÄLFTE: Mittelverwendung (Aktiva) */}
-        <article className="rounded-md border border-solid border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] min-w-0">
+        <article className="rounded-md border border-solid border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-center flex-wrap gap-[6px]">
             <div>
               <span className="text-[10px] font-bold uppercase text-primary">LINKE HÄLFTE</span>
@@ -231,7 +231,7 @@ export const CapitalCut: React.FC = () => {
         </article>
 
         {/* RECHTE HÄLFTE: Finanzierung (Passiva) */}
-        <article className="rounded-md border border-solid border-border border-t-4 border-t-accent bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] min-w-0">
+        <article className="rounded-md border border-solid border-border border-t-4 border-t-accent bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-center flex-wrap gap-[6px]">
             <div>
               <span className="text-[10px] font-bold uppercase text-accent">RECHTE HÄLFTE</span>

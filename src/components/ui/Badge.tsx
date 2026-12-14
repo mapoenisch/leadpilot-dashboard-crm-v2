@@ -28,8 +28,8 @@ const badgeVariants = cva(
       // G39 Welle 2 (Auftrag 055, Block A): sm deckt die häufigsten
       // Aufrufer-Overrides ab (padding 2px 8px / 9.5px in liveKpi/*).
       size: {
-        md: 'px-[12px] py-[4px] text-[11px]',
-        sm: 'px-[8px] py-[2px] text-[9.5px]',
+        md: 'px-[12px] py-[4px] text-badge',
+        sm: 'px-[8px] py-[2px] text-badge',
       },
     },
     defaultVariants: {

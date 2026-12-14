@@ -132,7 +132,7 @@ export const BudgetTargetLadder: React.FC = () => {
         {rungs.map((rung) => (
           <article
             key={rung.step}
-            className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] relative min-w-0"
+            className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] relative min-w-0"
           >
             {/* Sprossen-Header */}
             <div className="flex justify-between items-center flex-wrap gap-[4px]">

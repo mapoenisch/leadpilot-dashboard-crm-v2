@@ -238,7 +238,7 @@ export const CapacityNetwork: React.FC = () => {
           return (
             <article
               key={node.roleName}
-              className={`rounded-[8px] border border-solid flex flex-col gap-[8px] min-w-0 box-border p-[14px] ${isOrange ? 'border-[#FF7A3D] border-t-4 border-t-[#FF7A3D] bg-[rgba(255,122,61,0.04)]' : 'border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))]'}`}
+              className={`rounded-[8px] border border-solid flex flex-col gap-[8px] min-w-0 box-border p-[14px] ${isOrange ? 'border-[#FF7A3D] border-t-4 border-t-[#FF7A3D] bg-[rgba(255,122,61,0.04)]' : 'border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)]'}`}
             >
               <div className="flex justify-between items-center flex-wrap gap-[4px]">
                 <strong className="text-[13px] text-text">{node.roleName}</strong>

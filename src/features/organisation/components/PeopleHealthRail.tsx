@@ -65,7 +65,7 @@ export const PeopleHealthRail: React.FC = () => {
           return (
             <article
               key={m.label}
-              className={`rounded-md border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] flex flex-col justify-between gap-[8px] min-w-0 box-border [overflow-wrap:anywhere] break-words p-[14px] ${isFluktuation ? 'border-l-4 border-l-[var(--color-warning,#FFB800)]' : isAufwand ? 'border-l-4 border-l-[var(--color-primary,#00D9C6)]' : ''}`}
+              className={`rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] flex flex-col justify-between gap-[8px] min-w-0 box-border [overflow-wrap:anywhere] break-words p-[14px] ${isFluktuation ? 'border-l-4 border-l-[var(--color-warning,#FFB800)]' : isAufwand ? 'border-l-4 border-l-[var(--color-primary,#00D9C6)]' : ''}`}
             >
               <span className="text-[11px] font-semibold uppercase tracking-[0.04em] [overflow-wrap:anywhere] text-[var(--color-text-muted)]">
                 {m.label}

@@ -26,12 +26,12 @@ const buttonVariants = cva(
           'bg-accent text-[var(--color-text-inverse)] border-[1.5px] border-solid border-transparent hover:bg-accent-hover',
         // Auftrag 088 / Codex PR #74: Fläche bleibt Korallenrot; das aufgehellte --color-error gilt nur für Text.
         danger:
-          'bg-[var(--coral-red)] text-white border-[1.5px] border-solid border-transparent hover:bg-[#e0484d]',
+          'bg-[var(--coral-red)] text-white border-[1.5px] border-solid border-transparent hover:bg-[var(--color-danger-hover)]',
       },
       size: {
-        sm: 'px-[16px] py-[8px] text-[13px] gap-[6px]',
+        sm: 'px-[16px] py-[8px] text-body-sm gap-[6px]',
         md: 'px-[22px] py-[12px] text-sm gap-[8px]',
-        lg: 'px-[28px] py-[16px] text-[15px] gap-[8px]',
+        lg: 'px-[28px] py-[16px] text-body gap-[8px]',
       },
       fullWidth: {
         true: 'w-full',

@@ -315,7 +315,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                       key={preset.id}
                       role="menuitem"
                       type="button"
-                      className="flex w-full flex-col rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--color-surface-hover,#183935)] focus:bg-[var(--color-surface-hover,#183935)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex w-full flex-col rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--color-surface-hover)] focus:bg-[var(--color-surface-hover)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                       onClick={() => {
                         setPresetMenuOpen(false);
                         onApplyPreset?.(preset.id);

@@ -147,7 +147,7 @@ export const FunnelLeakageWaterfall: React.FC = () => {
           return (
             <article
               key={stage.id}
-              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[12px] flex flex-col gap-[12px] relative min-w-0 [overflow-wrap:anywhere]"
+              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle)] p-[12px] flex flex-col gap-[12px] relative min-w-0 [overflow-wrap:anywhere]"
             >
               {/* Stufen-Header */}
               <div className="flex justify-between items-start gap-[8px] flex-wrap">

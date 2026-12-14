@@ -41,12 +41,12 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
       </div>
 
       <div
-        className={`mb-[4px] text-[13px] font-semibold ${isError ? 'text-[#FFD4C2]' : 'text-[#E2E8F0]'}`}
+        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[#FFD4C2]' : 'text-[#E2E8F0]'}`}
       >
         {message || defaultMessage}
       </div>
 
-      <div className="text-[11px] text-[rgba(143,163,161,0.8)]">
+      <div className="text-badge text-[rgba(143,163,161,0.8)]">
         Ehrlicher Systemzustand ({sourceLabel}) — keine synthetischen Ersatzwerte
       </div>
 

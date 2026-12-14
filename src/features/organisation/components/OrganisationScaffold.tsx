@@ -209,7 +209,7 @@ export const OrganisationScaffold: React.FC = () => {
             return (
               <article
                 key={role}
-                className={`scaffold-card rounded-md border border-solid flex flex-col justify-between min-w-0 box-border p-[12px] ${isHighlight ? 'border-[rgba(255,122,61,0.4)] bg-[rgba(255,122,61,0.04)]' : 'border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))]'}`}
+                className={`scaffold-card rounded-md border border-solid flex flex-col justify-between min-w-0 box-border p-[12px] ${isHighlight ? 'border-[rgba(255,122,61,0.4)] bg-[rgba(255,122,61,0.04)]' : 'border-border bg-[var(--color-surface-subtle)]'}`}
                 // G39 Welle 3: Kartenhöhe aus FTE-Daten (berechnet) — als
                 // Klasse nicht darstellbar (Entscheidung 2).
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (FTE-proportionale Höhe), siehe Auftrag 056 Entscheidung 2

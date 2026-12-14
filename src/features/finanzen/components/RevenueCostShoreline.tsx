@@ -305,7 +305,7 @@ export const RevenueCostShoreline: React.FC = () => {
         {periods.map((p) => (
           <article
             key={p.label}
-            className="rounded-md border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[10px] min-w-0"
+            className="rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[10px] min-w-0"
           >
             <div className="flex justify-between items-center">
               <strong className="text-[14px] text-text">{p.label}</strong>

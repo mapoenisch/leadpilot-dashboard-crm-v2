@@ -115,7 +115,7 @@ export const GoalRunway: React.FC = () => {
           return (
             <article
               key={objIdx}
-              className="rounded-[var(--radius-md,10px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.01))] p-[var(--space-4,16px)] flex flex-col gap-[14px] min-w-0 box-border [overflow-wrap:anywhere]"
+              className="rounded-[var(--radius-md,10px)] border border-solid border-border bg-[var(--color-surface-subtle)] p-[var(--space-4,16px)] flex flex-col gap-[14px] min-w-0 box-border [overflow-wrap:anywhere]"
             >
               {/* Objective Header */}
               <div className="flex justify-between items-baseline flex-wrap gap-[8px] border-b border-solid border-border pb-[10px]">

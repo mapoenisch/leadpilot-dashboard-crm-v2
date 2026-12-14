@@ -149,7 +149,7 @@ export const SaasMotor: React.FC = () => {
         {nodes.map((node) => (
           <article
             key={node.id}
-            className="facelift-saas-motor-node rounded-md border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[10px] min-w-0 border-t-4"
+            className="facelift-saas-motor-node rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[10px] min-w-0 border-t-4"
             // G39 Welle 2: Oberkante in Knotenfarbe (Daten-Config) — als
             // Klasse nicht darstellbar (Entscheidung 2).
             // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Knotenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2

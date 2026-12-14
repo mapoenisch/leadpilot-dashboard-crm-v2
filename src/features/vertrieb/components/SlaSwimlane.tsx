@@ -86,7 +86,7 @@ export const SlaSwimlane: React.FC = () => {
       {/* 3 Parallele Bahnen (Swimlanes) */}
       <div className="swimlane-container" role="region" aria-label="SLA-Zuständigkeitsbahnen">
         {/* BAHN 1: Marketing */}
-        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] min-w-0">
+        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-primary bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-start flex-wrap gap-[6px]">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-primary">
@@ -121,7 +121,7 @@ export const SlaSwimlane: React.FC = () => {
         </article>
 
         {/* BAHN 2: Sales */}
-        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-accent bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] min-w-0">
+        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-accent bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-start flex-wrap gap-[6px]">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-accent">
@@ -156,7 +156,7 @@ export const SlaSwimlane: React.FC = () => {
         </article>
 
         {/* BAHN 3: Rückgabe & Eskalation */}
-        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-warning bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[12px] min-w-0">
+        <article className="rounded-[var(--radius-md,8px)] border border-solid border-border border-t-4 border-t-warning bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[12px] min-w-0">
           <div className="flex justify-between items-start flex-wrap gap-[6px]">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-warning">

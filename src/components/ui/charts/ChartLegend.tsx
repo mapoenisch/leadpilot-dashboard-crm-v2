@@ -34,7 +34,7 @@ export function ChartLegend({
         isHoriz
           ? 'flex-row items-center justify-center gap-3'
           : 'flex-col items-stretch justify-start gap-[6px]',
-        size === 'sm' ? 'text-[11px]' : 'text-[12px]',
+        size === 'sm' ? 'text-badge' : 'text-meta',
         className,
       )}
     >
@@ -85,7 +85,7 @@ export function ChartLegend({
           )}
 
           {item.sharePercent !== undefined && (
-            <span className="text-[10.5px] text-[var(--color-text-muted)] opacity-80">
+            <span className="text-badge text-[var(--color-text-muted)] opacity-80">
               ({item.sharePercent.toFixed(0)}%)
             </span>
           )}

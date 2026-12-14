@@ -91,7 +91,7 @@ export function MonteCarloHistogramChart({
               {/* Count label above bar */}
               <span
                 className={cn(
-                  'font-mono text-[11px] font-semibold',
+                  'font-mono text-badge font-semibold',
                   isMedianBucket ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]',
                   b.count > 0 ? 'opacity-100' : 'opacity-0',
                 )}
@@ -116,7 +116,7 @@ export function MonteCarloHistogramChart({
               {/* Bottom Bucket Range Label */}
               <span
                 className={cn(
-                  'max-w-[65px] overflow-hidden text-ellipsis whitespace-nowrap text-center font-mono text-[9.5px]',
+                  'max-w-[65px] overflow-hidden text-ellipsis whitespace-nowrap text-center font-mono text-badge',
                   isMedianBucket
                     ? 'font-bold text-[var(--color-accent)]'
                     : 'font-normal text-[var(--color-text-muted)]',
@@ -144,7 +144,7 @@ export function MonteCarloHistogramChart({
       )}
 
       {/* Statistical Summary Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-[8px] px-[4px] py-0 text-[11.5px] text-[var(--color-text-muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-[8px] px-[4px] py-0 text-badge text-[var(--color-text-muted)]">
         <span>
           Min (P10): <strong className="text-text">{formatChartMetric(p10 ?? minVal, unit)}</strong>
         </span>

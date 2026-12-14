@@ -97,7 +97,7 @@ export const BalancedScorecardPath: React.FC = () => {
         .bsc-step-card {
           border-radius: var(--radius-md, 10px);
           border: 1px solid var(--color-border);
-          background-color: var(--color-surface-subtle, rgba(255, 255, 255, 0.02));
+          background-color: var(--color-surface-subtle);
           padding: 16px;
           display: flex;
           flex-direction: column;

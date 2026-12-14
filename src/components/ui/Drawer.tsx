@@ -131,7 +131,7 @@ export function Drawer({
         aria-label="Dialog schließen (Hintergrund)"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity cursor-default animate-[backdrop-fade-in_150ms_ease-out]"
+        className="absolute inset-0 bg-[var(--color-backdrop)] backdrop-blur-[2px] transition-opacity cursor-default animate-[backdrop-fade-in_150ms_ease-out]"
       />
 
       <div
@@ -149,7 +149,7 @@ export function Drawer({
       >
         <div className="flex items-start justify-between shrink-0 border-b border-solid border-[var(--color-border-soft)] px-5 py-4">
           <div className="flex flex-col pr-2">
-            <h3 id={titleId} className="m-0 font-display text-[18px] font-semibold text-text">
+            <h3 id={titleId} className="m-0 font-display text-dash-title font-semibold text-text">
               {title}
             </h3>
             {description ? (

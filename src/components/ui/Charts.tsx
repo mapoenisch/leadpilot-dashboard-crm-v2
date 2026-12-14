@@ -98,7 +98,7 @@ export function SimpleChart({ config, height = 220 }: { config: ChartConfig; hei
                 })}
               </div>
 
-              <span className="text-[11px] text-[var(--color-text-muted)] mt-[6px] whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-center">
+              <span className="text-badge text-[var(--color-text-muted)] mt-[6px] whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-center">
                 {label}
               </span>
             </div>

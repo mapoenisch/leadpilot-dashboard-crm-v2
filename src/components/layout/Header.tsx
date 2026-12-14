@@ -49,13 +49,13 @@ export function Header({
 
         <div className="flex items-center gap-[var(--space-2)] min-w-0 overflow-hidden">
           {categoryLabel && (
-            <span className="header-category-label whitespace-nowrap text-[12px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+            <span className="header-category-label whitespace-nowrap text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
               {categoryLabel} /
             </span>
           )}
           <p
             data-testid="header-view-title"
-            className="m-0 font-display text-[17px] font-semibold text-text whitespace-nowrap overflow-hidden text-ellipsis"
+            className="m-0 font-display text-dash-title font-semibold text-text whitespace-nowrap overflow-hidden text-ellipsis"
           >
             {currentViewTitle}
           </p>
@@ -84,16 +84,16 @@ export function Header({
           <div className="flex items-center gap-[10px] min-w-0">
             <div
               aria-hidden="true"
-              className="flex items-center justify-center shrink-0 rounded-full bg-surface-raised text-primary font-bold text-[13px] w-[32px] h-[32px] uppercase"
+              className="flex items-center justify-center shrink-0 rounded-full bg-surface-raised text-primary font-bold text-body-sm w-[32px] h-[32px] uppercase"
             >
               {userEmail.charAt(0)}
             </div>
-            <div className="header-user-details text-[12px] min-w-0">
+            <div className="header-user-details text-meta min-w-0">
               <div className="text-text font-semibold whitespace-nowrap overflow-hidden text-ellipsis max-w-[200px]">
                 {userEmail}
               </div>
               {userRoleLabel && (
-                <div className="header-user-role whitespace-nowrap overflow-hidden text-ellipsis text-[10.5px] text-[var(--color-text-muted)]">
+                <div className="header-user-role whitespace-nowrap overflow-hidden text-ellipsis text-badge text-[var(--color-text-muted)]">
                   {userRoleLabel}
                 </div>
               )}
@@ -112,7 +112,7 @@ export function Header({
             // Auftrag 077: ungespeicherte Dashboard-Änderungen fragen vor dem Abmelden nach.
             data-leave-guard=""
             title={userEmail ? `Angemeldet als ${userEmail} — Abmelden` : 'Abmelden'}
-            className="inline-flex items-center gap-[6px] shrink-0 cursor-pointer rounded-md border border-solid border-border bg-transparent px-[10px] py-[6px] text-[12.5px] font-medium text-text transition-colors hover:bg-surface-raised"
+            className="inline-flex items-center gap-[6px] shrink-0 cursor-pointer rounded-md border border-solid border-border bg-transparent px-[10px] py-[6px] text-meta font-medium text-text transition-colors hover:bg-surface-raised"
           >
             <LogOut size={16} className="text-primary" aria-hidden="true" />
             <span className="header-logout-label">Abmelden</span>
