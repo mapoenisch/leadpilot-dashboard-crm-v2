@@ -63,7 +63,7 @@ export function DivergingBarChart({ items = [], unit = '€' }: DivergingBarChar
                 {!isPos && (
                   <div
                     className={cn(
-                      'h-full rounded-[2px_0_0_2px] [transition:width_250ms_ease]',
+                      'h-full rounded-[2px_0_0_2px] transition-[width] duration-200 ease-out motion-reduce:transition-none',
                       barBg,
                     )}
                     // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Balkenbreite aus Daten)
@@ -80,7 +80,7 @@ export function DivergingBarChart({ items = [], unit = '€' }: DivergingBarChar
                 {isPos && (
                   <div
                     className={cn(
-                      'h-full rounded-[0_2px_2px_0] [transition:width_250ms_ease]',
+                      'h-full rounded-[0_2px_2px_0] transition-[width] duration-200 ease-out motion-reduce:transition-none',
                       barBg,
                     )}
                     // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Balkenbreite aus Daten)

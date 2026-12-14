@@ -31,7 +31,7 @@ export function ChartTooltip({
     <div
       role="tooltip"
       className={cn(
-        'pointer-events-none absolute z-[100] min-w-[120px] max-w-[260px] rounded-md border border-solid border-border bg-background-deep px-[12px] py-[8px] font-body text-[12px] shadow-modal backdrop-blur-[6px] [transform:translate(-50%,-105%)] [transition:opacity_150ms_ease,transform_150ms_ease]',
+        'pointer-events-none absolute z-[100] min-w-[120px] max-w-[260px] rounded-md border border-solid border-border bg-background-deep px-[12px] py-[8px] font-body text-[12px] shadow-modal backdrop-blur-[6px] [transform:translate(-50%,-105%)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-opacity',
         className,
       )}
       // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Tooltip-Position aus Pointer-Koordinaten)

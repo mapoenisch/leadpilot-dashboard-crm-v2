@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :where(button, a, [role='button'], input, select, summary) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 /* 067J / G56: Fonts lokal aus /fonts (keine externen Requests, PR-ASSET-14). */
 @font-face {
   font-family: 'Inter';
@@ -127,6 +134,10 @@
   --shadow-glow-cyan-strong: 0 0 40px rgba(0, 217, 198, .45);
   --shadow-glow-orange: 0 0 20px rgba(255, 122, 61, .3);
   --focus-ring: 0 0 0 3px var(--cyan-a12);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── G39 Welle 1 (Auftrag 054, Block A): Light-Theme, systematisch aus den
@@ -212,9 +223,11 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  color: var(--color-primary-hover);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+  }
 }
 
 /* Custom Scrollbars */
@@ -229,8 +242,10 @@ a:hover {
   background: var(--color-border);
   border-radius: var(--radius-sm);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
 }
 
 /* Animations */
@@ -251,16 +266,20 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
   .pulse-live {
     animation: none !important;
+  }
+  [data-resources-root] * {
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -500,11 +519,13 @@ input[type="number"].no-spinner {
 }
 
 .crm-v2-table tbody tr {
-  transition: background 150ms ease;
+  transition: background-color 150ms var(--ease-out);
 }
 
-.crm-v2-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+@media (hover: hover) and (pointer: fine) {
+  .crm-v2-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
 }
 
 .crm-v2-mobile-cards {
@@ -705,8 +726,10 @@ input[type="number"].no-spinner {
   }
 }
 
-.fachbereiche-v2-table tr:hover td {
-  background: rgba(0, 217, 198, 0.03);
+@media (hover: hover) and (pointer: fine) {
+  .fachbereiche-v2-table tr:hover td {
+    background: rgba(0, 217, 198, 0.03);
+  }
 }
 
 .fachbereiche-v2-mobile-card {
@@ -1367,15 +1390,17 @@ input[type="number"].no-spinner {
     0 8px 24px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(0, 242, 254, 0.22),
     0 0 15px rgba(0, 242, 254, 0.04);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
-.live-performance-panel:hover {
-  border-color: rgba(0, 242, 254, 0.45) !important;
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(0, 242, 254, 0.35),
-    0 0 20px rgba(0, 242, 254, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .live-performance-panel:hover {
+    border-color: rgba(0, 242, 254, 0.45) !important;
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(0, 242, 254, 0.35),
+      0 0 20px rgba(0, 242, 254, 0.08);
+  }
 }
 
 /* Auftrag 042: Live Performance Surface Responsive Grid */

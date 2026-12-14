@@ -33,7 +33,7 @@ const stepperRootVariants = cva('flex flex-col gap-[5px] font-body', {
 });
 
 const stepperBoxVariants = cva(
-  'flex items-center bg-surface border-[1.5px] border-solid rounded-md overflow-hidden transition-[border-color_150ms_ease,box-shadow_150ms_ease]',
+  'flex items-center bg-surface border-[1.5px] border-solid rounded-md overflow-hidden transition-[border-color,box-shadow] duration-150 ease-out',
   {
     variants: {
       error: {
@@ -62,7 +62,7 @@ const stepperBoxVariants = cva(
 );
 
 const stepperButtonVariants = cva(
-  'bg-transparent border-0 flex items-center justify-center transition-[background_150ms_ease]',
+  'bg-transparent border-0 flex items-center justify-center transition-[background-color,transform] duration-150 ease-out motion-reduce:transition-[background-color]',
   {
     variants: {
       size: {
@@ -71,7 +71,8 @@ const stepperButtonVariants = cva(
       },
       atLimit: {
         true: 'text-[var(--color-text-muted)] cursor-not-allowed opacity-[0.35]',
-        false: 'text-primary cursor-pointer',
+        false:
+          'text-primary cursor-pointer hover:bg-primary-soft active:scale-[0.97] motion-reduce:active:scale-100',
       },
       side: {
         left: 'border-r border-solid border-border',
@@ -234,13 +235,6 @@ export function NumberStepper({
           disabled={atMin}
           onClick={handleDecrement}
           className={cn(stepperButtonVariants({ size: sizeVariant, atLimit: atMin, side: 'left' }))}
-          onMouseEnter={(e) => {
-            if (!disabled && value > min)
-              e.currentTarget.style.background = 'var(--color-primary-soft)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'transparent';
-          }}
         >
           <Minus size={14} />
         </button>
@@ -279,13 +273,6 @@ export function NumberStepper({
           className={cn(
             stepperButtonVariants({ size: sizeVariant, atLimit: atMax, side: 'right' }),
           )}
-          onMouseEnter={(e) => {
-            if (!disabled && value < max)
-              e.currentTarget.style.background = 'var(--color-primary-soft)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'transparent';
-          }}
         >
           <Plus size={14} />
         </button>

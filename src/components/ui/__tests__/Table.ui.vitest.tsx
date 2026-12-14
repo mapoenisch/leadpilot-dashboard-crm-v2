@@ -39,13 +39,14 @@ describe('Table', () => {
     expect(screen.getByText('Keine Daten vorhanden')).toBeInTheDocument();
   });
 
-  it('handles row hover states and custom minWidth', () => {
+  it('uses CSS hover class on rows and custom minWidth without inline style mutation', () => {
     const { container } = render(<Table columns={columns} rows={rows} minWidth="650px" />);
     const tr = container.querySelectorAll('tbody tr')[0];
     expect(tr).toBeDefined();
+    expect(tr).toHaveClass('hover:bg-[rgba(255,255,255,0.02)]');
     if (tr) {
       fireEvent.mouseEnter(tr);
-      fireEvent.mouseLeave(tr);
+      expect(tr.getAttribute('style')).toBeNull();
     }
   });
 });

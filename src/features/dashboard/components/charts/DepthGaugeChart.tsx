@@ -156,7 +156,11 @@ export function DepthGaugeChart({
               strokeWidth="16"
               strokeLinecap="round"
               filter={`url(#${glowId})`}
-              className={reducedMotion ? '' : 'transition-all duration-300'}
+              className={
+                reducedMotion
+                  ? ''
+                  : 'transition-[stroke-dasharray,stroke-dashoffset,stroke] duration-200 ease-out'
+              }
             />
           ) : null}
 
@@ -169,7 +173,7 @@ export function DepthGaugeChart({
               fill="var(--color-surface)"
               stroke={strokeColor}
               strokeWidth="3.5"
-              className={reducedMotion ? '' : 'transition-all duration-300'}
+              className={reducedMotion ? '' : 'transition-[cx,cy,stroke] duration-200 ease-out'}
             />
           ) : null}
 

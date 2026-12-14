@@ -231,7 +231,7 @@ export function LocationPage() {
             return (
               <div
                 key={safeKey}
-                className="unternehmen-v2-detail-card bg-[linear-gradient(180deg,rgba(7,24,22,0.85)_0%,rgba(4,16,15,0.9)_100%)] border border-solid border-[rgba(0,217,198,0.22)] shadow-[0_6px_24px_-4px_rgba(0,0,0,0.4),0_0_12px_rgba(0,217,198,0.06)] rounded-[8px] px-[20px] py-[18px] flex flex-col gap-[10px] relative backdrop-blur-[8px] transition-[border-color_0.2s_ease,transform_0.2s_ease]"
+                className="unternehmen-v2-detail-card bg-[linear-gradient(180deg,rgba(7,24,22,0.85)_0%,rgba(4,16,15,0.9)_100%)] border border-solid border-[rgba(0,217,198,0.22)] shadow-[0_6px_24px_-4px_rgba(0,0,0,0.4),0_0_12px_rgba(0,217,198,0.06)] rounded-[8px] px-[20px] py-[18px] flex flex-col gap-[10px] relative backdrop-blur-[8px] transition-[border-color,transform] duration-200 ease-out motion-reduce:transition-[border-color]"
               >
                 {/* Top: Icon & Tag */}
                 <div className="flex justify-between items-center">

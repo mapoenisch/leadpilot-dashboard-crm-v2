@@ -315,7 +315,7 @@ export function LeadQualificationDrawer({
           {/* Progress Bar */}
           <div className="w-full h-1.5 bg-black/20 rounded-full overflow-hidden border border-border/50">
             <div
-              className={`h-full bg-primary transition-all duration-300 ${BANT_PROGRESS_WIDTH[bantCount] ?? 'w-0'}`}
+              className={`h-full bg-primary transition-[width] duration-200 ease-out motion-reduce:transition-none ${BANT_PROGRESS_WIDTH[bantCount] ?? 'w-0'}`}
             />
           </div>
 
@@ -349,7 +349,7 @@ export function LeadQualificationDrawer({
                   type="button"
                   onClick={() => toggleBant(crit.id)}
                   disabled={isViewer || isSaving || qualificationLocked}
-                  className={`w-full p-2.5 rounded-lg border text-left transition-all flex items-start gap-2.5 ${
+                  className={`w-full p-2.5 rounded-lg border text-left transition-[background-color,border-color,color] duration-150 ease-out flex items-start gap-2.5 ${
                     isViewer || isSaving || qualificationLocked
                       ? 'cursor-default'
                       : 'cursor-pointer'

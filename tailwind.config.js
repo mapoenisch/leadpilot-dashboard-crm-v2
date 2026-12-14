@@ -4,6 +4,9 @@ const GRID_MAX_ROW_START = 200;
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   corePlugins: {
     preflight: false,
   },

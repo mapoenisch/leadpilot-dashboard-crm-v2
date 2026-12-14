@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from '../Button';
 
@@ -54,13 +54,17 @@ describe('Button', () => {
     expect(screen.getByTestId('icon-right')).toBeInTheDocument();
   });
 
-  it('toggles hover state on mouse enter and leave', () => {
-    render(<Button>Hover Me</Button>);
+  it('uses CSS hover classes and press feedback without JS state re-renders', () => {
+    const { rerender } = render(<Button>Hover Me</Button>);
     const btn = screen.getByRole('button', { name: 'Hover Me' });
 
-    fireEvent.mouseEnter(btn);
-    fireEvent.mouseLeave(btn);
-    expect(btn).toBeInTheDocument();
+    expect(btn).toHaveClass('hover:bg-primary-hover');
+    expect(btn).toHaveClass('active:scale-[0.97]');
+    expect(btn).toHaveClass('motion-reduce:active:scale-100');
+    expect(btn).toHaveClass('ease-out');
+
+    rerender(<Button disabled>Hover Me</Button>);
+    expect(screen.getByRole('button', { name: 'Hover Me' })).not.toHaveClass('active:scale-[0.97]');
   });
 
   it('supports all variants, sizes and fullWidth', () => {

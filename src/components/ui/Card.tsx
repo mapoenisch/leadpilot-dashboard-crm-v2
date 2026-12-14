@@ -18,26 +18,29 @@ const CARD_PADDINGS: Record<string, string> = {
   'var(--space-5)': 'p-5',
 };
 
-const cardVariants = cva('rounded-xl transition-[all_200ms_ease]', {
-  variants: {
-    variant: {
-      default: 'bg-surface border border-solid border-border shadow-card',
-      glass:
-        'bg-surface-glass border border-solid border-[var(--color-border-glass)] shadow-card backdrop-blur',
-      elevated: 'bg-[var(--color-surface-raised)] border border-solid border-border shadow-modal',
-      warning: 'bg-surface border border-solid border-warning shadow-glow-orange',
-      info: 'bg-surface border border-solid border-primary shadow-glow-cyan',
+const cardVariants = cva(
+  'rounded-xl transition-[background-color,border-color,box-shadow] duration-200 ease-out',
+  {
+    variants: {
+      variant: {
+        default: 'bg-surface border border-solid border-border shadow-card',
+        glass:
+          'bg-surface-glass border border-solid border-[var(--color-border-glass)] shadow-card backdrop-blur',
+        elevated: 'bg-[var(--color-surface-raised)] border border-solid border-border shadow-modal',
+        warning: 'bg-surface border border-solid border-warning shadow-glow-orange',
+        info: 'bg-surface border border-solid border-primary shadow-glow-cyan',
+      },
+      featured: {
+        true: 'border-primary shadow-glow-cyan',
+        false: '',
+      },
     },
-    featured: {
-      true: 'border-primary shadow-glow-cyan',
-      false: '',
+    defaultVariants: {
+      variant: 'default',
+      featured: false,
     },
   },
-  defaultVariants: {
-    variant: 'default',
-    featured: false,
-  },
-});
+);
 
 export function Card({
   featured = false,

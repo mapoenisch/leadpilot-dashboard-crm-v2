@@ -96,7 +96,7 @@ export const FunnelSourceToggle = memo(function FunnelSourceToggle({
             onKeyDown={(e) => handleKeyDown(e, opt.key)}
             data-testid={`funnel-toggle-${opt.key}`}
             className={cn(
-              'group relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-left text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+              'group relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-left text-xs font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-[background-color,border-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
               isSelected
                 ? 'border border-solid border-border-subtle bg-surface text-text shadow-sm'
                 : 'text-text-muted hover:bg-surface/50 hover:text-text',

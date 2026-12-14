@@ -298,7 +298,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                 Vorlagen
                 <ChevronDown
                   className={cn(
-                    'h-3.5 w-3.5 transition-transform duration-150',
+                    'h-3.5 w-3.5 transition-transform duration-150 ease-out motion-reduce:transition-none',
                     presetMenuOpen && 'rotate-180',
                   )}
                   aria-hidden="true"
@@ -308,7 +308,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                 <div
                   role="menu"
                   aria-label="Dashboard-Vorlagen"
-                  className="absolute left-0 right-0 top-full z-50 mt-1.5 rounded-xl border border-solid border-[var(--color-border)] bg-[var(--color-surface-raised,#0f2422)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)]"
+                  className="absolute left-0 right-0 top-full z-50 mt-1.5 origin-top rounded-xl border border-solid border-[var(--color-border)] bg-[var(--color-surface-raised,#0f2422)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)] sm:origin-top-left"
                 >
                   {DASHBOARD_PRESETS.map((preset) => (
                     <button

@@ -35,7 +35,7 @@ const selectRootVariants = cva('flex flex-col gap-[5px] font-body relative', {
 });
 
 const selectTriggerVariants = cva(
-  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[all_150ms_ease] outline-none focus-visible:ring-2 focus-visible:ring-primary',
+  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[border-color,box-shadow,background-color] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-primary',
   {
     variants: {
       size: {
@@ -80,20 +80,23 @@ const selectValueVariants = cva('overflow-hidden text-ellipsis whitespace-nowrap
   },
 });
 
-const selectChevronVariants = cva('shrink-0 ml-[8px] transition-[transform_150ms_ease]', {
-  variants: {
-    open: {
-      true: 'text-primary rotate-180',
-      false: 'text-[var(--color-text-muted)] rotate-0',
+const selectChevronVariants = cva(
+  'shrink-0 ml-[8px] transition-transform duration-150 ease-out motion-reduce:transition-none',
+  {
+    variants: {
+      open: {
+        true: 'text-primary rotate-180',
+        false: 'text-[var(--color-text-muted)] rotate-0',
+      },
+    },
+    defaultVariants: {
+      open: false,
     },
   },
-  defaultVariants: {
-    open: false,
-  },
-});
+);
 
 const selectOptionVariants = cva(
-  'flex items-center justify-between px-[12px] py-[8px] rounded-sm text-[13px] cursor-pointer transition-[background_100ms_ease]',
+  'flex items-center justify-between px-[12px] py-[8px] rounded-sm text-[13px] cursor-pointer transition-colors duration-100 ease-out',
   {
     variants: {
       selected: {
@@ -256,7 +259,7 @@ export function Select({
           id={listboxId}
           role="listbox"
           tabIndex={-1}
-          className="absolute top-[calc(100%_+_4px)] left-0 right-0 z-[1050] bg-background-deep border border-solid border-primary-soft rounded-md shadow-modal list-none p-[4px] m-0 max-h-[220px] overflow-y-auto"
+          className="absolute top-[calc(100%_+_4px)] left-0 right-0 z-[1050] origin-top bg-background-deep border border-solid border-primary-soft rounded-md shadow-modal list-none p-[4px] m-0 max-h-[220px] overflow-y-auto"
         >
           {options.length === 0 ? (
             <li className="px-[12px] py-[8px] text-[12.5px] text-[var(--color-text-muted)] text-center">

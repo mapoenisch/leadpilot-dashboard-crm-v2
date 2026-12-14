@@ -75,8 +75,9 @@ export function DonutRingChart({
                 strokeWidth="0.04"
                 opacity={hoverIdx === null || isHovered ? 1 : 0.45}
                 className={cn(
-                  'cursor-pointer origin-[0_0] [transition:transform_150ms_ease,opacity_150ms_ease]',
+                  'cursor-pointer origin-[0_0] [transition:transform_150ms_ease,opacity_150ms_ease] motion-reduce:transition-opacity',
                   isHovered ? '[transform:scale(1.04)]' : '[transform:scale(1)]',
+                  'motion-reduce:![transform:none]',
                 )}
                 onMouseEnter={() => setHoverIdx(p.idx)}
               />
@@ -154,7 +155,7 @@ export function DonutRingChart({
                 {/* Micro Progress Bar */}
                 <div className="h-[4px] w-full overflow-hidden rounded-[2px] bg-background-deep">
                   <div
-                    className="h-full rounded-[2px] [transition:width_300ms_ease]"
+                    className="h-full rounded-[2px] transition-[width] duration-200 ease-out motion-reduce:transition-none"
                     // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie/-Farbe (Anteil und Segmentfarbe aus Daten)
                     style={{ width: `${pct}%`, background: segColor }}
                   />

@@ -216,10 +216,10 @@ const InternalResourcesView = React.lazy(() =>
   import('@/features/resources/InternalResourcesView').then((m) => ({
     default: function InternalResourcesRoutePage() {
       return (
-        <>
+        <div data-resources-root="true">
           <h1 className="sr-only">Internal Resources &amp; Dokumentenbibliothek</h1>
           <m.InternalResourcesView />
-        </>
+        </div>
       );
     },
   })),

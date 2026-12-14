@@ -42,6 +42,9 @@ describe('Modal', () => {
     // 067J / G56: Genau ein Schließen-Button — der Backdrop ist kein
     // falscher Button mehr.
     const closeBtn = screen.getByRole('button', { name: 'Dialog schließen' });
+    expect(closeBtn).toHaveClass('hover:text-primary');
+    fireEvent.mouseEnter(closeBtn);
+    expect(closeBtn.getAttribute('style')).toBeNull();
     await user.click(closeBtn);
     expect(handleClose).toHaveBeenCalled();
   });

@@ -192,7 +192,7 @@ export function DealKanbanCard({
       onDragStart={handleDragStart}
       onDragEnd={onDragEnd}
       className={cn(
-        'group relative flex flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3.5 backdrop-blur-md shadow-sm transition-all duration-150',
+        'group relative flex flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3.5 backdrop-blur-md shadow-sm transition-[border-color,box-shadow,opacity,transform] duration-150 ease-out motion-reduce:transition-[border-color,box-shadow,opacity]',
         isMovable
           ? 'hover:border-primary/50 hover:shadow-md cursor-grab active:cursor-grabbing'
           : 'cursor-default',
@@ -254,7 +254,7 @@ export function DealKanbanCard({
                     }}
                     role="menu"
                     aria-label={`Phase für ${deal.dealName} wählen`}
-                    className="fixed z-50 flex flex-col min-w-[200px] max-w-[calc(100vw-16px)] rounded-lg border border-border bg-[var(--color-surface-raised,#0f2422)] p-1.5 shadow-2xl backdrop-blur-md"
+                    className="fixed z-50 flex flex-col min-w-[200px] max-w-[calc(100vw-16px)] origin-top-right rounded-lg border border-border bg-[var(--color-surface-raised,#0f2422)] p-1.5 shadow-2xl backdrop-blur-md"
                   >
                     <div className="shrink-0 px-2 py-1 text-[11px] font-semibold text-[var(--color-text-muted)] border-b border-border/50">
                       In Phase verschieben:

@@ -14,17 +14,19 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
 }
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap shrink-0 font-body font-semibold rounded-full transition-[all_var(--duration-fast,150ms)_ease-in-out]',
+  'inline-flex items-center justify-center whitespace-nowrap shrink-0 font-body font-semibold rounded-full transition-[background-color,border-color,color,transform] duration-150 ease-out motion-reduce:transition-[background-color,border-color,color]',
   {
     variants: {
       variant: {
         primary:
-          'bg-primary text-[var(--color-text-inverse)] border-[1.5px] border-solid border-transparent',
-        secondary: 'bg-transparent text-primary border-[1.5px] border-solid border-primary',
+          'bg-primary text-[var(--color-text-inverse)] border-[1.5px] border-solid border-transparent hover:bg-primary-hover',
+        secondary:
+          'bg-transparent text-primary border-[1.5px] border-solid border-primary hover:bg-primary-soft',
         accent:
-          'bg-accent text-[var(--color-text-inverse)] border-[1.5px] border-solid border-transparent',
+          'bg-accent text-[var(--color-text-inverse)] border-[1.5px] border-solid border-transparent hover:bg-accent-hover',
         // Auftrag 088 / Codex PR #74: Fläche bleibt Korallenrot; das aufgehellte --color-error gilt nur für Text.
-        danger: 'bg-[var(--coral-red)] text-white border-[1.5px] border-solid border-transparent',
+        danger:
+          'bg-[var(--coral-red)] text-white border-[1.5px] border-solid border-transparent hover:bg-[#e0484d]',
       },
       size: {
         sm: 'px-[16px] py-[8px] text-[13px] gap-[6px]',
@@ -37,26 +39,14 @@ const buttonVariants = cva(
       },
       inactive: {
         true: 'cursor-not-allowed pointer-events-none opacity-50',
-        false: 'cursor-pointer',
-      },
-      // Hover läuft über Runtime-State (nicht :hover), daher als Variante.
-      hovered: {
-        true: '',
-        false: '',
+        false: 'cursor-pointer active:scale-[0.97] motion-reduce:active:scale-100',
       },
     },
-    compoundVariants: [
-      { variant: 'primary', hovered: true, class: 'bg-primary-hover' },
-      { variant: 'accent', hovered: true, class: 'bg-accent-hover' },
-      { variant: 'secondary', hovered: true, class: 'bg-primary-soft' },
-      { variant: 'danger', hovered: true, class: 'bg-[#e0484d]' },
-    ],
     defaultVariants: {
       variant: 'primary',
       size: 'md',
       fullWidth: false,
       inactive: false,
-      hovered: false,
     },
   },
 );
@@ -88,9 +78,7 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
-  const [hover, setHover] = React.useState(false);
   const isInactive = disabled || loading;
-  const hovered = !isInactive && hover;
 
   return (
     <button
@@ -98,15 +86,10 @@ export function Button({
       disabled={isInactive}
       aria-busy={loading ? 'true' : undefined}
       onClick={onClick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       // G39 Welle 2 (Auftrag 055, Block A): className aus rest
       // destrukturiert und gemerged — Aufrufer ergänzt (tailwind-merge:
       // letzter gewinnt bei Konflikten), statt cva zu überschreiben.
-      className={cn(
-        buttonVariants({ variant, size, fullWidth, inactive: isInactive, hovered }),
-        className,
-      )}
+      className={cn(buttonVariants({ variant, size, fullWidth, inactive: isInactive }), className)}
       {...rest}
     >
       {loading ? (

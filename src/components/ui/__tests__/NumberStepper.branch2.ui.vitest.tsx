@@ -128,16 +128,17 @@ describe('NumberStepper (branch2)', () => {
     expect(screen.getByText('Hilfe')).toBeInTheDocument();
   });
 
-  it('Fokus setzt Fokuszustand, Hover auf aktivem Button färbt', async () => {
+  it('Fokus setzt Fokuszustand, Hover-Klasse nur auf aktivem Button ohne Inline-Style', async () => {
     const user = userEvent.setup();
     render(<Controlled min={0} max={100} />);
     const input = screen.getByRole('spinbutton');
     await user.click(input);
     expect(input).toHaveFocus();
     const inc = screen.getByRole('button', { name: 'Wert erhöhen' });
+    expect(inc).toHaveClass('hover:bg-primary-soft');
     fireEvent.mouseEnter(inc);
-    expect(inc.style.background).toContain('primary-soft');
+    expect(inc.style.background).toBe('');
     fireEvent.mouseLeave(inc);
-    expect(inc.style.background).toBe('transparent');
+    expect(inc.style.background).toBe('');
   });
 });

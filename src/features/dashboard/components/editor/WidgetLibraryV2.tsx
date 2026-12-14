@@ -280,7 +280,7 @@ export function WidgetLibraryV2({
                   e.dataTransfer.effectAllowed = 'copy';
                 }}
                 className={cn(
-                  'group rounded-lg border border-[var(--color-border)] bg-surface p-2.5 transition-all',
+                  'group rounded-lg border border-[var(--color-border)] bg-surface p-2.5 transition-[border-color,background-color] duration-150 ease-out',
                   isFull
                     ? 'opacity-50 cursor-not-allowed'
                     : 'hover:border-primary/50 hover:bg-surface cursor-grab active:cursor-grabbing',
@@ -345,7 +345,7 @@ export function WidgetLibraryV2({
                     disabled={isFull}
                     data-testid={`add-tile-btn-${entry.id}`}
                     onClick={() => onAddTile(entry.id)}
-                    className="h-6 gap-1 px-2 text-meta font-medium border-primary/30 text-primary hover:bg-primary hover:text-black transition-all"
+                    className="h-6 gap-1 px-2 text-meta font-medium border-primary/30 text-primary hover:bg-primary hover:text-black"
                   >
                     <Plus className="h-3 w-3" />
                     <span>Hinzufügen</span>

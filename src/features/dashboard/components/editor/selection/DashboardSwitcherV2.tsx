@@ -230,7 +230,7 @@ export function DashboardSwitcherV2({
           }
         }}
         className={cn(
-          'flex h-9 items-center gap-2 rounded-md border border-[var(--color-border)] bg-surface px-2.5 py-1 text-xs font-medium text-text transition-all hover:border-primary/50 hover:bg-surface-raised focus:outline-none focus:ring-1 focus:ring-primary',
+          'flex h-9 items-center gap-2 rounded-md border border-[var(--color-border)] bg-surface px-2.5 py-1 text-xs font-medium text-text transition-[border-color,background-color,color,box-shadow] duration-150 ease-out hover:border-primary/50 hover:bg-surface-raised focus:outline-none focus:ring-1 focus:ring-primary',
           isOpen && 'border-primary bg-surface',
           isSaving && 'cursor-not-allowed opacity-60',
         )}
@@ -261,7 +261,7 @@ export function DashboardSwitcherV2({
         <span className="max-w-[140px] truncate 2xl:max-w-[200px]">{currentDashboard.title}</span>
         <ChevronDown
           className={cn(
-            'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200',
+            'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transition-none',
             isOpen && 'rotate-180 text-primary',
           )}
         />

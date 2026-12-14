@@ -133,7 +133,10 @@ export function TileExplanationToggle({ children }: { children: ReactNode }) {
       >
         <ChevronDown
           aria-hidden="true"
-          className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')}
+          className={cn(
+            'h-3.5 w-3.5 transition-transform duration-150 ease-out motion-reduce:transition-none',
+            open && 'rotate-180',
+          )}
         />
       </button>
       {open
