@@ -17,4 +17,24 @@ describe('cn', () => {
     expect(cn()).toBe('');
     expect(cn('')).toBe('');
   });
+
+  it('behält Schriftgröße und Textfarbe nebeneinander (Auftrag 182)', () => {
+    for (const size of [
+      'text-badge',
+      'text-meta',
+      'text-body-sm',
+      'text-body',
+      'text-dash-title',
+      'text-kpi-tile',
+      'text-kpi',
+      'text-kpi-hero',
+    ]) {
+      expect(cn('text-[var(--color-text-inverse)]', size)).toBe(
+        `text-[var(--color-text-inverse)] ${size}`,
+      );
+      expect(cn(size, 'text-[var(--color-text-inverse)]')).toBe(
+        `${size} text-[var(--color-text-inverse)]`,
+      );
+    }
+  });
 });

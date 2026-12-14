@@ -124,7 +124,7 @@ export const RevenueStaircase: React.FC = () => {
               // als Klasse nicht darstellbar (Entscheidung 2).
               // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Stufenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
               style={{
-                border: `1px solid ${step.color}40`,
+                border: `1px solid color-mix(in srgb, ${step.color} 25%, transparent)`,
                 borderTop: `3px solid ${step.color}`,
               }}
             >
@@ -135,7 +135,7 @@ export const RevenueStaircase: React.FC = () => {
                   // G39 Welle 2: Badge in Stufenfarbe (Domain-Daten).
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Stufenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
                   style={{
-                    backgroundColor: `${step.color}20`,
+                    backgroundColor: `color-mix(in srgb, ${step.color} 12.5%, transparent)`,
                     color: step.color,
                   }}
                 >

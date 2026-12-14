@@ -28,14 +28,13 @@ export const ManagementChartTooltip: React.FC<ManagementChartTooltipProps> = ({
     return null;
   }
 
-  // Issue #7: Farben aus MANAGEMENT_CHART_THEME als literale Klassen
-  // (border var(--color-primary)/0.2, glow 0.15, neutral #8FA3A1, primary var(--color-primary)).
+  // Auftrag 182: Fläche und Text sind themeabhängig (vorher fest dunkel + weiß).
   return (
-    <div className="pointer-events-none min-w-[180px] rounded-[6px] border border-solid border-[rgba(0,217,198,0.2)] bg-[rgba(5,20,19,0.92)] px-[14px] py-[10px] font-[family-name:var(--font-sans,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif)] text-meta text-[#E2E8F0] [backdrop-filter:blur(12px)] [box-shadow:0_8px_32px_rgba(0,0,0,0.6),0_0_12px_rgba(0,217,198,0.15)]">
-      <div className="mb-[8px] flex items-center justify-between gap-[8px] border-0 border-b border-solid border-[rgba(0,217,198,0.12)] pb-[6px]">
-        <span className="font-bold tracking-[-0.01em] text-[var(--color-text)]">{label}</span>
+    <div className="pointer-events-none min-w-[180px] rounded-[6px] border border-solid border-[color-mix(in_srgb,var(--color-primary)_20%,transparent)] bg-[var(--color-bg-deep)] px-[14px] py-[10px] font-[family-name:var(--font-sans,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif)] text-meta text-[var(--color-text)] [backdrop-filter:blur(12px)] [box-shadow:var(--shadow-modal)]">
+      <div className="mb-[8px] flex items-center justify-between gap-[8px] border-0 border-b border-solid border-[color-mix(in_srgb,var(--color-primary)_12%,transparent)] pb-[6px]">
+        <span className="font-bold tracking-[-0.01em]">{label}</span>
         {sourceLabel && (
-          <span className="rounded-[3px] bg-[rgba(0,217,198,0.12)] px-[5px] py-[1px] text-badge font-semibold uppercase tracking-[0.05em] text-[var(--color-primary)]">
+          <span className="rounded-[3px] bg-[color-mix(in_srgb,var(--color-primary)_12%,transparent)] px-[5px] py-[1px] text-badge font-semibold uppercase tracking-[0.05em] text-[var(--color-primary)]">
             {sourceLabel}
           </span>
         )}
@@ -52,13 +51,16 @@ export const ManagementChartTooltip: React.FC<ManagementChartTooltipProps> = ({
                 <span
                   className="inline-block h-[8px] w-[8px] rounded-[2px]"
                   // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Serienfarbe aus Recharts-Payload)
-                  style={{ background: color, boxShadow: `0 0 6px ${color}66` }}
+                  style={{
+                    background: color,
+                    boxShadow: `0 0 6px color-mix(in srgb, ${color} 40%, transparent)`,
+                  }}
                 />
-                <span className="text-badge text-[#8FA3A1]">{entry.name || 'Wert'}</span>
+                <span className="text-badge text-[var(--color-text-muted)]">
+                  {entry.name || 'Wert'}
+                </span>
               </div>
-              <span className="font-bold tabular-nums text-[var(--color-text)]">
-                {valueFormatter(val)}
-              </span>
+              <span className="font-bold tabular-nums">{valueFormatter(val)}</span>
             </div>
           );
         })}
