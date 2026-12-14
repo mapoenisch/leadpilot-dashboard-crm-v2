@@ -227,7 +227,7 @@ export function DashboardChart(props: DashboardChartProps) {
         aria-label={`${caption}, Hinweis, scrollbar`}
         tabIndex={0}
         data-testid="tile-hint-scroll"
-        className="max-h-[96px] overflow-y-auto outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="max-h-[96px] overflow-y-auto outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
       >
         {hint}
       </div>
@@ -290,7 +290,7 @@ export function ChartFrame({
         role={label ? 'region' : undefined}
         aria-label={label}
         tabIndex={label ? 0 : undefined}
-        className="absolute inset-0 flex flex-col overflow-y-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="absolute inset-0 flex flex-col overflow-y-auto rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
       >
         <div className="my-auto">{children}</div>
       </div>
@@ -358,7 +358,7 @@ function LazyChart({
             role="group"
             aria-label={caption}
             data-testid="tile-chart"
-            className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Chart
               idPrefix={idPrefix}
@@ -383,7 +383,7 @@ function LazyChart({
       <details
         className={`mt-[10px] text-[var(--color-text-muted)] ${fit ? 'text-[14px]' : 'text-[12px]'}`}
       >
-        <summary className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <summary className="cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
           Werte als Tabelle
         </summary>
         <div className="mt-[8px]">

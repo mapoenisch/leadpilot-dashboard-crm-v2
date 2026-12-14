@@ -330,7 +330,7 @@ export function Sidebar({
           aria-modal="true"
           aria-label="Hauptnavigation"
           tabIndex={-1}
-          className="border-0 fixed top-0 left-0 bottom-0 z-[1050] flex flex-col h-screen overflow-hidden w-[min(280px,85vw)] border-r border-solid border-border bg-background-deep shadow-modal outline-none animate-[drawer-slide-in_200ms_cubic-bezier(0.16,1,0.3,1)]"
+          className="border-0 fixed top-0 left-0 bottom-0 z-[1050] flex flex-col h-screen overflow-hidden w-[min(280px,85vw)] border-r border-solid border-border bg-background-deep shadow-modal outline-hidden animate-[drawer-slide-in_200ms_cubic-bezier(0.16,1,0.3,1)]"
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >

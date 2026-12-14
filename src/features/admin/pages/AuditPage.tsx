@@ -189,7 +189,7 @@ export function AuditPage() {
           onChange={(e) => setFilterAction(e.target.value)}
           aria-label="Aktion filtern"
           data-testid="filter-action"
-          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-1 focus:ring-primary"
+          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:ring-1 focus:ring-primary"
         />
         <input
           type="text"
@@ -198,7 +198,7 @@ export function AuditPage() {
           onChange={(e) => setFilterCorrelation(e.target.value)}
           aria-label="Korrelations-ID filtern"
           data-testid="filter-correlation"
-          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-1 focus:ring-primary"
+          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:ring-1 focus:ring-primary"
         />
         <input
           type="date"
@@ -206,7 +206,7 @@ export function AuditPage() {
           onChange={(e) => setFilterFrom(e.target.value)}
           aria-label="Von Datum"
           data-testid="filter-from"
-          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-primary"
+          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text focus:outline-hidden focus:ring-1 focus:ring-primary"
         />
         <input
           type="date"
@@ -214,7 +214,7 @@ export function AuditPage() {
           onChange={(e) => setFilterTo(e.target.value)}
           aria-label="Bis Datum"
           data-testid="filter-to"
-          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text focus:outline-none focus:ring-1 focus:ring-primary"
+          className="rounded border border-border-soft bg-surface px-3 py-2 text-sm text-text focus:outline-hidden focus:ring-1 focus:ring-primary"
         />
         <button
           type="button"

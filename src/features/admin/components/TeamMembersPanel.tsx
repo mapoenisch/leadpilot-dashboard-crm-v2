@@ -158,7 +158,7 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
             value={selectedUserId}
             onChange={(e) => setSelectedUserId(e.target.value)}
             disabled={isSubmitting || isLoading || availableOrgMembers.length === 0}
-            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             <option value="">
               {availableOrgMembers.length === 0

@@ -23,7 +23,7 @@ const MODAL_MAX_WIDTHS: Record<string, string> = {
 };
 
 const modalDialogVariants = cva(
-  'relative bg-surface border border-solid border-border rounded-xl w-full shadow-modal flex flex-col overflow-hidden box-border outline-none max-h-[calc(100dvh-2rem)]',
+  'relative bg-surface border border-solid border-border rounded-xl w-full shadow-modal flex flex-col overflow-hidden box-border outline-hidden max-h-[calc(100dvh-2rem)]',
 );
 
 export function Modal({

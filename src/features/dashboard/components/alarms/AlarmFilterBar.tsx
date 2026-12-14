@@ -45,7 +45,7 @@ export const AlarmFilterBar: React.FC<AlarmFilterBarProps> = ({
             aria-label="Nach Dashboard filtern"
             value={selectedDashboardId}
             onChange={(e) => onChangeDashboardId(e.target.value)}
-            className="rounded border border-border bg-surface px-2.5 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-primary"
+            className="rounded border border-border bg-surface px-2.5 py-1 text-xs text-text focus:outline-hidden focus:ring-1 focus:ring-primary"
           >
             <option value="">Alle Dashboards</option>
             {dashboardOptions.map((d) => (

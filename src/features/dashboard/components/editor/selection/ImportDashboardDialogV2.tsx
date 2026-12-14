@@ -94,7 +94,7 @@ export function ImportDashboardDialogV2({
       aria-labelledby="import-dialog-title"
       tabIndex={-1}
       data-testid="import-dashboard-dialog"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-hidden"
     >
       <div className="w-full max-w-lg rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-6 shadow-2xl text-[var(--color-text-soft)] space-y-4">
         {/* Kopfzeile */}
@@ -197,7 +197,7 @@ export function ImportDashboardDialogV2({
                     maxLength={80}
                     value={title}
                     onChange={(e) => onTitleChange(e.target.value)}
-                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-none focus:border-primary"
+                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-hidden focus:border-primary"
                   />
                 </div>
 
@@ -245,7 +245,7 @@ export function ImportDashboardDialogV2({
                         onTargetChange('personal');
                       }
                     }}
-                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-none focus:border-primary"
+                    className="w-full rounded border border-[var(--color-border)] bg-surface px-3 py-2 text-xs text-text outline-hidden focus:border-primary"
                   >
                     <option value="personal">Persönlich (nur für dich)</option>
                     {writableTeams.map((t) => (

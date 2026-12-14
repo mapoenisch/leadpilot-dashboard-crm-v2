@@ -191,7 +191,7 @@ export function RevisionHistoryPanelV2({
       tabIndex={-1}
       data-testid="revision-history-panel"
       data-touch-scope="versionen"
-      className="fixed inset-0 z-40 flex justify-end bg-surface-glass backdrop-blur-xs outline-none"
+      className="fixed inset-0 z-40 flex justify-end bg-surface-glass backdrop-blur-xs outline-hidden"
     >
       <div className="flex h-full w-full flex-col bg-[var(--color-bg-deep)] border-l border-[var(--color-border)] p-4 shadow-2xl md:w-[480px]">
         {/* Panel Kopf */}

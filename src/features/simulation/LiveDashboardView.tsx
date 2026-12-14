@@ -131,7 +131,7 @@ export function LiveDashboardView() {
                     <button
                       key={st}
                       onClick={() => setStatusFilter(st)}
-                      className={`border-0 rounded cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary text-[12px] font-semibold px-[10px] py-[4px] ${statusFilter === st ? 'bg-surface text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
+                      className={`border-0 rounded cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary text-[12px] font-semibold px-[10px] py-[4px] ${statusFilter === st ? 'bg-surface text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
                     >
                       {st === 'ALL' ? 'Alle' : st}
                     </button>

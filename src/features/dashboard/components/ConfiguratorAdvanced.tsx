@@ -105,7 +105,7 @@ export function TimeAndPipeline(props: {
                 key={pName}
                 type="button"
                 onClick={() => onChange({ pipeline: pName })}
-                className="rounded border border-border bg-[var(--color-surface-subtle)] px-2 py-0.5 text-meta text-[var(--color-text-muted)] outline-none hover:border-primary hover:text-primary focus-visible:ring-1 focus-visible:ring-primary"
+                className="rounded border border-border bg-[var(--color-surface-subtle)] px-2 py-0.5 text-meta text-[var(--color-text-muted)] outline-hidden hover:border-primary hover:text-primary focus-visible:ring-1 focus-visible:ring-primary"
               >
                 {pName}
               </button>
@@ -114,7 +114,7 @@ export function TimeAndPipeline(props: {
               <button
                 type="button"
                 onClick={() => onChange({ pipeline: '' })}
-                className="rounded border border-border/60 px-1.5 py-0.5 text-meta text-[var(--color-text-muted)] outline-none hover:text-accent focus-visible:ring-2 focus-visible:ring-primary"
+                className="rounded border border-border/60 px-1.5 py-0.5 text-meta text-[var(--color-text-muted)] outline-hidden hover:text-accent focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Zurücksetzen
               </button>

@@ -114,7 +114,7 @@ export function TileResizeHandle({
       onKeyDown={handleKeyDown}
       title={`Größe: ${SIZE_LABEL[displayedSize]}${minRank > 0 ? ` (Mindestgröße: ${SIZE_LABEL[minSize]})` : ''} (Ziehen oder Pfeiltasten)`}
       className={cn(
-        'group absolute bottom-1 right-1 z-10 flex h-7 w-7 cursor-ew-resize select-none items-center justify-center rounded-br-lg rounded-tl-md bg-surface/90 text-[var(--color-text-muted)] backdrop-blur-sm transition-[background-color,color,transform,box-shadow] duration-150 ease-out motion-reduce:transition-[background-color,color,box-shadow] hover:bg-primary/20 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm border border-solid border-border/80 touch-none',
+        'group absolute bottom-1 right-1 z-10 flex h-7 w-7 cursor-ew-resize select-none items-center justify-center rounded-br-lg rounded-tl-md bg-surface/90 text-[var(--color-text-muted)] backdrop-blur-sm transition-[background-color,color,transform,box-shadow] duration-150 ease-out motion-reduce:transition-[background-color,color,box-shadow] hover:bg-primary/20 hover:text-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary shadow-xs border border-solid border-border/80 touch-none',
         locked && 'pointer-events-none opacity-40',
         isDragging &&
           'ring-2 ring-primary bg-primary text-[var(--color-text-inverse)] scale-110 shadow-md',

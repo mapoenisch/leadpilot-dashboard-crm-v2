@@ -330,7 +330,7 @@ export function DashboardDesignPreview({
                     tabIndex={-1}
                     role="group"
                     aria-label={`${dataset.title}, ${dataset.period}`}
-                    className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <Chart
                       idPrefix={idPrefix}
@@ -347,7 +347,7 @@ export function DashboardDesignPreview({
               </ChartModuleBoundary>
               {/* Außerhalb der Fehlergrenze: Fällt die Grafik aus, bleibt die Datenalternative. */}
               <details className="mt-[10px] text-[12px] text-[var(--color-text-muted)]">
-                <summary className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <summary className="cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
                   Werte als Tabelle
                 </summary>
                 <div className="mt-[8px]">
@@ -370,7 +370,7 @@ export function DashboardDesignPreview({
               aria-pressed={size === entry.id}
               onClick={() => setSize(entry.id)}
               className={cn(
-                'rounded-md border border-solid bg-transparent px-[10px] py-[5px] font-body text-[12px] outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                'rounded-md border border-solid bg-transparent px-[10px] py-[5px] font-body text-[12px] outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
                 size === entry.id
                   ? 'border-primary text-primary'
                   : 'border-border text-[var(--color-text-muted)] hover:border-primary',

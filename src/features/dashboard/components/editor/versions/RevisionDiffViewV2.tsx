@@ -134,7 +134,7 @@ export function RevisionDiffViewV2({
         <button
           type="button"
           onClick={() => toggleExpand(key)}
-          className="flex w-full items-center justify-between p-3 text-left hover:bg-surface-raised transition-colors focus:outline-none focus:ring-1 focus:ring-primary"
+          className="flex w-full items-center justify-between p-3 text-left hover:bg-surface-raised transition-colors focus:outline-hidden focus:ring-1 focus:ring-primary"
           aria-expanded={isExpanded}
         >
           <div className="flex items-center gap-2">
@@ -247,7 +247,7 @@ export function RevisionDiffViewV2({
                 data-testid={option.testId}
                 aria-pressed={active}
                 onClick={() => setViewMode(option.id)}
-                className={`rounded px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-primary ${
+                className={`rounded px-2.5 py-1 text-xs font-medium transition-colors focus:outline-hidden focus:ring-1 focus:ring-primary ${
                   active
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                     : 'text-[var(--color-text-muted)] hover:text-text hover:bg-surface-raised border border-transparent'

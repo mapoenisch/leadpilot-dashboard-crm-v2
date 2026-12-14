@@ -59,7 +59,7 @@ export function RestoreRevisionDialogV2({
       aria-labelledby="restore-dialog-title"
       tabIndex={-1}
       data-testid="restore-revision-dialog"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-glass p-4 backdrop-blur-sm outline-hidden"
     >
       <div className="w-full max-w-md rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-6 shadow-xl text-[var(--color-text-soft)] space-y-4">
         {/* Titel */}

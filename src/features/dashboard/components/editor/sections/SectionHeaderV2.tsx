@@ -82,7 +82,7 @@ export function SectionHeaderV2({
       className={cn(
         'group flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 transition-colors select-none',
         isActiveArea && !isPreviewMode
-          ? 'border-primary bg-primary/10 shadow-sm'
+          ? 'border-primary bg-primary/10 shadow-xs'
           : 'border-[var(--color-border)] bg-[var(--color-bg-deep)]/70 hover:bg-[var(--color-bg-deep)]',
         className,
       )}
@@ -116,7 +116,7 @@ export function SectionHeaderV2({
               onChange={(e) => setTitleInput(e.target.value)}
               onKeyDown={handleKeyDown}
               onBlur={handleSaveTitle}
-              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text focus:outline-none focus:ring-1 focus:ring-primary w-48 sm:w-64"
+              className="h-8 rounded border border-primary bg-surface px-2 text-sm font-semibold text-text focus:outline-hidden focus:ring-1 focus:ring-primary w-48 sm:w-64"
             />
             <button
               type="button"
@@ -154,7 +154,7 @@ export function SectionHeaderV2({
                   data-testid={`section-title-${section.id}`}
                   onClick={() => onSelectActiveArea?.()}
                   onDoubleClick={() => setIsEditingTitle(true)}
-                  className="cursor-pointer text-left font-semibold text-text hover:text-primary transition-colors focus:outline-none focus:underline"
+                  className="cursor-pointer text-left font-semibold text-text hover:text-primary transition-colors focus:outline-hidden focus:underline"
                   title="Bereich auswählen (Doppelklick zum Umbenennen)"
                 >
                   {section.title}

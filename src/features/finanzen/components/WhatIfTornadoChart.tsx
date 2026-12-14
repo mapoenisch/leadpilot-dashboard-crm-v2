@@ -111,7 +111,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                     fill={`url(#grad-unfav-${item.key})`}
                   />
                 </svg>
-                <span className="pointer-events-none absolute right-3 flex items-center gap-1 text-[11px] font-semibold text-white drop-shadow-sm">
+                <span className="pointer-events-none absolute right-3 flex items-center gap-1 text-[11px] font-semibold text-white drop-shadow-xs">
                   <span className="text-[10px] font-normal opacity-90">
                     ({item.unfavorableChange})
                   </span>

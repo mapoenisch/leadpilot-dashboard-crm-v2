@@ -24,7 +24,7 @@ export function InspectorInteractionTab({
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
           onTileDrilldownChange?.(selectedTile.id, e.target.value || undefined)
         }
-        className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs text-text outline-none focus:border-primary"
+        className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2.5 text-xs text-text outline-hidden focus:border-primary"
       />
       <p className="m-0 text-meta text-[var(--color-text-muted)]">
         Wird beim Anklicken der Kachel im Lesemodus aufgerufen.

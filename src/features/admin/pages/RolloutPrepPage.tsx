@@ -204,7 +204,7 @@ export function RolloutPrepPage({
             aria-labelledby="rollout-adopt-title"
             aria-describedby="rollout-adopt-text"
             data-testid="rollout-adopt-dialog"
-            className="w-full max-w-sm space-y-3 rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 text-xs shadow-2xl outline-none"
+            className="w-full max-w-sm space-y-3 rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 text-xs shadow-2xl outline-hidden"
           >
             <h3
               id="rollout-adopt-title"

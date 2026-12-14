@@ -367,7 +367,7 @@ export function DashboardTile({
           ref={bodyRef}
           tabIndex={-1}
           className={cn(
-            'min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary',
+            'min-w-0 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
             fit && 'relative min-h-0 flex-1',
           )}
           data-testid="tile-body"

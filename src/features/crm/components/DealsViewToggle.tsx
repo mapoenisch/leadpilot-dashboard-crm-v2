@@ -14,7 +14,7 @@ export function DealsViewToggle({ viewMode, onChange, disabled }: DealsViewToggl
     <div
       role="group"
       aria-label="Ansicht wählen"
-      className="inline-flex items-center rounded-lg border border-border bg-surface/80 p-0.5 backdrop-blur-sm shadow-sm"
+      className="inline-flex items-center rounded-lg border border-border bg-surface/80 p-0.5 backdrop-blur-sm shadow-xs"
     >
       <Button
         variant={viewMode === 'tabelle' ? 'primary' : 'secondary'}

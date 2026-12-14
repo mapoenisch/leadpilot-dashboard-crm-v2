@@ -186,7 +186,7 @@ export function MembersPage() {
             onChange={(e) =>
               setRoleChangeTarget({ member: m, newRole: e.target.value as OrganizationRole })
             }
-            className="bg-background-deep border border-solid border-border rounded px-2 py-1 text-xs text-text focus:outline-none focus:border-primary"
+            className="bg-background-deep border border-solid border-border rounded px-2 py-1 text-xs text-text focus:outline-hidden focus:border-primary"
           >
             <option value="admin">Admin</option>
             <option value="manager">Manager</option>

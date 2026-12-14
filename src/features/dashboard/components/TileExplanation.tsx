@@ -129,7 +129,7 @@ export function TileExplanationToggle({ children }: { children: ReactNode }) {
           // Verhindert, dass übergeordnete Kachel-Handler Enter/Space abfangen (Codex-Befund PR #223).
           if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
         }}
-        className="flex h-5 w-5 items-center justify-center rounded text-[var(--color-text-muted)] opacity-70 transition hover:bg-surface-raised hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="flex h-5 w-5 items-center justify-center rounded text-[var(--color-text-muted)] opacity-70 transition hover:bg-surface-raised hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ChevronDown
           aria-hidden="true"

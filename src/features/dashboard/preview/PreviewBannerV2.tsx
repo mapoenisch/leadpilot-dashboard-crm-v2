@@ -48,7 +48,7 @@ export const PreviewBannerV2: React.FC<PreviewBannerV2Props> = ({
               onClick={() => onTabChange?.('editor')}
               className={`rounded border-0 px-2 py-0.5 font-medium transition-colors ${
                 activeTab === 'editor'
-                  ? 'bg-primary text-text-inverse shadow-sm'
+                  ? 'bg-primary text-text-inverse shadow-xs'
                   : 'bg-transparent text-primary hover:bg-primary/10'
               }`}
             >
@@ -60,7 +60,7 @@ export const PreviewBannerV2: React.FC<PreviewBannerV2Props> = ({
               onClick={() => onTabChange?.('alarme')}
               className={`rounded border-0 px-2 py-0.5 font-medium transition-colors ${
                 activeTab === 'alarme'
-                  ? 'bg-primary text-text-inverse shadow-sm'
+                  ? 'bg-primary text-text-inverse shadow-xs'
                   : 'bg-transparent text-primary hover:bg-primary/10'
               }`}
             >
@@ -72,7 +72,7 @@ export const PreviewBannerV2: React.FC<PreviewBannerV2Props> = ({
               onClick={() => onTabChange?.('admin')}
               className={`rounded border-0 px-2 py-0.5 font-medium transition-colors ${
                 activeTab === 'admin'
-                  ? 'bg-primary text-text-inverse shadow-sm'
+                  ? 'bg-primary text-text-inverse shadow-xs'
                   : 'bg-transparent text-primary hover:bg-primary/10'
               }`}
             >

@@ -45,7 +45,7 @@ export function MobileFilterSheetV2({ open, onClose, children }: MobileFilterShe
       <div
         ref={sheetRef}
         tabIndex={-1}
-        className="relative z-10 w-full rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] p-4 shadow-2xl space-y-3 outline-none"
+        className="relative z-10 w-full rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] p-4 shadow-2xl space-y-3 outline-hidden"
       >
         <div className="flex items-center justify-between">
           <h2 className="m-0 text-sm font-semibold text-text">Filter &amp; Zeitpunkt</h2>

@@ -109,7 +109,7 @@ export function TileBody({
           if (event.currentTarget.isConnected) loadingHadFocus.current = false;
         }}
         className={cn(
-          'flex items-center rounded-md text-[13px] text-[var(--color-text-muted)] outline-none focus-visible:ring-2 focus-visible:ring-primary',
+          'flex items-center rounded-md text-[13px] text-[var(--color-text-muted)] outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
           heightClass,
         )}
       >
@@ -166,7 +166,7 @@ export function TileBody({
         aria-label={`${caption}, scrollbar`}
         tabIndex={0}
         className={cn(
-          'overflow-y-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary',
+          'overflow-y-auto rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
           heightClass,
         )}
       >

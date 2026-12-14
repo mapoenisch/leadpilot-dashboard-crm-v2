@@ -42,7 +42,7 @@ export function ChartLoadingPlaceholder({
         // Beim Entfernen aus dem DOM (Laden fertig) bleibt die Markierung für die Fokusübergabe.
         if (event.currentTarget.isConnected) hadFocus.current = false;
       }}
-      className="relative rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="relative rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
     >
       <ChartLayoutReserve {...reserve} />
       <span className={`${OVERLAY} items-start text-[14px] text-[var(--color-text-muted)]`}>

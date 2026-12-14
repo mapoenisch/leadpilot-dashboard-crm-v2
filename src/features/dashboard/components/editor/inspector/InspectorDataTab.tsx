@@ -186,7 +186,7 @@ export function InspectorDataTab({
           disabled={!supportsPipeline}
           value={supportsPipeline ? pipelineValue : ''}
           onChange={handlePipelineChange}
-          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
+          className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="" className="bg-[var(--color-bg-deep)]">
             Standard (folgt Dashboard)
@@ -247,7 +247,7 @@ export function InspectorDataTab({
             aria-label="Zeitraum"
             disabled
             value={caps?.allowedTimeframes[0] ?? 'fest'}
-            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="h-8 w-full rounded border border-[var(--color-border)] bg-surface px-2 text-xs text-text outline-hidden focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <option value="fest" className="bg-[var(--color-bg-deep)]">
               Fester Stichtag (31.12.2025)

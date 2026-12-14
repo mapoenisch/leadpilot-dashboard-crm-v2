@@ -39,7 +39,7 @@ export function KioskExpiredNotice({
         type="button"
         data-testid="kiosk-relogin"
         onClick={onRelogin}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--color-primary)] px-4 text-[var(--kiosk-text-small)] font-semibold text-[var(--color-text-inverse)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--color-primary)] px-4 text-[var(--kiosk-text-small)] font-semibold text-[var(--color-text-inverse)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-text)]"
       >
         <Lock size={18} aria-hidden="true" />
         Neu anmelden

@@ -35,7 +35,7 @@ const selectRootVariants = cva('flex flex-col gap-[5px] font-body relative', {
 });
 
 const selectTriggerVariants = cva(
-  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[border-color,box-shadow,background-color] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-primary',
+  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[border-color,box-shadow,background-color] duration-150 ease-out outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
   {
     variants: {
       size: {
