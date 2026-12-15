@@ -103,10 +103,10 @@ export const ScenarioManageTab: React.FC<ScenarioManageTabProps> = ({
       {/* Version Selection Cards */}
       <div>
         <div className="flex justify-between items-center mb-[8px]">
-          <span className="text-[13px] font-semibold text-text">
+          <span className="text-body-sm font-semibold text-text">
             Vorhandene Szenario-Versionen:
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">Klicken zum Aktivieren</span>
+          <span className="text-meta text-[var(--color-text-muted)]">Klicken zum Aktivieren</span>
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-[var(--space-3)]">
@@ -124,7 +124,7 @@ export const ScenarioManageTab: React.FC<ScenarioManageTabProps> = ({
                 <div>
                   <div className="flex justify-between items-center mb-[6px]">
                     <span
-                      className={`font-bold text-[14px] ${isActive ? 'text-primary' : 'text-text'}`}
+                      className={`font-bold text-sm ${isActive ? 'text-primary' : 'text-text'}`}
                     >
                       Version {v.versionNumber}
                     </span>
@@ -134,11 +134,11 @@ export const ScenarioManageTab: React.FC<ScenarioManageTabProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-[12px] text-[var(--color-text-muted)] mt-0 mb-[8px] mr-0 ml-0">
+                  <p className="text-meta text-[var(--color-text-muted)] mt-0 mb-[8px] mr-0 ml-0">
                     {v.description || 'Keine Beschreibung angegeben.'}
                   </p>
 
-                  <div className="text-[11px] flex flex-col gap-[2px] rounded bg-background-deep py-[6px] px-[8px] text-[var(--color-text-muted)]">
+                  <div className="text-badge flex flex-col gap-[2px] rounded bg-background-deep py-[6px] px-[8px] text-[var(--color-text-muted)]">
                     <div>
                       Sales Reps: <strong>{v.parameters.salesRepCount ?? 2}</strong> · CS Reps:{' '}
                       <strong>{v.parameters.csRepCount ?? 2}</strong>
@@ -157,7 +157,7 @@ export const ScenarioManageTab: React.FC<ScenarioManageTabProps> = ({
                 </div>
 
                 <div className="border-0 border-t border-solid border-border-soft flex justify-between items-center mt-[10px] pt-[8px]">
-                  <span className="text-[11px] text-[var(--color-text-muted)]">
+                  <span className="text-badge text-[var(--color-text-muted)]">
                     Erstellt:{' '}
                     {new Date(v.createdAt).toLocaleTimeString('de-DE', {
                       hour: '2-digit',
@@ -213,7 +213,7 @@ export const ScenarioManageTab: React.FC<ScenarioManageTabProps> = ({
           className="flex flex-col gap-[var(--space-3)] mt-[8px]"
         >
           <div className="flex justify-between items-center">
-            <h4 className="m-0 text-[14px] text-primary">
+            <h4 className="m-0 text-sm text-primary">
               Neue Version (v{versions.length + 1}) konfigurieren
             </h4>
             <Button

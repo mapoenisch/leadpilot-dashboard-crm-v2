@@ -31,7 +31,7 @@ export function ChartInsight({ type = 'neutral', title, children, className }: C
   return (
     <div
       className={cn(
-        'flex items-start gap-[8px] rounded-sm border border-solid px-[12px] py-[8px] text-[12px] leading-[1.4] text-text',
+        'flex items-start gap-[8px] rounded-sm border border-solid px-[12px] py-[8px] text-meta leading-[1.4] text-text',
         tone.box,
         className,
       )}

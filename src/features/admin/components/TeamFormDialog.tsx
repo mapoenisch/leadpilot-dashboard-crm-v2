@@ -151,7 +151,7 @@ export function TeamFormDialog({
             className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white placeholder-muted-foreground outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             autoFocus
           />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-badge text-muted-foreground">
             {name.length}/80 Zeichen (in der Organisation eindeutig)
           </span>
         </div>

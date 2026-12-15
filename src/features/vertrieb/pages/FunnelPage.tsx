@@ -50,7 +50,12 @@ const stufenEinheit = ['Leads', 'MQL', 'SQL', 'Angebote', 'Neukunden'];
 const stufenName = ['Leads gesamt', 'MQL', 'SQL', 'Angebote', 'Neukunden (Won)'];
 const HEBEL_STUFE = 2;
 const QUELLE_PLAN = 'Faktenblatt v1.2 · Stand FY 2025 · fester Stand';
-const QUARTAL_FARBEN = ['var(--funnel-silber)', '#00D9C6', '#62EDE2', '#FF7A3D'];
+const QUARTAL_FARBEN = [
+  'var(--funnel-silber)',
+  'var(--color-primary)',
+  '#62EDE2',
+  'var(--color-accent)',
+];
 
 function FunnelPageHtml() {
   const { session } = useOrganization();

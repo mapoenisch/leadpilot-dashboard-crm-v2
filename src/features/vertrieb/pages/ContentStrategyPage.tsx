@@ -11,7 +11,7 @@ export function ContentStrategyPage() {
         description="Schwerpunkte der LeadPilot Content-Strategie."
       />
       <Card featured>
-        <ul className="pl-[18px] text-[14px] flex flex-col gap-[10px]">
+        <ul className="pl-[18px] text-sm flex flex-col gap-[10px]">
           {CONTENT.focusAreas.map((f, i) => (
             <li key={i}>{f}</li>
           ))}

@@ -59,7 +59,7 @@ const checkboxControlVariants = cva(
   },
 );
 
-const checkboxLabelVariants = cva('text-[13px] leading-[18px] transition-colors', {
+const checkboxLabelVariants = cva('text-body-sm leading-[18px] transition-colors', {
   variants: {
     checked: {
       true: 'text-text font-medium',
@@ -122,7 +122,7 @@ export function Checkbox({
       <div className="flex flex-col gap-[2px]">
         <span className={cn(checkboxLabelVariants({ checked }))}>{label}</span>
         {description && (
-          <span className="text-[11.5px] text-[var(--color-text-muted)] leading-[15px]">
+          <span className="text-badge text-[var(--color-text-muted)] leading-[15px]">
             {description}
           </span>
         )}

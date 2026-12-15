@@ -15,7 +15,7 @@ export function NotFoundPage() {
 
       <Card variant="glass">
         <div className="flex flex-col gap-[var(--space-4)]">
-          <p className="m-0 text-[15px] leading-[1.6] text-[var(--color-text-muted)]">
+          <p className="m-0 text-body leading-[1.6] text-[var(--color-text-muted)]">
             Die von Ihnen aufgerufene Adresse konnte im LeadPilot Dashboard keinem gültigen Bereich
             zugeordnet werden.
           </p>
@@ -24,7 +24,7 @@ export function NotFoundPage() {
             <Link
               to="/dashboard"
               data-testid="not-found-home-link"
-              className="inline-flex items-center gap-[var(--space-2)] font-semibold text-[14px] no-underline rounded-full bg-primary text-[var(--color-bg)] px-[20px] py-[10px] shadow-glow-cyan transition-[background_150ms_ease]"
+              className="inline-flex items-center gap-[var(--space-2)] font-semibold text-sm no-underline rounded-full bg-primary text-[var(--color-bg)] px-[20px] py-[10px] shadow-glow-cyan transition-[background_150ms_ease]"
             >
               ← Zurück zum Executive Dashboard
             </Link>

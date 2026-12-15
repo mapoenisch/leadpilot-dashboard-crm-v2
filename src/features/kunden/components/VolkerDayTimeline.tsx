@@ -13,10 +13,10 @@ export const VolkerDayTimeline: React.FC = () => {
       {/* Header mit Hero Statement */}
       <div className="timeline-header flex flex-col gap-[8px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(124,239,230,0.25)] bg-[rgba(124,239,230,0.12)] text-[11px] font-bold tracking-[0.05em] uppercase text-[var(--cyan-light,#7CEFE6)] px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(124,239,230,0.25)] bg-[rgba(124,239,230,0.12)] text-badge font-bold tracking-[0.05em] uppercase text-[var(--cyan-light,var(--color-primary-hover))] px-[8px] py-[2px]">
             ARBEITSMOMENTE IM VERTRIEB
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Ein Tag in Volkers Vertrieb · Empathy-Perspektiven
           </span>
         </div>
@@ -26,7 +26,7 @@ export const VolkerDayTimeline: React.FC = () => {
         </h3>
 
         {/* Hero Statement */}
-        <div className="timeline-hero-statement rounded-[6px] border-0 border-l-[3px] border-solid border-l-primary bg-[rgba(0,217,198,0.06)] text-[13.5px] font-semibold leading-[1.45] text-text px-[14px] py-[10px]">
+        <div className="timeline-hero-statement rounded-[6px] border-0 border-l-[3px] border-solid border-l-primary bg-[rgba(0,217,198,0.06)] text-body-sm font-semibold leading-[1.45] text-text px-[14px] py-[10px]">
           {heroStatement}
         </div>
       </div>
@@ -45,24 +45,24 @@ export const VolkerDayTimeline: React.FC = () => {
               {/* Moment-Badge */}
               <div className="flex items-center justify-between gap-[8px]">
                 <span
-                  className={`inline-flex items-center rounded text-[11px] font-bold tracking-[0.04em] px-[8px] py-[2px] ${isAccent ? 'bg-[rgba(255,122,61,0.14)] text-accent' : 'bg-[rgba(0,217,198,0.14)] text-primary'}`}
+                  className={`inline-flex items-center rounded text-badge font-bold tracking-[0.04em] px-[8px] py-[2px] ${isAccent ? 'bg-[rgba(255,122,61,0.14)] text-accent' : 'bg-[rgba(0,217,198,0.14)] text-primary'}`}
                 >
                   Arbeitsmoment {momentNum}
                 </span>
-                <span className="text-[11px] font-semibold text-[var(--color-text-muted)]">
+                <span className="text-badge font-semibold text-[var(--color-text-muted)]">
                   0{momentNum}/04
                 </span>
               </div>
 
               {/* Titel aus EMPATHY.quadrants[idx].title */}
               <h4
-                className={`m-0 font-display text-[14px] font-bold ${isAccent ? 'text-accent' : 'text-primary'}`}
+                className={`m-0 font-display text-sm font-bold ${isAccent ? 'text-accent' : 'text-primary'}`}
               >
                 {quadrant.title}
               </h4>
 
               {/* Text aus EMPATHY.quadrants[idx].desc */}
-              <p className="m-0 flex-grow text-[13px] leading-[1.45] text-text">{quadrant.desc}</p>
+              <p className="m-0 flex-grow text-body-sm leading-[1.45] text-text">{quadrant.desc}</p>
             </div>
           );
         })}

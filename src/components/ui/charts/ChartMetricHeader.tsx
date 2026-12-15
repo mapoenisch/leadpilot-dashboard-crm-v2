@@ -32,13 +32,13 @@ export function ChartMetricHeader({
   return (
     <div className={cn('mb-[6px] flex flex-wrap items-start justify-between gap-2', className)}>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+        <div className="text-badge uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
           {label}
         </div>
         <div className="mt-[2px] flex items-baseline gap-[6px]">
-          <span className="font-display text-[24px] font-bold text-text">{formattedVal}</span>
+          <span className="font-display text-kpi font-bold text-text">{formattedVal}</span>
           {unit && (
-            <span className="text-[14px] font-semibold text-[var(--color-primary)]">{unit}</span>
+            <span className="text-sm font-semibold text-[var(--color-primary)]">{unit}</span>
           )}
         </div>
       </div>
@@ -57,7 +57,7 @@ export function ChartMetricHeader({
         {(deltaAbsolute !== undefined || deltaPercent !== undefined) && (
           <div
             className={cn(
-              'flex items-center gap-[4px] text-[11.5px] font-semibold',
+              'flex items-center gap-[4px] text-badge font-semibold',
               isPositiveChange ? 'text-[var(--color-primary)]' : 'text-[var(--color-warning)]',
             )}
           >
@@ -72,7 +72,7 @@ export function ChartMetricHeader({
         )}
 
         {formattedBaseline !== undefined && (
-          <div className="text-[10.5px] text-[var(--color-text-muted)]">
+          <div className="text-badge text-[var(--color-text-muted)]">
             Basis: {formattedBaseline} {unit}
           </div>
         )}

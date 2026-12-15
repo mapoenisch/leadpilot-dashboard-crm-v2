@@ -244,7 +244,7 @@ export function DashboardWorkspace(props: DashboardWorkspaceProps) {
         onTakeServer={() => void editor.takeServerVersion()}
         onExportReport={reportExport.openReportModal}
       />
-      <div className="dashboard-screen-content min-h-[20px] text-[13px] text-[var(--color-text-muted)]">
+      <div className="dashboard-screen-content min-h-[20px] text-body-sm text-[var(--color-text-muted)]">
         {!ready ? (
           <p role="status" className="m-0">
             Dein Dashboard wird geladen …

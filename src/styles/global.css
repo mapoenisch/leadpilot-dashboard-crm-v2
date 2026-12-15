@@ -84,6 +84,12 @@
   --color-surface: var(--surface);
   --color-surface-raised: #1A3F38;
   --color-surface-glass: rgba(18, 51, 48, 0.65);
+  /* Auftrag 182 / Welle 3: semantische Overlay-/Subtle-Tokens statt Streu-Fallbacks. */
+  --color-surface-subtle: rgba(255, 255, 255, 0.02);
+  --color-surface-hover: rgba(255, 255, 255, 0.06);
+  --color-backdrop: rgba(6, 22, 19, 0.78);
+  --color-danger-hover: color-mix(in srgb, var(--coral-red) 90%, black);
+  --color-input-bg: var(--color-surface);
   --color-border: var(--border-gray);
   --color-border-soft: rgba(42, 74, 67, 0.5);
   --color-border-glass: rgba(42, 74, 67, 0.6);
@@ -128,8 +134,10 @@
   /* Auftrag 175 (B4): Typo-Skala (Stufenabstand >= 1,2 : 1, Fließ-/Meta-Text >= 12 px) */
   --text-badge: 0.6875rem; /* 11 px – nur Badges/Eyebrows */
   --text-meta: 0.75rem;    /* 12 px – Meta- & Standzeilen */
+  --text-body-sm: 0.8125rem; /* 13 px – dichteste Fließtext-Stufe (Auftrag 182) */
   --text-body: 0.9375rem;  /* 15 px – Fließtext & Kacheltitel */
   --text-title: 1.125rem;  /* 18 px – Abschnittstitel */
+  --text-kpi-tile: 1.25rem; /* 20 px – KPI-Kacheltitel (Auftrag 182) */
   --text-kpi: 1.5rem;      /* 24 px – Standard-KPI-Zahl */
   --text-kpi-hero: 2rem;   /* 32 px – Hervorgehobene Hauptkennzahl */
 
@@ -205,6 +213,12 @@
   --mint-green-a14: rgba(17, 96, 61, 0.14);
   --color-border-soft: rgba(181, 213, 206, 0.5);
   --color-border-glass: rgba(181, 213, 206, 0.6);
+  /* Auftrag 182 / Welle 3: semantische Tokens im hellen Theme (Kontrast per themeContrast-Test). */
+  --color-surface-subtle: rgba(12, 31, 29, 0.04);
+  --color-surface-hover: rgba(12, 31, 29, 0.06);
+  --color-backdrop: rgba(12, 31, 29, 0.45);
+  --color-danger-hover: color-mix(in srgb, var(--coral-red) 88%, black);
+  --color-input-bg: var(--color-bg);
   /* text: Ausnahme — Vererbung von --white wäre Weiß auf Hell (1.15:1);
      dunkles Petrol, Kontrast 14.91:1. Kein reines Schwarz. */
   --color-text: #0C1F1D;

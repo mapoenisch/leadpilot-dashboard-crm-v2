@@ -27,7 +27,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Deckungsbeitrag je Kunde/Monat',
       secondaryVal: margin,
       secondarySub: 'Bruttomarge (FY 2025)',
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
     },
     {
       id: 'payback',
@@ -37,7 +37,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Amortisation (Gesamtkosten)',
       secondaryVal: flCac,
       secondarySub: `Gesamtkosten pro Neukunde (Marketing: ${mktCac})`,
-      color: '#7CEFE6',
+      color: 'var(--color-primary-hover)',
     },
     {
       id: 'retention',
@@ -57,7 +57,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Monatlicher Erlösverlauf 2026',
       secondaryVal: ltv,
       secondarySub: 'LTV (Lifetime Value)',
-      color: '#FF7A3D',
+      color: 'var(--color-accent)',
     },
   ];
 
@@ -128,17 +128,17 @@ export const SaasMotor: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
             SAAS-MOTOR
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             gerichtete Lesereihenfolge: ARPA ➔ CAC-Payback ➔ Retention ➔ MRR
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           SaaS-Wirtschaftsmotor: Kernkennzahlen im Verbund
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Zusammenführung der vier zentralen ökonomischen Hebel. Kantenbeschriftungen sind neutral
           und faktengebunden formuliert.
         </p>
@@ -149,7 +149,7 @@ export const SaasMotor: React.FC = () => {
         {nodes.map((node) => (
           <article
             key={node.id}
-            className="facelift-saas-motor-node rounded-md border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[10px] min-w-0 border-t-4"
+            className="facelift-saas-motor-node rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[10px] min-w-0 border-t-4"
             // G39 Welle 2: Oberkante in Knotenfarbe (Daten-Config) — als
             // Klasse nicht darstellbar (Entscheidung 2).
             // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Knotenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
@@ -157,7 +157,7 @@ export const SaasMotor: React.FC = () => {
           >
             <div className="flex justify-between items-center flex-wrap gap-[4px]">
               <span
-                className="text-[10px] font-bold uppercase"
+                className="text-badge font-bold uppercase"
                 // G39 Welle 2: Labelfarbe = Knotenfarbe (Daten).
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Knotenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
                 style={{ color: node.color }}
@@ -172,23 +172,23 @@ export const SaasMotor: React.FC = () => {
               />
             </div>
 
-            <h4 className="m-0 text-[14px] font-bold text-text">{node.title}</h4>
+            <h4 className="m-0 text-sm font-bold text-text">{node.title}</h4>
 
             {/* Primärwert */}
             <div className="rounded-[6px] border border-solid border-border bg-[rgba(255,255,255,0.03)] flex flex-col gap-[2px] min-w-0 px-[10px] py-[8px]">
               <strong
-                className="text-[16px]"
+                className="text-body"
                 // G39 Welle 2: Wertfarbe = Knotenfarbe (Daten).
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (Knotenfarbe aus Daten), siehe Auftrag 055 Entscheidung 2
                 style={{ color: node.color }}
               >
                 {node.primaryVal}
               </strong>
-              <span className="text-[11px] text-[var(--color-text-muted)]">{node.primarySub}</span>
+              <span className="text-badge text-[var(--color-text-muted)]">{node.primarySub}</span>
             </div>
 
             {/* Sekundärwert */}
-            <div className="border-0 border-t border-solid border-border flex justify-between items-baseline flex-wrap gap-[4px] text-[11px] pt-[4px] text-[var(--color-text-muted)]">
+            <div className="border-0 border-t border-solid border-border flex justify-between items-baseline flex-wrap gap-[4px] text-badge pt-[4px] text-[var(--color-text-muted)]">
               <span>{node.secondarySub}:</span>
               <strong className="text-text">{node.secondaryVal}</strong>
             </div>
@@ -207,24 +207,22 @@ export const SaasMotor: React.FC = () => {
             key={i}
             className="rounded-md border border-solid border-border bg-[rgba(255,255,255,0.02)] flex flex-col gap-[6px] min-w-0 px-[14px] py-[12px]"
           >
-            <div className="flex items-center gap-[6px] flex-wrap text-[11px] font-bold text-primary">
+            <div className="flex items-center gap-[6px] flex-wrap text-badge font-bold text-primary">
               <span>KANTE {i + 1}:</span>
               <span className="text-text">{edge.from}</span>
               <span>➔</span>
               <span className="text-text">{edge.to}</span>
             </div>
 
-            <p className="m-0 text-[12px] leading-[1.4] text-[var(--color-text-muted)]">
+            <p className="m-0 text-meta leading-[1.4] text-[var(--color-text-muted)]">
               {edge.text}
             </p>
 
             {edge.disclaimer && (
-              <span className="text-[10.5px] italic mt-[2px] text-warning">
-                ({edge.disclaimer})
-              </span>
+              <span className="text-badge italic mt-[2px] text-warning">({edge.disclaimer})</span>
             )}
             {edge.isMath && (
-              <span className="text-[10.5px] italic mt-[2px] text-primary">
+              <span className="text-badge italic mt-[2px] text-primary">
                 (Rechnerische Verknüpfung)
               </span>
             )}

@@ -83,17 +83,17 @@ export function GenericDocView({ viewId, title, categoryLabel }: GenericDocViewP
       )}
 
       <Card featured>
-        <h3 className="m-0 mb-[var(--space-3)] font-display text-[18px] text-primary">
+        <h3 className="m-0 mb-[var(--space-3)] font-display text-dash-title text-primary">
           Zusammenfassung
         </h3>
-        <p className="text-[14.5px] leading-[1.6] text-text">{content.summary}</p>
+        <p className="text-body leading-[1.6] text-text">{content.summary}</p>
       </Card>
 
       <Card>
-        <h3 className="m-0 mb-[var(--space-3)] font-display text-[17px] text-text">
+        <h3 className="m-0 mb-[var(--space-3)] font-display text-dash-title text-text">
           Kernaussagen & Parameter
         </h3>
-        <ul className="flex flex-col gap-[var(--space-2)] pl-[20px] text-[14px] text-[var(--color-text-muted)]">
+        <ul className="flex flex-col gap-[var(--space-2)] pl-[20px] text-sm text-[var(--color-text-muted)]">
           {content.bullets.map((b, i) => (
             <li key={i}>{b}</li>
           ))}

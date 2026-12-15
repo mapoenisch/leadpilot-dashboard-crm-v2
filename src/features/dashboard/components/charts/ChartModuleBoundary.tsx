@@ -45,7 +45,7 @@ export function ChartLoadingPlaceholder({
       className="relative rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
     >
       <ChartLayoutReserve {...reserve} />
-      <span className={`${OVERLAY} items-start text-[14px] text-[var(--color-text-muted)]`}>
+      <span className={`${OVERLAY} items-start text-sm text-[var(--color-text-muted)]`}>
         {label}: Darstellung wird geladen …
       </span>
     </div>
@@ -95,7 +95,7 @@ export class ChartModuleBoundary extends React.Component<Props, State> {
         <div className="relative">
           <ChartLayoutReserve {...this.props.reserve} />
           <div ref={this.alertRef} role="alert" className={`${OVERLAY} items-start`}>
-            <p className="m-0 text-[13px] text-[var(--color-text-muted)]">
+            <p className="m-0 text-body-sm text-[var(--color-text-muted)]">
               Die Darstellung konnte nicht geladen werden.
             </p>
             <Button variant="secondary" size="sm" onClick={this.retry}>

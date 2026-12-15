@@ -301,7 +301,7 @@ export function DashboardTile({
                 data-testid="tile-plain-name"
                 title={fit ? entry.plainName : undefined}
                 className={cn(
-                  'm-0 text-[12px] text-[var(--color-text-muted)]',
+                  'm-0 text-meta text-[var(--color-text-muted)]',
                   fit ? 'truncate' : 'break-words',
                 )}
               >
@@ -352,7 +352,7 @@ export function DashboardTile({
           {isTimePointFest ? (
             <div
               data-testid="tile-notice"
-              className="flex flex-col gap-[2px] text-[12px] text-accent"
+              className="flex flex-col gap-[2px] text-meta text-accent"
             >
               <p className="m-0">zeitunabhängiger Wert</p>
             </div>

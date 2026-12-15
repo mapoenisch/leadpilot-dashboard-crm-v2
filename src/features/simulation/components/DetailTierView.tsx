@@ -23,11 +23,11 @@ export const DetailTierView: React.FC = () => {
 
       {/* Section 1: Active V1 Growth Driver Parameters */}
       <Card padding="var(--space-5)">
-        <h4 className="m-0 mb-[var(--space-4)] text-[15px] text-text">
+        <h4 className="m-0 mb-[var(--space-4)] text-body text-text">
           Aktive V1-Wachstumstreiber (Parameter Registry)
         </h4>
         {params ? (
-          <div className="flex flex-col gap-[10px] text-[13px]">
+          <div className="flex flex-col gap-[10px] text-body-sm">
             <div className="border-0 border-b border-solid border-border-soft flex justify-between pb-[6px]">
               <span className="text-[var(--color-text-muted)]">Marketing-Budget:</span>
               <span className="font-semibold text-text">
@@ -57,7 +57,7 @@ export const DetailTierView: React.FC = () => {
 
             {/* Channel Mix Breakdown */}
             <div className="mt-[8px]">
-              <span className="text-[12px] font-semibold text-[var(--color-text-muted)]">
+              <span className="text-meta font-semibold text-[var(--color-text-muted)]">
                 Kanal-Mix (Proportional Normalisiert):
               </span>
               <div className="flex gap-[6px] flex-wrap mt-[6px]">
@@ -70,7 +70,7 @@ export const DetailTierView: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="text-[13px] text-[var(--color-text-muted)]">
+          <div className="text-body-sm text-[var(--color-text-muted)]">
             Keine Parameterdaten verfügbar.
           </div>
         )}
@@ -78,59 +78,59 @@ export const DetailTierView: React.FC = () => {
 
       {/* Section: Sales Capacity, Process Time vs Queue Time Analytics */}
       <Card padding="var(--space-5)">
-        <h4 className="m-0 mb-[var(--space-4)] text-[15px] text-text">
+        <h4 className="m-0 mb-[var(--space-4)] text-body text-text">
           Sales Capacity & Sales Queue Analytics (Process Time vs. Queue Time)
         </h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[var(--space-4)]">
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Vertriebs-Kapazität
             </div>
-            <div className="text-[20px] font-bold text-primary">
+            <div className="text-kpi-tile font-bold text-primary">
               {params?.salesRepCount ?? 2} FTE (
               {state.salesQueueProjection?.availableCapacity ?? params?.salesRepCount ?? 2} Slots)
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Auslastung: {state.metrics?.salesQueueMetrics?.capacityUtilization ?? 0}%
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Prozesszeit (Process Time)
             </div>
-            <div className="text-[20px] font-bold text-text">
+            <div className="text-kpi-tile font-bold text-text">
               {state.salesQueueProjection?.avgProcessTicks ?? 1} Ticks
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Effektive Bearbeitungsdauer
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Wartezeit (Queue Time)
             </div>
             <div
-              className={`text-[20px] font-bold ${state.metrics?.salesQueueMetrics?.isSalesBottleneck ? 'text-warning' : 'text-accent'}`}
+              className={`text-kpi-tile font-bold ${state.metrics?.salesQueueMetrics?.isSalesBottleneck ? 'text-warning' : 'text-accent'}`}
             >
               {state.salesQueueProjection?.avgQueueTicks ?? 0} Ticks
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Max. Wartezeit: {state.salesQueueProjection?.maxQueueTicks ?? 0} Ticks
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Total Sales Cycle
             </div>
-            <div className="text-[20px] font-bold text-text">
+            <div className="text-kpi-tile font-bold text-text">
               {(state.salesQueueProjection?.avgProcessTicks ?? 1) +
                 (state.salesQueueProjection?.avgQueueTicks ?? 0)}{' '}
               Ticks
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               = Process Time + Queue Time
             </div>
           </div>
@@ -139,60 +139,60 @@ export const DetailTierView: React.FC = () => {
 
       {/* Section: Customer Success Health & CS Queue Analytics */}
       <Card padding="var(--space-5)">
-        <h4 className="m-0 mb-[var(--space-4)] text-[15px] text-text">
+        <h4 className="m-0 mb-[var(--space-4)] text-body text-text">
           Customer Success Health & CS Queue Analytics (Decisions 1374-1398)
         </h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[var(--space-4)]">
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Ø Customer Health
             </div>
             <div
-              className={`text-[20px] font-bold ${(state.metrics?.customerHealthMetrics?.avgHealthScore ?? 75) < 50 ? 'text-warning' : 'text-primary'}`}
+              className={`text-kpi-tile font-bold ${(state.metrics?.customerHealthMetrics?.avgHealthScore ?? 75) < 50 ? 'text-warning' : 'text-primary'}`}
             >
               {state.metrics?.customerHealthMetrics?.avgHealthScore ?? 75} / 100
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Gefährdet (&lt; 50): {state.metrics?.customerHealthMetrics?.atRiskCustomerCount ?? 0}
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               CS Kapazität & Auslastung
             </div>
-            <div className="text-[20px] font-bold text-text">
+            <div className="text-kpi-tile font-bold text-text">
               {params?.csRepCount ?? 2} FTE (
               {state.csQueueProjection?.availableCapacity ?? params?.csRepCount ?? 2} Slots)
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Auslastung: {state.metrics?.csQueueMetrics?.capacityUtilization ?? 0}%
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               CS Queue vs Process Time
             </div>
             <div
-              className={`text-[20px] font-bold ${state.metrics?.csQueueMetrics?.isCSBottleneck ? 'text-warning' : 'text-accent'}`}
+              className={`text-kpi-tile font-bold ${state.metrics?.csQueueMetrics?.isCSBottleneck ? 'text-warning' : 'text-accent'}`}
             >
               {state.csQueueProjection?.avgQueueTicks ?? 0} Ticks Queue /{' '}
               {state.csQueueProjection?.avgProcessTicks ?? 1} Ticks Process
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Max CS Wartezeit: {state.csQueueProjection?.maxQueueTicks ?? 0} Ticks
             </div>
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Churn-Ursachen Breakdown
             </div>
-            <div className="text-[13px] font-semibold mt-[4px] text-text">
+            <div className="text-body-sm font-semibold mt-[4px] text-text">
               Gekündigt: {state.metrics?.customerHealthMetrics?.churnedCustomerCount ?? 0}
             </div>
-            <div className="text-[11px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Health:{' '}
               {state.metrics?.customerHealthMetrics?.churnCausesBreakdown?.HEALTH_PROBLEM ?? 0} | CS
               Kapazität:{' '}
@@ -206,16 +206,16 @@ export const DetailTierView: React.FC = () => {
 
       {/* Section: Financial Analysis & P&L Card (Auftrag 011) */}
       <Card padding="var(--space-5)">
-        <h4 className="m-0 mb-[var(--space-4)] text-[15px] text-text">
+        <h4 className="m-0 mb-[var(--space-4)] text-body text-text">
           Finanzanalyse und GuV-Modell (Brutto-/Nettoumsatz, Personal- und Betriebskosten, EBITDA,
           Cashflow)
         </h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[var(--space-4)]">
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Umsatz (Gross & Net Revenue)
             </div>
-            <div className="text-[18px] font-bold text-primary">
+            <div className="text-dash-title font-bold text-primary">
               Net:{' '}
               {(
                 aggregation.metrics.financialMetrics?.netRevenue.median ??
@@ -224,7 +224,7 @@ export const DetailTierView: React.FC = () => {
               ).toLocaleString('de-DE')}{' '}
               €
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Gross:{' '}
               {(
                 aggregation.metrics.financialMetrics?.grossRevenue.median ??
@@ -237,10 +237,10 @@ export const DetailTierView: React.FC = () => {
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Personal- und Betriebskosten (OPEX)
             </div>
-            <div className="text-[18px] font-bold text-text">
+            <div className="text-dash-title font-bold text-text">
               Total OPEX:{' '}
               {(
                 aggregation.metrics.financialMetrics?.totalOpex.median ??
@@ -249,7 +249,7 @@ export const DetailTierView: React.FC = () => {
               ).toLocaleString('de-DE')}{' '}
               €
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Personalkosten Vertrieb:{' '}
               {(state.metrics?.financialMetrics?.salesHeadcountCost ?? 0).toLocaleString('de-DE')} €
               | Personalkosten Kundenbetreuung:{' '}
@@ -258,11 +258,11 @@ export const DetailTierView: React.FC = () => {
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               EBITDA & Operating Margin
             </div>
             <div
-              className={`text-[18px] font-bold ${(aggregation.metrics.financialMetrics?.ebitda.median ?? state.metrics?.financialMetrics?.ebitda ?? 0) < 0 ? 'text-warning' : 'text-accent'}`}
+              className={`text-dash-title font-bold ${(aggregation.metrics.financialMetrics?.ebitda.median ?? state.metrics?.financialMetrics?.ebitda ?? 0) < 0 ? 'text-warning' : 'text-accent'}`}
             >
               {(
                 aggregation.metrics.financialMetrics?.ebitda.median ??
@@ -277,7 +277,7 @@ export const DetailTierView: React.FC = () => {
               ).toLocaleString('de-DE', { maximumFractionDigits: 1 })}
               %)
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               P10:{' '}
               {(
                 aggregation.metrics.financialMetrics?.ebitda.p10 ??
@@ -295,10 +295,10 @@ export const DetailTierView: React.FC = () => {
           </div>
 
           <div className="rounded bg-background-deep p-[12px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               CAC & Cash Flow
             </div>
-            <div className="text-[18px] font-bold text-text">
+            <div className="text-dash-title font-bold text-text">
               CAC:{' '}
               {(
                 aggregation.metrics.financialMetrics?.cac.median ??
@@ -307,7 +307,7 @@ export const DetailTierView: React.FC = () => {
               ).toLocaleString('de-DE')}{' '}
               €
             </div>
-            <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+            <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
               Net Cash Flow:{' '}
               {(
                 aggregation.metrics.financialMetrics?.netCashFlow.median ??
@@ -328,21 +328,21 @@ export const DetailTierView: React.FC = () => {
 
       {/* Section 4: Live Simulation Stream & Ticker */}
       <Card padding="var(--space-5)">
-        <h4 className="m-0 mb-[var(--space-4)] text-[15px] text-text">
+        <h4 className="m-0 mb-[var(--space-4)] text-body text-text">
           Aktueller Simulations-Event-Stream (Tick #{state.tickCount})
         </h4>
         <div className="flex flex-col gap-[8px] max-h-[240px] overflow-y-auto">
           {events.slice(0, 15).map((evt) => (
             <div
               key={evt.id}
-              className="rounded bg-background-deep flex items-center justify-between text-[12.5px] px-[12px] py-[8px]"
+              className="rounded bg-background-deep flex items-center justify-between text-meta px-[12px] py-[8px]"
             >
               <div>
                 <span className="font-bold mr-[8px] text-primary">Tick #{evt.tick}</span>
                 <span className="font-semibold mr-[8px] text-text">{evt.title}:</span>
                 <span className="text-[var(--color-text-muted)]">{evt.details}</span>
               </div>
-              <span className="text-[11px] text-[var(--color-text-dim)]">{evt.timestamp}</span>
+              <span className="text-badge text-[var(--color-text-dim)]">{evt.timestamp}</span>
             </div>
           ))}
         </div>

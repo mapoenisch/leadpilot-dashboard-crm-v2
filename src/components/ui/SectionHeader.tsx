@@ -28,15 +28,15 @@ export function SectionHeader({
     <div className={cn('section-header-root', sectionHeaderRootVariants())}>
       <div className="min-w-0 flex-auto [overflow-wrap:anywhere]">
         {eyebrow && (
-          <div className="text-primary text-[11px] font-semibold uppercase tracking-[0.08em] mb-[4px] [overflow-wrap:anywhere]">
+          <div className="text-primary text-badge font-semibold uppercase tracking-[0.08em] mb-[4px] [overflow-wrap:anywhere]">
             {eyebrow}
           </div>
         )}
-        <HeadingTag className="section-header-title m-0 font-display text-[26px] font-semibold text-text tracking-[-0.02em] [overflow-wrap:anywhere] [word-break:break-word]">
+        <HeadingTag className="section-header-title m-0 font-display text-kpi font-semibold text-text tracking-[-0.02em] [overflow-wrap:anywhere] [word-break:break-word]">
           {title}
         </HeadingTag>
         {description && (
-          <p className="mt-[6px] mr-0 mb-0 ml-0 text-[var(--color-text-muted)] text-[14px] max-w-[640px] [overflow-wrap:anywhere] [word-break:break-word]">
+          <p className="mt-[6px] mr-0 mb-0 ml-0 text-[var(--color-text-muted)] text-sm max-w-[640px] [overflow-wrap:anywhere] [word-break:break-word]">
             {description}
           </p>
         )}

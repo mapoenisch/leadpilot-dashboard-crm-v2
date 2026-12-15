@@ -12,7 +12,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 
 const inputRootVariants = cva('flex flex-col gap-[6px] font-body w-full');
 
-const inputLabelVariants = cva('text-[13px] text-[var(--color-text-muted)] font-medium');
+const inputLabelVariants = cva('text-body-sm text-[var(--color-text-muted)] font-medium');
 
 const inputIconVariants = cva(
   'absolute top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-[1] transition-colors',
@@ -35,11 +35,11 @@ const inputIconVariants = cva(
 );
 
 const inputFieldVariants = cva(
-  'w-full bg-surface border-[1.5px] border-solid rounded-md text-text outline-hidden box-border transition-[border-color_150ms_ease-in-out,box-shadow_150ms_ease-in-out] [font-family:inherit]',
+  'w-full bg-[var(--color-input-bg)] border-[1.5px] border-solid rounded-md text-text outline-hidden box-border transition-[border-color_150ms_ease-in-out,box-shadow_150ms_ease-in-out] [font-family:inherit]',
   {
     variants: {
       size: {
-        sm: 'text-[13.5px]',
+        sm: 'text-body-sm',
         md: 'text-sm',
       },
       error: {
@@ -92,7 +92,7 @@ const inputPaddingVariants = cva('', {
   },
 });
 
-const inputHelperVariants = cva('text-[12px]', {
+const inputHelperVariants = cva('text-meta', {
   variants: {
     error: {
       true: 'text-error',

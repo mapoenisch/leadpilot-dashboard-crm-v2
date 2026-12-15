@@ -113,13 +113,13 @@ export const FunnelSourceToggle = memo(function FunnelSourceToggle({
             />
             <div className="flex flex-col leading-tight">
               <span className="font-semibold">{opt.label}</span>
-              <span className="text-[10px] text-text-muted">{opt.sublabel}</span>
+              <span className="text-badge text-text-muted">{opt.sublabel}</span>
             </div>
             {opt.key === 'vergleich' && (
               <span
                 aria-hidden="true"
                 className={cn(
-                  'ml-1 rounded px-1 py-0.2 text-[9.5px] font-bold uppercase tracking-wider',
+                  'ml-1 rounded px-1 py-0.2 text-badge font-bold uppercase tracking-wider',
                   isSelected ? 'bg-primary/20 text-primary' : 'bg-surface-elevated text-text-muted',
                 )}
               >

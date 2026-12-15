@@ -84,7 +84,7 @@ export const CHART_ERLOESE = {
   datasets: [
     {
       data: [307600, 23000, 5400],
-      colors: ['#00D9C6', '#FF7A3D', '#7CEFE6'],
+      colors: ['var(--color-primary)', 'var(--color-accent)', 'var(--color-primary-hover)'],
     },
   ],
 };
@@ -93,8 +93,12 @@ export const CHART_KOSTEN = {
   type: 'bar' as const,
   labels: ['Umsatz', 'Umsatzkosten', 'Sales & Mkt.', 'F&E', 'G&A', 'EBITDA'],
   datasets: [
-    { label: 'FY 2024 (k€)', data: [164, 64, 141, 164, 83, -288], color: '#7CEFE6' },
-    { label: 'FY 2025 (k€)', data: [336, 121, 209, 208, 107, -309], color: '#00D9C6' },
+    {
+      label: 'FY 2024 (k€)',
+      data: [164, 64, 141, 164, 83, -288],
+      color: 'var(--color-primary-hover)',
+    },
+    { label: 'FY 2025 (k€)', data: [336, 121, 209, 208, 107, -309], color: 'var(--color-primary)' },
   ],
 };
 
@@ -105,11 +109,15 @@ export const CHART_MRR26 = {
     {
       label: 'Gesamt-MRR (€)',
       data: [34320, 38000, 42500, 47000, 51667],
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
       fill: true,
     },
-    { label: 'Neu-MRR (€)', data: [3200, 3500, 3800, 4000, 4200], color: '#7CEFE6' },
-    { label: 'Churn-MRR (€)', data: [960, 900, 850, 800, 750], color: '#FF7A3D' },
+    {
+      label: 'Neu-MRR (€)',
+      data: [3200, 3500, 3800, 4000, 4200],
+      color: 'var(--color-primary-hover)',
+    },
+    { label: 'Churn-MRR (€)', data: [960, 900, 850, 800, 750], color: 'var(--color-accent)' },
   ],
 };
 
@@ -117,8 +125,13 @@ export const CHART_CHURN26 = {
   type: 'line' as const,
   labels: ['Q1 26', 'Q2 26', 'Q3 26', 'Q4 26'],
   datasets: [
-    { label: 'Account-Churn (%)', data: [2.6, 2.3, 2.0, 1.8], color: '#FF7A3D' },
-    { label: 'Trial-to-Paid (%)', data: [20, 22, 24, 26], color: '#00D9C6', fill: true },
+    { label: 'Account-Churn (%)', data: [2.6, 2.3, 2.0, 1.8], color: 'var(--color-accent)' },
+    {
+      label: 'Trial-to-Paid (%)',
+      data: [20, 22, 24, 26],
+      color: 'var(--color-primary)',
+      fill: true,
+    },
   ],
 };
 
@@ -136,7 +149,15 @@ export const CHART_BUDGET = {
   datasets: [
     {
       data: [600000, 60000, 55000, 44000, 28000, 25000, 18000],
-      colors: ['#00D9C6', '#7CEFE6', '#FF7A3D', '#FF9A66', '#A7B0BA', '#3DDC97', '#FFD1B8'],
+      colors: [
+        'var(--color-primary)',
+        'var(--color-primary-hover)',
+        'var(--color-accent)',
+        'var(--color-accent-hover)',
+        'var(--color-text-muted)',
+        '#3DDC97',
+        '#FFD1B8',
+      ],
     },
   ],
 };

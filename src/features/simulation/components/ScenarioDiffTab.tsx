@@ -66,7 +66,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
           <strong className={`font-bold ${r.hasChanged ? 'text-primary' : 'text-text'}`}>
             {r.label}
           </strong>
-          <span className="text-[11px] ml-[6px] text-[var(--color-text-muted)]">
+          <span className="text-badge ml-[6px] text-[var(--color-text-muted)]">
             ({r.unit || 'Wert'})
           </span>
         </div>
@@ -76,7 +76,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       key: 'formattedValueA',
       label: `Version A (v${comparisonResult?.versionA.versionNumber ?? 'A'})`,
       render: (r: VersionComparisonResult['parameterDiffs'][number]) => (
-        <span className="font-mono text-[13px] text-text">{r.formattedValueA}</span>
+        <span className="font-mono text-body-sm text-text">{r.formattedValueA}</span>
       ),
     },
     {
@@ -84,7 +84,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       label: `Version B (v${comparisonResult?.versionB.versionNumber ?? 'B'})`,
       render: (r: VersionComparisonResult['parameterDiffs'][number]) => (
         <span
-          className={`font-mono text-[13px] ${r.hasChanged ? 'font-bold text-primary' : 'font-normal text-text'}`}
+          className={`font-mono text-body-sm ${r.hasChanged ? 'font-bold text-primary' : 'font-normal text-text'}`}
         >
           {r.formattedValueB}
         </span>
@@ -106,7 +106,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
                 {r.delta.toLocaleString('de-DE')} {r.unit}
               </Badge>
               {typeof r.deltaPercent === 'number' && (
-                <span className="text-[11.5px] text-[var(--color-text-muted)]">
+                <span className="text-badge text-[var(--color-text-muted)]">
                   ({isPositive ? '+' : ''}
                   {r.deltaPercent}%)
                 </span>
@@ -126,7 +126,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       render: (r: VersionComparisonResult['kpiComparisons'][number]) => (
         <div>
           <strong className="text-text">{r.label}</strong>
-          <span className="text-[11px] ml-[6px] text-[var(--color-text-muted)]">({r.unit})</span>
+          <span className="text-badge ml-[6px] text-[var(--color-text-muted)]">({r.unit})</span>
         </div>
       ),
     },
@@ -134,7 +134,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       key: 'baselineValue',
       label: 'Baseline 2026',
       render: (r: VersionComparisonResult['kpiComparisons'][number]) => (
-        <span className="font-mono text-[12.5px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-meta text-[var(--color-text-muted)]">
           {r.baselineValue.toLocaleString('de-DE')} {r.unit}
         </span>
       ),
@@ -155,7 +155,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
               {r.valueA.toLocaleString('de-DE')} {r.unit}
             </span>
             {status && status !== 'NO_TARGET' && (
-              <span className="text-[11px]">
+              <span className="text-badge">
                 <Badge variant={badgeVariant}>{status}</Badge>
               </span>
             )}
@@ -179,7 +179,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
               {r.valueB.toLocaleString('de-DE')} {r.unit}
             </span>
             {status && status !== 'NO_TARGET' && (
-              <span className="text-[11px]">
+              <span className="text-badge">
                 <Badge variant={badgeVariant}>{status}</Badge>
               </span>
             )}
@@ -193,7 +193,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       render: (r: VersionComparisonResult['kpiComparisons'][number]) => {
         if (!r.hasResultA || !r.hasResultB || !r.comparisonAB) {
           return (
-            <span className="text-[12px] text-[var(--color-text-muted)]">
+            <span className="text-meta text-[var(--color-text-muted)]">
               – (Simulation ausstehend)
             </span>
           );
@@ -210,7 +210,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
               {delta.toLocaleString('de-DE')} {r.unit}
             </Badge>
             <span
-              className={`font-mono text-[11.5px] font-semibold ${isPos ? 'text-success' : 'text-accent'}`}
+              className={`font-mono text-badge font-semibold ${isPos ? 'text-success' : 'text-accent'}`}
             >
               ({sign}
               {percent}%)
@@ -269,7 +269,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
           data-testid="changed-params-bar"
           className="flex items-center gap-[var(--space-2)] flex-wrap rounded border border-solid border-primary-soft bg-[rgba(0,217,198,0.08)] px-[12px] py-[8px]"
         >
-          <span className="text-[12px] font-semibold text-primary">
+          <span className="text-meta font-semibold text-primary">
             {changedParamCount} geänderte{changedParamCount === 1 ? 'r' : ''} Parameter:
           </span>
           {comparisonResult?.parameterDiffs
@@ -284,7 +284,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
             ))}
         </div>
       ) : (
-        <div className="rounded bg-background-deep text-[12px] text-[var(--color-text-muted)] px-[12px] py-[8px]">
+        <div className="rounded bg-background-deep text-meta text-[var(--color-text-muted)] px-[12px] py-[8px]">
           Keine Parameterunterschiede zwischen Version A und Version B.
         </div>
       )}
@@ -293,12 +293,12 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       {comparisonResult && (
         <Card featured>
           <div className="flex items-center gap-[8px] mb-[4px]">
-            <span className="text-[15px]">💡</span>
-            <strong className="text-[13.5px] text-primary">
+            <span className="text-body">💡</span>
+            <strong className="text-body-sm text-primary">
               Strukturierte Management-Erklärung (Decision 1273 & 1637):
             </strong>
           </div>
-          <div className="text-[13px] leading-[1.5] text-text">
+          <div className="text-body-sm leading-[1.5] text-text">
             {comparisonResult.summaryExplanation}
           </div>
         </Card>
@@ -307,9 +307,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       {/* SECTION 1: KPI-Diff & Zielstatus */}
       <div className="flex flex-col gap-[var(--space-2)]">
         <div className="flex justify-between items-center flex-wrap gap-[var(--space-2)]">
-          <h4 className="m-0 text-[14px] text-text">
-            📊 KPI-Auswirkung & Zielerreichung (vA vs. vB)
-          </h4>
+          <h4 className="m-0 text-sm text-text">📊 KPI-Auswirkung & Zielerreichung (vA vs. vB)</h4>
           <Badge variant="neutral">Directionality-bewertet</Badge>
         </div>
         <Card padding="0">
@@ -326,9 +324,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
       {/* SECTION 2: Parameter-Diff */}
       <div className="flex flex-col gap-[var(--space-2)]">
         <div className="flex justify-between items-center flex-wrap gap-[var(--space-2)]">
-          <h4 className="m-0 text-[14px] text-text">
-            ⚙️ Parameter-Gegenüberstellung (Side-by-Side)
-          </h4>
+          <h4 className="m-0 text-sm text-text">⚙️ Parameter-Gegenüberstellung (Side-by-Side)</h4>
           <Checkbox
             label={`Nur geänderte Parameter (${changedParamCount}) anzeigen`}
             checked={showOnlyChangedParams}
@@ -348,14 +344,14 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
           {filteredParamDiffs.map((p) => (
             <Card key={p.key} padding="var(--space-3)">
               <div className="flex justify-between items-center mb-[6px]">
-                <strong className={`text-[13px] ${p.hasChanged ? 'text-primary' : 'text-text'}`}>
+                <strong className={`text-body-sm ${p.hasChanged ? 'text-primary' : 'text-text'}`}>
                   {p.label}
                 </strong>
                 <Badge variant={p.hasChanged ? 'orange' : 'neutral'}>
                   {p.hasChanged ? 'Geändert' : 'Unverändert'}
                 </Badge>
               </div>
-              <div className="flex justify-between text-[12px] text-[var(--color-text-muted)]">
+              <div className="flex justify-between text-meta text-[var(--color-text-muted)]">
                 <span>
                   vA: <strong className="text-text">{p.formattedValueA}</strong>
                 </span>
@@ -370,7 +366,7 @@ export const ScenarioDiffTab: React.FC<ScenarioDiffTabProps> = ({
 
       {/* Explanations Section */}
       {comparisonResult && (
-        <div className="text-[12px] flex flex-col gap-[4px] rounded bg-background-deep p-[8px] px-[12px] text-[var(--color-text-muted)]">
+        <div className="text-meta flex flex-col gap-[4px] rounded bg-background-deep p-[8px] px-[12px] text-[var(--color-text-muted)]">
           <strong>Zielstatus & Simulationsstatus:</strong>
           {comparisonResult.kpiComparisons.map((k) => (
             <div key={k.kpiId}>

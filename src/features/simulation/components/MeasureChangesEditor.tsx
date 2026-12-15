@@ -41,7 +41,7 @@ export const MeasureChangesEditor: React.FC<MeasureChangesEditorProps> = ({
   return (
     <Card padding="var(--space-3)">
       <div className="flex justify-between items-center mb-[8px]">
-        <div className="text-[12px] font-semibold uppercase text-primary">
+        <div className="text-meta font-semibold uppercase text-primary">
           3. Zielparameter (Treiber) & 4. Intensität
         </div>
         <Button type="button" variant="secondary" size="sm" onClick={onAddChange}>

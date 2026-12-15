@@ -9,7 +9,7 @@ export interface AlertProps {
 }
 
 const alertVariants = cva(
-  'border border-solid border-[var(--color-border-soft)] rounded-md p-4 text-text text-[13.5px]',
+  'border border-solid border-[var(--color-border-soft)] rounded-md p-4 text-text text-body-sm',
   {
     variants: {
       variant: {

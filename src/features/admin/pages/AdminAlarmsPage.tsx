@@ -169,7 +169,7 @@ export function AdminAlarmsPage() {
         <div className="rounded-xl border border-border bg-surface/40 overflow-x-auto shadow-xs">
           <table className="w-full text-left text-xs text-text border-collapse">
             <thead>
-              <tr className="border-b border-border bg-surface-raised text-[11px] font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+              <tr className="border-b border-border bg-surface-raised text-badge font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
                 <th className="px-4 py-3">Dashboard & Kachel</th>
                 <th className="px-4 py-3">Kennzahl</th>
                 <th className="px-4 py-3">Status</th>
@@ -195,26 +195,26 @@ export function AdminAlarmsPage() {
                   >
                     <td className="px-4 py-3">
                       <div className="font-semibold text-white">{rule.dashboardTitle}</div>
-                      <div className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                      <div className="font-mono text-badge text-[var(--color-text-muted)]">
                         {rule.tileId}
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-[var(--color-text-soft)]">
+                    <td className="px-4 py-3 font-mono text-badge text-[var(--color-text-soft)]">
                       {rule.catalogId}
                     </td>
                     <td className="px-4 py-3">
                       {isOrphaned ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-badge font-semibold text-amber-300">
                           <ShieldAlert size={11} />
                           Rechte verloren
                         </span>
                       ) : rule.status === 'aktiv' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-badge font-semibold text-emerald-300">
                           <CheckCircle size={11} />
                           Aktiv
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-neutral-500/20 px-2 py-0.5 text-[10px] font-semibold text-neutral-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-neutral-500/20 px-2 py-0.5 text-badge font-semibold text-neutral-300">
                           Pausiert
                         </span>
                       )}
@@ -222,7 +222,7 @@ export function AdminAlarmsPage() {
                     <td className="px-4 py-3">
                       <span className="text-white font-medium">{rule.responsibleEmail}</span>
                     </td>
-                    <td className="px-4 py-3 text-[11px] text-[var(--color-text-muted)]">
+                    <td className="px-4 py-3 text-badge text-[var(--color-text-muted)]">
                       {rule.letzterMesswert !== null && rule.letzterMesswert !== undefined ? (
                         <span>
                           {rule.letzterMesswert} ({rule.bestaetigteStufe ?? 'normal'})
@@ -239,7 +239,7 @@ export function AdminAlarmsPage() {
                             data-testid={`admin-alarm-takeover-btn-${rule.id}`}
                             disabled={isOperating}
                             onClick={() => handleTakeover(rule.id)}
-                            className="flex items-center gap-1 rounded bg-primary px-2.5 py-1 text-[11px] font-semibold text-black hover:bg-primary/90 transition-colors disabled:opacity-50 cursor-pointer"
+                            className="flex items-center gap-1 rounded bg-primary px-2.5 py-1 text-badge font-semibold text-black hover:bg-primary/90 transition-colors disabled:opacity-50 cursor-pointer"
                           >
                             <ArrowRightCircle size={13} />
                             <span>Übernehmen & fortsetzen</span>

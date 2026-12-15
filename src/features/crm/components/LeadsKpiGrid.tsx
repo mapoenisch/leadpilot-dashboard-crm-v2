@@ -42,13 +42,13 @@ export function LeadsKpiGrid({
       t: 'Aktiver Tab',
       v: isAudit ? 'Audit' : confLabel,
       n: 'Serverseitig abgefragt',
-      c: 'text-text font-semibold text-[20px]',
+      c: 'text-text font-semibold text-kpi-tile',
     },
     {
       t: 'Lead-Scoring',
       v: '🔥 ICP-Scoring aktiv',
       n: 'BANT-Qualifizierung bereit',
-      c: 'text-success text-[18px]',
+      c: 'text-success text-dash-title',
     },
   ];
 
@@ -56,9 +56,9 @@ export function LeadsKpiGrid({
     <div className="crm-v2-kpi-grid">
       {kpis.map((k) => (
         <Card key={k.t} variant="glass" featured={Boolean(k.f)}>
-          <div className="text-[13px] text-[var(--color-text-muted)]">{k.t}</div>
-          <div className={`font-display text-[28px] my-[4px] truncate ${k.c}`}>{k.v}</div>
-          <div className="text-[12px] text-success">{k.n}</div>
+          <div className="text-body-sm text-[var(--color-text-muted)]">{k.t}</div>
+          <div className={`font-display text-kpi my-[4px] truncate ${k.c}`}>{k.v}</div>
+          <div className="text-meta text-success">{k.n}</div>
         </Card>
       ))}
     </div>

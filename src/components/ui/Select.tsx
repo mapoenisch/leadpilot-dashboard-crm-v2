@@ -35,11 +35,11 @@ const selectRootVariants = cva('flex flex-col gap-[5px] font-body relative', {
 });
 
 const selectTriggerVariants = cva(
-  'flex items-center justify-between w-full bg-surface border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[border-color,box-shadow,background-color] duration-150 ease-out outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
+  'flex items-center justify-between w-full bg-[var(--color-input-bg)] border-[1.5px] border-solid rounded-md font-medium text-left box-border transition-[border-color,box-shadow,background-color] duration-150 ease-out outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
   {
     variants: {
       size: {
-        sm: 'px-[12px] py-[7px] text-[13px]',
+        sm: 'px-[12px] py-[7px] text-body-sm',
         md: 'px-[14px] py-[10px] text-sm',
       },
       error: {
@@ -96,7 +96,7 @@ const selectChevronVariants = cva(
 );
 
 const selectOptionVariants = cva(
-  'flex items-center justify-between px-[12px] py-[8px] rounded-sm text-[13px] cursor-pointer transition-colors duration-100 ease-out',
+  'flex items-center justify-between px-[12px] py-[8px] rounded-sm text-body-sm cursor-pointer transition-colors duration-100 ease-out',
   {
     variants: {
       selected: {
@@ -217,10 +217,7 @@ export function Select({
   return (
     <div ref={containerRef} className={cn(selectRootVariants({ fullWidth }))}>
       {label && (
-        <label
-          htmlFor={selectId}
-          className="text-[12.5px] text-[var(--color-text-muted)] font-medium"
-        >
+        <label htmlFor={selectId} className="text-meta text-[var(--color-text-muted)] font-medium">
           {label}
         </label>
       )}
@@ -262,7 +259,7 @@ export function Select({
           className="absolute top-[calc(100%_+_4px)] left-0 right-0 z-[1050] origin-top bg-background-deep border border-solid border-primary-soft rounded-md shadow-modal list-none p-[4px] m-0 max-h-[220px] overflow-y-auto"
         >
           {options.length === 0 ? (
-            <li className="px-[12px] py-[8px] text-[12.5px] text-[var(--color-text-muted)] text-center">
+            <li className="px-[12px] py-[8px] text-meta text-[var(--color-text-muted)] text-center">
               Keine Optionen verfügbar
             </li>
           ) : (
@@ -300,7 +297,7 @@ export function Select({
                       {opt.label}
                     </span>
                     {opt.description && (
-                      <span className="text-[11px] text-[var(--color-text-muted)]">
+                      <span className="text-badge text-[var(--color-text-muted)]">
                         {opt.description}
                       </span>
                     )}
@@ -316,7 +313,7 @@ export function Select({
       )}
 
       {error && (
-        <span id={errorId} className="text-[12px] text-error">
+        <span id={errorId} className="text-meta text-error">
           {error}
         </span>
       )}

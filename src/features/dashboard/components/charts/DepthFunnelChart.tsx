@@ -148,7 +148,7 @@ export function DepthFunnelChart({
                     rx="5"
                     fill={stage.color}
                     fillOpacity={isSelected ? 0.95 : 0.75}
-                    stroke={isSelected ? '#ffffff' : THEME.border}
+                    stroke={isSelected ? 'var(--color-text)' : THEME.border}
                     strokeWidth={isSelected ? 2 : 1}
                   />
 
@@ -159,7 +159,7 @@ export function DepthFunnelChart({
                     textAnchor="start"
                     fontSize="14"
                     fontWeight="500"
-                    fill="#ffffff"
+                    fill="var(--white)"
                   >
                     <title>{stage.label}</title>
                     {shortenLabel(stage.label, 20)}
@@ -173,7 +173,7 @@ export function DepthFunnelChart({
                     fontSize="14"
                     fontWeight="600"
                     fontFamily="monospace"
-                    fill="#ffffff"
+                    fill="var(--white)"
                   >
                     {formatValue
                       ? formatValue(stage.value)

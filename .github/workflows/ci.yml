@@ -50,6 +50,9 @@ jobs:
           [ "$INLINE_STYLE" -le "$INLINE_STYLE_BASELINE" ] || { echo "::error::Inline-Style-Regression $INLINE_STYLE > $INLINE_STYLE_BASELINE"; exit 1; }
       - name: Quality-Debt-Budget (Suppressions + Inline-Styles, Ratsche)
         run: npm run verify:quality-budget
+      # Auftrag 182 / Welle 3: arbiträre text-[Npx]-Größen (Bestandsschutz-Baseline).
+      - name: Typo-Skalen-Guard
+        run: npm run lint:type-scale
       # G65 (Auftrag 067S, Spec §21): Produktionsabhängigkeiten nur mit erlaubten Lizenzen.
       - name: Third-Party-License-Check
         run: npm run verify:licenses

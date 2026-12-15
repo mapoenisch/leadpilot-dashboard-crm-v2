@@ -98,7 +98,7 @@ export function WaterfallChart({
               {/* Value Label */}
               <span
                 className={cn(
-                  'absolute whitespace-nowrap font-mono text-[10.5px] font-semibold',
+                  'absolute whitespace-nowrap font-mono text-badge font-semibold',
                   isTotal ? 'text-text' : tone.label,
                 )}
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Label-Lage aus Daten)
@@ -109,7 +109,7 @@ export function WaterfallChart({
               </span>
 
               {/* Step X-Label */}
-              <span className="absolute bottom-[-24px] max-w-[90%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-[10px] text-[var(--color-text-muted)]">
+              <span className="absolute bottom-[-24px] max-w-[90%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-badge text-[var(--color-text-muted)]">
                 {st.label}
               </span>
             </div>

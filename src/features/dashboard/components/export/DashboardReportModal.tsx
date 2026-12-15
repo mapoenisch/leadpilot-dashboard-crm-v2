@@ -149,7 +149,7 @@ export function DashboardReportModal({
       maxWidth="750px"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-          <span className="text-[13px] text-[var(--color-text-muted)]">
+          <span className="text-body-sm text-[var(--color-text-muted)]">
             {validSelectedIds.length} von {tiles.length} Kacheln ausgewählt
           </span>
           <div className="flex items-center gap-2">

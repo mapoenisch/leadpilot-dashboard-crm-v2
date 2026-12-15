@@ -150,7 +150,7 @@ export function Sidebar({
             }}
           />
           {/* G66: Das Logo ist die Wortmarke; daneben nur noch der Produktzusatz. */}
-          <span className="text-[11px] font-bold text-primary uppercase tracking-[0.05em]">
+          <span className="text-badge font-bold text-primary uppercase tracking-[0.05em]">
             Enterprise
           </span>
         </div>
@@ -179,7 +179,7 @@ export function Sidebar({
             <div
               id={`nav-section-${section.id}`}
               data-testid={`nav-section-${section.id}`}
-              className="px-[10px] pt-[6px] pb-[4px] font-body text-[11px] font-semibold uppercase tracking-[0.05em] text-[var(--color-text-muted)] opacity-80"
+              className="px-[10px] pt-[6px] pb-[4px] font-body text-badge font-semibold uppercase tracking-[0.05em] text-[var(--color-text-muted)] opacity-80"
             >
               {section.label}
             </div>
@@ -195,7 +195,7 @@ export function Sidebar({
                     aria-expanded={isOpen}
                     aria-controls={`nav-category-items-${cat.id}`}
                     onClick={() => toggleCategory(cat.id)}
-                    className={`w-full flex items-center justify-between rounded-md border-0 bg-transparent cursor-pointer px-[10px] py-[8px] font-body text-[12.5px] font-semibold uppercase tracking-[0.04em] select-none text-left transition-[background_150ms_ease,color_150ms_ease] hover:bg-surface ${hasActiveChild ? 'text-primary' : 'text-[var(--color-text-muted)]'}`}
+                    className={`w-full flex items-center justify-between rounded-md border-0 bg-transparent cursor-pointer px-[10px] py-[8px] font-body text-meta font-semibold uppercase tracking-[0.04em] select-none text-left transition-[background_150ms_ease,color_150ms_ease] hover:bg-surface ${hasActiveChild ? 'text-primary' : 'text-[var(--color-text-muted)]'}`}
                   >
                     <div className="flex items-center gap-[8px]">
                       <Icon
@@ -205,7 +205,7 @@ export function Sidebar({
                       />
                       <span>{cat.label}</span>
                     </div>
-                    <span aria-hidden="true" className="text-[10px] opacity-70">
+                    <span aria-hidden="true" className="text-badge opacity-70">
                       {isOpen ? '▲' : '▼'}
                     </span>
                   </button>
@@ -246,7 +246,7 @@ export function Sidebar({
 
         {isAdmin && (
           <div className="mt-[var(--space-3)] pt-[var(--space-3)] border-0 border-t border-solid border-border-soft">
-            <div className="px-[10px] py-[6px] font-body text-[11px] font-semibold uppercase tracking-[0.05em] text-accent">
+            <div className="px-[10px] py-[6px] font-body text-badge font-semibold uppercase tracking-[0.05em] text-accent">
               Administration
             </div>
             <NavItem
@@ -302,7 +302,7 @@ export function Sidebar({
         )}
       </nav>
 
-      <div className="border-0 border-t border-solid border-border-soft px-[var(--space-4)] py-[var(--space-3)] text-[11px] text-[var(--color-text-muted)]">
+      <div className="border-0 border-t border-solid border-border-soft px-[var(--space-4)] py-[var(--space-3)] text-badge text-[var(--color-text-muted)]">
         <div>LeadPilot GmbH © 2026</div>
         <div className="text-primary">LeadPilot v{appVersion}</div>
       </div>

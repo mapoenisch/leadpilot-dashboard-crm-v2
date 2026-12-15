@@ -233,7 +233,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
         <div className="flex justify-between items-start flex-wrap gap-[var(--space-4)]">
           <div>
             <div className="flex items-center gap-[var(--space-2)] mb-[4px]">
-              <span className="text-[13px] font-semibold uppercase text-[var(--color-text-muted)]">
+              <span className="text-body-sm font-semibold uppercase text-[var(--color-text-muted)]">
                 {activeKpiConfig.label} · Detailanalyse (P50 Median)
               </span>
               <Badge variant="neutral">
@@ -251,11 +251,11 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
               )}
             </div>
             <div className="flex items-baseline gap-[var(--space-3)]">
-              <span className="font-display text-[28px] font-extrabold text-primary">
+              <span className="font-display text-kpi font-extrabold text-primary">
                 {stats.median.toLocaleString('de-DE')} {activeKpiConfig.unit}
               </span>
               <span
-                className={`text-[14px] font-semibold ${baselineComp.isPositiveChange ? 'text-success' : ''}`}
+                className={`text-sm font-semibold ${baselineComp.isPositiveChange ? 'text-success' : ''}`}
               >
                 {baselineComp.absoluteDelta >= 0
                   ? `+${baselineComp.absoluteDelta.toLocaleString('de-DE')}`
@@ -273,7 +273,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
           {activeKpiConfig.target && (
             <div className="text-right">
               <div className="flex items-center gap-[8px] justify-end mb-[4px]">
-                <span className="text-[12px] text-[var(--color-text-muted)]">
+                <span className="text-meta text-[var(--color-text-muted)]">
                   Zielwert ({activeKpiConfig.target.targetValue.toLocaleString('de-DE')}{' '}
                   {activeKpiConfig.unit}):
                 </span>
@@ -293,7 +293,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
                       : '❌ Ziel Verfehlt'}
                 </Badge>
               </div>
-              <div className="text-[12px] max-w-[380px] text-[var(--color-text-muted)]">
+              <div className="text-meta max-w-[380px] text-[var(--color-text-muted)]">
                 {goalEvaluation.explanation}
               </div>
             </div>
@@ -302,7 +302,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
 
         {/* View Mode Switcher & Metric Statistics Bar */}
         <div className="border-0 border-t border-solid border-border-soft flex justify-between items-center flex-wrap gap-[12px] mt-[16px] pt-[12px]">
-          <div className="flex items-center gap-[8px] text-[12.5px] text-[var(--color-text-muted)]">
+          <div className="flex items-center gap-[8px] text-meta text-[var(--color-text-muted)]">
             <span>Darstellungsmodus:</span>
             <div className="flex gap-[4px] rounded bg-background-deep p-[2px]">
               <Button
@@ -329,7 +329,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex gap-[12px] text-[12px] flex-wrap items-center">
+          <div className="flex gap-[12px] text-meta flex-wrap items-center">
             <span>
               <strong>Min:</strong> {stats.min.toLocaleString('de-DE')} {activeKpiConfig.unit}
             </span>

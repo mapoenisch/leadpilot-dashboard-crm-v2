@@ -117,7 +117,7 @@ export function DataSourceStatus({
         data-testid={testId}
         role="status"
         aria-label="Datenquellenstatus wird geladen"
-        className={`flex items-center gap-2 flex-wrap text-[11px] text-[var(--color-text-dim)] ${className}`}
+        className={`flex items-center gap-2 flex-wrap text-badge text-[var(--color-text-dim)] ${className}`}
       >
         <Badge
           variant="neutral"
@@ -137,16 +137,16 @@ export function DataSourceStatus({
       return (
         <div data-testid={testId} role="alert" className={`w-full ${className}`}>
           <Alert variant="error" title="Datenquelle nicht verfügbar">
-            <div className="flex flex-col gap-1 text-[12px]">
+            <div className="flex flex-col gap-1 text-meta">
               <div>
                 <strong>Quelle:</strong> {state.sourceLabel} (
                 {state.isSynthetic ? 'Simulierte Daten' : 'Echte Daten'})
               </div>
               <div>{state.statusDescription}</div>
-              <div className="text-[11px] text-[var(--color-text-dim)]">
+              <div className="text-badge text-[var(--color-text-dim)]">
                 Es werden keine Ersatzdaten oder Annahmen angezeigt.
               </div>
-              <details className="text-[11px] text-[var(--color-text-dim)]">
+              <details className="text-badge text-[var(--color-text-dim)]">
                 <summary className="cursor-pointer">Technische Details</summary>
                 <div>
                   <strong>Fehlercode:</strong> {state.errorCode ?? 'DATA_SOURCE_UNAVAILABLE'}
@@ -169,7 +169,7 @@ export function DataSourceStatus({
       return (
         <div data-testid={testId} role="alert" className={`w-full ${className}`}>
           <Alert variant="warning" title="Eingeschränkte Datenqualität">
-            <div className="flex flex-col gap-1 text-[12px]">
+            <div className="flex flex-col gap-1 text-meta">
               <div className="flex items-center gap-2 flex-wrap">
                 <span>
                   <strong>Quelle:</strong> {state.sourceLabel} (
@@ -182,7 +182,7 @@ export function DataSourceStatus({
               </div>
               <div>{state.statusDescription}</div>
               {errorDetails.length > 0 && (
-                <ul className="list-disc pl-4 text-[11px] text-[var(--color-text-dim)] mt-1">
+                <ul className="list-disc pl-4 text-badge text-[var(--color-text-dim)] mt-1">
                   {errorDetails.map((detail, idx) => (
                     <li key={idx}>{detail}</li>
                   ))}
@@ -199,7 +199,7 @@ export function DataSourceStatus({
         data-testid={testId}
         role="status"
         aria-label="Status der Datenquelle"
-        className={`border border-solid border-[var(--color-border-soft)] rounded-md p-3 bg-background-deep text-text text-[12px] flex flex-col gap-2 ${className}`}
+        className={`border border-solid border-[var(--color-border-soft)] rounded-md p-3 bg-background-deep text-text text-meta flex flex-col gap-2 ${className}`}
       >
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2 flex-wrap">
@@ -212,7 +212,7 @@ export function DataSourceStatus({
             {renderHealthBadge(state)}
             {renderFreshnessBadge(state)}
           </div>
-          <div className="text-[11px] text-[var(--color-text-dim)] font-mono">
+          <div className="text-badge text-[var(--color-text-dim)] font-mono">
             Stand: {state.formattedFetchedAt}
           </div>
         </div>
@@ -226,7 +226,7 @@ export function DataSourceStatus({
       data-testid={testId}
       role="status"
       aria-label="Status der Datenquelle"
-      className={`flex items-center gap-[6px] flex-wrap text-[11px] ${className}`}
+      className={`flex items-center gap-[6px] flex-wrap text-badge ${className}`}
     >
       <Badge variant="cyan" size="sm" icon={<Database size={12} aria-hidden="true" />}>
         {state.sourceLabel}
@@ -239,7 +239,7 @@ export function DataSourceStatus({
       {state.formattedFetchedAt && (
         <span
           data-testid="data-source-timestamp"
-          className="text-[11px] text-[var(--color-text-dim)] font-mono whitespace-nowrap"
+          className="text-badge text-[var(--color-text-dim)] font-mono whitespace-nowrap"
         >
           Stand: {state.formattedFetchedAt}
         </span>

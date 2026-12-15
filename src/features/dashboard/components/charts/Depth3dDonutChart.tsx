@@ -102,8 +102,8 @@ export function Depth3dDonutChart({
               x2="0"
               y2={GEOMETRY.cy + GEOMETRY.outer}
             >
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
-              <stop offset="50%" stopColor="#ffffff" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--color-text)" stopOpacity="0.22" />
+              <stop offset="50%" stopColor="var(--color-text)" stopOpacity="0" />
               <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
             </linearGradient>
             <radialGradient id={hole} cx="50%" cy="50%" r="50%">
@@ -135,7 +135,7 @@ export function Depth3dDonutChart({
                 <path
                   d={segment.path}
                   fill="none"
-                  stroke={isActive ? '#ffffff' : GAP}
+                  stroke={isActive ? 'var(--color-text)' : GAP}
                   strokeWidth={isActive ? 1.6 : 2.5}
                   strokeLinejoin="round"
                   pointerEvents="none"
@@ -162,8 +162,8 @@ export function Depth3dDonutChart({
                 textAnchor="middle"
                 fontSize="24"
                 fontWeight="700"
-                // Codex PR #74: Die Aussparung ist in beiden Themes dunkel – die Summe bleibt hell.
-                fill="#ffffff"
+                // Codex PR #74/Review #251: Die Aussparung ist in beiden Themes dunkel – die Summe bleibt hell.
+                fill="var(--white)"
                 fontFamily="var(--font-mono, monospace)"
               >
                 {formatDe(total)}
@@ -174,7 +174,8 @@ export function Depth3dDonutChart({
                 y={GEOMETRY.cy + 20}
                 textAnchor="middle"
                 fontSize="14"
-                fill={MANAGEMENT_CHART_THEME.colors.neutral}
+                fill="var(--white)"
+                fillOpacity="0.75"
               >
                 {unit && unit !== '%' ? `${unit} gesamt` : 'gesamt'}
               </text>

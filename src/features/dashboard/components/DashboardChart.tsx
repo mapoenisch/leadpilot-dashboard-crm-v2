@@ -179,7 +179,7 @@ function valueRow(data: ResolvedTileData, title: string): DatumInput[] {
 
 export function NoData() {
   return (
-    <p data-testid="tile-no-data" className="m-0 text-[13px] text-[var(--color-text-muted)]">
+    <p data-testid="tile-no-data" className="m-0 text-body-sm text-[var(--color-text-muted)]">
       {NO_DATA}
     </p>
   );
@@ -210,7 +210,7 @@ export function DashboardChart(props: DashboardChartProps) {
     const hintRows = view === 'heatmap' ? (heatmapTableRows(data) ?? check.rows) : check.rows;
     const hint = (
       <div className="flex flex-col gap-[10px]">
-        <p data-testid="tile-chart-hint" className="m-0 text-[13px] text-accent">
+        <p data-testid="tile-chart-hint" className="m-0 text-body-sm text-accent">
           {check.text}
         </p>
         <TileTable rows={hintRows} unit={data.unit} caption={caption} />
@@ -253,7 +253,7 @@ export function DashboardChart(props: DashboardChartProps) {
 /** Platz der Zeile „Werte als Tabelle“ unter jedem Diagramm: Laden und fertig sind gleich hoch. */
 export function TableToggleReserve() {
   return (
-    <details aria-hidden="true" className="invisible mt-[10px] text-[14px]">
+    <details aria-hidden="true" className="invisible mt-[10px] text-sm">
       <summary tabIndex={-1}>Werte als Tabelle</summary>
     </details>
   );
@@ -381,7 +381,7 @@ function LazyChart({
       </ChartModuleBoundary>
       {/* Außerhalb der Fehlergrenze: Fällt die Grafik aus, bleibt die Datenalternative. */}
       <details
-        className={`mt-[10px] text-[var(--color-text-muted)] ${fit ? 'text-[14px]' : 'text-[12px]'}`}
+        className={`mt-[10px] text-[var(--color-text-muted)] ${fit ? 'text-sm' : 'text-meta'}`}
       >
         <summary className="cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
           Werte als Tabelle

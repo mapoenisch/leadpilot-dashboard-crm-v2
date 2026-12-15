@@ -120,7 +120,7 @@ export function TileResizeHandle({
           'ring-2 ring-primary bg-primary text-[var(--color-text-inverse)] scale-110 shadow-md',
       )}
     >
-      <span className="text-[12px] font-bold leading-none select-none" aria-hidden="true">
+      <span className="text-meta font-bold leading-none select-none" aria-hidden="true">
         ⤡
       </span>
       {isDragging ? (

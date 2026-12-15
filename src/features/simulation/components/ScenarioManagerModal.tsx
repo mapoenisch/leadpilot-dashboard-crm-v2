@@ -66,10 +66,10 @@ export const ScenarioManagerModal: React.FC<ScenarioManagerModalProps> = ({ isOp
         <div className="flex justify-between items-center flex-wrap gap-[var(--space-3)] rounded-md border border-solid border-border bg-background-deep px-[var(--space-4)] py-[var(--space-3)]">
           <div className="flex items-center gap-[var(--space-3)]">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+              <span className="text-badge uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
                 Aktives Szenario
               </span>
-              <div className="text-[15px] font-bold text-text">
+              <div className="text-body font-bold text-text">
                 {activeScenario?.name || 'Unbenanntes Szenario'}
               </div>
             </div>
@@ -84,7 +84,7 @@ export const ScenarioManagerModal: React.FC<ScenarioManagerModalProps> = ({ isOp
               label={`Aktive Version: v${activeVersion?.versionNumber ?? 1}`}
               size="sm"
             />
-            <span className="text-[12px] text-[var(--color-text-muted)]">
+            <span className="text-meta text-[var(--color-text-muted)]">
               ({versions.length} Version{versions.length === 1 ? '' : 'en'} verfügbar)
             </span>
           </div>
@@ -95,14 +95,14 @@ export const ScenarioManagerModal: React.FC<ScenarioManagerModalProps> = ({ isOp
           <button
             data-testid="scenario-manage-tab"
             onClick={() => setActiveTab('manage')}
-            className={`rounded-md cursor-pointer text-[13px] font-semibold px-[14px] py-[6px] ${activeTab === 'manage' ? 'border border-solid border-primary bg-primary-soft text-primary' : 'border border-solid border-transparent bg-transparent text-[var(--color-text-muted)]'}`}
+            className={`rounded-md cursor-pointer text-body-sm font-semibold px-[14px] py-[6px] ${activeTab === 'manage' ? 'border border-solid border-primary bg-primary-soft text-primary' : 'border border-solid border-transparent bg-transparent text-[var(--color-text-muted)]'}`}
           >
             ⚙️ Szenario & Versionen verwalten
           </button>
           <button
             data-testid="scenario-diff-tab"
             onClick={() => setActiveTab('diff')}
-            className={`rounded-md cursor-pointer text-[13px] font-semibold px-[14px] py-[6px] flex items-center gap-[6px] ${activeTab === 'diff' ? 'border border-solid border-primary bg-primary-soft text-primary' : 'border border-solid border-transparent bg-transparent text-[var(--color-text-muted)]'}`}
+            className={`rounded-md cursor-pointer text-body-sm font-semibold px-[14px] py-[6px] flex items-center gap-[6px] ${activeTab === 'diff' ? 'border border-solid border-primary bg-primary-soft text-primary' : 'border border-solid border-transparent bg-transparent text-[var(--color-text-muted)]'}`}
           >
             ⚖️ Szenario-Versionen-Diff (Side-by-Side)
             {versions.length > 1 && <Badge variant="cyan">{versions.length} Versionen</Badge>}

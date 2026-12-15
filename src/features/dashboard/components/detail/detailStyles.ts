@@ -2,5 +2,5 @@
 export const DETAIL_SECTION_TITLE =
   'm-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary';
 export const DETAIL_TABLE =
-  'mt-[8px] w-full border-collapse text-[13px] text-[var(--color-text-muted)]';
+  'mt-[8px] w-full border-collapse text-body-sm text-[var(--color-text-muted)]';
 export const DETAIL_CARD = 'w-full min-w-0';

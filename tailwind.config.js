@@ -89,8 +89,10 @@ export default {
       fontSize: {
         badge: ['var(--text-badge)', { lineHeight: '1.35' }],
         meta: ['var(--text-meta)', { lineHeight: '1.45' }],
+        'body-sm': ['var(--text-body-sm)', { lineHeight: '1.45' }],
         body: ['var(--text-body)', { lineHeight: '1.45' }],
         'dash-title': ['var(--text-title)', { lineHeight: '1.35' }],
+        'kpi-tile': ['var(--text-kpi-tile)', { lineHeight: '1.25' }],
         kpi: ['var(--text-kpi)', { lineHeight: '1.15' }],
         'kpi-hero': ['var(--text-kpi-hero)', { lineHeight: '1.1' }],
       },
