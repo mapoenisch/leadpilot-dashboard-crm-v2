@@ -16,7 +16,7 @@ import { SAMPLE_SERIES, SAMPLE_SHARES, SAMPLE_STAGES } from '../preview/previewS
 import fs from 'node:fs';
 import path from 'node:path';
 import { DASHBOARD_PREVIEW_PATH } from '../preview/previewRoute';
-import { SERIES_COLORS, shadeHex, shareColors } from '../components/charts/chartTypes';
+import { SERIES_COLORS, shadeColor, shareColors } from '../components/charts/chartTypes';
 
 const AREA = { left: 10, top: 20, width: 400, height: 200 };
 const RING = { cx: 100, cy: 100, outer: 80, inner: 50 };
@@ -338,23 +338,60 @@ describe('summarizeSeries', () => {
 });
 
 describe('Anteilsfarben', () => {
+  /** Hex-Werte eines Token-Blocks aus global.css: { token → hex }. */
+  const tokenBlock = (selector: string) => {
+    const css = fs.readFileSync(path.join(process.cwd(), 'src/styles/global.css'), 'utf8');
+    const start = css.indexOf(`${selector} {`);
+    const body = css.slice(start, css.indexOf('\n}', start)).replace(/\/\*[\s\S]*?\*\//g, '');
+    return new Map(
+      [...body.matchAll(/(--chart-seq-\d)\s*:\s*(#[0-9a-fA-F]{6})/g)].map(([, name, hex]) => [
+        name,
+        hex,
+      ]),
+    );
+  };
+
   const luminance = (hex: string) =>
     [1, 3, 5]
       .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
       .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
       .reduce((sum, c, i) => sum + c * ([0.2126, 0.7152, 0.0722][i] ?? 0), 0);
 
-  it('mischt mit Schwarz und Weiß', () => {
-    expect(shadeHex('#808080', -1)).toBe('#000000');
-    expect(shadeHex('#808080', 1)).toBe('#ffffff');
-    expect(shadeHex('#204060', 0)).toBe('#204060');
-    expect(shadeHex('#204060', -0.5)).toBe('#102030');
+  it('mischt Tokens und Hex über color-mix mit Schwarz und Weiß', () => {
+    expect(shadeColor('#204060', 0)).toBe('#204060');
+    expect(shadeColor('#808080', -1)).toBe('color-mix(in srgb, #808080 0%, black)');
+    expect(shadeColor('#808080', 1)).toBe('color-mix(in srgb, #808080 0%, white)');
+    expect(shadeColor('var(--chart-seq-2)', -0.2)).toBe(
+      'color-mix(in srgb, var(--chart-seq-2) 80%, black)',
+    );
+    expect(shadeColor('var(--chart-seq-2)', 0.35)).toBe(
+      'color-mix(in srgb, var(--chart-seq-2) 65%, white)',
+    );
   });
 
-  it('stuft Türkis vom größten Anteil (hell) zum kleinsten (dunkel) ab', () => {
-    const values = SERIES_COLORS.map(luminance);
-    values.slice(1).forEach((value, index) => expect(value).toBeLessThan(values[index] ?? 0));
+  it('SERIES_COLORS verweisen auf die zentralen Sequenz-Tokens', () => {
+    expect(SERIES_COLORS).toEqual([
+      'var(--chart-seq-1)',
+      'var(--chart-seq-2)',
+      'var(--chart-seq-3)',
+      'var(--chart-seq-4)',
+      'var(--chart-seq-5)',
+    ]);
   });
+
+  it.each([
+    ['dunkel', ':root'],
+    ['hell', "[data-theme='light']"],
+  ])(
+    'stuft Türkis vom größten Anteil (hell) zum kleinsten (dunkel) ab (%s)',
+    (_label, selector) => {
+      const tokens = tokenBlock(selector);
+      const values = [1, 2, 3, 4, 5].map((step) =>
+        luminance(tokens.get(`--chart-seq-${step}`) ?? ''),
+      );
+      values.slice(1).forEach((value, index) => expect(value).toBeLessThan(values[index] ?? 0));
+    },
+  );
 
   it('vergibt den hellsten Ton dem größten Anteil, auch bei unsortierten Daten', () => {
     expect(shareColors([5, 41, 16, 27.5, 10.5])).toEqual([
