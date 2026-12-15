@@ -239,7 +239,7 @@ export function CommandPalette({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Schnellsuche schließen"
+            aria-label="Esc – Schnellsuche schließen"
             data-testid="command-palette-close"
             className="inline-flex min-h-[30px] items-center justify-center rounded-md border border-solid border-border bg-transparent px-[8px] font-mono text-badge text-[var(--color-text-muted)] transition-colors duration-150 ease-out hover:bg-[var(--color-surface-hover)] hover:text-text focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
           >

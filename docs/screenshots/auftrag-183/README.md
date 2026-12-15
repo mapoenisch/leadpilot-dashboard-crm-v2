@@ -17,23 +17,23 @@
 | Szenario | Viewport | Thema | Überlauf | Vorher | Nachher | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | Shell & Header (/dashboard) | 1440 | dunkel | 0 px | `5183e5f984a5` | `ae82d59713f9` | geaendert |
-| CRM-Navigation & Quick-Nav (/crm/leads) | 1440 | dunkel | 0 px | `e8edb2e8c1b8` | `860435748a4d` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 1440 | dunkel | 0 px | neu (n. v.) | `a54938b47701` | neu |
+| CRM-Navigation & Quick-Nav (/crm/leads) | 1440 | dunkel | 0 px | `e8edb2e8c1b8` | `463d5d109f93` | geaendert |
+| Command Palette (Cmd/Ctrl+K) | 1440 | dunkel | 0 px | neu (n. v.) | `675e69c724f7` | neu |
 | Shell & Header (/dashboard) | 1440 | hell | 0 px | `9d57d7c0d4a0` | `064944f12c2d` | geaendert |
-| CRM-Navigation & Quick-Nav (/crm/leads) | 1440 | hell | 0 px | `cef4453b771b` | `6b352ebd17df` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 1440 | hell | 0 px | neu (n. v.) | `a56f51f70b2d` | neu |
+| CRM-Navigation & Quick-Nav (/crm/leads) | 1440 | hell | 0 px | `cef4453b771b` | `c5be13a624eb` | geaendert |
+| Command Palette (Cmd/Ctrl+K) | 1440 | hell | 0 px | neu (n. v.) | `21c1785fe941` | neu |
 | Shell & Header (/dashboard) | 768 | dunkel | 0 px | `b009ef50fd7c` | `15a44f9693aa` | geaendert |
 | CRM-Navigation & Quick-Nav (/crm/leads) | 768 | dunkel | 0 px | `7003c0e199f0` | `704b03281b19` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 768 | dunkel | 0 px | neu (n. v.) | `659e5ccae1a3` | neu |
+| Command Palette (Cmd/Ctrl+K) | 768 | dunkel | 0 px | neu (n. v.) | `23016f7d37ed` | neu |
 | Shell & Header (/dashboard) | 768 | hell | 0 px | `65c748e040df` | `79202fe92a02` | geaendert |
 | CRM-Navigation & Quick-Nav (/crm/leads) | 768 | hell | 0 px | `1e6ba92a3433` | `11ce74a59229` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 768 | hell | 0 px | neu (n. v.) | `0ae4f48c4cc0` | neu |
+| Command Palette (Cmd/Ctrl+K) | 768 | hell | 0 px | neu (n. v.) | `408e5b6ecedf` | neu |
 | Shell & Header (/dashboard) | 375 | dunkel | 0 px | `fbf52d74ee38` | `5c4da0935f28` | geaendert |
-| CRM-Navigation & Quick-Nav (/crm/leads) | 375 | dunkel | 0 px | `105b98666efb` | `c13ff3ab466b` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 375 | dunkel | 0 px | neu (n. v.) | `7ca05abb938c` | neu |
+| CRM-Navigation & Quick-Nav (/crm/leads) | 375 | dunkel | 0 px | `105b98666efb` | `c8c6f65c92f0` | geaendert |
+| Command Palette (Cmd/Ctrl+K) | 375 | dunkel | 0 px | neu (n. v.) | `6bc6c8080c93` | neu |
 | Shell & Header (/dashboard) | 375 | hell | 0 px | `ffa0eb874c80` | `d359926b13a7` | geaendert |
 | CRM-Navigation & Quick-Nav (/crm/leads) | 375 | hell | 0 px | `726064afd89d` | `88ff12b1aeb3` | geaendert |
-| Command Palette (Cmd/Ctrl+K) | 375 | hell | 0 px | neu (n. v.) | `a402ae6f06fb` | neu |
+| Command Palette (Cmd/Ctrl+K) | 375 | hell | 0 px | neu (n. v.) | `f7907eed0254` | neu |
 
 ## a11y-Scan (axe, WCAG A/AA, 1440 px)
 

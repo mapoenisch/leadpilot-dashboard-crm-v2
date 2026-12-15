@@ -121,7 +121,7 @@ export function Header({
             className="inline-flex items-center gap-[8px] shrink-0 cursor-pointer rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] px-[8px] sm:px-[10px] py-[6px] min-h-[34px] text-meta font-medium text-[var(--color-text-muted)] transition-colors duration-150 ease-out hover:bg-surface-raised hover:text-text focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Search size={16} className="shrink-0 text-primary" aria-hidden="true" />
-            <span className="header-search-label hidden sm:inline">Schnellsuche</span>
+            <span className="header-search-label hidden sm:inline">Schnellsuche</span>{' '}
             <kbd className="hidden md:inline-flex items-center rounded border border-solid border-border-soft bg-background-deep px-[5px] py-[1px] font-mono text-badge text-[var(--color-text-muted)]">
               {shortcutLabel}
             </kbd>
