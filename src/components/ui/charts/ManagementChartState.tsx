@@ -41,7 +41,7 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
       </div>
 
       <div
-        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[var(--color-accent-soft-fill)]' : 'text-[var(--color-text)]'}`}
+        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[var(--color-error)]' : 'text-[var(--color-text)]'}`}
       >
         {message || defaultMessage}
       </div>
