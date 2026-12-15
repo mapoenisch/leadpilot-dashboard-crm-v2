@@ -17,7 +17,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     label: 'CRM & Pipeline',
     status: 'live',
     items: [
-      { id: 's-live-simulation', label: '⚡ Live-Simulation' },
+      { id: 's-live-simulation', label: 'Live-Simulation' },
       { id: 's-leads', label: 'Leads & Kontakte' },
       { id: 's-companies', label: 'Unternehmen (Accounts)' },
       { id: 's-deals', label: 'Deal Pipeline' },
@@ -112,7 +112,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     id: 'resources',
     label: 'Internal Resources',
     status: 'live',
-    items: [{ id: 's-kampagne-internal', label: '📁 Originalmaterialien & Decks' }],
+    items: [{ id: 's-kampagne-internal', label: 'Originalmaterialien & Decks' }],
   },
   {
     id: 'recht',

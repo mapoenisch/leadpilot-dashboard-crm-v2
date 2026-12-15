@@ -10,7 +10,11 @@ test('resources-viewer: Zoom-Anzeige ist neutral gestylter Button', async ({ pag
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1000);
 
-  await page.getByRole('button', { name: /öffnen/ }).first().click();
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: /öffnen/ })
+    .first()
+    .click();
   const zoom = page.getByRole('button', { name: 'Zoom auf 100 Prozent zurücksetzen' });
   await expect(zoom).toBeVisible();
   await expect(zoom).toHaveAttribute('type', 'button');

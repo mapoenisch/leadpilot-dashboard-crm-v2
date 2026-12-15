@@ -23,13 +23,49 @@ describe('Header', () => {
         onLogout={handleLogout}
       />,
     );
-    expect(screen.getByText('anna@example.com')).toBeInTheDocument();
+    expect(screen.getByTestId('header-user-name')).toHaveTextContent('Anna');
+    expect(screen.getByTestId('header-user-initials')).toHaveTextContent('AN');
+    expect(screen.getByTestId('header-user-identity')).toHaveAttribute(
+      'title',
+      'anna@example.com · Manager',
+    );
     expect(screen.getByText('Manager')).toBeInTheDocument();
     const btn = screen.getByRole('button', { name: 'Abmelden' });
     expect(btn).toHaveAttribute('data-leave-guard');
     expect(btn.className).not.toContain('opacity-0');
     await user.click(btn);
     expect(handleLogout).toHaveBeenCalledTimes(1);
+  });
+
+  it('formatiert zusammengesetzte E-Mails sowie explizite Namen mit zweistelligen Initialen und löst Schnellsuche aus', async () => {
+    const user = userEvent.setup();
+    const onOpenCommandPalette = vi.fn();
+
+    const { rerender } = render(
+      <Header
+        currentViewTitle="Dashboard"
+        userEmail="marc.poenisch@leadpilot.de"
+        userRoleLabel="Administrator"
+        onOpenCommandPalette={onOpenCommandPalette}
+      />,
+    );
+
+    expect(screen.getByTestId('header-user-name')).toHaveTextContent('Marc Poenisch');
+    expect(screen.getByTestId('header-user-initials')).toHaveTextContent('MP');
+
+    await user.click(screen.getByTestId('command-palette-trigger'));
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <Header
+        currentViewTitle="Dashboard"
+        userEmail="a.weber@leadpilot.de"
+        userDisplayName="Anna Weber"
+        userRoleLabel="Manager"
+      />,
+    );
+    expect(screen.getByTestId('header-user-name')).toHaveTextContent('Anna Weber');
+    expect(screen.getByTestId('header-user-initials')).toHaveTextContent('AW');
   });
 
   it('renders mobile menu trigger when isMobile is true and calls onToggleMobileMenu', async () => {

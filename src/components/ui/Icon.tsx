@@ -25,6 +25,7 @@ import {
   Search,
   Filter,
   Plus,
+  FolderOpen,
 } from 'lucide-react';
 
 export interface IconProps {
@@ -58,6 +59,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   search: Search,
   filter: Filter,
   plus: Plus,
+  folderOpen: FolderOpen,
 };
 
 // Icon hat keine visuellen Varianten (Name/Größe/Farbe sind Props, keine

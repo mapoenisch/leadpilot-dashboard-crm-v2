@@ -1,10 +1,14 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Sidebar } from '../Sidebar';
 
 describe('Sidebar', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   it('renders categories and navigation items in desktop mode', () => {
     render(
       <MemoryRouter initialEntries={['/dashboard']}>
@@ -12,9 +16,12 @@ describe('Sidebar', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Enterprise/i)).toBeInTheDocument();
+    expect(screen.getByText(/Dashboard-CRM/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Enterprise/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Übersicht/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^CRM/ })).toBeInTheDocument();
+    expect(screen.getByTestId('nav-item-s-live-simulation')).toHaveTextContent('Live-Simulation');
+    expect(screen.getByTestId('nav-item-s-live-simulation').textContent).not.toContain('⚡');
   });
 
   it('toggles category expansion on click', async () => {
@@ -87,5 +94,57 @@ describe('Sidebar – Gruppierung (Auftrag 111)', () => {
         name: /Recht & Gründung/,
       }),
     ).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('filtert Navigationspunkte über alle Kategorien und zeigt leeren Zustand bei 0 Treffern', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <Sidebar isMobile={false} />
+      </MemoryRouter>,
+    );
+
+    const filterInput = screen.getByTestId('sidebar-nav-filter');
+    await user.type(filterInput, 'Gewinn');
+    expect(screen.getByTestId('nav-item-s-guv')).toBeInTheDocument();
+    expect(screen.queryByTestId('nav-item-s-exec')).not.toBeInTheDocument();
+
+    await user.clear(filterInput);
+    await user.type(filterInput, 'zzzz-nicht-vorhanden');
+    expect(screen.getByTestId('sidebar-nav-filter-empty')).toHaveTextContent(
+      'Keine Einträge für „zzzz-nicht-vorhanden“.',
+    );
+
+    await user.click(screen.getByTestId('sidebar-nav-filter-clear'));
+    expect(filterInput).toHaveValue('');
+    expect(screen.getByTestId('nav-item-s-exec')).toBeInTheDocument();
+  });
+
+  it('zeigt Zuletzt besucht aus localStorage (ohne aktuelle Route) und erlaubt Leeren', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(
+      'leadpilot-recent-routes',
+      JSON.stringify(['s-deals', 's-kampagne-internal', 's-exec']),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <Sidebar isMobile={false} />
+      </MemoryRouter>,
+    );
+
+    const recentSection = screen.getByTestId('sidebar-recent-section');
+    expect(within(recentSection).getByTestId('quick-nav-item-s-deals')).toHaveTextContent(
+      'Deal Pipeline',
+    );
+    const materialsQuickLink = within(recentSection).getByTestId(
+      'quick-nav-item-s-kampagne-internal',
+    );
+    expect(materialsQuickLink).toHaveTextContent('Originalmaterialien & Decks');
+    expect(materialsQuickLink.textContent).not.toContain('📁');
+    expect(within(recentSection).queryByTestId('quick-nav-item-s-exec')).not.toBeInTheDocument();
+
+    await user.click(screen.getByTestId('sidebar-recent-clear'));
+    expect(screen.queryByTestId('sidebar-recent-section')).not.toBeInTheDocument();
   });
 });
