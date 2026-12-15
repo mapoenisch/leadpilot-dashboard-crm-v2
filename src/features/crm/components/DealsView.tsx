@@ -104,7 +104,7 @@ export function DealsView({ deals, loading }: DealsViewProps) {
       key: 'closeDate',
       label: 'Abschlussdatum',
       render: (r) => (
-        <span className="text-[13px] text-[var(--color-text-muted)]">{r.closeDate}</span>
+        <span className="text-body-sm text-[var(--color-text-muted)]">{r.closeDate}</span>
       ),
     },
     {
@@ -132,21 +132,21 @@ export function DealsView({ deals, loading }: DealsViewProps) {
       {/* 2. KPI Cards */}
       <div className="crm-v2-kpi-grid">
         <Card variant="glass" featured>
-          <div className="text-[13px] text-[var(--color-text-muted)]">Funnel Deals Gesamt</div>
-          <div className="font-display text-[28px] font-bold my-[4px] text-primary">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Funnel Deals Gesamt</div>
+          <div className="font-display text-kpi font-bold my-[4px] text-primary">
             {deals.length}
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Importierter Funnel-Bestand
           </div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Pipeline-Gesamtvolumen</div>
-          <div className="font-display text-[28px] font-semibold my-[4px] text-text">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Pipeline-Gesamtvolumen</div>
+          <div className="font-display text-kpi font-semibold my-[4px] text-text">
             {totalVolume.toLocaleString('de-DE')} €
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Ø{' '}
             {(totalVolume / (deals.length || 1)).toLocaleString('de-DE', {
               maximumFractionDigits: 0,
@@ -156,25 +156,25 @@ export function DealsView({ deals, loading }: DealsViewProps) {
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Gewonnene Deals</div>
-          <div className="font-display text-[28px] font-bold my-[4px] text-primary">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Gewonnene Deals</div>
+          <div className="font-display text-kpi font-bold my-[4px] text-primary">
             {wonDeals.length}{' '}
-            <span className="text-[15px] text-[var(--color-text-muted)]">
+            <span className="text-body text-[var(--color-text-muted)]">
               ({wonVolume.toLocaleString('de-DE')} €)
             </span>
           </div>
-          <div className="text-[12px] text-success">Closed-Won Pipeline</div>
+          <div className="text-meta text-success">Closed-Won Pipeline</div>
         </Card>
 
         <Card variant="glass">
-          <div className="text-[13px] text-[var(--color-text-muted)]">Offene Pipeline</div>
-          <div className="font-display text-[28px] font-bold my-[4px] text-accent">
+          <div className="text-body-sm text-[var(--color-text-muted)]">Offene Pipeline</div>
+          <div className="font-display text-kpi font-bold my-[4px] text-accent">
             {openDeals.length}{' '}
-            <span className="text-[15px] text-[var(--color-text-muted)]">
+            <span className="text-body text-[var(--color-text-muted)]">
               ({openVolume.toLocaleString('de-DE')} €)
             </span>
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             In Qualifizierung / Verhandlung
           </div>
         </Card>

@@ -47,17 +47,17 @@ export const AuditTierView: React.FC = () => {
       <Card padding="var(--space-4)">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="m-0 text-[18px] text-text">
+            <h3 className="m-0 text-dash-title text-text">
               Technik & Audit-Ebene: Technische Run-Historie
             </h3>
-            <p className="text-[13px] text-[var(--color-text-muted)] mt-[4px] mb-0 mr-0 ml-0">
+            <p className="text-body-sm text-[var(--color-text-muted)] mt-[4px] mb-0 mr-0 ml-0">
               Vollständige technische Liste aller durchgeführten Simulationsläufe (`SimulationRun`),
               Seeds, Manifeste, Snapshots und Status.
             </p>
           </div>
           <div className="flex items-center gap-[8px]">
             {readOnly && (
-              <span className="text-[12px] text-[var(--color-text-muted)]">(nur Lesezugriff)</span>
+              <span className="text-meta text-[var(--color-text-muted)]">(nur Lesezugriff)</span>
             )}
             <Badge variant="neutral">Gesamtläufe: {runs.length}</Badge>
           </div>
@@ -67,7 +67,7 @@ export const AuditTierView: React.FC = () => {
       {/* Technical Run Table */}
       <Card padding="var(--space-5)">
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[13px] text-left">
+          <table className="w-full border-collapse text-body-sm text-left">
             <thead>
               <tr className="border-0 border-b-2 border-solid border-border text-text">
                 <th className="p-[12px]">Run-ID</th>
@@ -89,15 +89,15 @@ export const AuditTierView: React.FC = () => {
                     <td className="font-mono font-semibold text-primary p-[12px]">{run.runId}</td>
                     <td className="text-text p-[12px]">
                       <div>{run.scenarioId}</div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">
+                      <div className="text-badge text-[var(--color-text-muted)]">
                         {run.scenarioVersionId}
                       </div>
                     </td>
-                    <td className="text-[12px] p-[12px]">
+                    <td className="text-meta p-[12px]">
                       <div className="font-mono font-semibold text-primary">
                         {srcAudit.baselineVersion}
                       </div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">
+                      <div className="text-badge text-[var(--color-text-muted)]">
                         {srcAudit.sourceLabel} ({srcAudit.sourceKind})
                       </div>
                     </td>
@@ -110,7 +110,7 @@ export const AuditTierView: React.FC = () => {
                     <td className="font-bold text-accent p-[12px]">
                       {finalArr > 0 ? `${finalArr.toLocaleString('de-DE')} €` : '—'}
                     </td>
-                    <td className="text-[11.5px] text-[var(--color-text-muted)] p-[12px]">
+                    <td className="text-badge text-[var(--color-text-muted)] p-[12px]">
                       {run.startedAt ? new Date(run.startedAt).toLocaleTimeString('de-DE') : '—'}
                     </td>
                     <td className="text-right p-[12px]">
@@ -159,13 +159,13 @@ export const AuditTierView: React.FC = () => {
             <div className="border-0 border-b border-solid border-border flex gap-[8px]">
               <button
                 onClick={() => setActiveModalTab('manifest')}
-                className={`border-0 rounded-t font-semibold text-[13px] cursor-pointer px-[14px] py-[8px] ${activeModalTab === 'manifest' ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
+                className={`border-0 rounded-t font-semibold text-body-sm cursor-pointer px-[14px] py-[8px] ${activeModalTab === 'manifest' ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
               >
                 RunManifest & Parameter
               </button>
               <button
                 onClick={() => setActiveModalTab('snapshot')}
-                className={`border-0 rounded-t font-semibold text-[13px] cursor-pointer px-[14px] py-[8px] ${activeModalTab === 'snapshot' ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
+                className={`border-0 rounded-t font-semibold text-body-sm cursor-pointer px-[14px] py-[8px] ${activeModalTab === 'snapshot' ? 'bg-primary-soft text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
               >
                 Snapshot Integrität & State
               </button>
@@ -173,7 +173,7 @@ export const AuditTierView: React.FC = () => {
 
             {/* TAB 1: RunManifest Details */}
             {activeModalTab === 'manifest' && (
-              <div className="flex flex-col gap-[8px] text-[12.5px]">
+              <div className="flex flex-col gap-[8px] text-meta">
                 <div className="flex justify-between">
                   <span className="text-[var(--color-text-muted)]">Seed:</span>
                   <span className="font-mono font-semibold">{selectedRun.manifest.seed}</span>
@@ -199,9 +199,9 @@ export const AuditTierView: React.FC = () => {
                       {selectedSourceAudit.isFrozen ? 'EINGEFROREN (IMMUTABLE)' : 'FROZEN IN RUN'}
                     </Badge>
                   </div>
-                  <div className="grid grid-cols-2 gap-[8px] text-[12px]">
+                  <div className="grid grid-cols-2 gap-[8px] text-meta">
                     <div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">
+                      <div className="text-badge text-[var(--color-text-muted)]">
                         Baseline-Version:
                       </div>
                       <div className="font-mono font-semibold text-primary">
@@ -209,7 +209,7 @@ export const AuditTierView: React.FC = () => {
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">
+                      <div className="text-badge text-[var(--color-text-muted)]">
                         Datenquellen-ID:
                       </div>
                       <div className="font-mono font-semibold">
@@ -217,7 +217,7 @@ export const AuditTierView: React.FC = () => {
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">Quellenart:</div>
+                      <div className="text-badge text-[var(--color-text-muted)]">Quellenart:</div>
                       <Badge
                         variant={
                           selectedSourceAudit.sourceKind === 'simulated'
@@ -231,14 +231,14 @@ export const AuditTierView: React.FC = () => {
                       </Badge>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[var(--color-text-muted)]">
+                      <div className="text-badge text-[var(--color-text-muted)]">
                         Quellen-Label:
                       </div>
                       <div className="font-semibold">{selectedSourceAudit.sourceLabel}</div>
                     </div>
                   </div>
                   {selectedSourceAudit.counts && (
-                    <div className="border-0 border-t border-solid border-border-soft text-[11px] mt-[8px] pt-[6px] text-[var(--color-text-muted)]">
+                    <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[6px] text-[var(--color-text-muted)]">
                       Snapshot-Umfang: {selectedSourceAudit.counts.companies} Companies |{' '}
                       {selectedSourceAudit.counts.contacts} Kontakte |{' '}
                       {selectedSourceAudit.counts.deals} Deals |{' '}
@@ -253,7 +253,7 @@ export const AuditTierView: React.FC = () => {
                   <div className="font-semibold text-text mb-[4px]">
                     Eingefrorene Run-Parameter:
                   </div>
-                  <pre className="rounded bg-background-deep overflow-x-auto text-[11px] text-primary p-[10px]">
+                  <pre className="rounded bg-background-deep overflow-x-auto text-badge text-primary p-[10px]">
                     {JSON.stringify(selectedRun.manifest.parameters, null, 2)}
                   </pre>
                 </div>
@@ -263,7 +263,7 @@ export const AuditTierView: React.FC = () => {
                     <div className="font-semibold text-text mb-[4px]">
                       Eingefrorene Maßnahmen ({selectedRun.manifest.measures.length}):
                     </div>
-                    <pre className="rounded bg-background-deep overflow-x-auto text-[11px] text-accent p-[10px]">
+                    <pre className="rounded bg-background-deep overflow-x-auto text-badge text-accent p-[10px]">
                       {JSON.stringify(selectedRun.manifest.measures, null, 2)}
                     </pre>
                   </div>
@@ -273,7 +273,7 @@ export const AuditTierView: React.FC = () => {
 
             {/* TAB 2: Snapshot Integrity Details */}
             {activeModalTab === 'snapshot' && (
-              <div className="flex flex-col gap-[8px] text-[12.5px]">
+              <div className="flex flex-col gap-[8px] text-meta">
                 <div className="rounded bg-background-deep p-[10px]">
                   <div className="font-semibold text-text">Finaler State Status:</div>
                   <div className="mt-[4px] text-[var(--color-text-muted)]">
@@ -289,7 +289,7 @@ export const AuditTierView: React.FC = () => {
 
                 <div className="rounded bg-background-deep mt-[8px] p-[10px]">
                   <div className="font-semibold text-text">Finanzdaten-Snapshot:</div>
-                  <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+                  <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
                     Net Revenue:{' '}
                     {(selectedRun.finalMetrics?.financialMetrics?.netRevenue ?? 0).toLocaleString(
                       'de-DE',
@@ -323,7 +323,7 @@ export const AuditTierView: React.FC = () => {
                         : 'INVARIANTEN 100% VALIDE'}
                     </Badge>
                   </div>
-                  <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+                  <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
                     Abgewiesene Transitions:{' '}
                     {selectedRun.finalState?.rejectedTransitions?.length ?? 0} Einträge |
                     Regelprüfungen: ARR=MRR×12, Churn Cleanliness, Customer Count.
@@ -335,7 +335,7 @@ export const AuditTierView: React.FC = () => {
                     <span>Storage Optimization & Pruning:</span>
                     <Badge variant="mint">RETENTION POLICY AKTIV</Badge>
                   </div>
-                  <div className="text-[11.5px] mt-[4px] text-[var(--color-text-muted)]">
+                  <div className="text-badge mt-[4px] text-[var(--color-text-muted)]">
                     Selective Pruning: Erhält Tick 0, Meilensteine (alle 30 Ticks), Final-Tick &
                     100% Projections.
                   </div>

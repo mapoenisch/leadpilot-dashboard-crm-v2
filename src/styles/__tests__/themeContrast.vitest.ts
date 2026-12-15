@@ -142,3 +142,56 @@ describe('Auftrag 083 / F15 – Theme-Tokens', () => {
     }
   });
 });
+
+describe('Auftrag 182 – semantische Overlay-/Subtle-Tokens', () => {
+  const SEMANTIC = [
+    '--color-surface-subtle',
+    '--color-surface-hover',
+    '--color-backdrop',
+    '--color-danger-hover',
+    '--color-input-bg',
+  ];
+
+  it.each(SEMANTIC)('%s ist in dunkel und hell definiert', (token) => {
+    expect(darkToken(token), `dunkel: ${token}`).toBeDefined();
+    expect(lightToken(token), `hell: ${token}`).toBeDefined();
+  });
+
+  it.each(['--color-surface-subtle', '--color-surface-hover'])(
+    'Haupttext auf %s hält AA (dunkel, über bg und surface)',
+    (token) => {
+      const text = darkToken('--white')!;
+      for (const base of [darkToken('--charcoal')!, darkToken('--surface')!]) {
+        expect(
+          contrast(text, over(darkToken(token)!, base)),
+          `${token} über ${base}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+
+  it.each(['--color-surface-subtle', '--color-surface-hover'])(
+    'Haupttext auf %s hält AA (hell, über bg und surface)',
+    (token) => {
+      const text = light('--color-text');
+      for (const base of [lightToken('--charcoal')!, lightToken('--surface')!]) {
+        expect(
+          contrast(text, over(lightToken(token)!, base)),
+          `${token} über ${base}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+
+  it('harte dunkle Streu-Fallbacks für surface-subtle/-hover sind ersetzt', () => {
+    for (const dir of ['src/features', 'src/components']) {
+      const files = fs.readdirSync(path.join(ROOT, dir), { recursive: true, encoding: 'utf8' });
+      for (const file of files.filter((f) => f.endsWith('.tsx') && !f.includes('__tests__'))) {
+        const source = fs.readFileSync(path.join(ROOT, dir, file), 'utf8');
+        expect(source, `${dir}/${file}`).not.toMatch(
+          /var\(--color-surface-(subtle|hover),\s*(rgba|#)/,
+        );
+      }
+    }
+  });
+});

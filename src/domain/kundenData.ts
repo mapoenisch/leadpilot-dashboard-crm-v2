@@ -78,7 +78,12 @@ export const CHART_SEGMENT = {
     {
       label: 'ARR nach Segment (€)',
       data: [178560, 112320, 78960, 42000],
-      colors: ['#00D9C6', '#7CEFE6', '#FF7A3D', '#FF9A66'],
+      colors: [
+        'var(--color-primary)',
+        'var(--color-primary-hover)',
+        'var(--color-accent)',
+        'var(--color-accent-hover)',
+      ],
     },
   ],
 };

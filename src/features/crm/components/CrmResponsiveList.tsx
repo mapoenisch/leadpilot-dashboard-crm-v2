@@ -81,7 +81,7 @@ export function CrmResponsiveList<T extends object>({
       {hasPagination && (
         <nav
           aria-label="Paginierung"
-          className="crm-v2-pagination flex items-center justify-between flex-wrap gap-[var(--space-3)] p-[var(--space-4)] border-t border-[var(--color-border)] text-[13px] text-text"
+          className="crm-v2-pagination flex items-center justify-between flex-wrap gap-[var(--space-3)] p-[var(--space-4)] border-t border-[var(--color-border)] text-body-sm text-text"
         >
           <div className="text-[var(--color-text-muted)]" aria-live="polite">
             Seite <strong className="text-text">{page}</strong> von{' '}
@@ -91,7 +91,7 @@ export function CrmResponsiveList<T extends object>({
 
           <div className="flex items-center gap-[var(--space-3)] flex-wrap">
             {onPageSizeChange && (
-              <div className="flex items-center gap-1 text-[12px] text-[var(--color-text-muted)]">
+              <div className="flex items-center gap-1 text-meta text-[var(--color-text-muted)]">
                 <label htmlFor="crm-page-size-select">Zeilen:</label>
                 <select
                   id="crm-page-size-select"
@@ -115,7 +115,7 @@ export function CrmResponsiveList<T extends object>({
                 aria-label="Zurück zur vorherigen Seite"
                 disabled={page <= 1}
                 onClick={() => onPageChange?.(page - 1)}
-                className="px-2.5 py-1 rounded text-xs font-medium border border-[var(--color-border)] bg-[var(--color-surface)] text-text hover:bg-[var(--color-surface-hover,rgba(255,255,255,0.06))] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-2.5 py-1 rounded text-xs font-medium border border-[var(--color-border)] bg-[var(--color-surface)] text-text hover:bg-[var(--color-surface-hover)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Zurück
               </button>
@@ -124,7 +124,7 @@ export function CrmResponsiveList<T extends object>({
                 aria-label="Weiter zur nächsten Seite"
                 disabled={page >= totalPages}
                 onClick={() => onPageChange?.(page + 1)}
-                className="px-2.5 py-1 rounded text-xs font-medium border border-[var(--color-border)] bg-[var(--color-surface)] text-text hover:bg-[var(--color-surface-hover,rgba(255,255,255,0.06))] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-2.5 py-1 rounded text-xs font-medium border border-[var(--color-border)] bg-[var(--color-surface)] text-text hover:bg-[var(--color-surface-hover)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Weiter
               </button>

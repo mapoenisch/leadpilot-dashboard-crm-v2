@@ -219,7 +219,7 @@ export function Depth3dBarChart({
                           width={bar.length}
                           height={frontThickness}
                           fill={`url(#${front})`}
-                          stroke="#7cefe6"
+                          stroke="var(--color-primary-hover)"
                           strokeWidth="1"
                         />
                         <polygon
@@ -229,7 +229,7 @@ export function Depth3dBarChart({
                               : `${bar.x},${top} ${bar.x + bar.depth},${bar.y} ${right + bar.depth},${bar.y} ${right},${top}`
                           }
                           fill="#b3f9f4"
-                          stroke="#7cefe6"
+                          stroke="var(--color-primary-hover)"
                           strokeWidth="1"
                         />
                         <polygon
@@ -249,7 +249,11 @@ export function Depth3dBarChart({
                         x2={bar.zero}
                         y1={top}
                         y2={top + frontThickness}
-                        stroke={bar.value === null ? 'var(--color-border,#555)' : '#7cefe6'}
+                        stroke={
+                          bar.value === null
+                            ? 'var(--color-border,#555)'
+                            : 'var(--color-primary-hover)'
+                        }
                         strokeWidth="2"
                         strokeDasharray={bar.value === null ? '2 2' : undefined}
                       />
@@ -315,7 +319,7 @@ export function Depth3dBarChart({
                         <polygon
                           points={`${bar.x},${bar.y} ${bar.x + bar.depth},${bar.y - bar.depth} ${bar.x + bar.width},${bar.y - bar.depth} ${bar.x + frontWidth},${bar.y}`}
                           fill="#b3f9f4"
-                          stroke="#7cefe6"
+                          stroke="var(--color-primary-hover)"
                           strokeWidth="1"
                         />
                         <polygon
@@ -331,7 +335,11 @@ export function Depth3dBarChart({
                         x2={bar.x + frontWidth}
                         y1={bar.zero}
                         y2={bar.zero}
-                        stroke={bar.value === null ? 'var(--color-border,#555)' : '#7cefe6'}
+                        stroke={
+                          bar.value === null
+                            ? 'var(--color-border,#555)'
+                            : 'var(--color-primary-hover)'
+                        }
                         strokeWidth="2"
                         strokeDasharray={bar.value === null ? '2 2' : undefined}
                       />

@@ -245,7 +245,7 @@ export function LeadsPage() {
                 {isExporting ? 'Exportiere...' : 'CSV Export'}
               </Button>
               {exportBlocked && !isViewer && (
-                <span id={exportHintId} className="text-[12px] text-[var(--color-text-muted)]">
+                <span id={exportHintId} className="text-meta text-[var(--color-text-muted)]">
                   {effectiveIsError
                     ? 'Export gesperrt: Datenbasis nicht verfügbar'
                     : 'Export nach dem Laden verfügbar'}
@@ -259,7 +259,7 @@ export function LeadsPage() {
       {conversionSuccessMessage && (
         <div
           role="status"
-          className="flex items-center gap-2 p-3 rounded-md bg-success/10 border border-success/30 text-success text-[13px]"
+          className="flex items-center gap-2 p-3 rounded-md bg-success/10 border border-success/30 text-success text-body-sm"
         >
           <CheckCircle2 size={16} />
           <span>{conversionSuccessMessage}</span>
@@ -269,7 +269,7 @@ export function LeadsPage() {
       {exportError && (
         <div
           role="alert"
-          className="flex items-center gap-2 p-3 rounded-md bg-error/10 border border-error/30 text-error text-[13px]"
+          className="flex items-center gap-2 p-3 rounded-md bg-error/10 border border-error/30 text-error text-body-sm"
         >
           <AlertCircle size={16} />
           <span>{exportError}</span>
@@ -327,16 +327,16 @@ export function LeadsPage() {
 
       {activeTab === 'audit' ? (
         <Card variant="glass" featured>
-          <h3 className="m-0 mb-3 font-display text-[16px] font-semibold text-primary">
+          <h3 className="m-0 mb-3 font-display text-body font-semibold text-primary">
             🗄️ Supabase PostgreSQL Persistence & Serverseitiger Query-Pfad
           </h3>
-          <div className="flex flex-col gap-2 text-[13.5px] text-text">
+          <div className="flex flex-col gap-2 text-body-sm text-text">
             {AUDIT_NOTES.map(([t, d]) => (
               <div key={t}>
                 ✔ <strong>{t}:</strong> {d}
               </div>
             ))}
-            <div className="text-[12.5px] mt-1 text-[var(--color-text-muted)]">
+            <div className="text-meta mt-1 text-[var(--color-text-muted)]">
               🔒 <strong>Sicherheitsregeln:</strong> Nur Whitelist-Spalten; RLS erzwungen; Viewer
               erhalten 403 bei Export.
             </div>

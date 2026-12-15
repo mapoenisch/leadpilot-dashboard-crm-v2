@@ -78,11 +78,11 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
               />
             </div>
 
-            <h2 className="m-0 font-display text-[22px] text-text">
+            <h2 className="m-0 font-display text-kpi-tile text-text">
               Strategische Management-Prognose (P50 Median)
             </h2>
 
-            <p className="text-[13.5px] leading-[1.4] mt-[6px] mb-0 mr-0 ml-0 text-[var(--color-text-muted)]">
+            <p className="text-body-sm leading-[1.4] mt-[6px] mb-0 mr-0 ml-0 text-[var(--color-text-muted)]">
               Führungskennzahlen basieren auf dem{' '}
               <strong>P50-Median aus {aggregation.validRunCount} validen Simulationsläufen</strong>.
               Der Unsicherheitskorridor wird durch das <strong>P10/P90-Quantilsband</strong>{' '}
@@ -133,7 +133,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
                 </Button>
               )}
               {readOnly ? (
-                <span className="self-center text-[12px] text-[var(--color-text-muted)]">
+                <span className="self-center text-meta text-[var(--color-text-muted)]">
                   Runs: nur Lesezugriff
                 </span>
               ) : (
@@ -160,7 +160,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
 
         {/* Baseline Comparison Mode Toggle Bar */}
         <div className="border-0 border-t border-solid border-border-soft flex items-center justify-between flex-wrap gap-[12px] mt-[16px] pt-[12px]">
-          <div className="flex items-center gap-[8px] text-[12.5px] text-[var(--color-text-muted)]">
+          <div className="flex items-center gap-[8px] text-meta text-[var(--color-text-muted)]">
             <span>Vergleichsansicht zur Baseline:</span>
             <div className="flex gap-[4px] rounded bg-background-deep p-[3px]">
               <Button
@@ -189,9 +189,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
 
           <div className="flex items-center gap-[8px] flex-wrap">
             <StatusChip variant={goalChipVariant} label={`ZIELSTATUS ARR: ${arrGoal.status}`} />
-            <span className="text-[12px] text-[var(--color-text-muted)]">
-              {arrGoal.explanation}
-            </span>
+            <span className="text-meta text-[var(--color-text-muted)]">{arrGoal.explanation}</span>
           </div>
         </div>
       </Card>
@@ -201,12 +199,12 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
         {/* KPI 1: ARR (P50) */}
         <Card featured={true}>
           <div className="flex justify-between items-center">
-            <span className="text-[12px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+            <span className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
               Jahresumsatz (ARR P50 Median)
             </span>
             <Badge variant={arrComp.isPositiveChange ? 'mint' : 'orange'}>{arrGoal.status}</Badge>
           </div>
-          <div className="text-[28px] font-bold my-[6px] mx-0 text-accent">
+          <div className="text-kpi font-bold my-[6px] mx-0 text-accent">
             {comparisonMode === 'ABSOLUTE' && `${arrStats.median.toLocaleString('de-DE')} €`}
             {comparisonMode === 'DELTA' &&
               `${arrComp.absoluteDelta >= 0 ? '+' : ''}${arrComp.absoluteDelta.toLocaleString('de-DE')} €`}
@@ -214,7 +212,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
               `${arrComp.percentChange >= 0 ? '+' : ''}${arrComp.percentChange} %`}
           </div>
           <div
-            className={`flex items-center gap-[4px] text-[12px] ${arrComp.isPositiveChange ? 'text-primary' : 'text-[var(--color-text-muted)]'}`}
+            className={`flex items-center gap-[4px] text-meta ${arrComp.isPositiveChange ? 'text-primary' : 'text-[var(--color-text-muted)]'}`}
           >
             <Icon name={arrComp.isPositiveChange ? 'trendingUp' : 'trendingDown'} size={14} />
             <span>
@@ -223,7 +221,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
               {arrComp.absoluteDelta.toLocaleString('de-DE')} €)
             </span>
           </div>
-          <div className="border-0 border-t border-solid border-border-soft text-[11px] mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
+          <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
             Unsicherheitskorridor: <strong>{arrStats.p10.toLocaleString('de-DE')} € (P10)</strong> –{' '}
             <strong>{arrStats.p90.toLocaleString('de-DE')} € (P90)</strong>
           </div>
@@ -231,20 +229,20 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
 
         {/* KPI 2: MRR (P50) */}
         <Card>
-          <div className="text-[12px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+          <div className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
             Monatsumsatz (MRR P50 Median)
           </div>
-          <div className="text-[26px] font-bold my-[6px] mx-0 text-text">
+          <div className="text-kpi font-bold my-[6px] mx-0 text-text">
             {comparisonMode === 'ABSOLUTE' && `${mrrStats.median.toLocaleString('de-DE')} €`}
             {comparisonMode === 'DELTA' &&
               `${mrrComp.absoluteDelta >= 0 ? '+' : ''}${mrrComp.absoluteDelta.toLocaleString('de-DE')} €`}
             {comparisonMode === 'PERCENT' &&
               `${mrrComp.percentChange >= 0 ? '+' : ''}${mrrComp.percentChange} %`}
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             MRR laut Unternehmensdaten 2025: {baselineMRR.toLocaleString('de-DE')} €
           </div>
-          <div className="border-0 border-t border-solid border-border-soft text-[11px] mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
+          <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
             P10: {mrrStats.p10.toLocaleString('de-DE')} € | P90:{' '}
             {mrrStats.p90.toLocaleString('de-DE')} €
           </div>
@@ -252,36 +250,36 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
 
         {/* KPI 3: Kundenanzahl (P50) */}
         <Card>
-          <div className="text-[12px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+          <div className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
             Gesamtkunden (P50 Median)
           </div>
-          <div className="text-[26px] font-bold my-[6px] mx-0 text-text">
+          <div className="text-kpi font-bold my-[6px] mx-0 text-text">
             {comparisonMode === 'ABSOLUTE' && `${custStats.median} Kunden`}
             {comparisonMode === 'DELTA' &&
               `${custComp.absoluteDelta >= 0 ? '+' : ''}${custComp.absoluteDelta} Kunden`}
             {comparisonMode === 'PERCENT' &&
               `${custComp.percentChange >= 0 ? '+' : ''}${custComp.percentChange} %`}
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Unternehmensdaten 2025: {baselineCustomers} Kunden
           </div>
-          <div className="border-0 border-t border-solid border-border-soft text-[11px] mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
+          <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
             P10: {custStats.p10} | P90: {custStats.p90} Kunden
           </div>
         </Card>
 
         {/* KPI 4: Won Deals (P50) */}
         <Card>
-          <div className="text-[12px] uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
+          <div className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
             Gewonnene Neugeschäft-Deals
           </div>
-          <div className="text-[26px] font-bold my-[6px] mx-0 text-primary">
+          <div className="text-kpi font-bold my-[6px] mx-0 text-primary">
             {wonStats.median} Deals
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)]">
+          <div className="text-meta text-[var(--color-text-muted)]">
             Streubereich Min-Max: {wonStats.min} bis {wonStats.max} Deals
           </div>
-          <div className="border-0 border-t border-solid border-border-soft text-[11px] mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
+          <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
             P10: {wonStats.p10} | P90: {wonStats.p90} Deals
           </div>
         </Card>
@@ -311,15 +309,15 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
 
       {/* Financial P&L & Profitability Summary Card */}
       <Card padding="var(--space-4)">
-        <h4 className="text-[14px] text-text mt-0 mb-[var(--space-3)] mr-0 ml-0">
+        <h4 className="text-sm text-text mt-0 mb-[var(--space-3)] mr-0 ml-0">
           Finanzprognose & Profitabilität (Net Revenue, EBITDA, Operating Margin, Cash Flow)
         </h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-[var(--space-3)]">
           <div className="rounded bg-background-deep p-[10px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Net Revenue (P50)
             </div>
-            <div className="text-[18px] font-bold text-text">
+            <div className="text-dash-title font-bold text-text">
               {(
                 aggregation.metrics.financialMetrics?.netRevenue.median ??
                 state.metrics?.financialMetrics?.netRevenue ??
@@ -330,9 +328,9 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
           </div>
 
           <div className="rounded bg-background-deep p-[10px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">EBITDA (P50)</div>
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">EBITDA (P50)</div>
             <div
-              className={`text-[18px] font-bold ${(aggregation.metrics.financialMetrics?.ebitda.median ?? state.metrics?.financialMetrics?.ebitda ?? 0) < 0 ? 'text-warning' : 'text-primary'}`}
+              className={`text-dash-title font-bold ${(aggregation.metrics.financialMetrics?.ebitda.median ?? state.metrics?.financialMetrics?.ebitda ?? 0) < 0 ? 'text-warning' : 'text-primary'}`}
             >
               {(
                 aggregation.metrics.financialMetrics?.ebitda.median ??
@@ -344,10 +342,10 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
           </div>
 
           <div className="rounded bg-background-deep p-[10px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">
               Operating Margin
             </div>
-            <div className="text-[18px] font-bold text-text">
+            <div className="text-dash-title font-bold text-text">
               {(
                 aggregation.metrics.financialMetrics?.operatingMargin.median ??
                 state.metrics?.financialMetrics?.operatingMargin ??
@@ -358,11 +356,9 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
           </div>
 
           <div className="rounded bg-background-deep p-[10px]">
-            <div className="text-[11px] uppercase text-[var(--color-text-muted)]">
-              Net Cash Flow
-            </div>
+            <div className="text-badge uppercase text-[var(--color-text-muted)]">Net Cash Flow</div>
             <div
-              className={`text-[18px] font-bold ${(aggregation.metrics.financialMetrics?.netCashFlow.median ?? state.metrics?.financialMetrics?.netCashFlow ?? 0) < 0 ? 'text-warning' : 'text-accent'}`}
+              className={`text-dash-title font-bold ${(aggregation.metrics.financialMetrics?.netCashFlow.median ?? state.metrics?.financialMetrics?.netCashFlow ?? 0) < 0 ? 'text-warning' : 'text-accent'}`}
             >
               {(
                 aggregation.metrics.financialMetrics?.netCashFlow.median ??

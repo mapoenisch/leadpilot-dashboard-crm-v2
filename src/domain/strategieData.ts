@@ -80,8 +80,16 @@ export const CHART_OKR = {
     'Burn (T€/M)',
   ],
   datasets: [
-    { label: 'Basiswert 2025', data: [41.2, 66, 18, 2.8, 47, 10, 27, 25.75], color: '#7CEFE6' },
-    { label: 'Zielwert 2026', data: [62.0, 95, 26, 1.8, 65, 12, 35, 23.0], color: '#00D9C6' },
+    {
+      label: 'Basiswert 2025',
+      data: [41.2, 66, 18, 2.8, 47, 10, 27, 25.75],
+      color: 'var(--color-primary-hover)',
+    },
+    {
+      label: 'Zielwert 2026',
+      data: [62.0, 95, 26, 1.8, 65, 12, 35, 23.0],
+      color: 'var(--color-primary)',
+    },
   ],
 };
 
@@ -98,7 +106,13 @@ export const CHART_TREIBER = {
     {
       label: 'ARR-Wachstumseffekt (€)',
       data: [72000, 58000, 34000, 26000, 18000],
-      colors: ['#00D9C6', '#00D9C6', '#7CEFE6', '#7CEFE6', '#FF9A66'],
+      colors: [
+        'var(--color-primary)',
+        'var(--color-primary)',
+        'var(--color-primary-hover)',
+        'var(--color-primary-hover)',
+        'var(--color-accent-hover)',
+      ],
     },
   ],
 };

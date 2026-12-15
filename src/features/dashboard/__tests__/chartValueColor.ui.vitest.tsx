@@ -54,7 +54,9 @@ describe('Diagrammwerte: Textton außen, Weiß innen', () => {
   it('Ring: Summe in der dunklen Aussparung bleibt weiß', () => {
     const { container } = render(<Depth3dDonutChart {...PROPS} />);
     const sum = boldTexts(container)[0];
-    expect(sum?.getAttribute('fill')).toBe('#ffffff');
+    // Review #251: Die Aussparung ist immer dunkel, deshalb var(--white) statt --color-text
+    // (im Light-Theme wäre --color-text dunkel auf dunkel).
+    expect(sum?.getAttribute('fill')).toBe('var(--white)');
   });
 });
 

@@ -85,17 +85,17 @@ export const OrganisationScaffold: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
             ORGANISATIONSGERÜST
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Zeitreihe {firstQuarter} bis {lastQuarter} & funktionale Bausteine
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           Entwicklung der Teamgröße & Organisationsgerüst
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Personalaufbau von {firstFte} ({firstQuarter}) auf {lastFte} ({lastQuarter}) über{' '}
           {timelineData.length} Quartale. Die Bausteine zeigen die funktionale Kapazitätsverteilung
           zum Stichtag.
@@ -105,10 +105,10 @@ export const OrganisationScaffold: React.FC = () => {
       {/* 1. Teil: Zeitreihe (Quartalsverlauf) */}
       <div className="rounded-md border border-solid border-border bg-[rgba(255,255,255,0.02)] box-border px-[8px] py-[12px]">
         <div className="flex justify-between items-center flex-wrap gap-[4px] mb-[6px] px-[8px]">
-          <span className="text-[11px] font-bold uppercase text-primary">
+          <span className="text-badge font-bold uppercase text-primary">
             ZEITREIHE: QUARTALSVERLAUF (FTE)
           </span>
-          <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+          <span className="font-mono text-badge text-[var(--color-text-muted)]">
             {firstQuarter}: {firstFte} ➔ {lastQuarter}: {lastFte}
           </span>
         </div>
@@ -121,8 +121,8 @@ export const OrganisationScaffold: React.FC = () => {
         >
           <defs>
             <linearGradient id="scaffoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#00D9C6" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#00D9C6" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -142,7 +142,7 @@ export const OrganisationScaffold: React.FC = () => {
             <path
               d={pathD}
               fill="none"
-              stroke="var(--color-primary, #00D9C6)"
+              stroke="var(--color-primary, var(--color-primary))"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -156,14 +156,14 @@ export const OrganisationScaffold: React.FC = () => {
                 cx={p.x}
                 cy={p.y}
                 r="4"
-                fill="var(--color-primary, #00D9C6)"
+                fill="var(--color-primary, var(--color-primary))"
                 stroke="var(--color-surface)"
                 strokeWidth="1.5"
               />
               <text
                 x={p.x}
                 y={p.y - 8}
-                fill="var(--color-primary, #00D9C6)"
+                fill="var(--color-primary, var(--color-primary))"
                 fontSize="10"
                 fontWeight="700"
                 textAnchor="middle"
@@ -188,7 +188,7 @@ export const OrganisationScaffold: React.FC = () => {
       {/* 2. Teil: Wachsende Organisationsbausteine (Scaffold) je Funktion */}
       <div>
         <div className="mb-[10px]">
-          <span className="text-[11px] font-bold uppercase text-[var(--color-text-muted)]">
+          <span className="text-badge font-bold uppercase text-[var(--color-text-muted)]">
             FUNKTIONALE KAPAZITÄTSBAUSTEINE (FTE ZUM STICHTAG)
           </span>
         </div>
@@ -209,7 +209,7 @@ export const OrganisationScaffold: React.FC = () => {
             return (
               <article
                 key={role}
-                className={`scaffold-card rounded-md border border-solid flex flex-col justify-between min-w-0 box-border p-[12px] ${isHighlight ? 'border-[rgba(255,122,61,0.4)] bg-[rgba(255,122,61,0.04)]' : 'border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))]'}`}
+                className={`scaffold-card rounded-md border border-solid flex flex-col justify-between min-w-0 box-border p-[12px] ${isHighlight ? 'border-[rgba(255,122,61,0.4)] bg-[rgba(255,122,61,0.04)]' : 'border-border bg-[var(--color-surface-subtle)]'}`}
                 // G39 Welle 3: Kartenhöhe aus FTE-Daten (berechnet) — als
                 // Klasse nicht darstellbar (Entscheidung 2).
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (FTE-proportionale Höhe), siehe Auftrag 056 Entscheidung 2
@@ -219,11 +219,11 @@ export const OrganisationScaffold: React.FC = () => {
               >
                 <div>
                   <div className="flex justify-between items-start gap-[6px] flex-wrap">
-                    <strong className="text-[13px] text-text [overflow-wrap:anywhere]">
+                    <strong className="text-body-sm text-text [overflow-wrap:anywhere]">
                       {role}
                     </strong>
                     <span
-                      className={`font-mono text-[13px] font-bold whitespace-nowrap ${isHighlight ? 'text-accent' : 'text-primary'}`}
+                      className={`font-mono text-body-sm font-bold whitespace-nowrap ${isHighlight ? 'text-accent' : 'text-primary'}`}
                     >
                       {fteStr}
                     </span>
@@ -247,7 +247,7 @@ export const OrganisationScaffold: React.FC = () => {
                     ))}
                   </div>
 
-                  <p className="m-0 text-[11px] leading-[1.4] text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
+                  <p className="m-0 text-badge leading-[1.4] text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
                     {detail}
                   </p>
                 </div>
@@ -261,12 +261,12 @@ export const OrganisationScaffold: React.FC = () => {
       {totalRow && (
         <div className="rounded-md border border-solid border-border bg-[rgba(0,217,198,0.04)] flex justify-between items-center flex-wrap gap-[8px] min-w-0 px-[16px] py-[12px]">
           <div className="flex items-center gap-[10px] flex-wrap">
-            <strong className="text-[13px] text-text">{totalRow[0]}</strong>
-            <span className="font-mono text-[12px] font-bold rounded bg-[rgba(0,217,198,0.12)] text-primary px-[8px] py-[2px]">
+            <strong className="text-body-sm text-text">{totalRow[0]}</strong>
+            <span className="font-mono text-meta font-bold rounded bg-[rgba(0,217,198,0.12)] text-primary px-[8px] py-[2px]">
               {totalRow[1]}
             </span>
           </div>
-          <div className="font-mono text-[12px] text-[var(--color-text-muted)]">{totalRow[2]}</div>
+          <div className="font-mono text-meta text-[var(--color-text-muted)]">{totalRow[2]}</div>
         </div>
       )}
     </section>

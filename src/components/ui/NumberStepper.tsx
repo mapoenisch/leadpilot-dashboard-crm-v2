@@ -92,7 +92,7 @@ const stepperInputVariants = cva(
   {
     variants: {
       size: {
-        sm: 'p-[6px_10px] text-[13px]',
+        sm: 'p-[6px_10px] text-body-sm',
         md: 'p-[9px_12px] text-sm',
       },
     },
@@ -102,7 +102,7 @@ const stepperInputVariants = cva(
   },
 );
 
-const stepperHelperVariants = cva('text-[12px]', {
+const stepperHelperVariants = cva('text-meta', {
   variants: {
     error: {
       true: 'text-error',
@@ -219,10 +219,7 @@ export function NumberStepper({
   return (
     <div className={cn(stepperRootVariants({ fullWidth }))}>
       {label && (
-        <label
-          htmlFor={inputId}
-          className="text-[12.5px] text-[var(--color-text-muted)] font-medium"
-        >
+        <label htmlFor={inputId} className="text-meta text-[var(--color-text-muted)] font-medium">
           {label}
         </label>
       )}
@@ -259,7 +256,7 @@ export function NumberStepper({
 
         {/* Unit Suffix Badge */}
         {unit && (
-          <span className="px-[8px] py-0 text-[11px] text-[var(--color-text-muted)] font-semibold select-none border-l border-solid border-[var(--color-border-soft)] bg-background-deep self-stretch flex items-center">
+          <span className="px-[8px] py-0 text-badge text-[var(--color-text-muted)] font-semibold select-none border-l border-solid border-[var(--color-border-soft)] bg-background-deep self-stretch flex items-center">
             {unit}
           </span>
         )}

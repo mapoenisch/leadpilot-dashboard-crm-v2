@@ -57,7 +57,7 @@ export function RunControlBar() {
       className="flex flex-col gap-[8px] rounded-md border border-solid border-border-soft bg-background-deep px-[12px] py-[10px]"
     >
       <div className="flex flex-wrap items-center justify-between gap-[8px]">
-        <div role="status" aria-live="polite" className="text-[12px] text-primary">
+        <div role="status" aria-live="polite" className="text-meta text-primary">
           <span data-testid="run-control-status">{STATUS_TEXT[status]}</span>
           {progress && (
             <span data-testid="run-control-units" className="ml-[6px] text-text">
@@ -92,7 +92,7 @@ export function RunControlBar() {
         </div>
       </div>
       {!progress && control.interruptedRun && (
-        <p className="m-0 text-[12px] text-[var(--color-text-muted)]">
+        <p className="m-0 text-meta text-[var(--color-text-muted)]">
           {control.interruptedRun.message} Wiederholen startet dieselbe Version mit demselben Seed.
         </p>
       )}
@@ -129,12 +129,12 @@ export function PausedRunsPanel() {
       data-testid="paused-runs"
       className="flex flex-col gap-[8px] rounded-md border border-solid border-border-soft bg-background-deep px-[12px] py-[10px]"
     >
-      <h2 className="m-0 text-[13px] font-semibold text-text">Pausierte Runs</h2>
+      <h2 className="m-0 text-body-sm font-semibold text-text">Pausierte Runs</h2>
       <ul className="m-0 flex list-none flex-col gap-[6px] p-0">
         {control.pausedRuns.map((p) => (
           <li
             key={p.runId}
-            className="flex flex-wrap items-center justify-between gap-[8px] text-[12px] text-text"
+            className="flex flex-wrap items-center justify-between gap-[8px] text-meta text-text"
           >
             <span>
               {p.runId} · Tick {p.tick}/{p.targetTicks}

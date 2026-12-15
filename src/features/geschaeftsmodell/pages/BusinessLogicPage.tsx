@@ -14,7 +14,7 @@ export function BusinessLogicPage() {
         {LOGIK.levers.map((l: { title: string; desc: string }) => (
           <Card key={l.title} featured>
             <h4 className="m-0 mb-[8px] font-display text-primary">{l.title}</h4>
-            <p className="m-0 text-[13.5px] leading-[1.5] text-text">{l.desc}</p>
+            <p className="m-0 text-body-sm leading-[1.5] text-text">{l.desc}</p>
           </Card>
         ))}
       </div>

@@ -245,8 +245,8 @@ export function LeadQualificationDrawer({
         <div className="p-3.5 rounded-lg bg-[var(--color-surface-subtle)] border border-border flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h4 className="font-semibold text-[15px] text-text m-0">{fullName}</h4>
-              <div className="text-[12.5px] text-[var(--color-text-muted)] flex items-center gap-1.5 mt-0.5">
+              <h4 className="font-semibold text-body text-text m-0">{fullName}</h4>
+              <div className="text-meta text-[var(--color-text-muted)] flex items-center gap-1.5 mt-0.5">
                 <Briefcase size={13} />
                 <span>{jobTitle}</span>
               </div>
@@ -260,7 +260,7 @@ export function LeadQualificationDrawer({
             </Badge>
           </div>
 
-          <div className="pt-2 border-t border-border/40 grid grid-cols-2 gap-2 text-[12px] text-[var(--color-text-muted)]">
+          <div className="pt-2 border-t border-border/40 grid grid-cols-2 gap-2 text-meta text-[var(--color-text-muted)]">
             <div className="flex items-center gap-1.5 truncate">
               <Building2 size={13} className="shrink-0" />
               <span className="truncate">{companyName}</span>
@@ -281,22 +281,22 @@ export function LeadQualificationDrawer({
         </div>
 
         {qualificationPending && (
-          <div role="status" className="text-[13px] text-[var(--color-text-muted)]">
+          <div role="status" className="text-body-sm text-[var(--color-text-muted)]">
             Lade gespeicherte Qualifizierung…
           </div>
         )}
         {qualificationError && (
-          <div role="alert" className="text-[13px] text-error">
+          <div role="alert" className="text-body-sm text-error">
             Gespeicherte Qualifizierung konnte nicht geladen werden. Bearbeitung ist gesperrt.
           </div>
         )}
         {saveError && (
-          <div role="alert" className="text-[13px] text-error">
+          <div role="alert" className="text-body-sm text-error">
             {saveError}
           </div>
         )}
         {savedNotice && !saveError && (
-          <div role="status" className="text-[13px] text-success">
+          <div role="status" className="text-body-sm text-success">
             Qualifizierung gespeichert.
           </div>
         )}
@@ -304,7 +304,7 @@ export function LeadQualificationDrawer({
         {/* BANT Framework Checkliste */}
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h5 className="font-semibold text-[13.5px] uppercase tracking-wider text-[var(--color-text-muted)] m-0">
+            <h5 className="font-semibold text-body-sm uppercase tracking-wider text-[var(--color-text-muted)] m-0">
               BANT-Qualifizierung ({bantCount}/4)
             </h5>
             <span className="text-xs font-mono text-primary font-bold">
@@ -364,8 +364,8 @@ export function LeadQualificationDrawer({
                     {checked ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                   </span>
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[13px] font-semibold text-text">{crit.title}</span>
-                    <span className="text-[11.5px] leading-tight text-[var(--color-text-muted)]">
+                    <span className="text-body-sm font-semibold text-text">{crit.title}</span>
+                    <span className="text-badge leading-tight text-[var(--color-text-muted)]">
                       {crit.desc}
                     </span>
                   </div>
@@ -377,7 +377,7 @@ export function LeadQualificationDrawer({
 
         {/* ICP Scoring Faktoren Breakdown */}
         <div className="flex flex-col gap-2">
-          <h5 className="font-semibold text-[13.5px] uppercase tracking-wider text-[var(--color-text-muted)] m-0">
+          <h5 className="font-semibold text-body-sm uppercase tracking-wider text-[var(--color-text-muted)] m-0">
             ICP-Kriterien Aufschlüsselung
           </h5>
           <div className="grid grid-cols-2 gap-2">
@@ -387,12 +387,12 @@ export function LeadQualificationDrawer({
                 className="p-2.5 rounded-md bg-black/20 border border-border flex flex-col gap-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-medium text-text">{f.label}</span>
-                  <span className="text-[11.5px] font-mono font-bold text-primary">
+                  <span className="text-meta font-medium text-text">{f.label}</span>
+                  <span className="text-badge font-mono font-bold text-primary">
                     +{f.points} Pkt.
                   </span>
                 </div>
-                <span className="text-[11px] text-[var(--color-text-muted)] leading-tight">
+                <span className="text-badge text-[var(--color-text-muted)] leading-tight">
                   {f.reason}
                 </span>
               </div>
@@ -404,7 +404,7 @@ export function LeadQualificationDrawer({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="lead-qualification-notes"
-            className="text-[13px] font-semibold text-[var(--color-text-muted)] uppercase tracking-wider"
+            className="text-body-sm font-semibold text-[var(--color-text-muted)] uppercase tracking-wider"
           >
             Qualifizierungsnotizen & Einwände
           </label>
@@ -421,7 +421,7 @@ export function LeadQualificationDrawer({
             readOnly={isViewer}
             disabled={isViewer || qualificationLocked}
             placeholder="Ergebnisse des Erstgesprächs, relevante Stakeholder oder nächste Schritte notieren..."
-            className="w-full p-2.5 text-[13px] bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary transition-colors resize-none disabled:opacity-60"
+            className="w-full p-2.5 text-body-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary transition-colors resize-none disabled:opacity-60"
           />
         </div>
       </div>

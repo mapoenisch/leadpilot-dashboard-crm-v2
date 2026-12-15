@@ -76,7 +76,7 @@ export function Preview(props: {
 export function Group({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-      <legend className="mb-1 p-0 text-[13px] font-medium text-[var(--color-text-muted)]">
+      <legend className="mb-1 p-0 text-body-sm font-medium text-[var(--color-text-muted)]">
         {legend}
       </legend>
       <div className="flex flex-col gap-1">{children}</div>
@@ -105,7 +105,7 @@ export function Option(props: {
       <span className={props.disabled ? 'opacity-60' : undefined}>
         {props.label}
         {props.hint ? (
-          <span className="block text-[12px] text-[var(--color-text-muted)]">{props.hint}</span>
+          <span className="block text-meta text-[var(--color-text-muted)]">{props.hint}</span>
         ) : null}
       </span>
     </label>
@@ -137,7 +137,7 @@ export function CategorySelect(props: {
   onChange: (value: DashboardCategory | '') => void;
 }) {
   return (
-    <label className="flex flex-col gap-1 text-[13px] text-[var(--color-text-muted)]">
+    <label className="flex flex-col gap-1 text-body-sm text-[var(--color-text-muted)]">
       Kategorie
       <select
         value={props.value}

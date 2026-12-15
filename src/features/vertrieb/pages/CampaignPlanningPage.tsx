@@ -14,8 +14,8 @@ export function CampaignPlanningPage() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-[var(--space-4)]">
         {KAMPAGNE.kpis.map((k) => (
           <Card key={k.label}>
-            <div className="text-[12px] text-[var(--color-text-muted)]">{k.label}</div>
-            <div className="text-[26px] font-bold font-display text-primary mt-[4px]">{k.val}</div>
+            <div className="text-meta text-[var(--color-text-muted)]">{k.label}</div>
+            <div className="text-kpi font-bold font-display text-primary mt-[4px]">{k.val}</div>
           </Card>
         ))}
       </div>

@@ -73,7 +73,7 @@ describe('OrganisationScaffold (branch3)', () => {
     const normal = articles.filter((a) => !(a as HTMLElement).className.includes('255,122,61'));
     expect(highlighted.length).toBeGreaterThanOrEqual(1);
     expect(normal.length).toBeGreaterThanOrEqual(1);
-    const fteSpans = container.querySelectorAll('.font-mono.text-\\[13px\\]');
+    const fteSpans = container.querySelectorAll('.font-mono.text-body-sm');
     expect(fteSpans.length).toBeGreaterThanOrEqual(articles.length);
   });
 

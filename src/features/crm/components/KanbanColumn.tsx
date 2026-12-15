@@ -93,7 +93,7 @@ export function KanbanColumn({
           <span data-testid={`column-count-${stage}`}>
             <Badge
               variant={isWon ? 'cyan' : isLost ? 'neutral' : 'orange'}
-              className="text-[11px] font-semibold px-2 py-0.5"
+              className="text-badge font-semibold px-2 py-0.5"
             >
               {deals.length}
             </Badge>

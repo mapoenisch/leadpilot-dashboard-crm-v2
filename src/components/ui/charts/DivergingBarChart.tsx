@@ -29,8 +29,8 @@ export function DivergingBarChart({ items = [], unit = '€' }: DivergingBarChar
 
         const barColor = isFav ? 'text-[var(--color-primary)]' : 'text-[var(--color-warning)]';
         const barBg = isFav
-          ? '[background:linear-gradient(90deg,rgba(0,217,198,0.4)_0%,#00D9C6_100%)]'
-          : '[background:linear-gradient(90deg,#FF7A3D_0%,rgba(255,122,61,0.4)_100%)]';
+          ? '[background:linear-gradient(90deg,rgba(0,217,198,0.4)_0%,var(--color-primary)_100%)]'
+          : '[background:linear-gradient(90deg,var(--color-accent)_0%,rgba(255,122,61,0.4)_100%)]';
 
         return (
           <div
@@ -41,11 +41,11 @@ export function DivergingBarChart({ items = [], unit = '€' }: DivergingBarChar
             )}
           >
             {/* Header with Item Name and Delta Value */}
-            <div className="flex justify-between text-[12px]">
+            <div className="flex justify-between text-meta">
               <span className="font-medium text-text">{it.label}</span>
               <div className="flex items-baseline gap-[6px]">
                 {it.baseline !== undefined && (
-                  <span className="text-[10.5px] text-[var(--color-text-muted)]">
+                  <span className="text-badge text-[var(--color-text-muted)]">
                     Basis: {formatChartMetric(it.baseline, it.unit || unit)}
                   </span>
                 )}
@@ -91,7 +91,7 @@ export function DivergingBarChart({ items = [], unit = '€' }: DivergingBarChar
             </div>
 
             {it.note && (
-              <span className="text-[10.5px] italic text-[var(--color-text-muted)]">{it.note}</span>
+              <span className="text-badge italic text-[var(--color-text-muted)]">{it.note}</span>
             )}
           </div>
         );

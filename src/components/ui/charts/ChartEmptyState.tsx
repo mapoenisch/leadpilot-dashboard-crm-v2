@@ -31,12 +31,12 @@ export function ChartEmptyState({
         <Icon name={iconName} size={18} />
       </div>
 
-      <div className="text-[13px] font-semibold text-text">{title}</div>
+      <div className="text-body-sm font-semibold text-text">{title}</div>
 
-      <div className="max-w-[380px] text-[12px] leading-[1.4]">{message}</div>
+      <div className="max-w-[380px] text-meta leading-[1.4]">{message}</div>
 
       {(currentCount !== undefined || requirement) && (
-        <div className="mt-[6px] rounded-full border border-solid border-border-soft bg-surface px-[10px] py-[3px] text-[11px] font-medium text-[var(--color-primary)]">
+        <div className="mt-[6px] rounded-full border border-solid border-border-soft bg-surface px-[10px] py-[3px] text-badge font-medium text-[var(--color-primary)]">
           {requirement ||
             (minRequired
               ? `Status: ${currentCount} von ${minRequired} Läufen ausgeführt`

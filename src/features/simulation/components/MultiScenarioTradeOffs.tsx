@@ -34,7 +34,7 @@ export const MultiScenarioTradeOffs: React.FC<MultiScenarioTradeOffsProps> = ({
   return (
     <div className="flex flex-col gap-[var(--space-4)]">
       <div className="flex justify-between items-center flex-wrap gap-[8px]">
-        <h4 className="m-0 text-[15px] font-bold text-text">
+        <h4 className="m-0 text-body font-bold text-text">
           ZONE 3: Begründung, Trade-Off-Profile & Treiber-Matrix
         </h4>
         <StatusChip variant="neutral" label="5 Dimensionen (Entscheidungen 864–868)" size="sm" />
@@ -83,7 +83,7 @@ export const MultiScenarioTradeOffs: React.FC<MultiScenarioTradeOffsProps> = ({
 
       {/* Parameter Matrix */}
       <div>
-        <h5 className="text-[14px] font-semibold text-text mt-0 mb-[var(--space-2)] mr-0 ml-0">
+        <h5 className="text-sm font-semibold text-text mt-0 mb-[var(--space-2)] mr-0 ml-0">
           Treiber- und Parameter-Matrix (Vergleich zur Referenz)
         </h5>
         <Card padding="0">

@@ -119,8 +119,8 @@ export function LiveDashboardView() {
             <Card padding="var(--space-5)">
               <div className="flex items-center justify-between flex-wrap gap-[var(--space-3)] mb-[var(--space-4)]">
                 <div>
-                  <h3 className="m-0 text-[16px] text-text">Simulierte operative Leads</h3>
-                  <p className="text-[12.5px] text-[var(--color-text-muted)] mt-[2px] mb-0 mr-0 ml-0">
+                  <h3 className="m-0 text-body text-text">Simulierte operative Leads</h3>
+                  <p className="text-meta text-[var(--color-text-muted)] mt-[2px] mb-0 mr-0 ml-0">
                     Alle in der Simulation generierten Leads und deren automatischer
                     Qualifizierungsfortschritt
                   </p>
@@ -131,7 +131,7 @@ export function LiveDashboardView() {
                     <button
                       key={st}
                       onClick={() => setStatusFilter(st)}
-                      className={`border-0 rounded cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary text-[12px] font-semibold px-[10px] py-[4px] ${statusFilter === st ? 'bg-surface text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
+                      className={`border-0 rounded cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary text-meta font-semibold px-[10px] py-[4px] ${statusFilter === st ? 'bg-surface text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
                     >
                       {st === 'ALL' ? 'Alle' : st}
                     </button>
@@ -140,7 +140,7 @@ export function LiveDashboardView() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-[13px] text-left">
+                <table className="w-full border-collapse text-body-sm text-left">
                   <thead>
                     <tr className="border-0 border-b border-solid border-border text-[var(--color-text-muted)]">
                       <th className="p-[10px]">Unternehmen</th>
@@ -162,7 +162,7 @@ export function LiveDashboardView() {
                         <td className="font-semibold text-text p-[10px]">{lead.companyName}</td>
                         <td className="text-[var(--color-text-muted)] p-[10px]">
                           <div>{lead.contactName}</div>
-                          <div className="text-[11px] text-[var(--color-text-dim)]">
+                          <div className="text-badge text-[var(--color-text-dim)]">
                             {lead.email}
                           </div>
                         </td>
@@ -181,7 +181,7 @@ export function LiveDashboardView() {
                           {lead.estimatedValue.toLocaleString('de-DE')} €/J.
                         </td>
                         <td className="text-[var(--color-text-muted)] p-[10px]">{lead.owner}</td>
-                        <td className="text-[11.5px] text-[var(--color-text-muted)] p-[10px]">
+                        <td className="text-badge text-[var(--color-text-muted)] p-[10px]">
                           Tick #{lead.createdAtTick}
                         </td>
                       </tr>
@@ -195,11 +195,11 @@ export function LiveDashboardView() {
           {/* TAB: Deals */}
           {activeOperativeTab === 'deals' && (
             <Card padding="var(--space-5)">
-              <h3 className="text-[16px] text-text mt-0 mb-[var(--space-4)] mr-0 ml-0">
+              <h3 className="text-body text-text mt-0 mb-[var(--space-4)] mr-0 ml-0">
                 Echtzeit-Gewonnene Deals (Simulations-Abschlüsse)
               </h3>
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-[13px] text-left">
+                <table className="w-full border-collapse text-body-sm text-left">
                   <thead>
                     <tr className="border-0 border-b border-solid border-border text-[var(--color-text-muted)]">
                       <th className="p-[10px]">Deal Name</th>
@@ -245,7 +245,7 @@ export function LiveDashboardView() {
           {/* TAB: Event Stream */}
           {activeOperativeTab === 'events' && (
             <Card padding="var(--space-5)">
-              <h3 className="text-[16px] text-text mt-0 mb-[var(--space-4)] mr-0 ml-0">
+              <h3 className="text-body text-text mt-0 mb-[var(--space-4)] mr-0 ml-0">
                 Simulations-Event Ticker & Aktivitätsstream
               </h3>
               <div className="flex flex-col gap-[var(--space-3)]">
@@ -256,14 +256,12 @@ export function LiveDashboardView() {
                   >
                     <div>
                       <div className="flex items-center gap-[8px] mb-[2px]">
-                        <span className="text-[11px] font-bold text-primary">Tick #{evt.tick}</span>
-                        <span className="text-[13px] font-semibold text-text">{evt.title}</span>
+                        <span className="text-badge font-bold text-primary">Tick #{evt.tick}</span>
+                        <span className="text-body-sm font-semibold text-text">{evt.title}</span>
                       </div>
-                      <div className="text-[12.5px] text-[var(--color-text-muted)]">
-                        {evt.details}
-                      </div>
+                      <div className="text-meta text-[var(--color-text-muted)]">{evt.details}</div>
                     </div>
-                    <div className="text-[11.5px] whitespace-nowrap text-[var(--color-text-dim)]">
+                    <div className="text-badge whitespace-nowrap text-[var(--color-text-dim)]">
                       {evt.timestamp}
                     </div>
                   </div>

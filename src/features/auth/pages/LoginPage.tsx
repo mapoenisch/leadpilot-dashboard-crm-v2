@@ -68,7 +68,7 @@ export function LoginPage() {
         <div
           role="note"
           aria-label="Hinweis zur Anmeldung"
-          className="mb-5 p-3 rounded-lg border border-border bg-black/30 text-[12px] text-[var(--color-text-muted,#94a3b8)] leading-relaxed"
+          className="mb-5 p-3 rounded-lg border border-border bg-black/30 text-meta text-[var(--color-text-muted,#94a3b8)] leading-relaxed"
         >
           Anmeldung mit deinem Organisationskonto (Supabase Auth, mandantengebunden).
         </div>
@@ -142,7 +142,7 @@ export function LoginPage() {
         </form>
 
         <div className="mt-6 pt-4 border-t border-border/50 text-center">
-          <span className="text-[11px] text-[var(--color-text-muted,#64748b)]">
+          <span className="text-badge text-[var(--color-text-muted,#64748b)]">
             LeadPilot Dashboard-CRM · v{version}
           </span>
         </div>

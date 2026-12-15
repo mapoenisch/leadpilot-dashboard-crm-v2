@@ -91,17 +91,17 @@ export const GoalRunway: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-[11px] font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
+          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-badge font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
             ZIEL-STARTBAHN
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Ausgangspunkt, Zwischenetappen & Zielkorridore 2026
           </span>
         </div>
         <h3 className="m-0 text-[clamp(1.1rem,4vw,1.25rem)] font-bold text-text font-display [overflow-wrap:anywhere]">
           {OKR.title}
         </h3>
-        <p className="m-0 text-[13px] text-[var(--color-text-muted)] leading-[1.5]">
+        <p className="m-0 text-body-sm text-[var(--color-text-muted)] leading-[1.5]">
           Visualisierung der Startbahn-Etappen je strategischem Objective: Basis 2025,
           Fortschrittsverlauf und Lücke zur Zielstation 2026.
         </p>
@@ -115,14 +115,14 @@ export const GoalRunway: React.FC = () => {
           return (
             <article
               key={objIdx}
-              className="rounded-[var(--radius-md,10px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.01))] p-[var(--space-4,16px)] flex flex-col gap-[14px] min-w-0 box-border [overflow-wrap:anywhere]"
+              className="rounded-[var(--radius-md,10px)] border border-solid border-border bg-[var(--color-surface-subtle)] p-[var(--space-4,16px)] flex flex-col gap-[14px] min-w-0 box-border [overflow-wrap:anywhere]"
             >
               {/* Objective Header */}
               <div className="flex justify-between items-baseline flex-wrap gap-[8px] border-b border-solid border-border pb-[10px]">
-                <h4 className="m-0 text-[14px] font-bold text-text font-display [overflow-wrap:anywhere]">
+                <h4 className="m-0 text-sm font-bold text-text font-display [overflow-wrap:anywhere]">
                   {obj.title}
                 </h4>
-                <span className="text-[11px] font-semibold text-primary bg-[rgba(0,217,198,0.08)] px-[6px] py-[2px] rounded-[4px] shrink-0">
+                <span className="text-badge font-semibold text-primary bg-[rgba(0,217,198,0.08)] px-[6px] py-[2px] rounded-[4px] shrink-0">
                   {parsedKrs.length} Key Results
                 </span>
               </div>
@@ -134,17 +134,17 @@ export const GoalRunway: React.FC = () => {
                     {/* Basiswert 2025 */}
                     <div className="flex flex-col gap-[2px] min-w-0 [overflow-wrap:anywhere]">
                       <div className="flex items-center gap-[6px] flex-wrap">
-                        <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] text-[var(--color-text-muted)] bg-[rgba(255,255,255,0.08)]">
+                        <span className="text-badge font-bold px-[5px] py-[1px] rounded-[3px] text-[var(--color-text-muted)] bg-[rgba(255,255,255,0.08)]">
                           {kr.krId}
                         </span>
-                        <span className="text-[11px] font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
+                        <span className="text-badge font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
                           Basis 2025
                         </span>
                       </div>
-                      <div className="text-[15px] font-bold text-text font-display mt-[2px]">
+                      <div className="text-body font-bold text-text font-display mt-[2px]">
                         {kr.fromVal}
                       </div>
-                      <div className="text-[11.5px] text-[var(--color-text-muted)] leading-[1.3]">
+                      <div className="text-badge text-[var(--color-text-muted)] leading-[1.3]">
                         {kr.label}
                       </div>
                     </div>
@@ -152,17 +152,17 @@ export const GoalRunway: React.FC = () => {
                     {/* Startbahn-Verlauf & Lücke */}
                     <div className="runway-connector">
                       <div className="flex items-center justify-center gap-[6px] flex-wrap w-full text-center">
-                        <span className="text-[10px] font-bold tracking-[0.03em] uppercase text-primary">
+                        <span className="text-badge font-bold tracking-[0.03em] uppercase text-primary">
                           Lücke zur Zielstation
                         </span>
                         {kr.note && (
-                          <span className="text-[10.5px] font-semibold px-[6px] py-[1px] rounded-[4px] bg-[rgba(0,217,198,0.12)] text-primary border border-solid border-[rgba(0,217,198,0.25)]">
+                          <span className="text-badge font-semibold px-[6px] py-[1px] rounded-[4px] bg-[rgba(0,217,198,0.12)] text-primary border border-solid border-[rgba(0,217,198,0.25)]">
                             {kr.note}
                           </span>
                         )}
                       </div>
                       <div className="runway-connector-line" />
-                      <div className="text-[10px] text-[var(--color-text-muted)] flex items-center gap-[4px]">
+                      <div className="text-badge text-[var(--color-text-muted)] flex items-center gap-[4px]">
                         <span>Zeithorizont GJ 2026</span>
                         <span>➔</span>
                       </div>
@@ -171,12 +171,12 @@ export const GoalRunway: React.FC = () => {
                     {/* Zielwert 2026 */}
                     <div className="flex flex-col gap-[2px] min-w-0 items-start bg-[rgba(0,217,198,0.05)] border border-solid border-[rgba(0,217,198,0.2)] px-[10px] py-[8px] rounded-[6px] [overflow-wrap:anywhere]">
                       <div className="flex items-center gap-[6px] flex-wrap">
-                        <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] text-[#001A17] bg-[var(--color-primary,#00D9C6)]">
+                        <span className="text-badge font-bold px-[5px] py-[1px] rounded-[3px] text-[#001A17] bg-[var(--color-primary,var(--color-primary))]">
                           ZIEL 2026
                         </span>
-                        <span className="text-[11px] text-primary font-semibold">Zielstation</span>
+                        <span className="text-badge text-primary font-semibold">Zielstation</span>
                       </div>
-                      <div className="text-[16px] font-bold text-primary font-display mt-[2px]">
+                      <div className="text-body font-bold text-primary font-display mt-[2px]">
                         {kr.toVal}
                       </div>
                     </div>

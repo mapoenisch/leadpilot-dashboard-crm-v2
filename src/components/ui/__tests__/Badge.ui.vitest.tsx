@@ -10,14 +10,14 @@ describe('Badge', () => {
 
   it('renders with icon and merges className overrides without inline style', () => {
     render(
-      <Badge icon={<span data-testid="badge-icon">★</span>} className="text-[9.5px]">
+      <Badge icon={<span data-testid="badge-icon">★</span>} className="text-meta">
         With Icon
       </Badge>,
     );
     expect(screen.getByTestId('badge-icon')).toBeInTheDocument();
     const badge = screen.getByText('With Icon');
-    expect(badge).toHaveClass('text-[9.5px]');
-    expect(badge).not.toHaveClass('text-[11px]');
+    expect(badge).toHaveClass('text-meta');
+    expect(badge).not.toHaveClass('text-badge');
     expect(badge).not.toHaveAttribute('style');
   });
 

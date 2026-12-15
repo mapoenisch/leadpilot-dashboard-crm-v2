@@ -49,7 +49,9 @@ const CustomProjectionTooltip: React.FC<CustomTooltipProps> = ({ active, payload
     <div className="min-w-[180px] rounded-lg border border-slate-700 bg-slate-900 p-3 text-xs text-slate-100 shadow-2xl">
       <div className="mb-1.5 font-semibold text-slate-400">{label}</div>
       <div className="mb-1 flex justify-between gap-4">
-        <span className="text-[#00D9C6]">What-If ARR:</span>
+        <span className="text-[color-mix(in_srgb,var(--color-primary)_55%,white)]">
+          What-If ARR:
+        </span>
         <span className="font-semibold">{whatIfVal.toLocaleString('de-DE')} €</span>
       </div>
       <div className="mb-1 flex justify-between gap-4">
@@ -58,7 +60,9 @@ const CustomProjectionTooltip: React.FC<CustomTooltipProps> = ({ active, payload
       </div>
       <div
         className={`mt-1 flex justify-between gap-4 border-t border-slate-800 pt-1 font-semibold ${
-          delta >= 0 ? 'text-emerald-400' : 'text-[#FF7A3D]'
+          delta >= 0
+            ? 'text-emerald-400'
+            : 'text-[color-mix(in_srgb,var(--color-accent)_55%,white)]'
         }`}
       >
         <span>Delta:</span>
@@ -83,7 +87,7 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-[11px] text-text-muted hover:text-text cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded border border-border bg-transparent px-2 py-1 text-badge text-text-muted hover:text-text cursor-pointer"
           aria-expanded={showTable}
           aria-label={showTable ? 'Tabelle verbergen' : 'Wertetabelle einblenden'}
         >
@@ -134,10 +138,15 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
               type="monotone"
               dataKey="whatIfArr"
               name="What-If Projektion"
-              stroke="#00D9C6"
+              stroke="var(--color-primary)"
               strokeWidth={3}
-              dot={{ r: 3, fill: '#00D9C6' }}
-              activeDot={{ r: 6, fill: '#00D9C6', stroke: '#ffffff', strokeWidth: 2 }}
+              dot={{ r: 3, fill: 'var(--color-primary)' }}
+              activeDot={{
+                r: 6,
+                fill: 'var(--color-primary)',
+                stroke: 'var(--color-text)',
+                strokeWidth: 2,
+              }}
             />
           </LineChart>
         </ResponsiveContainer>
@@ -165,12 +174,12 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
                   <td className="px-2.5 py-1.5 text-text-muted">
                     {row.baselineArr.toLocaleString('de-DE')} €
                   </td>
-                  <td className="px-2.5 py-1.5 font-semibold text-[#00D9C6]">
+                  <td className="px-2.5 py-1.5 font-semibold text-[var(--color-primary)]">
                     {row.whatIfArr.toLocaleString('de-DE')} €
                   </td>
                   <td
                     className={`px-2.5 py-1.5 font-semibold ${
-                      row.deltaArr >= 0 ? 'text-emerald-400' : 'text-[#FF7A3D]'
+                      row.deltaArr >= 0 ? 'text-emerald-400' : 'text-[var(--color-accent)]'
                     }`}
                   >
                     {row.deltaArr >= 0 ? '+' : ''}

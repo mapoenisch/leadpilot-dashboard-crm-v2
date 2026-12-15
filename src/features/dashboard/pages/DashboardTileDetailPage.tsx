@@ -39,13 +39,13 @@ function DetailFooter(props: { tile: DashboardTileConfig; onBack: () => void }) 
             props.onBack();
           }}
           data-testid="tile-detail-domain-link"
-          className="text-[14px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          className="text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           Zur Fachübersicht: {target.title}
         </Link>
       ) : (
         <p
-          className="m-0 text-[13px] text-[var(--color-text-muted)]"
+          className="m-0 text-body-sm text-[var(--color-text-muted)]"
           data-testid="tile-detail-no-domain"
         >
           {NO_DETAIL_PAGE_TEXT}

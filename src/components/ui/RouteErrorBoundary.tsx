@@ -61,7 +61,9 @@ export class RouteErrorBoundary extends React.Component<
               <AlertTriangle size={24} />
             </div>
 
-            <h2 className="text-[20px] font-semibold text-text m-0">Fehler beim Laden der Seite</h2>
+            <h2 className="text-kpi-tile font-semibold text-text m-0">
+              Fehler beim Laden der Seite
+            </h2>
 
             <p className="text-sm m-0 leading-[1.5] text-[var(--color-text-muted)]">
               Beim Anzeigen dieser Ansicht ist ein unerwarteter Fehler aufgetreten. Bitte versuche

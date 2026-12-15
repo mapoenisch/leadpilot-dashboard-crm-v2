@@ -121,17 +121,17 @@ export const FunnelLeakageWaterfall: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-[11px] font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
+          <span className="inline-flex items-center px-[8px] py-[2px] rounded-[4px] text-badge font-bold tracking-[0.05em] uppercase text-primary bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.25)] whitespace-normal">
             FUNNEL-LECKAGE-WASSERFALL
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Rechnerischer Stufenverlust & verbleibendes Potenzial
           </span>
         </div>
         <h3 className="m-0 text-[clamp(1.1rem,4vw,1.25rem)] font-bold text-text font-display [overflow-wrap:anywhere]">
           Konvertierungskaskade FY 2025
         </h3>
-        <p className="m-0 text-[13px] text-[var(--color-text-muted)] leading-[1.5]">
+        <p className="m-0 text-body-sm text-[var(--color-text-muted)] leading-[1.5]">
           Stufenweiser Übergang von {leadsRow[5]} erfassten Leads bis zu den {wonRow[5]} gewonnenen
           Neukunden. Rechnerischer Gesamtverlust: −{totalLoss.toLocaleString('de-DE')} Leads über
           alle Stufen.
@@ -147,21 +147,21 @@ export const FunnelLeakageWaterfall: React.FC = () => {
           return (
             <article
               key={stage.id}
-              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[12px] flex flex-col gap-[12px] relative min-w-0 [overflow-wrap:anywhere]"
+              className="rounded-[var(--radius-md,8px)] border border-solid border-border bg-[var(--color-surface-subtle)] p-[12px] flex flex-col gap-[12px] relative min-w-0 [overflow-wrap:anywhere]"
             >
               {/* Stufen-Header */}
               <div className="flex justify-between items-start gap-[8px] flex-wrap">
-                <span className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
+                <span className="text-badge font-bold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
                   Stufe {idx + 1} ➔ {idx + 2}
                 </span>
-                <span className="text-[11px] font-semibold px-[6px] py-[1px] rounded-[4px] bg-[rgba(0,217,198,0.12)] text-primary">
+                <span className="text-badge font-semibold px-[6px] py-[1px] rounded-[4px] bg-[rgba(0,217,198,0.12)] text-primary">
                   {stage.conversionPercent.toFixed(1)} % Verbleib
                 </span>
               </div>
 
               <div>
-                <div className="text-[13px] font-bold text-text">{stage.name}</div>
-                <div className="text-[18px] font-extrabold text-primary mt-[2px]">
+                <div className="text-body-sm font-bold text-text">{stage.name}</div>
+                <div className="text-dash-title font-extrabold text-primary mt-[2px]">
                   {stage.startCount.toLocaleString('de-DE')}
                 </div>
               </div>
@@ -187,7 +187,7 @@ export const FunnelLeakageWaterfall: React.FC = () => {
                     style={{ width: lossWidth }}
                   />
                 </div>
-                <div className="flex flex-col gap-[2px] text-[11px] text-[var(--color-text-muted)]">
+                <div className="flex flex-col gap-[2px] text-badge text-[var(--color-text-muted)]">
                   <span className="text-primary font-semibold">
                     {stage.remainingCount.toLocaleString('de-DE')} weiter ({remainingWidth})
                   </span>
@@ -198,7 +198,7 @@ export const FunnelLeakageWaterfall: React.FC = () => {
               </div>
 
               {/* Übergangsziel & Quellconversion */}
-              <div className="mt-auto pt-[8px] border-t border-solid border-border text-[11px] text-[var(--color-text-muted)] flex flex-col gap-[4px]">
+              <div className="mt-auto pt-[8px] border-t border-solid border-border text-badge text-[var(--color-text-muted)] flex flex-col gap-[4px]">
                 <div>
                   <span className="text-primary font-bold">➔ </span>
                   <span>
@@ -206,7 +206,7 @@ export const FunnelLeakageWaterfall: React.FC = () => {
                   </span>
                 </div>
                 {stage.sourceConversion && stage.sourceConversion !== '—' && (
-                  <div className="text-[10px] text-[var(--color-text-muted)]">
+                  <div className="text-badge text-[var(--color-text-muted)]">
                     Quelle: {stage.sourceConversion}
                   </div>
                 )}
@@ -219,35 +219,33 @@ export const FunnelLeakageWaterfall: React.FC = () => {
       {/* Zusammenfassung & Summenabgleich */}
       <div className="waterfall-summary-grid">
         <div className="px-[14px] py-[12px] rounded-[var(--radius-md,8px)] border border-solid border-border bg-[rgba(255,255,255,0.02)] min-w-0">
-          <div className="text-[11px] text-[var(--color-text-muted)] uppercase">
+          <div className="text-badge text-[var(--color-text-muted)] uppercase">
             Ausgangsbasis Leads
           </div>
-          <div className="text-[18px] font-bold text-text mt-[2px]">{leadsRow[5]} Leads</div>
-          <div className="text-[12px] text-[var(--color-text-muted)] mt-[2px]">
+          <div className="text-dash-title font-bold text-text mt-[2px]">{leadsRow[5]} Leads</div>
+          <div className="text-meta text-[var(--color-text-muted)] mt-[2px]">
             Ø {leadsRow[6]} Leads / Monat (FY 2025)
           </div>
         </div>
 
         <div className="px-[14px] py-[12px] rounded-[var(--radius-md,8px)] border border-solid border-[rgba(255,122,61,0.25)] bg-[rgba(255,122,61,0.06)] min-w-0">
-          <div className="text-[11px] text-accent uppercase font-semibold">
+          <div className="text-badge text-accent uppercase font-semibold">
             Rechnerischer Gesamtverlust
           </div>
-          <div className="text-[18px] font-bold text-accent mt-[2px]">
+          <div className="text-dash-title font-bold text-accent mt-[2px]">
             −{totalLoss.toLocaleString('de-DE')} Leads
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)] mt-[2px]">
+          <div className="text-meta text-[var(--color-text-muted)] mt-[2px]">
             {totalLossPercent} % kumulierte Leckage über alle 4 Stufen
           </div>
         </div>
 
         <div className="px-[14px] py-[12px] rounded-[var(--radius-md,8px)] border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.06)] min-w-0">
-          <div className="text-[11px] text-primary uppercase font-semibold">
-            Gewonnene Neukunden
-          </div>
-          <div className="text-[18px] font-bold text-primary mt-[2px]">
+          <div className="text-badge text-primary uppercase font-semibold">Gewonnene Neukunden</div>
+          <div className="text-dash-title font-bold text-primary mt-[2px]">
             {wonRow[5]} Neukunden (Won)
           </div>
-          <div className="text-[12px] text-[var(--color-text-muted)] mt-[2px]">
+          <div className="text-meta text-[var(--color-text-muted)] mt-[2px]">
             {totalConversionPercent} % End-Conversion (Ø {wonRow[6]} / Monat)
           </div>
         </div>
@@ -256,12 +254,12 @@ export const FunnelLeakageWaterfall: React.FC = () => {
       {/* Trial-to-Paid Potenzial als separate Note aus FUNNEL.note */}
       <div className="p-[12px] rounded-[var(--radius-md,8px)] border border-solid border-[rgba(255,184,0,0.3)] bg-[rgba(255,184,0,0.06)] flex flex-col gap-[6px] min-w-0">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="text-[11px] font-bold px-[6px] py-[2px] rounded-[4px] bg-[rgba(255,184,0,0.18)] text-warning uppercase">
+          <span className="text-badge font-bold px-[6px] py-[2px] rounded-[4px] bg-[rgba(255,184,0,0.18)] text-warning uppercase">
             POTENZIAL-ANMERKUNG
           </span>
-          <strong className="text-[13px] text-text">{FUNNEL.note.title}</strong>
+          <strong className="text-body-sm text-text">{FUNNEL.note.title}</strong>
         </div>
-        <p className="m-0 text-[13px] text-[var(--color-text-muted)] leading-[1.5]">
+        <p className="m-0 text-body-sm text-[var(--color-text-muted)] leading-[1.5]">
           {FUNNEL.note.paragraphs[0]}
         </p>
       </div>

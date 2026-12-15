@@ -43,7 +43,7 @@ export const CHART_ARR = {
     {
       label: 'ARR (€)',
       data: [120000, 145000, 170000, 207792, 248472, 294588, 348840, 411840],
-      color: '#00D9C6',
+      color: 'var(--color-primary)',
       fill: true,
     },
   ],
@@ -56,7 +56,7 @@ export const CHART_MRR = {
     {
       label: 'MRR-Anteil (€)',
       data: [10045, 19580, 4695],
-      color: '#FF7A3D',
+      color: 'var(--color-accent)',
     },
   ],
 };
@@ -65,8 +65,12 @@ export const CHART_QUARTAL = {
   type: 'bar',
   labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025'],
   datasets: [
-    { label: 'Neukunden', data: [10, 11, 12, 14], color: '#00D9C6' },
-    { label: 'Vertriebskosten (€k)', data: [47.5, 50.5, 53.5, 57.5], color: '#7CEFE6' },
+    { label: 'Neukunden', data: [10, 11, 12, 14], color: 'var(--color-primary)' },
+    {
+      label: 'Vertriebskosten (€k)',
+      data: [47.5, 50.5, 53.5, 57.5],
+      color: 'var(--color-primary-hover)',
+    },
   ],
 };
 
@@ -76,7 +80,12 @@ export const CHART_TIER = {
   datasets: [
     {
       data: [36, 27, 21, 15],
-      colors: ['#00D9C6', '#7CEFE6', '#FF7A3D', '#FF9A66'],
+      colors: [
+        'var(--color-primary)',
+        'var(--color-primary-hover)',
+        'var(--color-accent)',
+        'var(--color-accent-hover)',
+      ],
     },
   ],
 };

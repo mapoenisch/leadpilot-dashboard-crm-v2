@@ -33,20 +33,20 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
       <div
         className={
           isError
-            ? 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(255,122,61,0.12)] text-[#FF7A3D]'
-            : 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(0,217,198,0.08)] text-[#00D9C6]'
+            ? 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(255,122,61,0.12)] text-[var(--color-accent)]'
+            : 'mb-[10px] flex h-[36px] w-[36px] items-center justify-center rounded-[50%] bg-[rgba(0,217,198,0.08)] text-[var(--color-primary)]'
         }
       >
         {isError ? <AlertTriangle size={18} /> : <Database size={18} />}
       </div>
 
       <div
-        className={`mb-[4px] text-[13px] font-semibold ${isError ? 'text-[#FFD4C2]' : 'text-[#E2E8F0]'}`}
+        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[#FFD4C2]' : 'text-[#E2E8F0]'}`}
       >
         {message || defaultMessage}
       </div>
 
-      <div className="text-[11px] text-[rgba(143,163,161,0.8)]">
+      <div className="text-badge text-[rgba(143,163,161,0.8)]">
         Ehrlicher Systemzustand ({sourceLabel}) — keine synthetischen Ersatzwerte
       </div>
 

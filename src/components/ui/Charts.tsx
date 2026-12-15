@@ -91,14 +91,14 @@ export function SimpleChart({ config, height = 220 }: { config: ChartConfig; hei
                       style={{
                         height: `${hPct}%`,
                         background: color,
-                        boxShadow: `0 0 8px ${color}33`,
+                        boxShadow: `0 0 8px color-mix(in srgb, ${color} 20%, transparent)`,
                       }}
                     />
                   );
                 })}
               </div>
 
-              <span className="text-[11px] text-[var(--color-text-muted)] mt-[6px] whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-center">
+              <span className="text-badge text-[var(--color-text-muted)] mt-[6px] whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-center">
                 {label}
               </span>
             </div>
@@ -198,7 +198,9 @@ export function SimpleChart({ config, height = 220 }: { config: ChartConfig; hei
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Farbe (drop-shadow aus Datenfarbe), siehe Auftrag 053 Nachtrag 2
-                style={{ filter: `drop-shadow(0 0 6px ${dsColor}44)` }}
+                style={{
+                  filter: `drop-shadow(0 0 6px color-mix(in srgb, ${dsColor} 27%, transparent))`,
+                }}
               />
               {points.map((p, i) => (
                 <circle
