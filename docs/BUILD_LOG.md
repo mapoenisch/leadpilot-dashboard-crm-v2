@@ -23678,3 +23678,26 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 - **P2 (`ManagementChartState.tsx`, Fehlerzustand-Text):** `text-[var(--color-accent-soft-fill)]` blieb über `--orange-soft` in beiden Themes `#FFD1B8` (hell), während die Chart-State-Fläche im Light-Theme hell wird – Kontrast nahe 1:1. **Behoben:** Fehlertext nutzt `var(--color-error)` (dunkel `#FF7A7E`, hell `#A40005`); Kontrast ≥ 6:1 auf der Fläche in beiden Themes. Keine weiteren Verbraucher betroffen (`--color-accent-soft-fill` bleibt Chart-Serienfarbe in `finanzenData`).
 - **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, ESLint und Prettier für die Datei, 45/45 Tests in 5 betroffenen Testdateien.
+
+## 2026-12-15 — Auftrag 183: Welle 4 – Navigation & Auffindbarkeit
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_183_NAVIGATION_AUFFINDBARKEIT.md](auftraege/ANTIGRAVITY_AUFTRAG_183_NAVIGATION_AUFFINDBARKEIT.md) (Builder: Antigravity). Branch: `auftrag-183-navigation-auffindbarkeit` ab `origin/main` `0b721de6`. Basis-Commit: `0b721de6`.
+- **Umsetzung:**
+  1. **Globale Command Palette (`Cmd/Ctrl+K`):** [CommandPalette.tsx](src/components/layout/CommandPalette.tsx) + [commandPaletteItems.ts](src/components/layout/commandPaletteItems.ts) + Shortcut/State in [Layout.tsx](src/components/layout/Layout.tsx). Barrierefreier Dialog (`role="dialog"`, `aria-modal="true"`, Combobox/Listbox mit `aria-activedescendant`, `ArrowUp`/`ArrowDown`/`Home`/`End`/`Enter`/`Escape`, Tab-Focus-Trap, Focus-Return auf den Auslöser, `overscroll-contain`) über alle 41 Standardrouten, `/dashboard/alarme`, `/dashboard/kiosk`, tägliche Schnellzugriffe, Theme-Umschalter sowie (nur mit Rolle `admin`) die Admin-Routen `s-admin-*`. Ignoriert `Cmd/Ctrl+K` in Eingabefeldern und bei bereits offenem fremdem Modal-Dialog.
+  2. **Sidebar Quick-Filter & „Zuletzt besucht“:** [recentRoutes.ts](src/components/layout/recentRoutes.ts) + [SidebarQuickSection.tsx](src/components/layout/SidebarQuickSection.tsx) + [Sidebar.tsx](src/components/layout/Sidebar.tsx). Bewahrt den vollständigen 41-Routen-/12-Kategorien-Baum und ergänzt einen kategorieübergreifenden Quick-Filter (`data-testid="sidebar-nav-filter"`, öffnet Treffer-Kategorien dynamisch, leere Rückmeldung bei 0 Treffern) sowie `localStorage`-persistierte Verlaufsrouten (max. 5, ohne aktuelle Route, rollengefiltert, mit Leeren-Aktion). Produktzusatz neben dem Logo von `"Enterprise"` auf `"Dashboard-CRM"` geändert.
+  3. **Echter Lead-Badge statt statischer `0`:** [useSidebarLeadCount.ts](src/components/layout/useSidebarLeadCount.ts) liest via `QueryClientContext`, `useOrganization()` und `crmKeys.listsOf('contacts')`-Cache-Subscription/`ensureQueryData` die echte Kontaktanzahl `total` (`fetchCrmList`), läuft ohne Provider absturzfrei und blendet das Badge bei `<= 0` oder fehlender Sitzung aus.
+  4. **Nav-Icons ohne Emojis & geschärfte Header-Identität:** `⚡` und `📁` aus [navData.ts](src/domain/navData.ts) und [routes.tsx](src/app/routes.tsx) entfernt, in [Icon.tsx](src/components/ui/Icon.tsx) (`folderOpen: FolderOpen`) und `Sidebar.tsx` (`ITEM_ICONS`: `zap`, `folderOpen`) als Lucide-Icons gemappt. [Header.tsx](src/components/layout/Header.tsx) ergänzt den Command-Palette-Trigger (`data-testid="command-palette-trigger"`) und zeigt einen formatierten Namen mit zweistelligen Initialen und Rollenlabel (vollständige E-Mail im `title`/A11y-Label, überlauffrei bis `375 px`).
+  5. **Tests & Screenshot-Matrix:** Angepasste/neue Suiten [Sidebar.ui.vitest.tsx](src/components/layout/__tests__/Sidebar.ui.vitest.tsx), [Sidebar.branch2.ui.vitest.tsx](src/components/layout/__tests__/Sidebar.branch2.ui.vitest.tsx), [Header.ui.vitest.tsx](src/components/layout/__tests__/Header.ui.vitest.tsx), [CommandPalette.ui.vitest.tsx](src/components/layout/__tests__/CommandPalette.ui.vitest.tsx) und [recentRoutes.ui.vitest.ts](src/components/layout/__tests__/recentRoutes.ui.vitest.ts). Vorher-/Nachher-Matrix in [scripts/captureAuftrag183GateScreenshots.mjs](scripts/captureAuftrag183GateScreenshots.mjs) und [docs/screenshots/auftrag-183/README.md](screenshots/auftrag-183/README.md) (12 Vorher- vs. 18 Nachher-Screenshots über `1440 / 768 / 375 px` in Dunkel & Hell, 0 px Überlauf, 0 neue WCAG-A/AA-Verstöße).
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler / 0 Warnungen)
+  - `npm run lint:type-scale` (0 Treffer)
+  - `npm run lint:raw-colors` (Baseline 42 in 8 Dateien, keine neuen)
+  - `npm run format:check` (Prettier-konform)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, alle Budgets eingehalten)
+  - `npm test -- --maxWorkers=4` (504/504 Testdateien, 3888/3888 Tests)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS 164,07 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Schutzbereichs-Diff:** `git diff 0b721de6 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Offen / CI-Hinweis:** Durch die geänderten Header- und Sidebar-Elemente weichen die Linux-Baselines in `e2e/visual.spec.ts` erwartet ab und müssen nach PR-Eröffnung über `update-visual-baselines.yml` aktualisiert werden; unabhängiges Review auf GitHub offen.

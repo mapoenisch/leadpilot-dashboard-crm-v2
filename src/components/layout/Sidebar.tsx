@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NAV_CATEGORIES, groupNavCategories } from '../../domain/navData';
 import { NavItem } from '../ui/NavItem';
@@ -8,32 +8,35 @@ import { X } from 'lucide-react';
 import { routeForViewId, routeForPathname } from '@/app/routes';
 import { useOrganization } from '@/auth/organizationContext';
 import { version as appVersion } from '../../../package.json';
+import {
+  CATEGORY_ICONS,
+  ITEM_ICONS,
+  SidebarQuickSection,
+  getVisibleAdminItems,
+  matchesNavFilter,
+} from './SidebarQuickSection';
+import { useSidebarLeadCount } from './useSidebarLeadCount';
+import {
+  RECENT_ROUTES_CHANGE_EVENT,
+  clearRecentRouteIds,
+  getVisibleRecentRoutes,
+  readRecentRouteIds,
+  recordRecentRouteId,
+} from './recentRoutes';
 
 export interface SidebarProps {
   isMobile?: boolean;
   isMobileDrawerOpen?: boolean;
   onCloseMobileDrawer?: () => void;
+  /** Optionales Überschreiben der Lead-Anzahl (z. B. für isolierte Tests); ohne Angabe Live-Abfrage. */
+  leadCount?: number | null;
 }
-
-const CATEGORY_ICONS: Record<string, string> = {
-  uebersicht: 'trendingUp',
-  crm: 'user',
-  unternehmen: 'building',
-  produkt: 'product',
-  markt: 'target',
-  kunden: 'users',
-  vertrieb: 'pieChart',
-  finanzen: 'dollar',
-  organisation: 'briefcase',
-  strategie: 'award',
-  resources: 'layers',
-  recht: 'fileText',
-};
 
 export function Sidebar({
   isMobile = false,
   isMobileDrawerOpen = false,
   onCloseMobileDrawer,
+  leadCount: leadCountOverride,
 }: SidebarProps) {
   const location = useLocation();
   const currentRoute = routeForPathname(location.pathname);
@@ -62,7 +65,59 @@ export function Sidebar({
   }, [currentCategory]);
 
   const drawerRef = useRef<HTMLElement>(null);
-  const leadCount = 0;
+  const [filterQuery, setFilterQuery] = useState('');
+  const [recentIds, setRecentIds] = useState<string[]>(() => readRecentRouteIds());
+  const leadCount = useSidebarLeadCount(leadCountOverride);
+
+  useEffect(() => {
+    if (currentRoute.id !== 'not-found') {
+      setRecentIds(recordRecentRouteId(currentRoute.id));
+    }
+  }, [currentRoute.id]);
+
+  useEffect(() => {
+    const syncRecent = () => setRecentIds(readRecentRouteIds());
+    window.addEventListener(RECENT_ROUTES_CHANGE_EVENT, syncRecent);
+    return () => window.removeEventListener(RECENT_ROUTES_CHANGE_EVENT, syncRecent);
+  }, []);
+
+  const visibleRecentRoutes = useMemo(
+    () => getVisibleRecentRoutes({ recentIds, currentRouteId: currentRoute.id, isAdmin }),
+    [recentIds, currentRoute.id, isAdmin],
+  );
+
+  const normalizedFilter = filterQuery.trim();
+  const isFiltering = normalizedFilter.length > 0;
+
+  const navSections = useMemo(() => {
+    const allSections = groupNavCategories(NAV_CATEGORIES);
+    if (!isFiltering) return allSections;
+
+    return allSections
+      .map((section) => ({
+        ...section,
+        categories: section.categories
+          .map((cat) => ({
+            ...cat,
+            items: cat.items.filter((item) => matchesNavFilter(cat, item, normalizedFilter)),
+          }))
+          .filter((cat) => cat.items.length > 0),
+      }))
+      .filter((section) => section.categories.length > 0);
+  }, [isFiltering, normalizedFilter]);
+
+  const adminItems = useMemo(() => {
+    if (!isAdmin) return [];
+    const baseItems = getVisibleAdminItems(isFiltering ? 's-admin-members' : currentRoute.id);
+    if (!isFiltering) return baseItems;
+    const q = normalizedFilter.toLowerCase();
+    return baseItems.filter(
+      (entry) =>
+        entry.label.toLowerCase().includes(q) ||
+        entry.to.toLowerCase().includes(q) ||
+        'administration'.includes(q),
+    );
+  }, [isAdmin, isFiltering, currentRoute.id, normalizedFilter]);
 
   const toggleCategory = (catId: string) => {
     setOpenCategories((prev) => ({ ...prev, [catId]: !prev[catId] }));
@@ -149,9 +204,9 @@ export function Sidebar({
               e.currentTarget.style.display = 'none';
             }}
           />
-          {/* G66: Das Logo ist die Wortmarke; daneben nur noch der Produktzusatz. */}
+          {/* G66 / Auftrag 183: Produktname konsistent mit PRODUCT.md. */}
           <span className="text-badge font-bold text-primary uppercase tracking-[0.05em]">
-            Enterprise
+            Dashboard-CRM
           </span>
         </div>
 
@@ -169,7 +224,19 @@ export function Sidebar({
       </div>
 
       <nav className="flex-1 overflow-y-auto py-[var(--space-3)] px-[var(--space-2)]">
-        {groupNavCategories(NAV_CATEGORIES).map((section) => (
+        <SidebarQuickSection
+          filterQuery={filterQuery}
+          onFilterChange={setFilterQuery}
+          recentRoutes={visibleRecentRoutes}
+          onClearRecent={() => {
+            clearRecentRouteIds();
+            setRecentIds([]);
+          }}
+          onLinkClick={handleLinkClick}
+          hasFilterMatches={navSections.length > 0 || adminItems.length > 0}
+        />
+
+        {navSections.map((section) => (
           <div
             key={section.id}
             role="group"
@@ -184,7 +251,7 @@ export function Sidebar({
               {section.label}
             </div>
             {section.categories.map((cat) => {
-              const isOpen = !!openCategories[cat.id];
+              const isOpen = isFiltering ? true : !!openCategories[cat.id];
               const iconName = CATEGORY_ICONS[cat.id] || 'layers';
               const hasActiveChild = cat.items.some((item) => item.id === currentRoute.id);
 
@@ -219,6 +286,7 @@ export function Sidebar({
                         const routeMeta = routeForViewId[item.id];
                         const targetPath = routeMeta ? routeMeta.path : '/dashboard';
                         const isItemActive = currentRoute.id === item.id;
+                        const itemIcon = ITEM_ICONS[item.id];
 
                         return (
                           <NavItem
@@ -228,8 +296,13 @@ export function Sidebar({
                             label={item.label}
                             active={isItemActive}
                             onClick={handleLinkClick}
+                            icon={
+                              itemIcon ? (
+                                <Icon name={itemIcon} size={15} className="shrink-0" />
+                              ) : undefined
+                            }
                             badge={
-                              item.id === 's-leads' ? (
+                              item.id === 's-leads' && leadCount !== null && leadCount > 0 ? (
                                 <Badge variant="cyan">{leadCount}</Badge>
                               ) : null
                             }
@@ -244,60 +317,21 @@ export function Sidebar({
           </div>
         ))}
 
-        {isAdmin && (
+        {isAdmin && adminItems.length > 0 && (
           <div className="mt-[var(--space-3)] pt-[var(--space-3)] border-0 border-t border-solid border-border-soft">
             <div className="px-[10px] py-[6px] font-body text-badge font-semibold uppercase tracking-[0.05em] text-accent">
               Administration
             </div>
-            <NavItem
-              to="/admin/members"
-              dataTestId="nav-item-admin-members"
-              label="Mitgliederverwaltung"
-              active={currentRoute.id === 's-admin-members'}
-              onClick={handleLinkClick}
-            />
-            <NavItem
-              to="/admin/teams"
-              dataTestId="nav-item-admin-teams"
-              label="Dashboard-Teams"
-              active={currentRoute.id === 's-admin-teams'}
-              onClick={handleLinkClick}
-            />
-            <NavItem
-              to="/admin/audit"
-              dataTestId="nav-item-admin-audit"
-              label="Audit-Log"
-              active={currentRoute.id === 's-admin-audit'}
-              onClick={handleLinkClick}
-            />
-            <NavItem
-              to="/admin/health"
-              dataTestId="nav-item-admin-health"
-              label="Systemdiagnose"
-              active={currentRoute.id === 's-admin-health'}
-              onClick={handleLinkClick}
-            />
-            {(currentRoute.id.startsWith('s-admin') ||
-              currentRoute.id === 's-dashboard-alarme') && (
+            {adminItems.map((entry) => (
               <NavItem
-                to="/admin/alarme"
-                dataTestId="nav-item-admin-alarms"
-                label="Alarme"
-                active={currentRoute.id === 's-admin-alarms'}
+                key={entry.id}
+                to={entry.to}
+                dataTestId={entry.dataTestId}
+                label={entry.label}
+                active={currentRoute.id === entry.id}
                 onClick={handleLinkClick}
               />
-            )}
-            {/* Auftrag 173: wie „Alarme“ nur im Admin-Bereich, damit die Seitenleiste der
-                übrigen Seiten (Visual-Baselines) unverändert bleibt. */}
-            {currentRoute.id.startsWith('s-admin') && (
-              <NavItem
-                to="/admin/umstellung"
-                dataTestId="nav-item-admin-rollout"
-                label="Umstellung vorbereiten"
-                active={currentRoute.id === 's-admin-rollout'}
-                onClick={handleLinkClick}
-              />
-            )}
+            ))}
           </div>
         )}
       </nav>

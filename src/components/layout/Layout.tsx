@@ -3,6 +3,12 @@ import { useLocation, Outlet, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { SimulationBar } from './SimulationBar';
+import { CommandPalette } from './CommandPalette';
+import {
+  RECENT_ROUTES_CHANGE_EVENT,
+  readRecentRouteIds,
+  recordRecentRouteId,
+} from './recentRoutes';
 import { routeForPathname } from '@/app/routes';
 import { useAuth } from '@/auth/AuthContext';
 import { useOrganization } from '@/auth/organizationContext';
@@ -56,6 +62,54 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
   );
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  const [recentRouteIds, setRecentRouteIds] = useState<string[]>(() => readRecentRouteIds());
+
+  useEffect(() => {
+    if (meta.id !== 'not-found') {
+      setRecentRouteIds(recordRecentRouteId(meta.id));
+    }
+  }, [meta.id]);
+
+  useEffect(() => {
+    const syncRecent = () => setRecentRouteIds(readRecentRouteIds());
+    window.addEventListener(RECENT_ROUTES_CHANGE_EVENT, syncRecent);
+    return () => window.removeEventListener(RECENT_ROUTES_CHANGE_EVENT, syncRecent);
+  }, []);
+
+  useEffect(() => {
+    const handleCommandShortcut = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') {
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const isEditable =
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        Boolean(target?.isContentEditable);
+
+      const insideCommandPalette = Boolean(
+        target?.closest?.('[data-testid="command-palette-dialog"]'),
+      );
+      if (isEditable && !insideCommandPalette) {
+        return;
+      }
+
+      const openDialog = document.querySelector('[role="dialog"][aria-modal="true"]');
+      if (openDialog && openDialog.getAttribute('data-testid') !== 'command-palette-dialog') {
+        return;
+      }
+
+      e.preventDefault();
+      setIsCommandPaletteOpen((prev) => !prev);
+    };
+
+    window.addEventListener('keydown', handleCommandShortcut);
+    return () => window.removeEventListener('keydown', handleCommandShortcut);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -78,6 +132,7 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
   const userId = user?.id ?? null;
   useEffect(() => {
     setIsMobileDrawerOpen(false);
+    setIsCommandPaletteOpen(false);
   }, [userId]);
 
   const handleLogout = async () => {
@@ -123,6 +178,7 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
           isMobile={isMobile}
           theme={theme}
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
           userEmail={user?.email}
           userRoleLabel={session ? ROLE_LABELS[session.role] : undefined}
           onLogout={handleLogout}
@@ -138,6 +194,17 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
           <Outlet />
         </main>
       </div>
+
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        currentRouteId={meta.id}
+        isAdmin={session?.role === 'admin'}
+        recentRouteIds={recentRouteIds}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onNavigate={(path) => navigate(path)}
+      />
     </div>
   );
 }

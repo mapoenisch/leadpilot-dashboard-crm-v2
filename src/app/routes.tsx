@@ -35,7 +35,7 @@ export const APP_ROUTES = [
   {
     id: 's-live-simulation',
     path: '/crm/live-simulation',
-    title: '⚡ Live-Simulation',
+    title: 'Live-Simulation',
     categoryLabel: 'CRM & Pipeline',
   },
   { id: 's-leads', path: '/crm/leads', title: 'Leads & Kontakte', categoryLabel: 'CRM & Pipeline' },
@@ -231,7 +231,7 @@ export const APP_ROUTES = [
   {
     id: 's-kampagne-internal',
     path: '/resources/materials',
-    title: '📁 Originalmaterialien & Decks',
+    title: 'Originalmaterialien & Decks',
     categoryLabel: 'Internal Resources',
   },
 
