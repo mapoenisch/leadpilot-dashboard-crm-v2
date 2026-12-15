@@ -314,7 +314,7 @@ export const CustomerPortfolio: React.FC = () => {
                     cy={cy}
                     r="8"
                     fill={style.color}
-                    stroke="#000"
+                    stroke="black"
                     strokeWidth="1.5"
                   />
                 )}
@@ -325,7 +325,7 @@ export const CustomerPortfolio: React.FC = () => {
                     width="14"
                     height="14"
                     fill={style.color}
-                    stroke="#000"
+                    stroke="black"
                     strokeWidth="1.5"
                   />
                 )}
@@ -333,7 +333,7 @@ export const CustomerPortfolio: React.FC = () => {
                   <polygon
                     points={`${cx},${cy - 9} ${cx + 8},${cy} ${cx},${cy + 9} ${cx - 8},${cy}`}
                     fill={style.color}
-                    stroke="#000"
+                    stroke="black"
                     strokeWidth="1.5"
                   />
                 )}
@@ -341,7 +341,7 @@ export const CustomerPortfolio: React.FC = () => {
                   <polygon
                     points={`${cx},${cy - 9} ${cx + 8},${cy + 7} ${cx - 8},${cy + 7}`}
                     fill={style.color}
-                    stroke="#000"
+                    stroke="black"
                     strokeWidth="1.5"
                   />
                 )}
@@ -351,7 +351,7 @@ export const CustomerPortfolio: React.FC = () => {
                   x={labelX}
                   y={labelY}
                   textAnchor={textAnchor}
-                  fill={isSelected ? '#FFF' : 'var(--color-text)'}
+                  fill={isSelected ? 'var(--white)' : 'var(--color-text)'}
                   fontSize="11"
                   fontWeight={isSelected ? 'bold' : '600'}
                   fontFamily="sans-serif"

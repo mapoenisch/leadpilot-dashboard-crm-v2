@@ -138,7 +138,7 @@ export const WhatIfTornadoChart: React.FC<WhatIfTornadoChartProps> = ({ items })
                   <defs>
                     <linearGradient id={`grad-fav-${item.key}`} x1="0" y1="0" x2="1" y2="0">
                       <stop offset="0%" stopColor="var(--color-primary)" />
-                      <stop offset="100%" stopColor="#3DDC97" />
+                      <stop offset="100%" stopColor="var(--color-success)" />
                     </linearGradient>
                   </defs>
                   <rect

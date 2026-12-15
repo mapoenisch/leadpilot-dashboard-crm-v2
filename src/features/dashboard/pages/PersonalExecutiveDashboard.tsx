@@ -136,7 +136,7 @@ function PersonalExecutiveDashboardV2Container({
     return (
       <div
         data-testid="dashboard-v2-loading"
-        className="flex h-screen w-full items-center justify-center bg-[var(--color-bg-deep,#030c0b)] text-[var(--color-text-soft)]"
+        className="flex h-screen w-full items-center justify-center bg-[var(--color-bg-deep)] text-[var(--color-text-soft)]"
       >
         <p className="text-sm text-muted-foreground animate-pulse">Lade Dashboard...</p>
       </div>

@@ -119,7 +119,7 @@ export function TeamFormDialog({
     >
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+        className="flex flex-col gap-4 text-sm text-[var(--color-text-soft)]"
       >
         {error && (
           <div
@@ -148,7 +148,7 @@ export function TeamFormDialog({
             onChange={(e) => setName(e.target.value)}
             disabled={isSaving}
             placeholder="z. B. Vertrieb Süd"
-            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white placeholder-muted-foreground outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm text-white placeholder-muted-foreground outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             autoFocus
           />
           <span className="text-badge text-muted-foreground">
@@ -172,7 +172,7 @@ export function TeamFormDialog({
             onChange={(e) => setDescription(e.target.value)}
             disabled={isSaving}
             placeholder="Zweck oder Zuständigkeit des Teams..."
-            className="w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] p-2.5 text-sm text-white placeholder-muted-foreground outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50 resize-none"
+            className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] p-2.5 text-sm text-white placeholder-muted-foreground outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50 resize-none"
           />
         </div>
       </form>

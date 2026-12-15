@@ -47,7 +47,7 @@ export const SaasMotor: React.FC = () => {
       primarySub: 'Net Retention Rate (NRR)',
       secondaryVal: grr,
       secondarySub: 'Gross Retention Rate (GRR)',
-      color: '#FFB800',
+      color: 'var(--chart-cat-2)',
     },
     {
       id: 'mrr',

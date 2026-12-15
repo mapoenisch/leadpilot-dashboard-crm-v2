@@ -11,7 +11,7 @@ export const SegmentFields: React.FC = () => {
     colors: [
       'var(--color-primary)',
       'var(--color-primary-hover)',
-      '#FFB800',
+      'var(--chart-cat-2)',
       'var(--color-accent-hover)',
     ],
   };

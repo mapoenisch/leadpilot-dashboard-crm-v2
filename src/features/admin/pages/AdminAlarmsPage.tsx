@@ -277,7 +277,7 @@ export function AdminAlarmsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-dialog-title"
-            className="w-full max-w-sm rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 shadow-2xl text-xs space-y-3 outline-hidden"
+            className="w-full max-w-sm rounded-xl border border-border bg-[var(--color-bg-deep)] p-5 shadow-2xl text-xs space-y-3 outline-hidden"
           >
             <h3 id="delete-dialog-title" className="m-0 text-sm font-semibold text-white">
               Alarmregel löschen?

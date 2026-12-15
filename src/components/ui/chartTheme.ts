@@ -10,7 +10,8 @@ export const CHART_THEME = {
     primary: 'var(--color-primary)',
     primaryHover: 'var(--color-primary-hover)',
     primarySoft: 'var(--color-primary-soft)',
-    primaryRgba: (alpha: number) => `rgba(0, 217, 198, ${alpha})`,
+    primaryRgba: (alpha: number) =>
+      `color-mix(in srgb, var(--color-primary) ${alpha * 100}%, transparent)`,
 
     // Accents & Targets
     accent: 'var(--color-accent)',
@@ -38,20 +39,31 @@ export const CHART_THEME = {
     bgDeep: 'var(--color-bg-deep)',
     tooltipBg: 'var(--color-bg-deep)',
 
+    // Fixed foregrounds for permanently dark chart surfaces (kiosk, tooltips, topology).
+    onDarkText: 'var(--chart-on-dark-text)',
+    onDarkMuted: 'var(--chart-on-dark-muted)',
+    onDarkAccent: 'var(--chart-on-dark-accent)',
+    onDarkWarning: 'var(--chart-on-dark-warning)',
+    onDarkDanger: 'var(--chart-on-dark-danger)',
+
     // Typography
     text: 'var(--color-text)',
     textMuted: 'var(--color-text-muted)',
     textInverse: 'var(--color-text-inverse)',
   },
 
-  // Color palette for multi-series charts using exact design tokens
+  // Color palette for multi-series charts (Auftrag 182b): central categorical tokens,
+  // dark and light values defined in global.css.
   seriesPalette: [
-    'var(--color-primary)', // Cyan Primary
-    'var(--color-primary-hover)', // Cyan Light
-    'var(--color-success)', // Mint Green
-    'var(--color-text-muted)', // Gray Muted
-    'var(--color-warning)', // Orange (Warning / Risk / Secondary)
-    'var(--color-surface-raised)', // Surface Accent
+    'var(--chart-cat-1)',
+    'var(--chart-cat-2)',
+    'var(--chart-cat-3)',
+    'var(--chart-cat-4)',
+    'var(--chart-cat-5)',
+    'var(--chart-cat-6)',
+    'var(--chart-cat-7)',
+    'var(--chart-cat-8)',
+    'var(--chart-cat-muted)',
   ],
 
   typography: {

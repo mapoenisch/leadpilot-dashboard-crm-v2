@@ -77,7 +77,7 @@ export const MarketOpportunityStack: React.FC = () => {
       detailContext: rowReichweite[1],
       secondaryLabel: 'Kanäle & Sichtbarkeit',
       secondaryValue: kanaelePart,
-      color: 'var(--color-accent, #FF9900)',
+      color: 'var(--color-accent)',
       accentBg: 'rgba(255, 153, 0, 0.06)',
       accentBorder: 'rgba(255, 153, 0, 0.28)',
     },
@@ -90,7 +90,7 @@ export const MarketOpportunityStack: React.FC = () => {
       ? 'text-primary'
       : idx === 1
         ? 'text-[var(--cyan-light,var(--color-primary-hover))]'
-        : 'text-[var(--color-accent,#FF9900)]';
+        : 'text-[var(--color-accent)]';
   const layerBgClass = (idx: number) =>
     idx === 0
       ? 'bg-[rgba(0,217,198,0.06)]'

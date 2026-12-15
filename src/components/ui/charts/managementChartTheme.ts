@@ -11,12 +11,12 @@ export const MANAGEMENT_CHART_THEME = {
     secondary: 'var(--color-primary-hover)', // Mint / Secondary
     warning: 'var(--color-accent)', // Orange (ausschließlich für Risiken, Abweichungen, negatives EBITDA)
     neutral: 'var(--color-text-muted)', // Semantisches gedämpftes Text-Token (dark & light)
-    darkSurface: '#0B1E1C', // Tiefes Cockpit-Blaugrün
-    darkBg: '#051413', // Tooltip-Hintergrund
-    grid: 'rgba(0, 217, 198, 0.08)', // Reduziertes horizontales Grid
-    gridStrong: 'rgba(0, 217, 198, 0.16)',
-    border: 'rgba(0, 217, 198, 0.2)',
-    glow: 'rgba(0, 217, 198, 0.15)',
+    darkSurface: 'var(--color-bg)', // Tiefes Cockpit-Blaugrün
+    darkBg: 'var(--color-bg-deep)', // Tooltip-Hintergrund
+    grid: 'color-mix(in srgb, var(--color-primary) 8%, transparent)', // Reduziertes horizontales Grid
+    gridStrong: 'color-mix(in srgb, var(--color-primary) 16%, transparent)',
+    border: 'color-mix(in srgb, var(--color-primary) 20%, transparent)',
+    glow: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
   },
   typography: {
     fontFamily:
@@ -28,13 +28,13 @@ export const MANAGEMENT_CHART_THEME = {
   gradients: {
     cyanArea: {
       id: 'mgmtCyanAreaGrad',
-      from: 'rgba(0, 217, 198, 0.28)',
-      to: 'rgba(0, 217, 198, 0.01)',
+      from: 'color-mix(in srgb, var(--color-primary) 28%, transparent)',
+      to: 'color-mix(in srgb, var(--color-primary) 1%, transparent)',
     },
     orangeArea: {
       id: 'mgmtOrangeAreaGrad',
-      from: 'rgba(255, 122, 61, 0.28)',
-      to: 'rgba(255, 122, 61, 0.01)',
+      from: 'color-mix(in srgb, var(--color-accent) 28%, transparent)',
+      to: 'color-mix(in srgb, var(--color-accent) 1%, transparent)',
     },
   },
 } as const;

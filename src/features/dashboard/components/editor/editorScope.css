@@ -25,7 +25,7 @@
 
 :where([data-touch-scope]) :where(select) option {
   background-color: var(--color-bg-deep);
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
 }
 
 @media (pointer: coarse) {

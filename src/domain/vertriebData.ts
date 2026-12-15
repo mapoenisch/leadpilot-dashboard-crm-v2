@@ -115,7 +115,7 @@ export const KANAELE = {
         colors: [
           'var(--color-primary)',
           'var(--color-primary-hover)',
-          '#0B211F',
+          'var(--chart-cat-muted)',
           'var(--color-accent-hover)',
           'var(--color-accent)',
         ],

@@ -38,7 +38,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[radial-gradient(120%_120%_at_50%_0%,var(--color-bg,#061613)_0%,var(--color-bg-deep,#020B09)_100%)] font-body text-text box-border">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[radial-gradient(120%_120%_at_50%_0%,var(--color-bg)_0%,var(--color-bg-deep)_100%)] font-body text-text box-border">
       <main className="w-full max-w-[420px] bg-surface/90 border border-border rounded-xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center mb-6">
@@ -59,7 +59,7 @@ export function LoginPage() {
             </span>
           </div>
           <h1 className="text-lg font-semibold text-text m-0">Anmeldung zur Plattform</h1>
-          <p className="text-xs text-[var(--color-text-muted,#94a3b8)] mt-1 mb-0">
+          <p className="text-xs text-[var(--color-text-muted)] mt-1 mb-0">
             Bitte melden Sie sich an, um auf das CRM- und Simulations-Dashboard zuzugreifen.
           </p>
         </div>
@@ -68,7 +68,7 @@ export function LoginPage() {
         <div
           role="note"
           aria-label="Hinweis zur Anmeldung"
-          className="mb-5 p-3 rounded-lg border border-border bg-black/30 text-meta text-[var(--color-text-muted,#94a3b8)] leading-relaxed"
+          className="mb-5 p-3 rounded-lg border border-border bg-black/30 text-meta text-[var(--color-text-muted)] leading-relaxed"
         >
           Anmeldung mit deinem Organisationskonto (Supabase Auth, mandantengebunden).
         </div>
@@ -77,12 +77,9 @@ export function LoginPage() {
         {error && (
           <div
             role="alert"
-            className="mb-4 p-3 rounded-lg border border-[var(--color-coral-red,#FF5A5F)]/50 bg-[var(--color-coral-red-a14,rgba(255,90,95,0.14))] text-xs text-white flex items-start gap-2"
+            className="mb-4 p-3 rounded-lg border border-[var(--color-error)]/50 bg-[var(--color-error-soft)] text-xs text-white flex items-start gap-2"
           >
-            <AlertCircle
-              size={16}
-              className="shrink-0 text-[var(--color-coral-red,#FF5A5F)] mt-0.5"
-            />
+            <AlertCircle size={16} className="shrink-0 text-[var(--color-error)] mt-0.5" />
             <span>{error}</span>
           </div>
         )}
@@ -94,7 +91,7 @@ export function LoginPage() {
               E-Mail-Adresse
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[var(--color-text-muted,#94a3b8)]">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[var(--color-text-muted)]">
                 <Mail size={16} />
               </span>
               <input
@@ -105,7 +102,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@leadpilot.io"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-hidden focus:border-primary transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary transition-colors"
               />
             </div>
           </div>
@@ -115,7 +112,7 @@ export function LoginPage() {
               Passwort
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[var(--color-text-muted,#94a3b8)]">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[var(--color-text-muted)]">
                 <Lock size={16} />
               </span>
               <input
@@ -126,7 +123,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted,#64748b)] focus:outline-hidden focus:border-primary transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-border rounded-lg text-white placeholder:text-[var(--color-text-muted)] focus:outline-hidden focus:border-primary transition-colors"
               />
             </div>
           </div>
@@ -142,7 +139,7 @@ export function LoginPage() {
         </form>
 
         <div className="mt-6 pt-4 border-t border-border/50 text-center">
-          <span className="text-badge text-[var(--color-text-muted,#64748b)]">
+          <span className="text-badge text-[var(--color-text-muted)]">
             LeadPilot Dashboard-CRM · v{version}
           </span>
         </div>

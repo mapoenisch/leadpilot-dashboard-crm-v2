@@ -53,7 +53,7 @@ const QUELLE_PLAN = 'Faktenblatt v1.2 · Stand FY 2025 · fester Stand';
 const QUARTAL_FARBEN = [
   'var(--funnel-silber)',
   'var(--color-primary)',
-  '#62EDE2',
+  'var(--chart-seq-1)',
   'var(--color-accent)',
 ];
 

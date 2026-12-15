@@ -71,7 +71,7 @@ export const AlarmAcknowledgeDialog: React.FC<AlarmAcknowledgeDialogProps> = ({
         aria-modal="true"
         aria-labelledby="ack-dialog-title"
         data-testid="alarm-acknowledge-dialog"
-        className="w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep,#041110)] p-5 shadow-2xl text-text font-body"
+        className="w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-5 shadow-2xl text-text font-body"
       >
         <div className="flex items-center justify-between border-b border-border-soft pb-3">
           <div className="flex items-center gap-2">

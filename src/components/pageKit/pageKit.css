@@ -65,7 +65,7 @@
     16px 16px,
     0 0,
     0 0;
-  mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 60% 40%, black 0%, transparent 75%);
   opacity: 0.55;
 }
 .pk-hero__text {
@@ -1143,12 +1143,10 @@ dl.pk-grid {
   opacity: 0.55;
 }
 
-/* Quartalsverlauf: Silber der Leads-Reihe je Modus (im hellen Modus dunkler, sonst unsichtbar). */
+/* Quartalsverlauf: Silber der Leads-Reihe (Auftrag 182b: zentrales Palettentoken,
+   Light-Wert kommt aus [data-theme='light'] in global.css). */
 .funnel-seite {
-  --funnel-silber: #d5dee8;
-}
-[data-theme='light'] .funnel-seite {
-  --funnel-silber: #8e9aa8;
+  --funnel-silber: var(--chart-cat-muted);
 }
 
 /* Trichterstufen (FunnelStufenChart) – gleiche Bauform wie die Quartalssäulen (Marc 13.10.2026):

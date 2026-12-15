@@ -80,7 +80,7 @@ export function DashboardTeamsPage() {
         <div
           role="note"
           data-testid="teams-demo-note"
-          className="rounded-xl border border-primary/30 bg-primary/10 p-6 text-sm text-[var(--color-text-soft,#e6f3f1)]"
+          className="rounded-xl border border-primary/30 bg-primary/10 p-6 text-sm text-[var(--color-text-soft)]"
         >
           <p className="font-semibold text-white">
             Team-Freigaben brauchen eine Server-Verbindung.
@@ -138,7 +138,7 @@ export function DashboardTeamsPage() {
 
   return (
     <section aria-label="Dashboard-Teams" className="p-[var(--space-6)] max-w-5xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border,#1b3d39)] pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-6">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
             Administration
@@ -172,14 +172,14 @@ export function DashboardTeamsPage() {
         {isLoading ? (
           <p className="text-sm text-muted-foreground animate-pulse py-8">Lade Teams...</p>
         ) : teams.length === 0 ? (
-          <div className="rounded-xl border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] p-8 text-center">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
             <p className="text-white font-semibold">Keine Teams vorhanden</p>
             <p className="text-xs text-muted-foreground mt-1">
               Erstelle das erste Team, um Dashboards mit mehreren Nutzern zu teilen.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[var(--color-border,#1b3d39)]">
+          <div className="overflow-x-auto rounded-lg border border-[var(--color-border)]">
             <table className="w-full text-left text-sm" data-testid="teams-table">
               <thead className="bg-black/30 text-xs uppercase text-muted-foreground">
                 <tr>
@@ -190,7 +190,7 @@ export function DashboardTeamsPage() {
                   <th className="px-4 py-3 text-right">Aktionen</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-border,#1b3d39)]">
+              <tbody className="divide-y divide-[var(--color-border)]">
                 {teams.map((t) => {
                   const hasDashboards = t.dashboardCount > 0;
                   const deleteDisabledTooltip = hasDashboards
@@ -305,7 +305,7 @@ export function DashboardTeamsPage() {
           </div>
         }
       >
-        <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]">
+        <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]">
           <p>
             Möchtest du das Team <strong className="text-white">„{deleteTarget?.name}“</strong>{' '}
             wirklich löschen?

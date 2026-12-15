@@ -247,16 +247,16 @@
   --spalte: var(--cyan);
 }
 .pd-spalte[data-farbe='blau'] {
-  --spalte: #3b82f6;
+  --spalte: var(--chart-cat-6);
 }
 .pd-spalte[data-farbe='orange'] {
   --spalte: var(--orange);
 }
 .pd-spalte[data-farbe='gruen'] {
-  --spalte: #22c55e;
+  --spalte: var(--chart-cat-5);
 }
 .pd-spalte[data-farbe='grau'] {
-  --spalte: #94a3b8;
+  --spalte: var(--chart-cat-muted);
 }
 .pd-spalte__kopf {
   display: flex;
@@ -306,8 +306,8 @@
   max-width: 400px;
   height: auto;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, black 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, black 55%, transparent 100%);
 }
 .pd-berg__pfad {
   stroke: var(--cyan);
