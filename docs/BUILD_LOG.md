@@ -23664,3 +23664,11 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
   - `npx size-limit` (Initial-JS 163,94 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
 - **Schutzbereichs-Diff:** `git diff cdfe8ad0 -- src/simulation src/types src/context src/services/data src/features/resources src/features/simulation` ist leer.
 - **Freigabestatus:** Lokal grün; Linux-Baselines und unabhängiges Review auf GitHub offen.
+
+### Vorbereitung des Linux-Baseline-Laufs (182b)
+
+- **Motivation:** Der e2e-/Visual-Lauf im CI dauert ~20 min und braucht eine echte Supabase-Sitzung (`E2E_AUTH_EMAIL`/`E2E_AUTH_PASSWORD`, G45). Lokal ist er nicht fahrbar – also wird die lokal erreichbare Abdeckung maximiert, bevor er startet.
+- **Erweiterte Screenshot-Matrix:** statt 3 jetzt 7 Szenarien aus allen Vorschau-Einstiegen (`?bereich=editor`, `editor_v2`, `muster`, `kiosk`, `umstellung`, Galerie, Login) × 3 Viewports × 2 Themes = 42 Bilder je Lauf, Vorher-Lauf im Basis-Worktree (`cdfe8ad0`).
+- **axe-Scan integriert:** je Szenario/Theme auf 1440 px (WCAG A/AA). Ergebnis: **0 neue Verstöße** gegenüber dem Basis-Stand (vorher 3, nachher 3 – die bekannten Light-Theme-`color-contrast`-Altlasten in Galerie/Editor-Vorschau, unverändert).
+- **Hash-Vergleich Vorher/Nachher:** dunkel 11/21, hell 11/21 unverändert. Abweichungen im Editor-Szenario sind bereits im Basis-Stand lauf-zu-lauf instabil (nachgewiesen durch doppelten Vorher-Lauf: 12/18 identisch, alle Editor-Bilder abweichend); die Galerie-Abweichungen stammen aus color-mix-Schattierungen statt vorgerechneter Hex-Werte.
+- **Limit bleibt:** Die geschützten App-Views (CRM, Kunden, Markt, …) sind ohne Supabase-Instanz nicht renderbar; ihre Sichtprüfung liefert weiterhin der Linux-Baseline-Lauf.

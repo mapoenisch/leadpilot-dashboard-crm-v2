@@ -21,6 +21,7 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => {
@@ -49,10 +50,18 @@ const THEMES = ['dunkel', 'hell'];
 const SCENARIOS = [
   { id: 'login', title: 'Login', path: '/login' },
   { id: 'vorschau-galerie', title: 'Dashboard-Vorschau: Kachelgalerie', path: '/dashboard-vorschau.html' },
+  { id: 'vorschau-editor-v1', title: 'Dashboard-Vorschau: Arbeitsbereich (v1)', path: '/dashboard-vorschau.html?bereich=editor' },
   {
     id: 'vorschau-editor',
-    title: 'Dashboard-Vorschau: Editor (Vergleich, Heatmap)',
+    title: 'Dashboard-Vorschau: Editor v2 (Vergleich, Heatmap)',
     path: '/dashboard-vorschau.html?bereich=editor_v2&vergleich=1',
+  },
+  { id: 'vorschau-muster', title: 'Dashboard-Vorschau: Designmuster (Charts)', path: '/dashboard-vorschau.html?bereich=muster' },
+  { id: 'vorschau-kiosk', title: 'Dashboard-Vorschau: Kiosk', path: '/dashboard-vorschau.html?bereich=kiosk' },
+  {
+    id: 'vorschau-umstellung',
+    title: 'Dashboard-Vorschau: Umstellung vorbereiten (Admin)',
+    path: '/dashboard-vorschau.html?bereich=umstellung',
   },
 ];
 
@@ -145,6 +154,18 @@ async function main() {
             .update(fs.readFileSync(filepath))
             .digest('hex');
 
+          // a11y-Scan (axe, WCAG A/AA) einmal je Szenario/Theme auf 1440 px:
+          // macht neue Kontrastverstöße sichtbar, bevor die 20-min-CI sie zeigt.
+          let axeFindings = [];
+          if (vp.name === '1440') {
+            const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+            axeFindings = results.violations.map((violation) => ({
+              id: violation.id,
+              impact: violation.impact,
+              targets: violation.nodes.map((node) => node.target.join(' ')),
+            }));
+          }
+
           records.push({
             scenarioId: sc.id,
             scenarioTitle: sc.title,
@@ -153,6 +174,7 @@ async function main() {
             overflowPx,
             hash,
             filename,
+            axeFindings,
           });
           console.log(`  ✓ ${filename}: overflow=${overflowPx}px, hash=${hash.slice(0, 12)}...`);
           await context.close();
@@ -167,31 +189,51 @@ async function main() {
     );
 
     const beforePath = path.join(OUT_DIR, 'vorher.json');
-    const before = fs.existsSync(beforePath)
+    const beforeRecords = fs.existsSync(beforePath)
       ? new Map(
           JSON.parse(fs.readFileSync(beforePath, 'utf8')).map((r) => [
             `${r.scenarioId}-${r.viewport}-${r.theme}`,
-            r.hash,
+            r,
           ]),
         )
       : null;
-    const after = new Map(
-      records.map((r) => [`${r.scenarioId}-${r.viewport}-${r.theme}`, r.hash]),
-    );
 
     const rows = records.map((r) => {
       const key = `${r.scenarioId}-${r.viewport}-${r.theme}`;
-      const prev = before?.get(key);
-      const status = !before ? '–' : prev === r.hash ? 'gleich' : 'anders';
+      const prev = beforeRecords?.get(key)?.hash;
+      const status = !beforeRecords ? '–' : prev === r.hash ? 'gleich' : 'anders';
       return `| ${r.scenarioTitle} | ${r.viewport} | ${r.theme} | ${r.overflowPx} px | \`${prev ? prev.slice(0, 12) : '–'}\` | \`${r.hash.slice(0, 12)}\` | ${status} |`;
     });
 
     const darkRows = records.filter((r) => r.theme === 'dunkel');
     const lightRows = records.filter((r) => r.theme === 'hell');
-    const count = (rowsIn, key) => {
-      const hits = rowsIn.filter((r) => before && before.get(`${r.scenarioId}-${r.viewport}-${r.theme}`) === r.hash);
-      return hits.length;
-    };
+    const count = (rowsIn) =>
+      rowsIn.filter(
+        (r) => beforeRecords?.get(`${r.scenarioId}-${r.viewport}-${r.theme}`)?.hash === r.hash,
+      ).length;
+
+    // axe-Vergleich (nur 1440): Verstöße, die es im Vorher-Lauf nicht gab.
+    const axeRows = records.filter((r) => r.viewport === '1440');
+    const newAxe = [];
+    for (const r of axeRows) {
+      const prev = beforeRecords?.get(`${r.scenarioId}-${r.viewport}-${r.theme}`);
+      const prevKeys = new Set(
+        (prev?.axeFindings ?? []).flatMap((f) => f.targets.map((t) => `${f.id}|${t}`)),
+      );
+      for (const finding of r.axeFindings) {
+        for (const target of finding.targets) {
+          if (!prevKeys.has(`${finding.id}|${target}`)) {
+            newAxe.push(`| ${r.scenarioTitle} | ${r.theme} | ${finding.id} (${finding.impact}) | \`${target}\` |`);
+          }
+        }
+      }
+    }
+    const axeTable = axeRows
+      .map(
+        (r) =>
+          `| ${r.scenarioTitle} | ${r.theme} | ${r.axeFindings.length === 0 ? '–' : r.axeFindings.map((f) => `${f.id} (${f.targets.length}×)`).join(', ')} |`,
+      )
+      .join('\n');
 
     const markdown = `# Abnahme-Screenshots Auftrag 182b (Chart-Paletten & Rohfarben)
 
@@ -200,7 +242,8 @@ async function main() {
 **Viewports:** 1440 × 900 (Desktop), 768 × 1024 (Tablet), 375 × 812 (Mobil)
 **Farbschemata:** Dunkel (Standard) und Hell
 **Horizontales Überlauf-Kriterium:** 0 px Pflicht auf allen Viewports
-**Erwartung:** Dunkle Hashes bleiben gleich (Palette = bisherige Dark-Werte, reine Indirektion über Tokens); helle Hashes dürfen sich unterscheiden (abgedunkelte Light-Ableitungen). Abweichungen in Dunkel wären ein unbeabsichtigter Sichtwechsel.
+**Szenarien:** lokal renderbare Einstiege (Login und Dashboard-Vorschau). Die geschützten App-Views benötigen eine echte Supabase-Sitzung (G45) – sie werden über die Linux-Visual-Baselines geprüft (update-visual-baselines.yml).
+**Hash-Hinweis:** Die Palette übernimmt im Dark-Theme die bisherigen Rohwerte; abgeleitete Schattierungen (z. B. 3D-Quader) sind jetzt color-mix statt vorgerechneter Hex-Werte und können sich minimal unterscheiden. Hash-Abweichungen werden einzeln geprüft, maßgeblich für Lesbarkeit ist der axe-Scan.
 
 ## Szenarien
 
@@ -212,13 +255,25 @@ ${SCENARIOS.map((s, i) => `${i + 1}. **${s.title}** – \`${s.path}\``).join('\n
 |---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
+## a11y-Scan (axe, WCAG A/AA, 1440 px)
+
+| Szenario | Thema | Verstöße |
+|---|---|---|
+${axeTable}
+
+**Neue Verstöße gegenüber Vorher:** ${newAxe.length === 0 ? 'keine' : `
+| Szenario | Thema | Regel | Ziel |
+|---|---|---|---|
+${newAxe.join('\n')}`}
+
 ## Zusammenfassung
 - Gesamt-Screenshots: ${records.length} (${SCENARIOS.length} Szenarien × 3 Viewports × 2 Farbschemata) je Lauf
 - Horizontaler Überlauf: **${Math.max(0, ...records.map((r) => r.overflowPx))} px** über alle Durchläufe (Kriterium 0 px: ${records.every((r) => r.overflowPx === 0) ? 'eingehalten' : 'verletzt'})
-- Hash-Vergleich Vorher/Nachher: ${before ? `dunkel ${count(darkRows)}/${darkRows.length} unverändert, hell ${count(lightRows)}/${lightRows.length} unverändert` : 'kein Vorher-Lauf vorhanden – erst `--label=vorher` im Basis-Worktree fahren'}
+- Hash-Vergleich Vorher/Nachher: ${beforeRecords ? `dunkel ${count(darkRows)}/${darkRows.length} unverändert, hell ${count(lightRows)}/${lightRows.length} unverändert` : 'kein Vorher-Lauf vorhanden – erst `--label=vorher` im Basis-Worktree fahren'}
+- axe (1440 px): ${beforeRecords ? `${newAxe.length} neue(r) Verstoß/Verstöße` : 'Vorher-Lauf fehlt'} · Vorher-Verstöße gesamt: ${beforeRecords ? [...beforeRecords.values()].filter((r) => r.viewport === '1440').reduce((sum, r) => sum + (r.axeFindings?.length ?? 0), 0) : '–'} · Nachher-Verstöße gesamt: ${axeRows.reduce((sum, r) => sum + r.axeFindings.length, 0)}
 `;
 
-    if (before) {
+    if (beforeRecords) {
       fs.writeFileSync(path.join(OUT_DIR, 'README.md'), markdown, 'utf8');
       console.log(`\n[Harness 182b] README geschrieben nach ${path.join(OUT_DIR, 'README.md')}`);
     } else {
