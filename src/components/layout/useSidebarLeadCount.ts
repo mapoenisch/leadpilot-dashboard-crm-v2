@@ -1,5 +1,10 @@
 import { useContext, useEffect, useState } from 'react';
-import { QueryClientContext, type QueryClient, type QueryKey } from '@tanstack/react-query';
+import {
+  QueryClientContext,
+  QueryObserver,
+  type QueryClient,
+  type QueryKey,
+} from '@tanstack/react-query';
 import { useOrganization } from '@/auth/organizationContext';
 import { fetchCrmList, type CrmPageResult } from '@/services/crm/crmListService';
 import { isSupabaseConfigured } from '@/services/db/supabaseClient';
@@ -12,33 +17,52 @@ function normalizePositiveCount(value: number | null | undefined): number | null
   return value;
 }
 
-function readCachedContactsTotal(
-  queryClient: QueryClient,
-  exactKey: QueryKey | null,
-): number | null {
-  if (exactKey) {
-    const exactData = queryClient.getQueryData<CrmPageResult<unknown>>(exactKey);
-    if (typeof exactData?.total === 'number' && Number.isFinite(exactData.total)) {
-      return exactData.total;
-    }
+/**
+ * Eine Kontaktliste ohne Suche/Filter hat als `total` die ungefilterte
+ * Gesamtzahl. Gefilterte oder durchsuchte Listen dürfen den Badge nicht
+ * speisen, sonst zeigt er eine Teilmenge als Gesamtbestand.
+ */
+function isUnfilteredContactsListKey(queryKey: QueryKey): boolean {
+  if (!Array.isArray(queryKey) || queryKey[1] !== 'list' || queryKey[2] !== 'contacts') {
+    return false;
   }
+  const params = queryKey[3];
+  if (!params || typeof params !== 'object') return true;
+  const { q, filters } = params as { q?: unknown; filters?: unknown };
+  if (typeof q === 'string' && q.trim().length > 0) return false;
+  if (filters && typeof filters === 'object' && Object.keys(filters).length > 0) return false;
+  return true;
+}
 
+/**
+ * Nimmt den frischsten zwischengespeicherten Gesamtwert aller ungefilterten
+ * Kontaktlisten. So überschreibt eine neu geladene CRM-Liste den älteren
+ * Summary-Wert, statt dauerhaft hinter ihm zurückzubleiben.
+ */
+function readCachedContactsTotal(queryClient: QueryClient): number | null {
   const cachedQueries = queryClient.getQueryCache().findAll({
     queryKey: crmKeys.listsOf('contacts'),
   });
+
+  let freshest: { total: number; updatedAt: number } | null = null;
   for (const query of cachedQueries) {
+    if (!isUnfilteredContactsListKey(query.queryKey)) continue;
     const data = query.state.data as CrmPageResult<unknown> | undefined;
-    if (typeof data?.total === 'number' && Number.isFinite(data.total)) {
-      return data.total;
+    if (typeof data?.total !== 'number' || !Number.isFinite(data.total)) continue;
+    const updatedAt = query.state.dataUpdatedAt ?? 0;
+    if (!freshest || updatedAt >= freshest.updatedAt) {
+      freshest = { total: data.total, updatedAt };
     }
   }
-  return null;
+  return freshest ? freshest.total : null;
 }
 
 /**
  * Liest die reale Kontaktanzahl (`total`) aus dem CRM-Query-Cache / -Service.
- * Läuft ohne `<QueryClientProvider>` oder ohne aktive Sitzung absturzfrei und
- * liefert `null`, solange kein positiver Wert vorliegt (kein statisches `0`).
+ * Der Summary-Query wird aktiv beobachtet, damit TanStack Query ihn bei Fokus,
+ * Reconnect und Invalidierung neu lädt. Läuft ohne `<QueryClientProvider>`
+ * oder ohne aktive Sitzung absturzfrei und liefert `null`, solange kein
+ * positiver Wert vorliegt (kein statisches `0`).
  */
 export function useSidebarLeadCount(override?: number | null): number | null {
   const queryClient = useContext(QueryClientContext);
@@ -46,65 +70,47 @@ export function useSidebarLeadCount(override?: number | null): number | null {
   const orgId = session?.organizationId ?? null;
   const shouldFetch = override === undefined && Boolean(queryClient && !isOrgLoading && orgId);
 
-  const queryKeySerialized = orgId
-    ? JSON.stringify({ organizationId: orgId, page: 1, pageSize: 1, summaryCount: true })
-    : null;
-
   const [cachedTotal, setCachedTotal] = useState<number | null>(() => {
     if (!queryClient || !orgId || override !== undefined) return null;
-    const key = crmKeys.list('contacts', {
-      organizationId: orgId,
-      page: 1,
-      pageSize: 1,
-      summaryCount: true,
-    });
-    return readCachedContactsTotal(queryClient, key);
+    return readCachedContactsTotal(queryClient);
   });
 
   useEffect(() => {
-    if (override !== undefined || !queryClient || !orgId || !queryKeySerialized) {
+    if (override !== undefined || !queryClient || !orgId) {
       setCachedTotal(null);
       return;
     }
 
     let cancelled = false;
-    const exactKey = crmKeys.list('contacts', {
-      organizationId: orgId,
-      page: 1,
-      pageSize: 1,
-      summaryCount: true,
-    });
-
     const syncFromCache = () => {
       if (cancelled) return;
-      setCachedTotal(readCachedContactsTotal(queryClient, exactKey));
+      setCachedTotal(readCachedContactsTotal(queryClient));
     };
 
     syncFromCache();
-    const unsubscribe = queryClient.getQueryCache().subscribe(() => {
-      syncFromCache();
-    });
+    const unsubscribeCache = queryClient.getQueryCache().subscribe(syncFromCache);
 
+    let unsubscribeObserver: (() => void) | undefined;
     if (shouldFetch && isSupabaseConfigured) {
-      void queryClient
-        .ensureQueryData({
-          queryKey: exactKey,
-          queryFn: () => fetchCrmList({ resource: 'contacts', page: 1, pageSize: 1 }),
-          staleTime: 60_000,
-        })
-        .then(() => {
-          syncFromCache();
-        })
-        .catch(() => {
-          // Offline / fehlende Sitzung: Badge bleibt sauber ausgeblendet.
-        });
+      const observer = new QueryObserver<CrmPageResult<unknown>>(queryClient, {
+        queryKey: crmKeys.list('contacts', {
+          organizationId: orgId,
+          page: 1,
+          pageSize: 1,
+          summaryCount: true,
+        }),
+        queryFn: () => fetchCrmList({ resource: 'contacts', page: 1, pageSize: 1 }),
+        staleTime: 60_000,
+      });
+      unsubscribeObserver = observer.subscribe(syncFromCache);
     }
 
     return () => {
       cancelled = true;
-      unsubscribe();
+      unsubscribeObserver?.();
+      unsubscribeCache();
     };
-  }, [override, queryClient, orgId, queryKeySerialized, shouldFetch]);
+  }, [override, queryClient, orgId, shouldFetch]);
 
   if (override !== undefined) {
     return normalizePositiveCount(override);

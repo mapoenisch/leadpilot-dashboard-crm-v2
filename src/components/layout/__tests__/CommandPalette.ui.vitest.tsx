@@ -154,4 +154,31 @@ describe('CommandPalette', () => {
     expect(screen.getByTestId('current-pathname')).toHaveTextContent('/crm/deals');
     expect(screen.queryByTestId('command-palette-dialog')).not.toBeInTheDocument();
   });
+
+  it('Fokusfalle: Tab vom Schließen-Button springt ins Suchfeld, Shift+Tab vom Suchfeld zum Schließen-Button', () => {
+    render(
+      <CommandPalette
+        isOpen={true}
+        onClose={vi.fn()}
+        currentRouteId="s-exec"
+        isAdmin={false}
+        recentRouteIds={[]}
+        theme="dark"
+        onToggleTheme={vi.fn()}
+        onNavigate={vi.fn()}
+      />,
+    );
+
+    // Treffer sind per tabIndex=-1 aus der Tab-Reihenfolge – die Falle darf sie nicht als „letztes“ Element werten.
+    expect(screen.getAllByRole('option').length).toBeGreaterThan(0);
+    const input = screen.getByTestId('command-palette-input');
+    const closeButton = screen.getByTestId('command-palette-close');
+
+    closeButton.focus();
+    fireEvent.keyDown(closeButton, { key: 'Tab' });
+    expect(input).toHaveFocus();
+
+    fireEvent.keyDown(input, { key: 'Tab', shiftKey: true });
+    expect(closeButton).toHaveFocus();
+  });
 });

@@ -123,6 +123,72 @@ describe('Sidebar (branch2)', () => {
     expect(screen.getByTestId('nav-item-s-leads').textContent).toBe('Leads & Kontakte');
   });
 
+  it('Leads-Nav bevorzugt den frischsten ungefilterten Kontaktstand statt des älteren Summary-Werts', () => {
+    mockOrgSession = { organizationId: 'org-1', role: 'manager' };
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    queryClient.setQueryData(
+      crmKeys.list('contacts', {
+        organizationId: 'org-1',
+        page: 1,
+        pageSize: 1,
+        summaryCount: true,
+      }),
+      { items: [], total: 27, page: 1, pageSize: 1, resource: 'contacts' },
+      { updatedAt: 1_000 },
+    );
+    queryClient.setQueryData(
+      crmKeys.list('contacts', { resource: 'contacts', page: 1, pageSize: 20 }),
+      { items: [], total: 42, page: 1, pageSize: 20, resource: 'contacts' },
+      { updatedAt: 2_000 },
+    );
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/crm/leads']}>
+          <Sidebar isMobile={false} />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByTestId('nav-item-s-leads').textContent).toContain('42');
+  });
+
+  it('Leads-Nav ignoriert gefilterte Kontaktlisten für den Gesamt-Badge', () => {
+    mockOrgSession = { organizationId: 'org-1', role: 'manager' };
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    queryClient.setQueryData(
+      crmKeys.list('contacts', {
+        organizationId: 'org-1',
+        page: 1,
+        pageSize: 1,
+        summaryCount: true,
+      }),
+      { items: [], total: 27, page: 1, pageSize: 1, resource: 'contacts' },
+      { updatedAt: 1_000 },
+    );
+    queryClient.setQueryData(
+      crmKeys.list('contacts', { resource: 'contacts', page: 1, pageSize: 20, q: 'acme' }),
+      { items: [], total: 5, page: 1, pageSize: 20, resource: 'contacts' },
+      { updatedAt: 3_000 },
+    );
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/crm/leads']}>
+          <Sidebar isMobile={false} />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByTestId('nav-item-s-leads').textContent).toContain('27');
+  });
+
   it('Kategorie-Pfeil wechselt Auf/Zu, nicht-aktive Kategorie gedimmt', async () => {
     const user = userEvent.setup();
     renderDesktop();
