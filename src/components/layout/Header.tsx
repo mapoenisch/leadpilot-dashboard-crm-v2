@@ -116,7 +116,7 @@ export function Header({
             type="button"
             onClick={onOpenCommandPalette}
             data-testid="command-palette-trigger"
-            aria-label={`Schnellsuche öffnen (${shortcutLabel})`}
+            aria-label={`Schnellsuche ${shortcutLabel} öffnen`}
             title={`Schnellsuche & Aktionen (${shortcutLabel})`}
             className="inline-flex items-center gap-[8px] shrink-0 cursor-pointer rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] px-[8px] sm:px-[10px] py-[6px] min-h-[34px] text-meta font-medium text-[var(--color-text-muted)] transition-colors duration-150 ease-out hover:bg-surface-raised hover:text-text focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
           >
