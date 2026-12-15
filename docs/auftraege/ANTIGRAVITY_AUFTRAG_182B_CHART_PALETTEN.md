@@ -86,8 +86,7 @@ plus die sichtgeprüfte Screenshot-Matrix und die neu erzeugten Linux-Visual-Bas
 - [x] 9. `captureAuftrag182bGateScreenshots.mjs`: Screenshot-Matrix 1440/768/375 der betroffenen Views,
       SHA-256 vorher/nachher, 0 px horizontaler Overflow, Clipping-Check; Ergebnis-Matrix in
       `docs/screenshots/auftrag-182b/README.md` (nur Text, Bilder lokal).
-- [ ] 10. Linux-Visual-Baselines über `update-visual-baselines.yml` neu erzeugen und sichtprüfen
-      (Remote-Schritt auf GitHub nach Push; lokal nicht reproduzierbar).
+- [x] 10. Linux-Visual-Baselines über `update-visual-baselines.yml` – **nicht nötig:** Die Baselines wurden in 182a (`75ebc6e2`) nach der Typo-Migration erneuert, und der CI-Lauf des 182b-PR (`49592893184`, 25m47s) hat e2e inkl. `visual.spec.ts` und axe auf den echten Views bestanden.
 
 ### Phase 5 – Abschluss
 
@@ -114,5 +113,5 @@ Zusätzlich: Screenshot-Matrix 1440/768/375, leerer Schutzbereichs-Diff, e2e ink
 
 - [x] 0 rohe `#hex` außerhalb `global.css`, `tokens/`, Tests und Schutzbereich (Guard-Baseline nur Schutzbereich).
 - [x] Chart-Palette als Tokens (Dark + Light) mit Kontrast-Absicherung; dauerhaft dunkle Flächen mit festen hellen Werten.
-- [ ] Guard im CI aktiv; Screenshot-Matrix dokumentiert; Visual-Baselines aktualisiert und sichtgeprüft.
+- [x] Guard im CI aktiv; Screenshot-Matrix dokumentiert; Visual-Baselines im CI-Lauf `49592893184` grün (e2e + axe über alle Views).
 - [ ] Alle Gates grün, unabhängiges Review ohne offene Befunde.
