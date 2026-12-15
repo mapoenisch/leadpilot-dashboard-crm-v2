@@ -86,7 +86,7 @@ export const CapitalCut: React.FC = () => {
       amountText: rueckRow[1],
       val: parseVal(rueckRow[1]),
       share: ((parseVal(rueckRow[1]) / totalBilanzVal) * 100).toFixed(1).replace('.', ','),
-      color: '#FFB800',
+      color: 'var(--chart-cat-2)',
       subItems: [] as BilanzRow[],
     },
     {

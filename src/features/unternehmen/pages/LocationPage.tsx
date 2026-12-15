@@ -67,8 +67,8 @@ export function LocationPage() {
       />
 
       {/* GROSSES LEITBILD (HERO STATION): AUSSENANSICHT AUGUSTUSPLATZ */}
-      <div className="rounded-[10px] overflow-hidden bg-[#04100F] border border-solid border-[rgba(0,217,198,0.35)] shadow-[0_12px_40px_-8px_rgba(0,0,0,0.5),0_0_24px_rgba(0,217,198,0.12)]">
-        <div className="relative w-full bg-[#081C1A] overflow-hidden">
+      <div className="rounded-[10px] overflow-hidden bg-[var(--chart-on-dark-surface)] border border-solid border-[rgba(0,217,198,0.35)] shadow-[0_12px_40px_-8px_rgba(0,0,0,0.5),0_0_24px_rgba(0,217,198,0.12)]">
+        <div className="relative w-full bg-[var(--chart-on-dark-surface-raised)] overflow-hidden">
           <img
             src={heroImage}
             alt="Fiktive Visualisierung: Außenansicht des Unternehmenssitzes am Augustusplatz in Leipzig"
@@ -102,7 +102,7 @@ export function LocationPage() {
             <h3 className="m-0 font-display text-body font-bold text-[var(--white)]">
               Unternehmenssitz · Augustusplatz 9
             </h3>
-            <p className="mt-[3px] mr-0 mb-0 ml-0 text-body-sm text-[#9BB2B0]">
+            <p className="mt-[3px] mr-0 mb-0 ml-0 text-body-sm text-[var(--chart-on-dark-muted)]">
               {STANDORT.address}
             </p>
           </div>
@@ -118,9 +118,9 @@ export function LocationPage() {
         {SUB_STATIONS.map((station) => (
           <div
             key={station.id}
-            className="bg-[#04100F] rounded-[8px] border border-solid border-[rgba(0,217,198,0.25)] overflow-hidden flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
+            className="bg-[var(--chart-on-dark-surface)] rounded-[8px] border border-solid border-[rgba(0,217,198,0.25)] overflow-hidden flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
           >
-            <div className="relative w-full bg-[#081C1A] overflow-hidden">
+            <div className="relative w-full bg-[var(--chart-on-dark-surface-raised)] overflow-hidden">
               <img
                 src={station.src}
                 alt={station.alt}

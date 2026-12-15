@@ -296,7 +296,7 @@ export function DashboardEditorPreviewV2() {
   };
 
   return (
-    <div className="relative flex h-screen w-full flex-col bg-[var(--color-bg-deep,#030c0b)]">
+    <div className="relative flex h-screen w-full flex-col bg-[var(--color-bg-deep)]">
       <PreviewBannerV2
         saveMessage={saveMessage}
         alarmeScenario={alarmeScenario}

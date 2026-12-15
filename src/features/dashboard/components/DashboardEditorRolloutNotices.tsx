@@ -40,7 +40,7 @@ export function rueckwegNoticeText(v1UpdatedAt: string | null): string {
 }
 
 const NOTICE_CLASS =
-  'flex items-start gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-xs text-[var(--color-text-soft,#cfe3e0)]';
+  'flex items-start gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-xs text-[var(--color-text-soft)]';
 
 export function DashboardEditorRolloutNotices({
   server,

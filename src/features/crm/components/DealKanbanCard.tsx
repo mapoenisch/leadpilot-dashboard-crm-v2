@@ -254,7 +254,7 @@ export function DealKanbanCard({
                     }}
                     role="menu"
                     aria-label={`Phase für ${deal.dealName} wählen`}
-                    className="fixed z-50 flex flex-col min-w-[200px] max-w-[calc(100vw-16px)] origin-top-right rounded-lg border border-border bg-[var(--color-surface-raised,#0f2422)] p-1.5 shadow-2xl backdrop-blur-md"
+                    className="fixed z-50 flex flex-col min-w-[200px] max-w-[calc(100vw-16px)] origin-top-right rounded-lg border border-border bg-[var(--color-surface-raised)] p-1.5 shadow-2xl backdrop-blur-md"
                   >
                     <div className="shrink-0 px-2 py-1 text-badge font-semibold text-[var(--color-text-muted)] border-b border-border/50">
                       In Phase verschieben:

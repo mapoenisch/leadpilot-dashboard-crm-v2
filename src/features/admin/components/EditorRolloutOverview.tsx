@@ -70,7 +70,7 @@ export function EditorRolloutOverview({
         Stand der Umstellung
       </h3>
       <p
-        className="m-0 mt-1 text-xs text-[var(--color-text-soft,#cfe3e0)]"
+        className="m-0 mt-1 text-xs text-[var(--color-text-soft)]"
         data-testid="editor-rollout-stufe"
       >
         {EDITOR_STUFE_LABEL[data.stufe] ?? `Stufe ${data.stufe}`}

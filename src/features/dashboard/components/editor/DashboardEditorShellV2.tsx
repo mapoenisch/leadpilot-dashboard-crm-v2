@@ -210,7 +210,7 @@ function DashboardEditorShellBody({
       data-viewport={touch.viewport}
       data-panel-mode={panels.mode}
       className={cn(
-        'flex h-screen w-full flex-col overflow-hidden bg-[var(--color-bg-deep,#030c0b)] text-[var(--color-text-soft)]',
+        'flex h-screen w-full flex-col overflow-hidden bg-[var(--color-bg-deep)] text-[var(--color-text-soft)]',
         className,
       )}
     >

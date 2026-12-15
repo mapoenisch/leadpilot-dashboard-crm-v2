@@ -118,9 +118,9 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
   return (
     <div
       data-testid="team-members-panel"
-      className="mt-6 rounded-xl border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] p-6"
+      className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
     >
-      <div className="flex items-center justify-between border-b border-[var(--color-border,#1b3d39)] pb-4">
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
         <div>
           <h2 className="text-lg font-bold text-white">Mitglieder von „{team.name}“</h2>
           <p className="text-xs text-muted-foreground">
@@ -158,7 +158,7 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
             value={selectedUserId}
             onChange={(e) => setSelectedUserId(e.target.value)}
             disabled={isSubmitting || isLoading || availableOrgMembers.length === 0}
-            className="h-9 w-full rounded border border-[var(--color-border,#1b3d39)] bg-[var(--color-surface,#0c1e1c)] px-3 text-sm text-white outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm text-white outline-hidden focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             <option value="">
               {availableOrgMembers.length === 0
@@ -195,7 +195,7 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
             Dieses Team hat noch keine Mitglieder.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[var(--color-border,#1b3d39)]">
+          <div className="overflow-x-auto rounded-lg border border-[var(--color-border)]">
             <table className="w-full text-left text-sm">
               <thead className="bg-black/30 text-xs uppercase text-muted-foreground">
                 <tr>
@@ -205,7 +205,7 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
                   <th className="px-4 py-3 text-right">Aktion</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-border,#1b3d39)]">
+              <tbody className="divide-y divide-[var(--color-border)]">
                 {members.map((m) => {
                   const isSuspended = m.orgStatus === 'suspended';
                   const isViewer = m.orgRole === 'viewer';
@@ -283,7 +283,7 @@ export function TeamMembersPanel({ team, onClose, onTeamUpdated }: TeamMembersPa
           </div>
         }
       >
-        <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft,#e6f3f1)]">
+        <div className="flex flex-col gap-3 text-sm text-[var(--color-text-soft)]">
           <p>
             Möchtest du <strong className="text-white">{removeTarget?.email}</strong> wirklich aus
             dem Team <strong className="text-white">„{team.name}“</strong> entfernen?

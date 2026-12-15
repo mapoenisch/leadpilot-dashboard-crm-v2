@@ -79,7 +79,7 @@ export function EditorInspectorV2(props: EditorInspectorV2Props) {
       ref={sheetRef}
       tabIndex={asSheet ? -1 : undefined}
       className={cn(
-        'flex h-full w-[320px] shrink-0 flex-col border-l border-[var(--color-border)] bg-[var(--color-bg-deep,#041110)] select-none',
+        'flex h-full w-[320px] shrink-0 flex-col border-l border-[var(--color-border)] bg-[var(--color-bg-deep)] select-none',
         className,
       )}
     >

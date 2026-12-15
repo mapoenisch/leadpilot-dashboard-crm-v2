@@ -70,8 +70,8 @@ const CONNECTION_ANNOUNCEMENT: Partial<Record<EditorLiveStatus['connection'], st
 };
 
 const CONNECTION_COLOR: Record<EditorLiveStatus['connection'], string> = {
-  nicht_konfiguriert: 'text-[var(--color-text-muted,#789a95)]',
-  kein_live_inhalt: 'text-[var(--color-text-muted,#789a95)]',
+  nicht_konfiguriert: 'text-[var(--color-text-muted)]',
+  kein_live_inhalt: 'text-[var(--color-text-muted)]',
   verbindet: 'text-amber-400',
   verbunden: 'text-emerald-400',
   wiederverbinden: 'text-amber-400',
@@ -145,7 +145,7 @@ export function EditorStatusBarV2({
     <footer
       data-testid="editor-status-bar"
       className={cn(
-        'flex h-9 w-full flex-wrap items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-deep,#03100e)] px-4 text-xs text-[var(--color-text-muted,#789a95)] select-none',
+        'flex h-9 w-full flex-wrap items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 text-xs text-[var(--color-text-muted)] select-none',
         className,
       )}
     >

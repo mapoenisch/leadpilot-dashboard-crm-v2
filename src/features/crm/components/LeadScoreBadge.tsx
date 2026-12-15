@@ -68,10 +68,10 @@ export function LeadScoreBadge({
 
   const colorStyles =
     result.tier === 'hot'
-      ? 'bg-[rgba(16,185,129,0.12)] text-[var(--color-success,#10b981)] border-[rgba(16,185,129,0.3)] hover:bg-[rgba(16,185,129,0.2)]'
+      ? 'bg-[color-mix(in_srgb,var(--color-success)_12%,transparent)] text-[var(--color-success)] border-[color-mix(in_srgb,var(--color-success)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-success)_20%,transparent)]'
       : result.tier === 'warm'
-        ? 'bg-[rgba(245,158,11,0.12)] text-[var(--color-accent,#f59e0b)] border-[rgba(245,158,11,0.3)] hover:bg-[rgba(245,158,11,0.2)]'
-        : 'bg-[rgba(148,163,184,0.12)] text-[var(--color-text-muted,#94a3b8)] border-[rgba(148,163,184,0.3)] hover:bg-[rgba(148,163,184,0.2)]';
+        ? 'bg-[color-mix(in_srgb,var(--color-accent)_12%,transparent)] text-[var(--color-accent)] border-[color-mix(in_srgb,var(--color-accent)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-accent)_20%,transparent)]'
+        : 'bg-[color-mix(in_srgb,var(--color-text-muted)_12%,transparent)] text-[var(--color-text-muted)] border-[color-mix(in_srgb,var(--color-text-muted)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-text-muted)_20%,transparent)]';
 
   const badgeContent = (
     <span
@@ -115,7 +115,7 @@ export function LeadScoreBadge({
                 ? 'translate(-50%, -100%)'
                 : 'translateX(-50%)';
             }}
-            className="fixed w-64 p-2.5 rounded-md bg-[var(--color-surface,#18181b)] text-[var(--color-text,#f4f4f5)] border border-[var(--color-border,#27272a)] shadow-xl text-badge leading-relaxed z-50 pointer-events-none font-sans font-normal"
+            className="fixed w-64 p-2.5 rounded-md bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] shadow-xl text-badge leading-relaxed z-50 pointer-events-none font-sans font-normal"
           >
             <span className="block font-semibold mb-1 text-primary">
               {result.icon} {result.tierLabel} ({result.totalScore} Pkt)
@@ -130,7 +130,7 @@ export function LeadScoreBadge({
                 </span>
               ))}
             </span>
-            <span className="block text-badge text-[var(--color-text-muted)] mt-1.5 pt-1 border-t border-[var(--color-border,#27272a)] italic">
+            <span className="block text-badge text-[var(--color-text-muted)] mt-1.5 pt-1 border-t border-[var(--color-border)] italic">
               Klick öffnet Qualifizierungs-Cockpit
             </span>
           </span>,

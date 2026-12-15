@@ -21,8 +21,11 @@ export function RoadmapBerg() {
     >
       <defs>
         <linearGradient id="berg-flanke" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0f3b40" />
-          <stop offset="1" stopColor="#06161b" />
+          <stop
+            offset="0"
+            stopColor="color-mix(in srgb, var(--chart-cat-1) 25%, var(--color-bg-deep))"
+          />
+          <stop offset="1" stopColor="var(--color-bg-deep)" />
         </linearGradient>
         <filter id="berg-leuchten" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="4" />
@@ -34,8 +37,16 @@ export function RoadmapBerg() {
         opacity="0.55"
       />
       <polygon points="40,560 120,380 200,70 290,330 400,420 400,560" fill="url(#berg-flanke)" />
-      <polygon points="200,70 150,190 215,215 260,130" fill="#134a50" opacity="0.7" />
-      <polygon points="150,190 140,290 250,240 215,215" fill="#0b2a2f" opacity="0.8" />
+      <polygon
+        points="200,70 150,190 215,215 260,130"
+        fill="color-mix(in srgb, var(--chart-cat-1) 30%, var(--color-bg-deep))"
+        opacity="0.7"
+      />
+      <polygon
+        points="150,190 140,290 250,240 215,215"
+        fill="color-mix(in srgb, var(--chart-cat-1) 15%, var(--color-bg-deep))"
+        opacity="0.8"
+      />
       <polyline className="pd-berg__glow" points={PFAD} fill="none" filter="url(#berg-leuchten)" />
       <polyline className="pd-berg__pfad" points={PFAD} fill="none" />
       {PINS.map(([x, y]) => (
