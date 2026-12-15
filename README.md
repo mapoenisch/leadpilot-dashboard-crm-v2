@@ -8,6 +8,7 @@ LeadPilot Dashboard-CRM ist ein React-basiertes Echtzeit-Dashboard fuer das fikt
 - Supabase fuer Authentifizierung, Mandantentrennung und Datenzugriff
 - Vitest, Playwright, pgTAP und Deno fuer die Verifikation
 - Letzter veröffentlichter Stand: [v4.0.0 mit Dashboard-Editor V2](docs/releases/V4.0.0.md)
+- Nächster Release: v4.1.0 nach Abschluss aller UI-Wellen (Welle 6 = Auftrag 185)
 
 Die verbindliche Architektur und der aktuelle Umsetzungsstand stehen in [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md), [BUILD_PLAN.md](BUILD_PLAN.md) und [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
 
