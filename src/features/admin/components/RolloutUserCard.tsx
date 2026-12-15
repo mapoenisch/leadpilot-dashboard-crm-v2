@@ -64,7 +64,7 @@ export function RolloutUserCard({
     <li
       data-testid={`rollout-row-${row.userId}`}
       data-klasse={row.klasse}
-      className="list-none rounded-xl border border-border bg-[var(--color-surface,#0b1d1b)] p-4 text-xs"
+      className="list-none rounded-xl border border-border bg-[var(--color-surface)] p-4 text-xs"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -82,9 +82,7 @@ export function RolloutUserCard({
         </span>
       </div>
 
-      <p className="m-0 mt-2 text-[var(--color-text-soft,#cfe3e0)]">
-        {ROLLOUT_CLASS_HINT[row.klasse]}
-      </p>
+      <p className="m-0 mt-2 text-[var(--color-text-soft)]">{ROLLOUT_CLASS_HINT[row.klasse]}</p>
 
       <dl className="m-0 mt-3 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-3">
         <div>
@@ -156,7 +154,7 @@ export function RolloutUserCard({
             {comparison.status === 'nicht_moeglich' ? (
               <p className="m-0 mt-2 text-[var(--color-warning)]">{comparison.reason}</p>
             ) : comparison.items.length === 0 ? (
-              <p className="m-0 mt-2 text-[var(--color-text-soft,#cfe3e0)]">
+              <p className="m-0 mt-2 text-[var(--color-text-soft)]">
                 Keine inhaltlichen Unterschiede. Übernehmen gleicht nur die Revisionsstände an.
               </p>
             ) : (

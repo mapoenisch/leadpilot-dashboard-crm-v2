@@ -308,7 +308,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                 <div
                   role="menu"
                   aria-label="Dashboard-Vorlagen"
-                  className="absolute left-0 right-0 top-full z-50 mt-1.5 origin-top rounded-xl border border-solid border-[var(--color-border)] bg-[var(--color-surface-raised,#0f2422)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)] sm:origin-top-left"
+                  className="absolute left-0 right-0 top-full z-50 mt-1.5 origin-top rounded-xl border border-solid border-[var(--color-border)] bg-[var(--color-surface-raised)] p-2 shadow-2xl backdrop-blur-md sm:left-0 sm:right-auto sm:w-80 sm:max-w-[calc(100vw-32px)] sm:origin-top-left"
                 >
                   {DASHBOARD_PRESETS.map((preset) => (
                     <button
@@ -324,7 +324,7 @@ export function EditorToolbar(props: EditorToolbarProps) {
                       <span className="font-semibold text-[var(--color-text-primary,var(--color-text))]">
                         {preset.name}
                       </span>
-                      <span className="text-meta text-[var(--color-text-muted,#8faea9)] line-clamp-2 mt-0.5 leading-snug">
+                      <span className="text-meta text-[var(--color-text-muted)] line-clamp-2 mt-0.5 leading-snug">
                         {preset.description}
                       </span>
                     </button>

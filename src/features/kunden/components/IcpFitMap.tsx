@@ -106,12 +106,12 @@ export const IcpFitMap: React.FC = () => {
           <div className="icp-exclusion-zone rounded-md border border-solid border-[rgba(255,77,77,0.3)] bg-[rgba(255,77,77,0.05)] p-[var(--space-4,16px)] flex flex-col gap-[var(--space-3,12px)] min-w-0 box-border [overflow-wrap:anywhere]">
             <div className="flex items-center justify-between flex-wrap gap-[8px]">
               <div className="flex items-center gap-[8px]">
-                <span className="w-[10px] h-[10px] rounded-full bg-[var(--color-error,#FF4D4D)] shadow-[0_0_8px_rgba(255,77,77,0.6)]" />
-                <strong className="text-body-sm tracking-[0.02em] text-[var(--color-error,#FF4D4D)]">
+                <span className="w-[10px] h-[10px] rounded-full bg-[var(--color-error)] shadow-[0_0_8px_color-mix(in_srgb,var(--color-error)_60%,transparent)]" />
+                <strong className="text-body-sm tracking-[0.02em] text-[var(--color-error)]">
                   AUSSCHLUSSZONE: „NICHT VERFOLGEN“
                 </strong>
               </div>
-              <span className="text-badge font-bold rounded bg-[rgba(255,77,77,0.14)] text-[var(--color-error,#FF4D4D)] px-[6px] py-[2px]">
+              <span className="text-badge font-bold rounded bg-[color-mix(in_srgb,var(--color-error)_14%,transparent)] text-[var(--color-error)] px-[6px] py-[2px]">
                 Negative Fit
               </span>
             </div>
@@ -122,7 +122,7 @@ export const IcpFitMap: React.FC = () => {
                   key={idx}
                   className="icp-exclusion-item flex items-start gap-[10px] rounded-[6px] border border-solid border-[rgba(255,77,77,0.2)] bg-surface px-[10px] py-[8px]"
                 >
-                  <span className="shrink-0 inline-flex items-center justify-center rounded-full text-badge font-bold bg-[rgba(255,77,77,0.15)] text-[var(--color-error,#FF4D4D)] w-[20px] h-[20px]">
+                  <span className="shrink-0 inline-flex items-center justify-center rounded-full text-badge font-bold bg-[color-mix(in_srgb,var(--color-error)_15%,transparent)] text-[var(--color-error)] w-[20px] h-[20px]">
                     ✕
                   </span>
                   <span className="text-meta leading-[1.35] text-text break-words">

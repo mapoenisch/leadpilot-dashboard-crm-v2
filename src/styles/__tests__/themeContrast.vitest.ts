@@ -103,17 +103,15 @@ describe('Auftrag 083 / F15 – Theme-Tokens', () => {
     }
   });
 
-  it('feste dunkle Schrift auf bg-primary hat eine helle Variante für das helle Theme', () => {
+  it('Schrift auf bg-primary nutzt das inverse Token statt fest dunkler Farbe', () => {
     // Codex PR #68: bg-primary wird hell zu #006057; fest dunkle Schrift läge dort bei 2.5:1.
+    // Auftrag 182b: --color-text-inverse liefert dunkle Schrift im dunklen Theme und Weiß im hellen.
     const source = fs.readFileSync(
       path.join(ROOT, 'src/features/vertrieb/components/SlaSwimlane.tsx'),
       'utf8',
     );
-    const matches = [...source.matchAll(/bg-primary text-\[#0[0-9a-fA-F]{5}\][^"]*/g)];
-    expect(matches.length).toBeGreaterThan(0);
-    for (const [className] of matches) {
-      expect(className).toContain('[[data-theme=light]_&]:text-white');
-    }
+    expect(source).not.toMatch(/bg-primary text-\[#0[0-9a-fA-F]{5}\]/);
+    expect(source).toContain('bg-primary text-[var(--color-text-inverse)]');
   });
 
   it('helle Markentöne erreichen auf neutralen Flächen und ihrer Soft-Fläche mindestens 4.5:1', () => {
@@ -193,5 +191,60 @@ describe('Auftrag 182 – semantische Overlay-/Subtle-Tokens', () => {
         );
       }
     }
+  });
+});
+
+describe('Auftrag 182b – Chart-Palette und On-Dark-Werte', () => {
+  const PALETTE = [
+    '--chart-cat-1',
+    '--chart-cat-2',
+    '--chart-cat-3',
+    '--chart-cat-4',
+    '--chart-cat-5',
+    '--chart-cat-6',
+    '--chart-cat-7',
+    '--chart-cat-8',
+    '--chart-cat-muted',
+  ];
+
+  it.each(PALETTE)('%s ist in dunkel und hell definiert', (token) => {
+    expect(darkToken(token), `dunkel: ${token}`).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(lightToken(token), `hell: ${token}`).toMatch(/^#[0-9a-f]{6}$/i);
+  });
+
+  it.each([
+    ['dunkel', () => darkToken, () => darkToken('--surface')!],
+    ['hell', () => lightToken, () => lightToken('--surface')!],
+  ] as const)(
+    'Palettenfarben halten 3:1 gegen die Chart-Fläche (%s)',
+    (_label, lookup, surface) => {
+      for (const token of PALETTE) {
+        expect(contrast(lookup()(token)!, rgb(surface())), token).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
+
+  it.each([
+    ['dunkel', () => darkToken],
+    ['hell', () => lightToken],
+  ] as const)('Palettenfarben sind paarweise unterscheidbar (%s)', (_label, lookup) => {
+    const values = PALETTE.map((token) => lookup()(token)!.toLowerCase());
+    expect(new Set(values).size).toBe(PALETTE.length);
+  });
+
+  it.each([
+    '--chart-on-dark-text',
+    '--chart-on-dark-accent',
+    '--chart-on-dark-warning',
+    '--chart-on-dark-danger',
+  ])('%s hält auf der dauerhaft dunklen Ringfläche AA', (token) => {
+    expect(
+      contrast(darkToken(token)!, rgb(darkToken('--chart-on-dark-surface')!)),
+      token,
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      lightToken(token),
+      `${token} darf im Light-Theme nicht umdefiniert werden`,
+    ).toBeUndefined();
   });
 });

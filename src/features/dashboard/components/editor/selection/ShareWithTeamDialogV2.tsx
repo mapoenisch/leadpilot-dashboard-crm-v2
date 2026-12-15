@@ -254,7 +254,7 @@ export function ShareWithTeamDialogV2({
               value={selectedTeamId}
               onChange={(e) => setSelectedTeamId(e.target.value)}
               disabled={isSaving}
-              className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-text focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
+              className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-text focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             >
               {writableTeams.map((team) => (
                 <option key={team.id} value={team.id}>
@@ -278,7 +278,7 @@ export function ShareWithTeamDialogV2({
             onChange={(e) => setTitle(e.target.value)}
             maxLength={MAX_DASHBOARD_TITLE_LENGTH}
             disabled={isSaving}
-            className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface,#0c1e1c)] px-3 py-2 text-sm text-text placeholder-muted-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
+            className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-text placeholder-muted-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             placeholder="Dashboard-Titel"
           />
           <div className="flex justify-between text-meta text-muted-foreground">

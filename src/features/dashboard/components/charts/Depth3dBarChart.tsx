@@ -133,8 +133,16 @@ export function Depth3dBarChart({
         >
           <defs>
             <linearGradient id={front} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5fe8f0" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#2a6f73" stopOpacity="0.9" />
+              <stop
+                offset="0%"
+                stopColor="color-mix(in srgb, var(--chart-cat-1) 65%, white)"
+                stopOpacity="0.95"
+              />
+              <stop
+                offset="100%"
+                stopColor="color-mix(in srgb, var(--chart-cat-1) 40%, black)"
+                stopOpacity="0.9"
+              />
             </linearGradient>
             <filter id={glow} x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="3" />
@@ -228,7 +236,7 @@ export function Depth3dBarChart({
                               ? `${bar.x},${top} ${bar.x - bar.depth},${bar.y} ${right - bar.depth},${bar.y} ${right},${top}`
                               : `${bar.x},${top} ${bar.x + bar.depth},${bar.y} ${right + bar.depth},${bar.y} ${right},${top}`
                           }
-                          fill="#b3f9f4"
+                          fill="color-mix(in srgb, var(--chart-cat-1) 25%, white)"
                           stroke="var(--color-primary-hover)"
                           strokeWidth="1"
                         />
@@ -238,8 +246,8 @@ export function Depth3dBarChart({
                               ? `${bar.x},${top} ${bar.x - bar.depth},${bar.y} ${bar.x - bar.depth},${bar.y + frontThickness} ${bar.x},${top + frontThickness}`
                               : `${right},${top} ${right + bar.depth},${bar.y} ${right + bar.depth},${bar.y + frontThickness} ${right},${top + frontThickness}`
                           }
-                          fill="#005e55"
-                          stroke="#008a7d"
+                          fill="color-mix(in srgb, var(--chart-cat-1) 55%, black)"
+                          stroke="color-mix(in srgb, var(--chart-cat-1) 65%, black)"
                           strokeWidth="0.8"
                         />
                       </>
@@ -250,9 +258,7 @@ export function Depth3dBarChart({
                         y1={top}
                         y2={top + frontThickness}
                         stroke={
-                          bar.value === null
-                            ? 'var(--color-border,#555)'
-                            : 'var(--color-primary-hover)'
+                          bar.value === null ? 'var(--color-border)' : 'var(--color-primary-hover)'
                         }
                         strokeWidth="2"
                         strokeDasharray={bar.value === null ? '2 2' : undefined}
@@ -318,14 +324,14 @@ export function Depth3dBarChart({
                         />
                         <polygon
                           points={`${bar.x},${bar.y} ${bar.x + bar.depth},${bar.y - bar.depth} ${bar.x + bar.width},${bar.y - bar.depth} ${bar.x + frontWidth},${bar.y}`}
-                          fill="#b3f9f4"
+                          fill="color-mix(in srgb, var(--chart-cat-1) 25%, white)"
                           stroke="var(--color-primary-hover)"
                           strokeWidth="1"
                         />
                         <polygon
                           points={`${bar.x + frontWidth},${bar.y} ${bar.x + bar.width},${bar.y - bar.depth} ${bar.x + bar.width},${bar.y + bar.height - bar.depth} ${bar.x + frontWidth},${bar.y + bar.height}`}
-                          fill="#005e55"
-                          stroke="#008a7d"
+                          fill="color-mix(in srgb, var(--chart-cat-1) 55%, black)"
+                          stroke="color-mix(in srgb, var(--chart-cat-1) 65%, black)"
                           strokeWidth="0.8"
                         />
                       </>
@@ -336,9 +342,7 @@ export function Depth3dBarChart({
                         y1={bar.zero}
                         y2={bar.zero}
                         stroke={
-                          bar.value === null
-                            ? 'var(--color-border,#555)'
-                            : 'var(--color-primary-hover)'
+                          bar.value === null ? 'var(--color-border)' : 'var(--color-primary-hover)'
                         }
                         strokeWidth="2"
                         strokeDasharray={bar.value === null ? '2 2' : undefined}

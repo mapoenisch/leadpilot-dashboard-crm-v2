@@ -153,7 +153,7 @@ export function RolloutPrepPage({
               {CLASS_ORDER.map((k) => (
                 <li
                   key={k}
-                  className="list-none rounded-full border border-border px-2.5 py-1 text-badge text-[var(--color-text-soft,#cfe3e0)]"
+                  className="list-none rounded-full border border-border px-2.5 py-1 text-badge text-[var(--color-text-soft)]"
                 >
                   {ROLLOUT_CLASS_LABEL[k]}:{' '}
                   <strong className="text-[var(--color-text)]">{counts[k]}</strong>
@@ -204,7 +204,7 @@ export function RolloutPrepPage({
             aria-labelledby="rollout-adopt-title"
             aria-describedby="rollout-adopt-text"
             data-testid="rollout-adopt-dialog"
-            className="w-full max-w-sm space-y-3 rounded-xl border border-border bg-[var(--color-bg-deep,#041110)] p-5 text-xs shadow-2xl outline-hidden"
+            className="w-full max-w-sm space-y-3 rounded-xl border border-border bg-[var(--color-bg-deep)] p-5 text-xs shadow-2xl outline-hidden"
           >
             <h3
               id="rollout-adopt-title"
@@ -212,7 +212,7 @@ export function RolloutPrepPage({
             >
               Alten Stand übernehmen?
             </h3>
-            <p id="rollout-adopt-text" className="m-0 text-[var(--color-text-soft,#cfe3e0)]">
+            <p id="rollout-adopt-text" className="m-0 text-[var(--color-text-soft)]">
               Der Stand aus dem alten Editor (Revision {confirmRow.v1Revision}) von{' '}
               <strong className="break-all text-[var(--color-text)]">
                 {confirmRow.email ?? 'diesem Nutzer'}

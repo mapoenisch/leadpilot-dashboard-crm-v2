@@ -18,7 +18,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
   leadpilotRow,
 }) => {
   return (
-    <div className="topology-desktop-view w-full rounded-md border border-solid border-border-soft bg-[#071015] box-border p-[var(--space-3)]">
+    <div className="topology-desktop-view w-full rounded-md border border-solid border-border-soft bg-[var(--chart-on-dark-surface)] box-border p-[var(--space-3)]">
       <svg
         viewBox="0 0 800 360"
         className="block w-full h-auto"
@@ -36,8 +36,8 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           </pattern>
 
           <linearGradient id="topoGradEnterprise" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FF9900" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#FF9900" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="var(--chart-on-dark-warning)" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="var(--chart-on-dark-warning)" stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="topoGradMarketing" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop
@@ -107,7 +107,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             width="130"
             height="28"
             rx="14"
-            fill="#141E26"
+            fill="var(--chart-on-dark-node)"
             stroke="var(--color-border)"
             strokeWidth="1.5"
           />
@@ -128,7 +128,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
         <path
           d="M 330 310 C 240 280 180 180 150 115"
           fill="none"
-          stroke="#FF9900"
+          stroke="var(--chart-on-dark-warning)"
           strokeWidth="1.5"
           strokeDasharray="4 4"
           opacity="0.7"
@@ -136,7 +136,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
         <text
           x="180"
           y="210"
-          fill="#FF9900"
+          fill="var(--chart-on-dark-warning)"
           fontSize="9.5"
           fontFamily="var(--font-mono, monospace)"
         >
@@ -197,7 +197,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
           <polygon
             points="60,110 230,110 250,60 80,60"
             fill="url(#topoGradEnterprise)"
-            stroke="#FF9900"
+            stroke="var(--chart-on-dark-warning)"
             strokeWidth="1.5"
           />
           <rect
@@ -206,14 +206,14 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             width="125"
             height="16"
             rx="3"
-            fill="#141E26"
-            stroke="#FF9900"
+            fill="var(--chart-on-dark-node)"
+            stroke="var(--chart-on-dark-warning)"
             strokeWidth="1"
           />
           <text
             x="80"
             y="57"
-            fill="#FF9900"
+            fill="var(--chart-on-dark-warning)"
             fontSize="9"
             fontFamily="var(--font-mono, monospace)"
             fontWeight="700"
@@ -257,7 +257,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             width="130"
             height="16"
             rx="3"
-            fill="#141E26"
+            fill="var(--chart-on-dark-node)"
             stroke="color-mix(in srgb, var(--white) 62%, transparent)"
             strokeWidth="1"
           />
@@ -308,7 +308,7 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             width="135"
             height="16"
             rx="3"
-            fill="#141E26"
+            fill="var(--chart-on-dark-node)"
             stroke="color-mix(in srgb, color-mix(in srgb, var(--color-primary) 45%, white) 35%, white)"
             strokeWidth="1"
           />
@@ -360,13 +360,13 @@ export const DecisionTopologySvg: React.FC<DecisionTopologySvgProps> = ({
             height="20"
             rx="4"
             fill="color-mix(in srgb, var(--color-primary) 45%, white)"
-            stroke="#004D40"
+            stroke="var(--chart-on-dark-line)"
             strokeWidth="1"
           />
           <text
             x="468"
             y="184"
-            fill="#071015"
+            fill="var(--chart-on-dark-surface)"
             fontSize="10"
             fontFamily="var(--font-mono, monospace)"
             fontWeight="800"

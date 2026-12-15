@@ -44,7 +44,7 @@ export const SwotCompass: React.FC = () => {
         'Geringe Markenbekanntheit (< 0,1 % Marktanteil) schrittweise aufbauen',
         'CTO als Single Point of Failure für KI-Scoring Engine organisatorisch entlasten',
       ],
-      borderCol: 'var(--color-error, #FF4D4D)',
+      borderCol: 'var(--color-error)',
       bgCol: 'rgba(255, 77, 77, 0.05)',
     },
     {
@@ -81,7 +81,7 @@ export const SwotCompass: React.FC = () => {
         'Verschärftem Preiskampf im B2B SaaS Einstiegssegment durch klaren Mehrwert standhalten',
         'Mögliche Verschlechterung der Gesamtwirtschaftslage im Maschinenbau beobachten',
       ],
-      borderCol: 'var(--color-accent, #FF9900)',
+      borderCol: 'var(--color-accent)',
       bgCol: 'rgba(255, 153, 0, 0.05)',
     },
   ];
@@ -95,10 +95,10 @@ export const SwotCompass: React.FC = () => {
     id === 'strengths'
       ? 'border-primary'
       : id === 'weaknesses'
-        ? 'border-[var(--color-error,#FF4D4D)]'
+        ? 'border-[var(--color-error)]'
         : id === 'opportunities'
           ? 'border-[var(--cyan-light,var(--color-primary-hover))]'
-          : 'border-[var(--color-accent,#FF9900)]';
+          : 'border-[var(--color-accent)]';
   const quadBgClass = (id: string) =>
     id === 'strengths'
       ? 'bg-[rgba(0,217,198,0.05)]'
@@ -111,10 +111,10 @@ export const SwotCompass: React.FC = () => {
     id === 'strengths'
       ? 'text-primary'
       : id === 'weaknesses'
-        ? 'text-[var(--color-error,#FF4D4D)]'
+        ? 'text-[var(--color-error)]'
         : id === 'opportunities'
           ? 'text-[var(--cyan-light,var(--color-primary-hover))]'
-          : 'text-[var(--color-accent,#FF9900)]';
+          : 'text-[var(--color-accent)]';
 
   return (
     <section

@@ -104,18 +104,23 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 10, right: 16, left: -10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.4} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              vertical={false}
+              stroke="var(--color-border)"
+              opacity={0.4}
+            />
             <XAxis
               dataKey="monthLabel"
               tickLine={false}
-              axisLine={{ stroke: '#475569' }}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              axisLine={{ stroke: 'var(--color-border)' }}
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
               tickFormatter={formatEuroShort}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
               domain={['auto', 'auto']}
             />
             <Tooltip content={<CustomProjectionTooltip />} />
@@ -128,11 +133,11 @@ export const WhatIfProjectionChart: React.FC<WhatIfProjectionChartProps> = ({ da
               type="monotone"
               dataKey="baselineArr"
               name="Baseline Plan-ARR"
-              stroke="#64748b"
+              stroke="var(--color-text-muted)"
               strokeWidth={2}
               strokeDasharray="4 4"
               dot={false}
-              activeDot={{ r: 4, stroke: '#94a3b8' }}
+              activeDot={{ r: 4, stroke: 'var(--color-text-muted)' }}
             />
             <Line
               type="monotone"

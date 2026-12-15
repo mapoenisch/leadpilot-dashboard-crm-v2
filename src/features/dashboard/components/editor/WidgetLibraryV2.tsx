@@ -182,7 +182,7 @@ export function WidgetLibraryV2({
       ref={sheetRef}
       tabIndex={asSheet ? -1 : undefined}
       className={cn(
-        'flex h-full w-[280px] shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-bg-deep,#041110)] select-none',
+        'flex h-full w-[280px] shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-bg-deep)] select-none',
         className,
       )}
     >
@@ -211,7 +211,7 @@ export function WidgetLibraryV2({
       {/* Suche */}
       <div className="p-3 pb-2">
         <div className="relative">
-          <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--color-text-muted,#789a95)]" />
+          <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--color-text-muted)]" />
           <input
             data-testid="library-search-input"
             type="text"

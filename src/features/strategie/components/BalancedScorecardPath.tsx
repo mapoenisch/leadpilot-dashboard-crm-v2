@@ -20,8 +20,16 @@ const STEP_ACCENT: Record<number, { border: string; badge: string; label: string
     badge: 'bg-[var(--color-primary)]',
     label: 'text-[var(--color-primary)]',
   },
-  2: { border: 'border-l-[#38BDF8]', badge: 'bg-[#38BDF8]', label: 'text-[#38BDF8]' },
-  3: { border: 'border-l-[#FFB800]', badge: 'bg-[#FFB800]', label: 'text-[#FFB800]' },
+  2: {
+    border: 'border-l-[var(--chart-cat-6)]',
+    badge: 'bg-[var(--chart-cat-6)]',
+    label: 'text-[var(--chart-cat-6)]',
+  },
+  3: {
+    border: 'border-l-[var(--chart-cat-2)]',
+    badge: 'bg-[var(--chart-cat-2)]',
+    label: 'text-[var(--chart-cat-2)]',
+  },
   4: {
     border: 'border-l-[var(--color-accent)]',
     badge: 'bg-[var(--color-accent)]',
@@ -199,7 +207,7 @@ export const BalancedScorecardPath: React.FC = () => {
                 <div className="flex items-center justify-between flex-wrap gap-[8px]">
                   <div className="flex items-center gap-[8px] flex-wrap">
                     <span
-                      className={`inline-flex items-center justify-center w-[22px] h-[22px] rounded-full text-badge font-extrabold text-[#001A17] ${accent.badge}`}
+                      className={`inline-flex items-center justify-center w-[22px] h-[22px] rounded-full text-badge font-extrabold text-[var(--color-text-inverse)] ${accent.badge}`}
                     >
                       {step.stepNumber}
                     </span>

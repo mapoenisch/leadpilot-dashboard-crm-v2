@@ -18,12 +18,12 @@
   @bottom-left {
     content: 'Vertraulich – nur für berechtigte Empfänger';
     font-size: 8pt;
-    color: #334155;
+    color: var(--print-muted);
   }
   @bottom-right {
     content: 'Seite ' counter(page) ' von ' counter(pages);
     font-size: 8pt;
-    color: #334155;
+    color: var(--print-muted);
   }
 }
 
@@ -33,12 +33,12 @@
   @bottom-left {
     content: 'Vertraulich – nur für berechtigte Empfänger';
     font-size: 8pt;
-    color: #334155;
+    color: var(--print-muted);
   }
   @bottom-right {
     content: 'Seite ' counter(page) ' von ' counter(pages);
     font-size: 8pt;
-    color: #334155;
+    color: var(--print-muted);
   }
 }
 

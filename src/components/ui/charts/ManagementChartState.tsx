@@ -26,7 +26,7 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
   return (
     <div
       data-testid={`management-chart-${type}`}
-      className="box-border flex w-full flex-col items-center justify-center rounded-[6px] border border-dashed border-[rgba(0,217,198,0.15)] bg-[rgba(5,20,19,0.4)] p-[24px] text-center font-[family-name:var(--font-sans,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif)] text-[#8FA3A1]"
+      className="box-border flex w-full flex-col items-center justify-center rounded-[6px] border border-dashed border-[color-mix(in_srgb,var(--color-primary)_15%,transparent)] bg-[color-mix(in_srgb,var(--color-bg-deep)_40%,transparent)] p-[24px] text-center font-[family-name:var(--font-sans,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif)] text-[var(--color-text-muted)]"
       // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (height-Prop des Aufrufers)
       style={{ height: `${height}px` }}
     >
@@ -41,7 +41,7 @@ export const ManagementChartState: React.FC<ManagementChartStateProps> = ({
       </div>
 
       <div
-        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[#FFD4C2]' : 'text-[#E2E8F0]'}`}
+        className={`mb-[4px] text-body-sm font-semibold ${isError ? 'text-[var(--color-error)]' : 'text-[var(--color-text)]'}`}
       >
         {message || defaultMessage}
       </div>

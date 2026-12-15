@@ -114,7 +114,7 @@ export function Checkbox({
         className={cn(checkboxControlVariants({ checked, focused: isFocused, hasDescription }))}
       >
         {checked && (
-          <Check size={13} strokeWidth={3} className="block text-[var(--color-bg-deep,#070d18)]" />
+          <Check size={13} strokeWidth={3} className="block text-[var(--color-bg-deep)]" />
         )}
       </span>
 
