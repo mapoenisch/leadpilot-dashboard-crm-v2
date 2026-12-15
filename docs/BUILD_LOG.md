@@ -23638,3 +23638,29 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 - **P2 (`LocationPage.tsx`, Kontrast der Standort- und Mietdaten):** Die sechs Detailkarten und das Headquarters-Panel behalten ihren fest dunklen Verlauf, während `--color-text`, `--color-text-muted`, `--color-primary` und `--color-primary-hover` im Light-Theme dunkel werden – Adresse, Fläche, Mietvertrag und Mietkosten wurden dadurch unlesbar. **Behoben:** Auf den dauerhaft dunklen Flächen nutzen die Datenwerte und die HQ-Adresse `var(--white)`, Labels `color-mix(in srgb, var(--white) 70%, transparent)` und Akzente (Icons, Tags, Überschriften) `color-mix(in srgb, var(--color-primary) 55%, white)`. Die themeabhängigen Stellen außerhalb der dunklen Flächen bleiben auf Tokens.
 - **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint` (0 Warnungen), `npm run format:check`, `npm run lint:type-scale` (0 Treffer), `npm test` (501/501 Dateien, 3854/3854 Tests), `npm run verify` (Suiten 001–025), `npm run verify:quality-budget` (`inlineStyles:src/` = 0), `VITE_DASHBOARD_PREVIEW=true npm run build` und `npx size-limit` (Initial-JS 163,96 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün. Schutzbereichs-Diff gegen `f35b748f` leer.
+
+## 2026-12-15 — Auftrag 182b: Welle 3 – Chart-Paletten & letzte Rohfarben (Teil b)
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_182B_CHART_PALETTEN.md](auftraege/ANTIGRAVITY_AUFTRAG_182B_CHART_PALETTEN.md) (Teilauftrag, vom Builder geschrieben). Builder: SubQ Savant (OpenCode). Branch: `auftrag-182b-chart-paletten` (Stack auf `cdfe8ad0`, dem Head von 182a). Basis-Commit: `cdfe8ad0`.
+- **Umsetzung:**
+  1. **Token-Fundament:** [global.css](src/styles/global.css) definiert die kategoriale Chart-Palette `--chart-cat-1…8` + `--chart-cat-muted`, die türkise Sequenz `--chart-seq-1…5` (Dark-Werte = bisherige Rohwerte, Light-Werte = tonbewahr abgedunkelt), feste On-Dark-Werte (`--chart-on-dark-*`, u. a. Flächen für Ringaussparung, Topografie-Knoten/-Linien) und eine Print-Palette (`--print-paper/-ink/-muted/-rule`). `--chart-on-dark-*` und `--print-*` werden im Light-Theme bewusst nicht überschrieben.
+  2. **Chart-Theming:** [chartTheme.ts](src/components/ui/chartTheme.ts) bindet `seriesPalette` an die Tokens (9 Slots) und ersetzt die `rgba(0,217,198,…)`-Ableitung durch `color-mix`; [managementChartTheme.ts](src/components/ui/charts/managementChartTheme.ts) ebenso (2 Hex + 6 rgba-Werte).
+  3. **Migration:** 186 rohe Hex in 55 Dateien abgearbeitet – Streu-Fallbacks (`var(--color-x,#hex)`) entfernt, Chart-Serien auf die Palette, dauerhaft dunkle Flächen (Topologie, Location-Karten, Ringaussparung, Kiosk-Print) auf On-Dark-Werte, Print-CSS auf die Print-Palette, Masken `#000` → `black`. `shadeHex` → [shadeColor](src/features/dashboard/components/charts/chartTypes.ts) (color-mix, tokenfähig).
+  4. **Guard:** [checkRawColors.mjs](scripts/checkRawColors.mjs) + [rawColorsBaseline.json](scripts/rawColorsBaseline.json) (42 Treffer in 8 Dateien, ausschließlich Schutzbereich) + [Unit-Test](scripts/__tests__/checkRawColors.vitest.ts) + `npm run lint:raw-colors` + CI-Schritt „Rohfarben-Guard“. Kommentare, `PR #212` und `Ticket #123` sind keine Treffer.
+  5. **Kontrast-Absicherung:** [themeContrast.vitest.ts](src/styles/__tests__/themeContrast.vitest.ts) prüft Palette in Dark und Light (≥ 3:1 gegen die Chart-Fläche, paarweise eindeutig) und AA der On-Dark-Werte auf der Ringfläche.
+  6. **Screenshot-Matrix:** [captureAuftrag182bGateScreenshots.mjs](scripts/captureAuftrag182bGateScreenshots.mjs), Matrix 1440/768/375 × dunkel/hell, 0 px Überlauf, Ergebnis-Matrix in [docs/screenshots/auftrag-182b/README.md](screenshots/auftrag-182b/README.md).
+- **Einschränkung der Sichtprüfung:** Die geschützten App-Views benötigen eine echte Supabase-Organisationssitzung (G45, kein localStorage-Mock); lokal renderbar sind `login` und die Dashboard-Vorschau (`/dashboard-vorschau.html`, Galerie + Editor). Login-Hashes sind vorher/nachher identisch, die Galerie-Hashes weichen erwartungsgemäß ab (Schattierungen sind jetzt Token-Ableitungen statt Rohwerte), die Editor-Vorschau ist bereits im Basis-Stand nicht hash-stabil. Die übrigen Views werden über die Linux-Visual-Baselines geprüft.
+- **Offen:** Linux-Visual-Baselines über `update-visual-baselines.yml` (Remote-Schritt), unabhängiges Review auf GitHub.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npx eslint src --max-warnings 0` (0 Fehler/Warnungen; `npm run lint` über `.` wird lokal von untracked `scratch/*.mjs` gestört – nicht Teil des Repos)
+  - `npm run format:check` (Prettier-konform)
+  - `npm run lint:type-scale` (0 Treffer)
+  - `npm run lint:raw-colors` (Baseline 42 in 8 Dateien, nur Schutzbereich)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, Budgets unverändert)
+  - `npm test` (502/502 Dateien, 3877/3877 Tests)
+  - `npm run verify` (Integritätssuiten 001–025)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS 163,94 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Schutzbereichs-Diff:** `git diff cdfe8ad0 -- src/simulation src/types src/context src/services/data src/features/resources src/features/simulation` ist leer.
+- **Freigabestatus:** Lokal grün; Linux-Baselines und unabhängiges Review auf GitHub offen.
