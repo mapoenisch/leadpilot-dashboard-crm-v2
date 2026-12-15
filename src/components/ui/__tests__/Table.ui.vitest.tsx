@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Table, Column } from '../Table';
 
@@ -48,5 +48,62 @@ describe('Table', () => {
       fireEvent.mouseEnter(tr);
       expect(tr.getAttribute('style')).toBeNull();
     }
+  });
+
+  it('sortiert kontrolliert über aria-sort und meldet asc → desc → aufheben', () => {
+    const onSortChange = vi.fn();
+    const sortColumns: Column<TestRow>[] = [
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'amount', label: 'Betrag' },
+    ];
+    const { rerender } = render(
+      <Table columns={sortColumns} rows={rows} onSortChange={onSortChange} sort={null} />,
+    );
+
+    const header = screen.getByRole('columnheader', { name: /Name/ });
+    expect(header).toHaveAttribute('aria-sort', 'none');
+    fireEvent.click(screen.getByRole('button', { name: /Name/ }));
+    expect(onSortChange).toHaveBeenLastCalledWith({ key: 'name', direction: 'asc' });
+
+    rerender(
+      <Table
+        columns={sortColumns}
+        rows={rows}
+        onSortChange={onSortChange}
+        sort={{ key: 'name', direction: 'asc' }}
+      />,
+    );
+    expect(header).toHaveAttribute('aria-sort', 'ascending');
+    fireEvent.click(screen.getByRole('button', { name: /Name/ }));
+    expect(onSortChange).toHaveBeenLastCalledWith({ key: 'name', direction: 'desc' });
+
+    rerender(
+      <Table
+        columns={sortColumns}
+        rows={rows}
+        onSortChange={onSortChange}
+        sort={{ key: 'name', direction: 'desc' }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Name/ }));
+    expect(onSortChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it('zeigt Zeilen-Aktionen, Ergebniszähler und Pagination', () => {
+    render(
+      <Table
+        columns={columns}
+        rows={rows}
+        rowActions={(row) => <button type="button">Bearbeiten {row.name}</button>}
+        resultCount={2}
+        totalCount={5}
+        pagination={<nav aria-label="Pagination">Seite 1</nav>}
+      />,
+    );
+
+    expect(screen.getByRole('columnheader', { name: 'Aktionen' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Bearbeiten Kunde A' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('2 von 5 Einträgen');
+    expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument();
   });
 });

@@ -19,6 +19,8 @@ import {
   ConfirmActionModal,
   ForbiddenView,
 } from '../components/InvitationForm';
+import { PageShell } from '@/components/layout/PageShell';
+import { DataState } from '@/components/ui/DataState';
 
 export function MembersPage() {
   const { session, isLoading: isOrgLoading } = useOrganization();
@@ -65,11 +67,9 @@ export function MembersPage() {
 
   if (isOrgLoading) {
     return (
-      <section aria-label="Mitgliederverwaltung" className="p-[var(--space-6)]">
-        <div className="text-sm text-[var(--color-text-muted)] animate-pulse">
-          Lade Organisationsdaten...
-        </div>
-      </section>
+      <PageShell title="Mitgliederverwaltung" eyebrow="Administration" testId="members-page">
+        <DataState status="loading" loadingText="Lade Organisationsdaten..." skeletonRows={4} />
+      </PageShell>
     );
   }
 
@@ -259,18 +259,15 @@ export function MembersPage() {
     },
   ];
 
-  return (
-    <section
-      aria-label="Mitgliederverwaltung"
-      className="p-[var(--space-6)] flex flex-col gap-[var(--space-6)] max-w-[1200px] mx-auto"
-    >
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-text m-0">Mitgliederverwaltung</h1>
-        <p className="text-sm text-[var(--color-text-muted)] m-0">
-          Verwalten Sie aktive Benutzer, Rollen und ausstehende Einladungen Ihrer Organisation.
-        </p>
-      </header>
+  const pendingInvitations = invitations.filter((i) => i.status === 'pending');
 
+  return (
+    <PageShell
+      title="Mitgliederverwaltung"
+      eyebrow="Administration"
+      description="Verwalten Sie aktive Benutzer, Rollen und ausstehende Einladungen Ihrer Organisation."
+      testId="members-page"
+    >
       {errorMessage && (
         <div
           role="alert"
@@ -351,10 +348,11 @@ export function MembersPage() {
           </p>
         </div>
         <Table
-          rows={invitations.filter((i) => i.status === 'pending')}
+          rows={pendingInvitations}
           columns={invitationColumns}
           emptyText="Keine Einladungen vorhanden."
           ariaLabel="Einladungstabelle"
+          resultCount={pendingInvitations.length}
         />
       </section>
 
@@ -406,7 +404,7 @@ export function MembersPage() {
           <strong className="text-primary">{revokeTarget?.email}</strong> widerrufen?
         </p>
       </ConfirmActionModal>
-    </section>
+    </PageShell>
   );
 }
 

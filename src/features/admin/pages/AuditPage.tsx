@@ -3,6 +3,8 @@
 // und sicherem Detail-Modal (kein Secret, kein PII).
 import { useEffect, useState, useCallback } from 'react';
 import { useOrganization } from '@/auth/organizationContext';
+import { PageShell } from '@/components/layout/PageShell';
+import { DataState } from '@/components/ui/DataState';
 import {
   auditService,
   AuditServiceError,
@@ -151,11 +153,9 @@ export function AuditPage() {
 
   if (isOrgLoading) {
     return (
-      <section aria-label="Audit-Log" className="p-[var(--space-6)]">
-        <div className="text-sm text-[var(--color-text-muted)] animate-pulse">
-          Lade Organisationsdaten...
-        </div>
-      </section>
+      <PageShell title="Audit-Log" eyebrow="Administration" testId="audit-page">
+        <DataState status="loading" loadingText="Lade Organisationsdaten..." skeletonRows={4} />
+      </PageShell>
     );
   }
 
@@ -164,17 +164,15 @@ export function AuditPage() {
   }
 
   return (
-    <section aria-label="Audit-Log" className="p-[var(--space-6)]">
+    <PageShell
+      title="Audit-Log"
+      eyebrow="Administration"
+      description="Unveränderliches Protokoll sicherheitsrelevanter Ereignisse der Organisation."
+      testId="audit-page"
+    >
       {selectedEntry && (
         <DetailModal entry={selectedEntry} onClose={() => setSelectedEntry(null)} />
       )}
-
-      <div className="mb-[var(--space-6)]">
-        <h1 className="font-display text-xl font-bold text-text">Audit-Log</h1>
-        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Unveränderliches Protokoll sicherheitsrelevanter Ereignisse der Organisation.
-        </p>
-      </div>
 
       {/* Filter */}
       <div
@@ -296,6 +294,6 @@ export function AuditPage() {
           </tbody>
         </table>
       </div>
-    </section>
+    </PageShell>
   );
 }

@@ -9,6 +9,7 @@ import { ForbiddenView } from '../components/InvitationForm';
 import { useDashboardAlarms } from '@/features/dashboard/hooks/useDashboardAlarms';
 import { AlarmWorkerBanner } from '@/features/dashboard/components/alarms/AlarmWorkerBanner';
 import { useModalA11y } from '@/features/dashboard/components/editor/versions/useModalA11y';
+import { PageShell } from '@/components/layout/PageShell';
 import type { OrganizationAlarmRuleItem } from '@/features/dashboard/services/dashboardAlarmService';
 
 export function AdminAlarmsPage() {
@@ -100,20 +101,12 @@ export function AdminAlarmsPage() {
   };
 
   return (
-    <div data-testid="admin-alarms-page" className="space-y-6 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between border-b border-border pb-4">
-        <div>
-          <h1 className="m-0 text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Bell className="h-5 w-5 text-primary" />
-            Alarm-Verwaltung (Organisation)
-          </h1>
-          <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-            Übersicht aller aktiven und pausierten Alarmregeln der Organisation sowie Übernahme
-            verwaister Regeln.
-          </p>
-        </div>
-      </div>
-
+    <PageShell
+      title="Alarm-Verwaltung (Organisation)"
+      eyebrow="Administration"
+      description="Übersicht aller aktiven und pausierten Alarmregeln der Organisation sowie Übernahme verwaister Regeln."
+      testId="admin-alarms-page"
+    >
       {/* Ausfallhinweis */}
       <AlarmWorkerBanner />
 
@@ -319,7 +312,7 @@ export function AdminAlarmsPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
 

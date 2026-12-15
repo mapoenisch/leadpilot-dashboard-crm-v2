@@ -23737,3 +23737,26 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **`e2e/a11y.spec.ts` – `label-content-name-mismatch` blieb trotz passendem `aria-label`:** Axe verkettet benachbarte Textknoten ohne Trennzeichen; aus „Schnellsuche“ + „Strg+K“ wurde `SchnellsucheStrg+K` (Token `schnellsuchestrg`). **Behoben:** explizites Leerzeichen zwischen Label und `<kbd>` in [Header.tsx](src/components/layout/Header.tsx).
 - **Zusätzlich im Palette-Dialog gefunden:** Der „Esc“-Button hat sichtbaren Text „Esc“, sein `aria-label` enthielt ihn aber nicht (`Schnellsuche schließen`). **Behoben:** `Esc – Schnellsuche schließen` in [CommandPalette.tsx](src/components/layout/CommandPalette.tsx).
 - **Verifikation:** vollständiger Axe-Lauf (alle Regeln, Chromium, Linux-Plattform simuliert) über die drei Harness-Szenarien: 0 Verstöße; Harness 18 Screenshots, 0 px Überlauf. `npx tsc --noEmit`, `npm run lint`, Style-Guards, Prettier, Quality-Budget, `npm test -- --maxWorkers=4` (505/505 Testdateien, 3893/3893 Tests), `npm run verify` (Suiten 001–025), Build und `npx size-limit` (164,07 kB / 180 kB) grün.
+
+## 2026-12-16 — Auftrag 184: Welle 5 – Seiten-Grammatik & Daten-Komponenten
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_184_SEITEN_GRAMMATIK_DATEN_KOMPONENTEN.md](auftraege/ANTIGRAVITY_AUFTRAG_184_SEITEN_GRAMMATIK_DATEN_KOMPONENTEN.md) (Builder: SubQ Savant (OpenCode)). Branch: `auftrag-184-seiten-grammatik-daten-komponenten` ab `origin/main` `1b7e9254`. Basis-Commit: `1b7e9254`.
+- **Umsetzung:**
+  1. **Gemeinsame Seiten-Grammatik:** Neue [PageShell.tsx](src/components/layout/PageShell.tsx) rendert `pk-page`-Container + `PageHero` mit genau einer h1 (per `aria-labelledby` verknüpft) und optionalen Aktionen. [PageHero.tsx](src/components/pageKit/PageHero.tsx) bekam `actions`, `titleId`, ein optionales `eyebrow` und den Schalter `glossary` (Standard `true`; die 32 Inhaltsseiten bleiben unverändert). Acht Arbeitsseiten migriert: Mitgliederverwaltung, Dashboard-Teams, Audit-Log, Systemdiagnose, Alarm-Verwaltung, Umstellung vorbereiten, Dashboard-Alarme und Datenbasis. Dabei entfiel die doppelte Seiten-Padding-Schicht (das Layout liefert bereits `padding`) und die `text-white`-Überschriften auf Dashboard-Teams/Admin-Alarmen (im hellen Theme unlesbar) wurden durch Tokens ersetzt.
+  2. **DataState-Aufwertung:** [DataState.tsx](src/components/ui/DataState.tsx) zeigt beim Laden Skeleton-Zeilen (status-Text bleibt für Screenreader erhalten), einen strukturierten Leerzustand mit optionalem Titel und Aktion (`emptyAction`) sowie den Fehlerzustand mit der `Button`-Komponente, Titel (`errorTitle`) und Retry. Alle bisherigen Props und Standardtexte bleiben gültig (37 Aufrufer unverändert lauffähig).
+  3. **Table-Vervollständigung:** [Table.tsx](src/components/ui/Table.tsx) unterstützt optionale Sortierung (`sort`/`onSortChange`, Kopf als Button, `aria-sort` `ascending`/`descending`/`none`, Wechsel asc → desc → aufheben), Zeilen-Aktionen (`rowActions` inkl. eigenem Kopf), Ergebniszähler (`resultCount`/`totalCount`), einen Pagination-Slot sowie `text-meta`-Kopfzeilen; Spalten können ausgerichtet werden. Die Mitgliederverwaltung zeigt den Zähler an der Einladungstabelle.
+  4. **WebP-Bildseiten-Rückweg geklärt (kein Rückbau):** Aktiv ist `PAGE_PRESENTATION = 'html'` mit `HTML_PAGES` = allen 32 Seiten. Der Rückweg ist ein Schalter in [pagePresentation.ts](src/config/pagePresentation.ts) und hält `imagePage` (32 Zuordnungen), 38 WebP-Dateien (~5,8 MB in `public/assets`) sowie die Wellen-Tests g93–g103 und die g104-Abschlusssuite am Leben. Ein Rückbau wäre ein eigener Auftrag mit Daten-/Testmigration; laut Roadmap ist er eine offene Richtungsentscheidung von Marc. In 184 wird nichts entfernt.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler / 0 Warnungen)
+  - `npm run lint:type-scale` (0 Treffer)
+  - `npm run lint:raw-colors` (Baseline 42 in 8 Dateien, keine neuen)
+  - `npm run format:check` (Prettier-konform)
+  - `npm run verify:quality-budget` (alle Budgets eingehalten)
+  - `npm test -- --maxWorkers=4` (507/507 Testdateien, 3901/3901 Tests)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS 164,17 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Screenshot-/A11y-Gate:** [docs/screenshots/auftrag-184/README.md](screenshots/auftrag-184/README.md) – 42 Nachher-Screenshots (7 migrierte Seiten × 1440/768/375 px × Dunkel/Hell) gegen den Vorher-Stand `1b7e9254`, 0 px horizontaler Überlauf, 0 neue WCAG-A/AA-Verstöße (bestehende Kontrastbefunde auf Audit-Log/Systemdiagnose unverändert).
+- **Schutzbereichs-Diff:** `git diff 1b7e9254 -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Offen / CI-Hinweis:** Durch die Hero-Umstellung der migrierten Seiten weichen die Linux-Baselines in `e2e/visual.spec.ts` erwartet ab und müssen nach PR-Eröffnung über `update-visual-baselines.yml` aktualisiert werden; unabhängiges Review auf GitHub offen.

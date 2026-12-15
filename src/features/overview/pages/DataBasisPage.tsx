@@ -1,5 +1,6 @@
 import React from 'react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { PageShell } from '@/components/layout/PageShell';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { ManagementChartState } from '@/components/ui/charts/ManagementChartState';
@@ -35,10 +36,9 @@ function statusBadgeVariant(status: CrmSourceHealth): 'mint' | 'cyan' | 'orange'
 // frühere `div` ein Blockelement ohne Eigenstil — die Darstellung bleibt gleich.
 function DataBasisShell({ children, testId }: { children: React.ReactNode; testId?: string }) {
   return (
-    <section data-testid={testId} aria-labelledby="data-basis-title">
-      <h1 id="data-basis-title">Datenbasis</h1>
+    <PageShell title="Datenbasis" eyebrow="Übersicht" testId={testId} titleId="data-basis-title">
       {children}
-    </section>
+    </PageShell>
   );
 }
 
