@@ -2,15 +2,12 @@
 
 LeadPilot Dashboard-CRM ist ein React-basiertes Echtzeit-Dashboard fuer das fiktive Unternehmen LeadPilot. Es verbindet CRM-Ansichten, Organisationsverwaltung, Systemdiagnose und eine reproduzierbare Simulationsumgebung.
 
-> Die kleingeschriebene Datei `readme.md` im Projektstamm gehoert zum separaten Design-Skill. Diese `README.md` dokumentiert ausschliesslich die Anwendung und ihren Entwicklungsablauf.
-
 ## Technischer Stand
 
 - React 18, TypeScript, Vite und Tailwind CSS
 - Supabase fuer Authentifizierung, Mandantentrennung und Datenzugriff
 - Vitest, Playwright, pgTAP und Deno fuer die Verifikation
-- Letzter veröffentlichter Stand: [v3.1.0](docs/releases/V3.1.0.md)
-- Nächster Release: [v4.0.0 mit Dashboard-Editor V2](docs/releases/V4.0.0.md)
+- Letzter veröffentlichter Stand: [v4.0.0 mit Dashboard-Editor V2](docs/releases/V4.0.0.md)
 
 Die verbindliche Architektur und der aktuelle Umsetzungsstand stehen in [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md), [BUILD_PLAN.md](BUILD_PLAN.md) und [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
 
