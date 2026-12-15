@@ -53,6 +53,9 @@ jobs:
       # Auftrag 182 / Welle 3: arbiträre text-[Npx]-Größen (Bestandsschutz-Baseline).
       - name: Typo-Skalen-Guard
         run: npm run lint:type-scale
+      # Auftrag 182b / Welle 3: rohe Hex-Farben (Bestandsschutz-Baseline, nur Schutzbereich).
+      - name: Rohfarben-Guard
+        run: npm run lint:raw-colors
       # G65 (Auftrag 067S, Spec §21): Produktionsabhängigkeiten nur mit erlaubten Lizenzen.
       - name: Third-Party-License-Check
         run: npm run verify:licenses
