@@ -41,8 +41,15 @@ export type DepthBarChartProps = TimeDepthChartProps;
 /**
  * Anteilsfarben für Ring, Kreis und Legende: eine Türkis-Abstufung wie die Säulen (Entscheidung Marc,
  * 02.10.2026). Der größte Anteil ist am hellsten; auch der dunkelste Ton hält mindestens 3:1 zur Karte.
+ * Auftrag 182b: Werte liegen als Tokens in global.css (--chart-seq-1 … --chart-seq-5, dark + light).
  */
-export const SERIES_COLORS = ['#6BF3EE', '#1FDCD0', '#12B9AF', '#159C96', '#1E7F7C'] as const;
+export const SERIES_COLORS = [
+  'var(--chart-seq-1)',
+  'var(--chart-seq-2)',
+  'var(--chart-seq-3)',
+  'var(--chart-seq-4)',
+  'var(--chart-seq-5)',
+] as const;
 
 /**
  * Farbe je Eintrag nach Anteilsgröße: der größte Wert bekommt den hellsten Ton, unabhängig von der
@@ -59,15 +66,12 @@ export function shareColors(values: readonly number[]): string[] {
   return colors;
 }
 
-/** Mischt eine Hex-Farbe mit Schwarz (t < 0) oder Weiß (t > 0); |t| zwischen 0 und 1. */
-export function shadeHex(hex: string, t: number): string {
-  const target = t < 0 ? 0 : 255;
-  const amount = Math.min(1, Math.abs(t));
-  const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
-  return `#${channels
-    .map((value) => Math.round(value + (target - value) * amount))
-    .map((value) => value.toString(16).padStart(2, '0'))
-    .join('')}`;
+/** Mischt eine Farbe (Hex oder CSS-Token) mit Schwarz (t < 0) oder Weiß (t > 0); |t| zwischen 0 und 1. */
+export function shadeColor(color: string, t: number): string {
+  if (t === 0) return color;
+  const target = t < 0 ? 'black' : 'white';
+  const amount = Math.round(Math.min(1, Math.abs(t)) * 100);
+  return `color-mix(in srgb, ${color} ${100 - amount}%, ${target})`;
 }
 
 /**

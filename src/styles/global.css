@@ -127,6 +127,49 @@
   --color-warning: var(--orange);
   --color-warning-soft: var(--orange-a14);
 
+  /* Auftrag 182b / Welle 3: kategoriale Chart-Palette. Dark-Werte sind exakt die
+     bisher roh verwendeten Diagrammfarben (kein visueller Wechsel im dunklen Theme);
+     Light-Werte sind tonbewahre, abgedunkelte Ableitungen für die hellen Flächen. */
+  --chart-cat-1: #00d9c6; /* Cyan – Marke */
+  --chart-cat-2: #ffb800; /* Amber */
+  --chart-cat-3: #ff7a3d; /* Orange */
+  --chart-cat-4: #ff4d4d; /* Koralle / Rot */
+  --chart-cat-5: #10b981; /* Grün */
+  --chart-cat-6: #38bdf8; /* Blau */
+  --chart-cat-7: #8b5cf6; /* Violett */
+  --chart-cat-8: #ec4899; /* Pink */
+  --chart-cat-muted: #94a3b8; /* Neutral für Sekundärserien */
+
+  /* Auftrag 182b: türkise Sequenz-Abstufung für Anteilsflächen (Ring/Kreis/Legende,
+     Heatmap). Reihenfolge hell → dunkel, Dark-Werte = bisherige Rohwerte. */
+  --chart-seq-1: #6bf3ee;
+  --chart-seq-2: #1fdcd0;
+  --chart-seq-3: #12b9af;
+  --chart-seq-4: #159c96;
+  --chart-seq-5: #1e7f7c;
+
+  /* Auftrag 182b: feste Werte für dauerhaft dunkle Flächen (Kiosk, Print-Screen,
+     Tooltips, Topologie, Ringaussparung). Theme-abhängige Tokens werden im
+     Light-Theme dunkel und sind dort unlesbar (Reviews #251, Runden 2/3/5/6). */
+  --chart-on-dark-text: #ffffff;
+  --chart-on-dark-muted: color-mix(in srgb, #ffffff 62%, transparent);
+  --chart-on-dark-accent: #7cefe6;
+  --chart-on-dark-warning: #ffb800;
+  --chart-on-dark-danger: #ff7a7e;
+  /* Ringaussparung / Segmentfugen der Tiefen-Diagramme: in beiden Themes dunkel. */
+  --chart-on-dark-surface: #061615;
+  --chart-on-dark-surface-raised: #0b2624;
+  --chart-on-dark-surface-deep: #020a0a;
+  /* Knotenflächen und Verbindungslinien der dunklen Topografie. */
+  --chart-on-dark-node: #141e26;
+  --chart-on-dark-line: #004d40;
+
+  /* Auftrag 182b: Papier-Palette für den Print-Report (weißes Papier statt Screen). */
+  --print-paper: #ffffff;
+  --print-ink: #0f172a;
+  --print-muted: #334155;
+  --print-rule: #cbd5e1;
+
   /* Typography */
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -239,6 +282,26 @@
   --shadow-glow-cyan: 0 0 24px rgba(0, 217, 198, .25);
   --shadow-glow-cyan-strong: 0 0 40px rgba(0, 217, 198, .30);
   --shadow-glow-orange: 0 0 20px rgba(255, 122, 61, .22);
+  /* Auftrag 182b: kategoriale Chart-Palette im hellen Theme – gleiche Farbtöne,
+     abgedunkelt für ≥ 3:1 gegen die hellen Chart-Flächen (Kontrast-Test).
+     --chart-on-dark-* und --print-* bleiben absichtlich unverändert: Sie gelten
+     auf dauerhaft dunklen Flächen bzw. Papier, unabhängig vom UI-Theme. */
+  --chart-cat-1: #006057;
+  --chart-cat-2: #8a5a00;
+  --chart-cat-3: #942e00;
+  --chart-cat-4: #a40005;
+  --chart-cat-5: #11603d;
+  --chart-cat-6: #075985;
+  --chart-cat-7: #5b21b6;
+  --chart-cat-8: #9d174d;
+  --chart-cat-muted: #454e58;
+  /* Auftrag 182b: Sequenz-Abstufung im hellen Theme – gleiche Ordnung (hell → dunkel),
+     alle Stufen ≥ 3:1 gegen die hellen Flächen. */
+  --chart-seq-1: #0d9488;
+  --chart-seq-2: #0f766e;
+  --chart-seq-3: #115e59;
+  --chart-seq-4: #134e4a;
+  --chart-seq-5: #0f3c39;
 }
 
 @layer base {

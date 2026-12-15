@@ -11,7 +11,7 @@ import {
   ScrollableChart,
   useActiveDatum,
 } from './ChartReadout';
-import { CHART_VIEWBOX, shareColors, shadeHex } from './chartTypes';
+import { CHART_VIEWBOX, shareColors, shadeColor } from './chartTypes';
 import type { DepthChartProps } from './chartTypes';
 import { donutSegments, formatDe, shortenLabel, summarizeSeries } from './depthGeometry';
 
@@ -22,17 +22,18 @@ const RING_GEOMETRY = { cx: 180, cy: 136, outer: 104, inner: 66 };
 // Kreis: gleiche Lage, nur ohne Aussparung.
 const PIE_GEOMETRY = { ...RING_GEOMETRY, inner: 0 };
 // Fugenfarbe wie der Kartenhintergrund: trennt die Segmente sichtbar.
-const GAP = '#061615';
+// Auftrag 182b: Die Ringfläche ist in beiden Themes dunkel – fester On-Dark-Wert statt Theme-Token.
+const GAP = 'var(--chart-on-dark-surface)';
 
 /** Verlaufsstopps je Segment: innen abgedunkelt, Mitte Grundfarbe, helle Lichtkante außen. */
 // Der Kreis hat keine Aussparung: Die Mitte wird nur leicht abgedunkelt, sonst wirkt sie trüb.
 function bevelStops(color: string, innerRatio: number) {
   return [
-    { offset: innerRatio, color: shadeHex(color, innerRatio > 0 ? -0.55 : -0.3) },
-    { offset: innerRatio + (1 - innerRatio) * 0.3, color: shadeHex(color, -0.2) },
+    { offset: innerRatio, color: shadeColor(color, innerRatio > 0 ? -0.55 : -0.3) },
+    { offset: innerRatio + (1 - innerRatio) * 0.3, color: shadeColor(color, -0.2) },
     { offset: 0.84, color },
-    { offset: 0.95, color: shadeHex(color, 0.35) },
-    { offset: 1, color: shadeHex(color, 0.1) },
+    { offset: 0.95, color: shadeColor(color, 0.35) },
+    { offset: 1, color: shadeColor(color, 0.1) },
   ];
 }
 
@@ -51,7 +52,7 @@ export function Depth3dDonutChart({
   const [active, setActive] = useActiveDatum(data);
   const segments = useMemo(() => donutSegments(data, GEOMETRY), [data, GEOMETRY]);
   const colors = useMemo(() => shareColors(data.map((entry) => entry.value)), [data]);
-  const colorOf = (index: number) => colors[index] ?? '#1E7F7C';
+  const colorOf = (index: number) => colors[index] ?? 'var(--chart-seq-5)';
   const total = data.reduce((sum, entry) => sum + entry.value, 0);
   const glow = `${idPrefix}-ring-glow`;
   const sheen = `${idPrefix}-ring-sheen`;
@@ -104,12 +105,12 @@ export function Depth3dDonutChart({
             >
               <stop offset="0%" stopColor="var(--color-text)" stopOpacity="0.22" />
               <stop offset="50%" stopColor="var(--color-text)" stopOpacity="0" />
-              <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="black" stopOpacity="0.22" />
             </linearGradient>
             <radialGradient id={hole} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#0b2624" />
-              <stop offset="85%" stopColor="#061615" />
-              <stop offset="100%" stopColor="#020a0a" />
+              <stop offset="0%" stopColor="var(--chart-on-dark-surface-raised)" />
+              <stop offset="85%" stopColor="var(--chart-on-dark-surface)" />
+              <stop offset="100%" stopColor="var(--chart-on-dark-surface-deep)" />
             </radialGradient>
           </defs>
           {/* Dezentes Leuchten hinter dem Ring. */}
