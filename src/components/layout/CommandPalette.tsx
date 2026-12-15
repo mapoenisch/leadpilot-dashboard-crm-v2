@@ -169,13 +169,18 @@ export function CommandPalette({
       const selected = flatItems[activeIndex];
       if (selected) {
         e.preventDefault();
-        executeItem(selected);
+        // Beide Ausführungswege (Maus und Tastatur) laufen über denselben
+        // Button-Klick, damit der Navigationsschutz (data-leave-guard) greift.
+        optionRefs.current[selected.id]?.click();
       }
     }
   };
 
   const activeItem = flatItems[activeIndex];
   const activeOptionId = activeItem ? `${baseId}-opt-${activeItem.id}` : undefined;
+  // Navigationsschutz: markierte Buttons fängt `useInAppLinkGuard` ab, bevor die
+  // Route wechselt. Dieselbe Route (kein Unmount) braucht keine Rückfrage.
+  const currentPath = typeof window === 'undefined' ? '' : window.location.pathname;
 
   let runningIndex = 0;
 
@@ -294,6 +299,7 @@ export function CommandPalette({
                         role="option"
                         aria-selected={isSelected}
                         tabIndex={-1}
+                        data-leave-guard={item.path && item.path !== currentPath ? '' : undefined}
                         data-testid={`command-palette-option-${item.id}`}
                         onMouseEnter={() => setActiveIndex(currentIdx)}
                         onClick={() => executeItem(item)}

@@ -10,6 +10,8 @@ export interface ModalProps {
   children: React.ReactNode;
   footer?: React.ReactNode;
   maxWidth?: string;
+  /** Overlay-Ebene (Standard 1000). 1070, wenn der Dialog über der Command Palette (1060) liegen muss. */
+  zIndex?: 1000 | 1070;
 }
 
 // maxWidth ist ein offener String-Prop: alle im Repo vorkommenden Werte sind
@@ -20,6 +22,11 @@ const MODAL_MAX_WIDTHS: Record<string, string> = {
   '960px': 'max-w-[min(960px,calc(100vw-2rem))]',
   '1000px': 'max-w-[min(1000px,calc(100vw-2rem))]',
   '1100px': 'max-w-[min(1100px,calc(100vw-2rem))]',
+};
+
+const MODAL_Z_INDEXES: Record<NonNullable<ModalProps['zIndex']>, string> = {
+  1000: 'z-[1000]',
+  1070: 'z-[1070]',
 };
 
 const modalDialogVariants = cva(
@@ -34,6 +41,7 @@ export function Modal({
   children,
   footer,
   maxWidth,
+  zIndex = 1000,
 }: ModalProps) {
   const generatedId = useId();
   const titleId = customTitleId || `modal-title-${generatedId.replace(/:/g, '')}`;
@@ -125,7 +133,12 @@ export function Modal({
   // Rolle. Klick und Tastatur (nativ) schließen, Escape läuft zusätzlich
   // über den window-Keydown-Listener, Fokus bleibt im Dialog (Trap + Restore).
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 box-border">
+    <div
+      className={cn(
+        'fixed inset-0 flex items-center justify-center p-4 box-border',
+        MODAL_Z_INDEXES[zIndex],
+      )}
+    >
       <button
         type="button"
         data-testid="modal-overlay"

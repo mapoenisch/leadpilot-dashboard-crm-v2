@@ -44,6 +44,9 @@ export function UnsavedChangesDialog(props: UnsavedChangesDialogProps) {
       onClose={stay}
       title="Ungespeicherte Änderungen"
       maxWidth="600px"
+      // Über der Command Palette (1060): Die Rückfrage kann aus der Palette heraus
+      // ausgelöst werden und muss dort sichtbar sein.
+      zIndex={1070}
       footer={
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" disabled={props.locked} onClick={stay}>
