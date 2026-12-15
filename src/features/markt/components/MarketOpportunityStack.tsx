@@ -64,7 +64,7 @@ export const MarketOpportunityStack: React.FC = () => {
       detailContext: rowLeadPilot[1],
       secondaryLabel: 'Segmentfokus',
       secondaryValue: leadpilotFokus,
-      color: 'var(--cyan-light, #7CEFE6)',
+      color: 'var(--cyan-light, var(--color-primary-hover))',
       accentBg: 'rgba(124, 239, 230, 0.06)',
       accentBorder: 'rgba(124, 239, 230, 0.28)',
     },
@@ -89,7 +89,7 @@ export const MarketOpportunityStack: React.FC = () => {
     idx === 0
       ? 'text-primary'
       : idx === 1
-        ? 'text-[var(--cyan-light,#7CEFE6)]'
+        ? 'text-[var(--cyan-light,var(--color-primary-hover))]'
         : 'text-[var(--color-accent,#FF9900)]';
   const layerBgClass = (idx: number) =>
     idx === 0

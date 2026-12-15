@@ -13,10 +13,10 @@ type Theme = 'dark' | 'light';
 function PatternSection(props: { id: string; title: string; hint: string; children: ReactNode }) {
   return (
     <section aria-labelledby={props.id} className="flex flex-col gap-3">
-      <h2 id={props.id} className="m-0 text-[18px] font-semibold [overflow-wrap:anywhere]">
+      <h2 id={props.id} className="m-0 text-dash-title font-semibold [overflow-wrap:anywhere]">
         {props.title}
       </h2>
-      <p className="m-0 max-w-[720px] text-[13px] text-[var(--color-text-muted)]">{props.hint}</p>
+      <p className="m-0 max-w-[720px] text-body-sm text-[var(--color-text-muted)]">{props.hint}</p>
       {props.children}
     </section>
   );
@@ -37,10 +37,10 @@ export function DesignPatternPreview() {
         <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
           Paket D · Designmuster zur Sichtabnahme
         </p>
-        <h1 className="m-0 text-[24px] font-semibold [overflow-wrap:anywhere]">
+        <h1 className="m-0 text-kpi font-semibold [overflow-wrap:anywhere]">
           Ruhige Weiterentwicklung mit 3D-Tiefe
         </h1>
-        <p className="m-0 max-w-[720px] text-[13px] text-[var(--color-text-muted)]">
+        <p className="m-0 max-w-[720px] text-body-sm text-[var(--color-text-muted)]">
           Bestehende Farben, Schriften und 3D-Diagramme. Jedes Muster zeigt Normalfall, langen
           Titel, Fehler und fehlende Daten. Werte aus dem Faktenblatt v1.2.
         </p>

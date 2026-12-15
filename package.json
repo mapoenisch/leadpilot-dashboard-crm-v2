@@ -28,6 +28,7 @@
     "verify:v23:readiness": "tsx scripts/verifyV23ReleaseReadiness.ts",
     "accept:v23": "node scripts/runV23Acceptance.mjs",
     "lint": "eslint . --max-warnings 0",
+    "lint:type-scale": "node scripts/checkTypeScale.mjs",
     "lint:report": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\""

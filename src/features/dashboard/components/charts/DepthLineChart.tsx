@@ -226,7 +226,7 @@ export function DepthLineChart({
                     cx={point.x}
                     cy={point.y}
                     r={active === point.index ? 5 : 3}
-                    fill={active === point.index ? '#ffffff' : THEME.darkSurface}
+                    fill={active === point.index ? 'var(--color-text)' : THEME.darkSurface}
                     stroke={THEME.primary}
                     strokeWidth="1.8"
                   />
@@ -334,7 +334,7 @@ export function DepthLineChart({
               : 'kein Zeitpunkt gewählt'
           }
           onChange={(event) => handleSelect(Number(event.target.value), true)}
-          className="min-w-0 flex-1 accent-[#00d9c6]"
+          className="min-w-0 flex-1 accent-[var(--color-primary)]"
         />
       </label>
     </div>

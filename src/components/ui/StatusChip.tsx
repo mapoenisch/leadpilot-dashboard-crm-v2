@@ -24,7 +24,7 @@ const statusChipVariants = cva(
         neutral: 'border-border text-[var(--color-text-muted)] bg-[rgba(255,255,255,0.03)]',
       },
       size: {
-        sm: 'px-[8px] py-[3px] text-[11px]',
+        sm: 'px-[8px] py-[3px] text-badge',
         md: 'px-[10px] py-[4px] text-xs',
       },
     },

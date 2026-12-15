@@ -6,7 +6,7 @@ export const HEADCOUNT = {
       {
         label: 'FTE (Full-Time Equivalent)',
         data: [4.0, 5.0, 6.0, 8.0, 8.5, 9.0, 9.5, 10.0],
-        color: '#00D9C6',
+        color: 'var(--color-primary)',
       },
     ],
   },

@@ -79,8 +79,18 @@ export const CHART_PRODUKT = {
   type: 'line' as const,
   labels: ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25'],
   datasets: [
-    { label: 'Aktivierungsrate (%)', data: [49, 53, 56, 58], color: '#00D9C6', fill: true },
-    { label: 'KI-Scoring-Nutzung (%)', data: [38, 41, 44, 47], color: '#FF7A3D', fill: false },
+    {
+      label: 'Aktivierungsrate (%)',
+      data: [49, 53, 56, 58],
+      color: 'var(--color-primary)',
+      fill: true,
+    },
+    {
+      label: 'KI-Scoring-Nutzung (%)',
+      data: [38, 41, 44, 47],
+      color: 'var(--color-accent)',
+      fill: false,
+    },
   ],
 };
 
@@ -95,7 +105,12 @@ export const CHART_CHURN = {
   datasets: [
     {
       data: [8, 5, 2, 2],
-      colors: ['#FF7A3D', '#FF9A66', '#00D9C6', '#A7B0BA'],
+      colors: [
+        'var(--color-accent)',
+        'var(--color-accent-hover)',
+        'var(--color-primary)',
+        'var(--color-text-muted)',
+      ],
     },
   ],
 };

@@ -40,13 +40,13 @@ export function ChartFrame({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-[1_1_200px]">
           <div className="flex flex-wrap items-center gap-[8px]">
-            <h3 className="m-0 font-display text-[15px] font-semibold tracking-[-0.01em] text-text">
+            <h3 className="m-0 font-display text-body font-semibold tracking-[-0.01em] text-text">
               {title}
             </h3>
             {sourceLabel && <StatusChip variant="neutral" label={sourceLabel} size="sm" />}
           </div>
           {subtitle && (
-            <p className="mb-0 ml-0 mr-0 mt-[3px] text-[12px] leading-[1.4] text-[var(--color-text-muted)]">
+            <p className="mb-0 ml-0 mr-0 mt-[3px] text-meta leading-[1.4] text-[var(--color-text-muted)]">
               {subtitle}
             </p>
           )}
@@ -66,7 +66,7 @@ export function ChartFrame({
 
       {/* Optional Insight Callout */}
       {insight && (
-        <div className="mt-[4px] border-0 border-t border-solid border-border-soft pt-[8px] text-[11.5px] text-[var(--color-text-muted)]">
+        <div className="mt-[4px] border-0 border-t border-solid border-border-soft pt-[8px] text-badge text-[var(--color-text-muted)]">
           {insight}
         </div>
       )}

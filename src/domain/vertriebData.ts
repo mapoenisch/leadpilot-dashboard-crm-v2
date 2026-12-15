@@ -34,10 +34,10 @@ export const FUNNEL = {
     type: 'bar',
     labels: ['Q1', 'Q2', 'Q3', 'Q4'],
     datasets: [
-      { label: 'Leads', data: [...FUNNEL_QUARTALE.leads], color: '#A7B0BA' },
-      { label: 'MQLs', data: [...FUNNEL_QUARTALE.mql], color: '#7CEFE6' },
-      { label: 'SQLs', data: [...FUNNEL_QUARTALE.sql], color: '#00D9C6' },
-      { label: 'Neukunden', data: [...FUNNEL_QUARTALE.neukunden], color: '#FF7A3D' },
+      { label: 'Leads', data: [...FUNNEL_QUARTALE.leads], color: 'var(--color-text-muted)' },
+      { label: 'MQLs', data: [...FUNNEL_QUARTALE.mql], color: 'var(--color-primary-hover)' },
+      { label: 'SQLs', data: [...FUNNEL_QUARTALE.sql], color: 'var(--color-primary)' },
+      { label: 'Neukunden', data: [...FUNNEL_QUARTALE.neukunden], color: 'var(--color-accent)' },
     ],
   },
   headers: ['Stufe', 'Q1', 'Q2', 'Q3', 'Q4', 'FY 2025', 'Ø/Mon.', 'Conversion'],
@@ -112,7 +112,13 @@ export const KANAELE = {
     datasets: [
       {
         data: [38, 22, 18, 12, 10],
-        colors: ['#00D9C6', '#7CEFE6', '#0B211F', '#FF9A66', '#FF7A3D'],
+        colors: [
+          'var(--color-primary)',
+          'var(--color-primary-hover)',
+          '#0B211F',
+          'var(--color-accent-hover)',
+          'var(--color-accent)',
+        ],
       },
     ],
   },
@@ -129,7 +135,13 @@ export const KANAELE = {
       {
         label: 'Marketing-CAC (€)',
         data: [492, 656, 820, 984, 1476],
-        colors: ['#00D9C6', '#00D9C6', '#7CEFE6', '#7CEFE6', '#FF7A3D'],
+        colors: [
+          'var(--color-primary)',
+          'var(--color-primary)',
+          'var(--color-primary-hover)',
+          'var(--color-primary-hover)',
+          'var(--color-accent)',
+        ],
       },
     ],
   },
@@ -173,8 +185,16 @@ export const MBUDGET = {
     type: 'bar' as const,
     labels: ['LinkedIn', 'SEO', 'Webinare', 'Outbound', 'Partner'],
     datasets: [
-      { label: 'Budget (€)', data: [16000, 8000, 5000, 5000, 5000], color: '#7CEFE6' },
-      { label: 'Spend Ist (€)', data: [17712, 6560, 4920, 7380, 3936], color: '#FF7A3D' },
+      {
+        label: 'Budget (€)',
+        data: [16000, 8000, 5000, 5000, 5000],
+        color: 'var(--color-primary-hover)',
+      },
+      {
+        label: 'Spend Ist (€)',
+        data: [17712, 6560, 4920, 7380, 3936],
+        color: 'var(--color-accent)',
+      },
     ],
   },
   headers: ['Kanal', 'Budget 2025', 'Spend Ist', 'Abweichung', 'Neukunden', 'CAC', 'Bewertung'],
@@ -196,11 +216,15 @@ export const BRAND = {
       {
         label: 'Website-Besucher/Mon.',
         data: [1900, 2300, 2600, 2900],
-        color: '#00D9C6',
+        color: 'var(--color-primary)',
         fill: true,
       },
-      { label: 'LinkedIn-Follower', data: [700, 900, 1150, 1400], color: '#7CEFE6' },
-      { label: 'Newsletter-Abos', data: [280, 390, 510, 620], color: '#FF7A3D' },
+      {
+        label: 'LinkedIn-Follower',
+        data: [700, 900, 1150, 1400],
+        color: 'var(--color-primary-hover)',
+      },
+      { label: 'Newsletter-Abos', data: [280, 390, 510, 620], color: 'var(--color-accent)' },
     ],
   },
   metrics: [
@@ -239,7 +263,7 @@ export const PLANUNG = {
       {
         label: 'Monatsbudget (€)',
         data: [2500, 3375, 3375, 3375, 2500, 4250],
-        color: '#00D9C6',
+        color: 'var(--color-primary)',
       },
     ],
   },
@@ -253,8 +277,8 @@ export const PLANUNG = {
       'KI-Scoring (%)',
     ],
     datasets: [
-      { label: 'Basis (2025)', data: [4, 86.2, 18, 2.8, 47], color: '#7CEFE6' },
-      { label: 'Ziel Jan 2027', data: [8, 72.0, 24, 2.2, 65], color: '#00D9C6' },
+      { label: 'Basis (2025)', data: [4, 86.2, 18, 2.8, 47], color: 'var(--color-primary-hover)' },
+      { label: 'Ziel Jan 2027', data: [8, 72.0, 24, 2.2, 65], color: 'var(--color-primary)' },
     ],
   },
   initiatives: [
@@ -290,7 +314,12 @@ export const KAMPAGNE = {
     datasets: [
       {
         data: [1000, 875, 375, 250],
-        colors: ['#00D9C6', '#7CEFE6', '#FF9A66', '#FF7A3D'],
+        colors: [
+          'var(--color-primary)',
+          'var(--color-primary-hover)',
+          'var(--color-accent-hover)',
+          'var(--color-accent)',
+        ],
       },
     ],
   },

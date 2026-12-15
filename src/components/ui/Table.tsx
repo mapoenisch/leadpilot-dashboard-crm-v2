@@ -18,7 +18,7 @@ export interface TableProps<T = Record<string, unknown>> {
 
 // minWidth ist ein offener String-Prop: alle im Repo vorkommenden Werte sind
 // als Variante abgebildet (Fallback = Default) — kein style-Attribut nötig.
-const tableVariants = cva('w-full border-collapse font-body text-[13px]', {
+const tableVariants = cva('w-full border-collapse font-body text-body-sm', {
   variants: {
     minWidth: {
       '500px': 'min-w-[500px]',
@@ -62,7 +62,7 @@ export function Table<T extends object>({
               <th
                 key={col.key}
                 scope="col"
-                className="text-left px-4 py-[10px] text-[var(--color-text-muted)] font-semibold text-[11px] uppercase tracking-[0.05em] border-b border-solid border-border whitespace-nowrap"
+                className="text-left px-4 py-[10px] text-[var(--color-text-muted)] font-semibold text-badge uppercase tracking-[0.05em] border-b border-solid border-border whitespace-nowrap"
               >
                 {col.label}
               </th>

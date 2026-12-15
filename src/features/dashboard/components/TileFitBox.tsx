@@ -192,11 +192,11 @@ export function TileCompactFallback({
     >
       <div
         data-testid="tile-primary-value"
-        className="text-[22px] font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
+        className="text-kpi-tile font-bold leading-tight text-[var(--color-text-primary)] tabular-nums"
       >
         {value !== null && value !== undefined ? formatTileValue(value, unit, 'kompakt') : title}
       </div>
-      <p className="m-0 text-[12px] leading-relaxed text-[var(--color-text-muted)]">
+      <p className="m-0 text-meta leading-relaxed text-[var(--color-text-muted)]">
         Vollständige Darstellung unter{' '}
         <button
           type="button"

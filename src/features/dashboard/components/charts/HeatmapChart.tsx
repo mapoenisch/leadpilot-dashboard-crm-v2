@@ -210,7 +210,7 @@ export function HeatmapChart({
         data-testid="chart-readout"
         role="status"
         aria-live="polite"
-        className="m-0 min-h-[20px] text-[12px] text-[var(--color-text-muted)]"
+        className="m-0 min-h-[20px] text-meta text-[var(--color-text-muted)]"
       >
         {activeCell
           ? `${activeCell.rowLabel}, ${activeCell.colLabel}: ${activeCell.value === null ? NO_DATA_LABEL : show(activeCell.value)} · ${period}`

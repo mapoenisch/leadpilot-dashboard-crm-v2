@@ -162,7 +162,7 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
       maxWidth="960px"
       footer={
         <div className="flex justify-between w-full items-center">
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Aktive Maßnahmen: {draftMeasures.length}
           </span>
           <Button variant="secondary" onClick={onClose}>
@@ -183,7 +183,7 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
 
         {/* 6-Phase Measure Configuration Form */}
         <div>
-          <h4 className="text-[15px] font-semibold text-text mt-0 mb-[var(--space-3)] mr-0 ml-0">
+          <h4 className="text-body font-semibold text-text mt-0 mb-[var(--space-3)] mr-0 ml-0">
             Geführte 6-Phasen Maßnahmenkonfiguration
           </h4>
 
@@ -196,7 +196,7 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
           <form onSubmit={handleSaveMeasure} className="flex flex-col gap-[var(--space-4)]">
             {/* Phase 1: Beschreibung */}
             <Card padding="var(--space-3)">
-              <div className="text-[12px] font-semibold uppercase mb-[8px] text-primary">
+              <div className="text-meta font-semibold uppercase mb-[8px] text-primary">
                 1. Beschreibung & Zielkontext
               </div>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[var(--space-3)]">
@@ -221,7 +221,7 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
 
             {/* Phase 2: Zeitfenster & Visuelle Timeline */}
             <Card padding="var(--space-3)">
-              <div className="text-[12px] font-semibold uppercase mb-[8px] text-primary">
+              <div className="text-meta font-semibold uppercase mb-[8px] text-primary">
                 2. Zeitfenster & Wirkungsverlauf
               </div>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-[var(--space-3)]">
@@ -258,7 +258,7 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
 
               {/* Visual Timeline Bar Preview */}
               <div className="border-0 border-t border-solid border-border-soft mt-[12px] pt-[10px]">
-                <div className="flex justify-between text-[11px] mb-[4px] text-[var(--color-text-muted)]">
+                <div className="flex justify-between text-badge mb-[4px] text-[var(--color-text-muted)]">
                   <span>Timeline-Vorschau:</span>
                   <span>
                     Start: Tick {startTick} · Ramp-up: {rampUpTicks} Ticks · Dauer:{' '}

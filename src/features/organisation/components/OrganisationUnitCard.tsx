@@ -28,14 +28,14 @@ export function OrganisationUnitCard({ unit, highlight = false }: OrganisationUn
     >
       <div className="flex items-center justify-between flex-wrap gap-[var(--space-2)]">
         <h3
-          className={`m-0 font-display font-semibold text-text leading-[1.3] ${unit.isRoot ? 'text-[16px]' : 'text-[15px]'}`}
+          className={`m-0 font-display font-semibold text-text leading-[1.3] ${unit.isRoot ? 'text-body' : 'text-body'}`}
         >
           {unit.role}
         </h3>
         <Badge variant="cyan">{unit.fte}</Badge>
       </div>
 
-      <p className="m-0 text-[13px] leading-[1.45] break-words text-[var(--color-text-muted)]">
+      <p className="m-0 text-body-sm leading-[1.45] break-words text-[var(--color-text-muted)]">
         {unit.staffing}
       </p>
 

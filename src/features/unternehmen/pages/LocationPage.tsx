@@ -79,7 +79,7 @@ export function LocationPage() {
           />
 
           {/* Overline-Label: FIKTIVE VISUALISIERUNG */}
-          <div className="absolute top-[14px] left-[14px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.45)] rounded-[4px] px-[9px] py-[4px] font-mono text-[11px] font-bold text-[#00D9C6] tracking-[0.08em] uppercase z-[2]">
+          <div className="absolute top-[14px] left-[14px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.45)] rounded-[4px] px-[9px] py-[4px] font-mono text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] tracking-[0.08em] uppercase z-[2]">
             FIKTIVE VISUALISIERUNG
           </div>
 
@@ -99,13 +99,15 @@ export function LocationPage() {
         {/* Bildunterschrift / Headerzeile */}
         <div className="px-[24px] py-[16px] bg-[rgba(6,22,20,0.95)] border-t border-solid border-t-[rgba(0,217,198,0.2)] flex flex-wrap items-center justify-between gap-[12px]">
           <div>
-            <h3 className="m-0 font-display text-[16px] font-bold text-[#FFFFFF]">
+            <h3 className="m-0 font-display text-body font-bold text-[var(--white)]">
               Unternehmenssitz · Augustusplatz 9
             </h3>
-            <p className="mt-[3px] mr-0 mb-0 ml-0 text-[13px] text-[#9BB2B0]">{STANDORT.address}</p>
+            <p className="mt-[3px] mr-0 mb-0 ml-0 text-body-sm text-[#9BB2B0]">
+              {STANDORT.address}
+            </p>
           </div>
 
-          <span className="text-[11px] font-mono px-[9px] py-[3px] rounded-[4px] bg-[rgba(0,217,198,0.1)] text-[#00D9C6] border border-solid border-[rgba(0,217,198,0.3)] font-bold">
+          <span className="text-badge font-mono px-[9px] py-[3px] rounded-[4px] bg-[rgba(0,217,198,0.1)] text-[color-mix(in_srgb,var(--color-primary)_55%,white)] border border-solid border-[rgba(0,217,198,0.3)] font-bold">
             MIETOBJEKT
           </span>
         </div>
@@ -129,7 +131,7 @@ export function LocationPage() {
               />
 
               {/* Overline-Label */}
-              <div className="absolute top-[10px] left-[10px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.4)] rounded-[3px] px-[7px] py-[3px] font-mono text-[9.5px] font-bold text-[#00D9C6] tracking-[0.06em] uppercase z-[2]">
+              <div className="absolute top-[10px] left-[10px] bg-[rgba(3,12,11,0.92)] border border-solid border-[rgba(0,217,198,0.4)] rounded-[3px] px-[7px] py-[3px] font-mono text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] tracking-[0.06em] uppercase z-[2]">
                 FIKTIVE VISUALISIERUNG
               </div>
 
@@ -147,11 +149,13 @@ export function LocationPage() {
             </div>
 
             <div className="px-[16px] py-[12px] bg-[rgba(6,22,20,0.95)] border-t border-solid border-t-[rgba(0,217,198,0.15)] flex items-center justify-between">
-              <h4 className="m-0 text-[13.5px] font-semibold text-[#FFFFFF] font-display">
+              <h4 className="m-0 text-body-sm font-semibold text-[var(--white)] font-display">
                 {station.title}
               </h4>
               {/* Auftrag 083 / F15: Karte ist in beiden Themes dunkel, daher fester heller Grauton. */}
-              <span className="text-[10px] font-mono text-[#A7B0BA]">FIKTIV</span>
+              <span className="text-badge font-mono text-[color-mix(in_srgb,var(--white)_70%,transparent)]">
+                FIKTIV
+              </span>
             </div>
           </div>
         ))}
@@ -178,27 +182,27 @@ export function LocationPage() {
           {/* Top Status-Bar mit neutralen Strukturkennzeichnungen */}
           <div className="flex justify-between items-center flex-wrap gap-[8px]">
             <div className="flex items-center gap-[8px]">
-              <span className="inline-block w-[8px] h-[8px] rounded-full bg-[#00D9C6] shadow-[0_0_8px_#00D9C6]" />
-              <span className="text-[11px] font-bold tracking-[0.08em] text-[#00D9C6] font-mono">
+              <span className="inline-block w-[8px] h-[8px] rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary)]" />
+              <span className="text-badge font-bold tracking-[0.08em] text-[color-mix(in_srgb,var(--color-primary)_55%,white)] font-mono">
                 HEADQUARTERS // STANDORTDATEN
               </span>
             </div>
-            <div className="flex items-center text-[11px] text-[var(--color-text-muted)] font-mono bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[8px] py-[2px] rounded-[4px]">
+            <div className="flex items-center text-badge text-[color-mix(in_srgb,var(--white)_70%,transparent)] font-mono bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[8px] py-[2px] rounded-[4px]">
               VERTRAGSDATEN
             </div>
           </div>
 
           {/* Address Block */}
           <div className="flex items-center gap-[16px] flex-wrap">
-            <div className="w-[44px] h-[44px] rounded-[8px] bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.4)] flex items-center justify-center text-[#00D9C6] shadow-[0_0_16px_rgba(0,217,198,0.2)] shrink-0">
+            <div className="w-[44px] h-[44px] rounded-[8px] bg-[rgba(0,217,198,0.12)] border border-solid border-[rgba(0,217,198,0.4)] flex items-center justify-center text-[color-mix(in_srgb,var(--color-primary)_55%,white)] shadow-[0_0_16px_rgba(0,217,198,0.2)] shrink-0">
               <Building size={22} />
             </div>
 
             <div className="flex flex-col gap-[2px]">
-              <div className="text-[11px] text-[var(--color-text-muted)] font-mono">
+              <div className="text-badge text-[color-mix(in_srgb,var(--white)_70%,transparent)] font-mono">
                 OFFIZIELLE ANSCHRIFT
               </div>
-              <h3 className="m-0 text-[20px] font-bold text-[#FFFFFF] font-display tracking-[-0.01em]">
+              <h3 className="m-0 text-kpi-tile font-bold text-[var(--white)] font-display tracking-[-0.01em]">
                 {STANDORT.address}
               </h3>
             </div>
@@ -210,14 +214,14 @@ export function LocationPage() {
       <div className="flex flex-col gap-[14px]">
         <div className="flex justify-between items-baseline">
           <div>
-            <div className="text-[11px] font-bold text-[#00D9C6] tracking-[0.08em] uppercase">
+            <div className="text-badge font-bold text-[var(--color-primary)] tracking-[0.08em] uppercase">
               Vertrags- & Mietparameter
             </div>
-            <h3 className="mt-[2px] mr-0 mb-0 ml-0 text-[18px] font-bold text-[#FFFFFF] font-display">
+            <h3 className="mt-[2px] mr-0 mb-0 ml-0 text-dash-title font-bold text-[var(--color-text)] font-display">
               Standortdetails & Mietdaten
             </h3>
           </div>
-          <span className="text-[11px] text-[var(--color-text-muted)] font-mono">
+          <span className="text-badge text-[var(--color-text-muted)] font-mono">
             6 KENNDATENSÄTZE
           </span>
         </div>
@@ -235,21 +239,21 @@ export function LocationPage() {
               >
                 {/* Top: Icon & Tag */}
                 <div className="flex justify-between items-center">
-                  <div className="w-[34px] h-[34px] rounded-[6px] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.25)] flex items-center justify-center text-[#00D9C6]">
+                  <div className="w-[34px] h-[34px] rounded-[6px] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.25)] flex items-center justify-center text-[color-mix(in_srgb,var(--color-primary)_55%,white)]">
                     <Icon size={17} />
                   </div>
-                  <span className="text-[10px] font-bold text-[#7CEFE6] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[7px] py-[2px] rounded-[4px] font-mono">
+                  <span className="text-badge font-bold text-[color-mix(in_srgb,var(--color-primary)_55%,white)] bg-[rgba(0,217,198,0.08)] border border-solid border-[rgba(0,217,198,0.2)] px-[7px] py-[2px] rounded-[4px] font-mono">
                     {tag}
                   </span>
                 </div>
 
                 {/* Key */}
-                <div className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase tracking-[0.04em]">
+                <div className="text-badge font-bold text-[color-mix(in_srgb,var(--white)_70%,transparent)] uppercase tracking-[0.04em]">
                   {key}
                 </div>
 
                 {/* Value */}
-                <div className="text-[13.5px] font-semibold text-[#FFFFFF] leading-[1.5]">
+                <div className="text-body-sm font-semibold text-[var(--white)] leading-[1.5]">
                   {val}
                 </div>
               </div>

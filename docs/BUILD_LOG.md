@@ -23582,3 +23582,59 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 
 
 
+
+## 2026-12-14 — Auftrag 182a: Welle 3 – Typografie & Tokens (Teil a)
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_182_TYPOGRAFIE_TOKENS.md](auftraege/ANTIGRAVITY_AUFTRAG_182_TYPOGRAFIE_TOKENS.md). Builder: SubQ Savant (OpenCode). Branch: `auftrag-182-typografie-tokens`. Basis-Commit: `f35b748f`.
+- **Umsetzung:**
+  1. **Semantische Tokens:** [global.css](src/styles/global.css) definiert `--color-surface-subtle`, `--color-surface-hover`, `--color-backdrop`, `--color-danger-hover` und `--color-input-bg` in `:root` **und** `[data-theme='light']`; 14 verbliebene Streu-Fallbacks (`var(--color-surface-subtle, rgba(…))` u. ä.) in Features sind auf die Tokens umgestellt. `Modal`/`Drawer` nutzen `--color-backdrop`, `Button` (danger-hover), `Input`/`Select` (`--color-input-bg`).
+  2. **Typo-Skala:** zwei benannte Stufen ergänzt – `--text-body-sm` (13 px) und `--text-kpi-tile` (20 px) – plus Tailwind-Mapping (`text-body-sm`, `text-kpi-tile`); Mapping-Politik in [docs/dashboard/TYPO_SKALA.md](dashboard/TYPO_SKALA.md).
+  3. **Migration aller arbiträren Schriftgrößen:** 903 `text-[Npx]`-Vorkommen in 155 Dateien auf die Skala abgebildet (Batch 1: `src/components/**`; Batch 2: `overview`, `dashboard`, `crm`, `simulation`; Batch 3: alle übrigen Features, `src/domain`, `src/app`). `text-[Npx]` = 0.
+  4. **Typo-Guard:** [checkTypeScale.mjs](scripts/checkTypeScale.mjs) + [typeScaleBaseline.json](scripts/typeScaleBaseline.json) (jetzt leer) + [Unit-Test](scripts/__tests__/checkTypeScale.vitest.ts) + `npm run lint:type-scale` + CI-Schritt im Lint-Job.
+  5. **Chart-/SVG-Hex, Teil a:** 290 der 520 rohen `#hex`-Werte (Markenfarben und Neutraltöne: Cyan, Orange, Mint, Grau, Weiß) durch `var(--color-…)` ersetzt und die daraus abgeleiteten Test-Erwartungen angepasst (u. a. `g93FunnelPage`, `chartValueColor`).
+  6. **`border-t-4`-Muster:** einheitlich 4-px-Top-Akzent mit Semantik `primary`/`accent`/`warning` in `SaasMotor`, `CapitalCut`, `SlaSwimlane`, `CapacityNetwork`; rohes `#FF7A3D` in `CapacityNetwork` durch `border-accent`/`bg-accent-soft`-Ableitung ersetzt.
+  7. **Kontrast-Absicherung:** [themeContrast.vitest.ts](src/styles/__tests__/themeContrast.vitest.ts) prüft die neuen Tokens in beiden Themes (AA ≥ 4,5:1 für Text auf `surface-subtle`/`surface-hover`) und dass keine Streu-Fallbacks zurückkehren.
+- **Offen (182b):** restliche 230 `#hex` in 73 Dateien (überwiegend kategoriale Chart-Paletten ohne Token-Äquivalent, z. B. `#ff9900`, `#94a3b8`, `#8b5cf6`), Screenshot-Matrix 1440/768/375 und die Neuerzeugung der Linux-Visual-Baselines über `update-visual-baselines.yml`.
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler/Warnungen)
+  - `npm run format:check` (alle Dateien Prettier-konform)
+  - `npm run lint:type-scale` (Baseline leer, 0 Treffer)
+  - `npm run verify:quality-budget` (`inlineStyles:src/` = 0, Suppressions unverändert im Budget)
+  - `npm test` (501/501 Dateien, 3853/3853 Tests bestanden)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS **173,47 kB** / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Schutzbereichs-Diff:** `git diff f35b748f -- src/simulation src/types src/context src/services/data src/features/resources` ist leer.
+- **Freigabestatus:** Lokal grün; Visual-Baselines und unabhängiges Review auf GitHub offen.
+
+### Nacharbeit Review #251 (Codex) auf PR #251
+
+- **Runde 1 (Reviewed Commit `3698c0aa`):**
+  - **P1 (`Button.tsx`, twMerge):** `cn()` behandelte `text-body-sm`/`text-kpi-tile` als Textfarbe und verdrängte dadurch `text-[var(--color-text-inverse)]`. **Behoben:** beide Slots in [utils.ts](src/lib/utils.ts) als `font-size` registriert, Regressionstest in [cn.characterization.vitest.ts](src/lib/__tests__/cn.characterization.vitest.ts). Das war zugleich die Ursache der neuen `color-contrast`-Verstöße im e2e-Lauf (`/crm/live-simulation`, `editor_v2_*`, `kiosk_v2`, `print-submit-btn`) – im Lauf `49373055047` sind keine a11y-Verstöße mehr offen.
+  - **P2 (`ManagementChartTooltip.tsx`):** fester dunkler Tooltip mit `--color-text` wäre im Light-Theme unlesbar. **Behoben:** Fläche auf `--color-bg-deep`, Text auf `--color-text`/`--color-text-muted`, harte rgba-Werte durch `color-mix` auf Tokens ersetzt.
+  - **P2 (Alpha-Ableitung, `kundenData.ts`):** `${color}40/20/33/44` ergibt mit `var(...)` ungültige Farben. **Behoben:** [Charts.tsx](src/components/ui/Charts.tsx) (2×), [RevenueStaircase.tsx](src/features/kunden/components/RevenueStaircase.tsx) (2×) und die Schatten-Ableitung im Tooltip nutzen `color-mix()`; repo-weit keine Hex-Alpha-Konkatenation mehr.
+- **Runde 2 (Reviewed Commit `4b0647b6`):**
+  - **P2 (`Depth3dDonutChart.tsx`, Summe in der Ringaussparung):** Die Aussparung ist dauerhaft dunkel, `--color-text` wird im Light-Theme dunkel. **Behoben:** Summe und Untertitel wieder `var(--white)` (Test-Erwartung in [chartValueColor.ui.vitest.tsx](src/features/dashboard/__tests__/chartValueColor.ui.vitest.tsx) angepasst). Gleiches Fehlerbild anschließend repo-weit bereinigt: [SteppedFunnelChart.tsx](src/components/ui/charts/SteppedFunnelChart.tsx), [DepthFunnelChart.tsx](src/features/dashboard/components/charts/DepthFunnelChart.tsx), [DecisionTopologySvg.tsx](src/features/markt/components/DecisionTopologySvg.tsx) und die zwei dunklen Panels in [LocationPage.tsx](src/features/unternehmen/pages/LocationPage.tsx).
+- **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm run lint:type-scale`, `npm test` (501/501 Dateien, 3854/3854 Tests), `npm run verify`, `npm run build` grün. Verbleibender e2e-Punkt: Visual-Baselines (Typo-Migration) – Regeneration über `update-visual-baselines.yml` läuft.
+
+### Nacharbeit Review #251 – Runde 3 (Reviewed Commit `877f2bb4`)
+
+- **P2 (`LocationPage.tsx`, helle Kennzeichnungen auf dunklen Bildkarten):** `--color-text-muted` und `--color-primary` werden im Light-Theme dunkel, die Karten bleiben aber dauerhaft dunkel. **Behoben:** „FIKTIV“, „FIKTIVE VISUALISIERUNG“ (2×) und „MIETOBJEKT“ nutzen jetzt feste helle Vordergrundfarben (`color-mix` auf `--white`/`--color-primary`); die themeabhängigen Stellen derselben Seite (Adresse, Detailtitel, Icon-Boxen) bleiben auf Tokens.
+- Die in Runde 1 und 2 gemeldeten Befunde (twMerge-Slots, Tooltip-Kontrast, Alpha-Ableitung, Ringaussparung) sind auf diesem Head bereits behoben und verifiziert.
+
+### Nacharbeit Review #251 – Runde 4 (Reviewed Commit `75ebc6e2`)
+
+- **P2 (`finanzenData.ts`, Farbzuordnungen der Chart-Verbraucher):** Nach der Migration der Domain-Paletten auf `var(...)` liefen die String-Maps `FARBEN[...]` in [UnitEconomicsPage.tsx](src/features/finanzen/pages/UnitEconomicsPage.tsx) und [PerformancePage.tsx](src/features/produkt/pages/PerformancePage.tsx) ins Leere und fielen alle auf `var(--color-primary)` zurück. **Behoben:** Maps auf die semantischen Schlüssel umgestellt (inkl. `--color-primary-hover`), sodass die Reihen wieder unterscheidbar sind.
+
+### Nacharbeit Review #251 – Runde 5 (letzter Review-Commit `210c6083`)
+
+- **P2 (`WhatIfProjectionChart.tsx`, Tooltip-Kontrast):** Der What-If-Tooltip bleibt dauerhaft dunkel (`bg-slate-900`), während `--color-primary`/`--color-accent` im Light-Theme dunkel werden. **Behoben:** „What-If ARR“ und negative Deltas nutzen jetzt helle `color-mix(…, white)`-Vordergrundfarben auf der dunklen Fläche; positive Deltas bleiben `text-emerald-400`.
+- **P2 (`DecisionTopologySvg.tsx`, helle Beschriftungen auf dunkler Topografie):** Alle themeabhängigen Farben der dauerhaft dunklen Visualisierung sind auf feste helle Werte umgestellt – `--color-text-muted` → `color-mix(in srgb, var(--white) 62%, transparent)`, `--color-primary`/`--color-primary-hover` → `color-mix(in srgb, var(--color-primary) 45%, white)` (Pipeline-Zone verschachtelt 35/65). Die Zonen-Gradienten, Marker, Badges und Anbieter-Unterzeilen sind mit migriert.
+- Die übrigen Befunde (twMerge-Slots, `ManagementChartTooltip`, Alpha-Ableitung, Ringaussparung, `LocationPage`, `finanzenData`-Maps) waren auf diesem Head bereits behoben und verifiziert.
+- **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint` (0 Warnungen), `npm run format:check`, `npm run lint:type-scale` (0 Treffer), `npm test` (501/501 Dateien, 3854/3854 Tests), `npm run verify` (Suiten 001–025), `npm run verify:quality-budget` (`inlineStyles:src/` = 0), `VITE_DASHBOARD_PREVIEW=true npm run build` und `npx size-limit` (Initial-JS 163,95 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün. Schutzbereichs-Diff gegen `f35b748f` leer.
+
+### Nacharbeit Review #251 – Runde 6 (Reviewed Commit `71c67d92`)
+
+- **P2 (`LocationPage.tsx`, Kontrast der Standort- und Mietdaten):** Die sechs Detailkarten und das Headquarters-Panel behalten ihren fest dunklen Verlauf, während `--color-text`, `--color-text-muted`, `--color-primary` und `--color-primary-hover` im Light-Theme dunkel werden – Adresse, Fläche, Mietvertrag und Mietkosten wurden dadurch unlesbar. **Behoben:** Auf den dauerhaft dunklen Flächen nutzen die Datenwerte und die HQ-Adresse `var(--white)`, Labels `color-mix(in srgb, var(--white) 70%, transparent)` und Akzente (Icons, Tags, Überschriften) `color-mix(in srgb, var(--color-primary) 55%, white)`. Die themeabhängigen Stellen außerhalb der dunklen Flächen bleiben auf Tokens.
+- **Verifikation nach Nacharbeit:** `npx tsc --noEmit`, `npm run lint` (0 Warnungen), `npm run format:check`, `npm run lint:type-scale` (0 Treffer), `npm test` (501/501 Dateien, 3854/3854 Tests), `npm run verify` (Suiten 001–025), `npm run verify:quality-budget` (`inlineStyles:src/` = 0), `VITE_DASHBOARD_PREVIEW=true npm run build` und `npx size-limit` (Initial-JS 163,96 kB / 180 kB, größter Chunk 79,41 kB / 250 kB) alle grün. Schutzbereichs-Diff gegen `f35b748f` leer.

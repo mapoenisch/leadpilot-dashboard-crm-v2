@@ -26,7 +26,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-display text-[18px] font-semibold text-text">{title}</h2>
+      <h2 className="m-0 font-display text-dash-title font-semibold text-text">{title}</h2>
       <div className="flex flex-wrap items-center gap-3">{children}</div>
     </section>
   );
@@ -40,8 +40,8 @@ const CHART_SAMPLE = {
   type: 'bar' as const,
   labels: ['Q1', 'Q2', 'Q3', 'Q4'],
   datasets: [
-    { label: 'A', data: [49, 53, 56, 58], color: '#00D9C6' },
-    { label: 'B', data: [38, 41, 44, 47], color: '#FF7A3D' },
+    { label: 'A', data: [49, 53, 56, 58], color: 'var(--color-primary)' },
+    { label: 'B', data: [38, 41, 44, 47], color: 'var(--color-accent)' },
   ],
 };
 
@@ -89,7 +89,7 @@ export function DesignSystemPage() {
         >
           {demoTheme === 'dark' ? 'Helles Design testen' : 'Dunkles Design testen'}
         </Button>
-        <span className="text-[12px] text-[var(--color-text-muted)]">
+        <span className="text-meta text-[var(--color-text-muted)]">
           Aktuell: {demoTheme === 'dark' ? 'dunkel' : 'hell (vorläufig, Freigabe ausstehend)'}
         </span>
       </Section>

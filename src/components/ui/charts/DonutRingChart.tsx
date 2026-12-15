@@ -90,10 +90,10 @@ export function DonutRingChart({
 
         {/* Centered Total Overlay */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] uppercase tracking-[0.04em] text-[var(--color-text-muted)]">
+          <span className="text-badge uppercase tracking-[0.04em] text-[var(--color-text-muted)]">
             {hoveredSeg ? hoveredSeg.label : totalLabel}
           </span>
-          <span className="mt-[1px] font-display text-[16px] font-bold text-text">
+          <span className="mt-[1px] font-display text-body font-bold text-text">
             {hoveredSeg
               ? formatChartMetric(hoveredSeg.value, unit)
               : formatChartMetric(total, unit)}
@@ -130,7 +130,7 @@ export function DonutRingChart({
                   isHovered ? 'bg-[var(--color-surface-raised)]' : 'bg-transparent',
                 )}
               >
-                <div className="flex justify-between text-[12px]">
+                <div className="flex justify-between text-meta">
                   <div className="flex min-w-0 items-center gap-[6px]">
                     <span
                       className="h-[8px] w-[8px] shrink-0 rounded-[50%]"
@@ -148,7 +148,7 @@ export function DonutRingChart({
                   </div>
                   <div className="flex shrink-0 items-baseline gap-[4px]">
                     <strong className="text-text">{formatChartMetric(seg.value, unit)}</strong>
-                    <span className="text-[11px] text-[var(--color-text-muted)]">({pct}%)</span>
+                    <span className="text-badge text-[var(--color-text-muted)]">({pct}%)</span>
                   </div>
                 </div>
 

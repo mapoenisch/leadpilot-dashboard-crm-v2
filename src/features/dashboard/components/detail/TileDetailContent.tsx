@@ -108,7 +108,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className={MUTED}>{label}</dt>
-      <dd className="m-0 mt-[2px] text-[14px] text-[var(--color-text-soft)] [overflow-wrap:anywhere]">
+      <dd className="m-0 mt-[2px] text-sm text-[var(--color-text-soft)] [overflow-wrap:anywhere]">
         {children}
       </dd>
     </div>
@@ -151,7 +151,7 @@ export function TileDetailContent({
               ref={headingRef}
               tabIndex={-1}
               data-testid="tile-detail-heading"
-              className="m-0 mt-[4px] break-words text-[22px] font-semibold text-[var(--color-text-primary)] outline-hidden flex items-center flex-wrap gap-2"
+              className="m-0 mt-[4px] break-words text-kpi-tile font-semibold text-[var(--color-text-primary)] outline-hidden flex items-center flex-wrap gap-2"
             >
               <span>{title}</span>
               {tile.query?.transformations && tile.query.transformations.length > 0 && (
@@ -166,7 +166,7 @@ export function TileDetailContent({
             </h2>
             {entry && !isOverview ? (
               <p
-                className="m-0 mt-[6px] text-[14px] text-[var(--color-text-muted)]"
+                className="m-0 mt-[6px] text-sm text-[var(--color-text-muted)]"
                 data-testid="tile-detail-definition"
               >
                 {entry.definition}
@@ -203,13 +203,13 @@ export function TileDetailContent({
         {resolved ? <TileNotices data={resolved} /> : null}
 
         {data.state === 'laden' ? (
-          <p role="status" className="m-0 min-h-[96px] text-[13px] text-[var(--color-text-muted)]">
+          <p role="status" className="m-0 min-h-[96px] text-body-sm text-[var(--color-text-muted)]">
             {title}: wird geladen …
           </p>
         ) : blocking ? (
           <p
             data-testid="tile-detail-blocked"
-            className="m-0 text-[14px] text-[var(--color-text-muted)]"
+            className="m-0 text-sm text-[var(--color-text-muted)]"
           >
             {data.state === 'nicht_verfuegbar' ? UNAVAILABLE_TEXT : blockingText(data)}
           </p>

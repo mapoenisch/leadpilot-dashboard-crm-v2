@@ -256,7 +256,7 @@ export function DealKanbanCard({
                     aria-label={`Phase für ${deal.dealName} wählen`}
                     className="fixed z-50 flex flex-col min-w-[200px] max-w-[calc(100vw-16px)] origin-top-right rounded-lg border border-border bg-[var(--color-surface-raised,#0f2422)] p-1.5 shadow-2xl backdrop-blur-md"
                   >
-                    <div className="shrink-0 px-2 py-1 text-[11px] font-semibold text-[var(--color-text-muted)] border-b border-border/50">
+                    <div className="shrink-0 px-2 py-1 text-badge font-semibold text-[var(--color-text-muted)] border-b border-border/50">
                       In Phase verschieben:
                     </div>
                     <div className="flex flex-col gap-0.5 mt-1 overflow-y-auto min-h-0 max-h-[220px]">
@@ -280,7 +280,7 @@ export function DealKanbanCard({
                             )}
                           >
                             <span className="truncate">{stage}</span>
-                            {isCurrent && <span className="text-[10px] text-primary">Aktiv</span>}
+                            {isCurrent && <span className="text-badge text-primary">Aktiv</span>}
                           </button>
                         );
                       })}
@@ -312,7 +312,7 @@ export function DealKanbanCard({
           <span title="Abschlussdatum liegt in der Vergangenheit">
             <Badge
               variant="orange"
-              className="text-[10px] py-0 px-1.5 gap-1 font-semibold flex items-center"
+              className="text-badge py-0 px-1.5 gap-1 font-semibold flex items-center"
             >
               <AlertTriangle size={10} aria-hidden="true" />
               <span>Überfällig</span>
@@ -322,14 +322,14 @@ export function DealKanbanCard({
       </div>
 
       {/* Footer: Close Date & Pipeline */}
-      <div className="flex items-center justify-between text-[11px] text-[var(--color-text-muted)] border-t border-border/40 pt-2 mt-0.5">
+      <div className="flex items-center justify-between text-badge text-[var(--color-text-muted)] border-t border-border/40 pt-2 mt-0.5">
         <div className="flex items-center gap-1">
           <Calendar size={11} aria-hidden="true" />
           <span>{deal.closeDate || 'Kein Datum'}</span>
         </div>
 
         {deal.pipeline && (
-          <span className="truncate max-w-[110px] font-medium text-[10px] px-1.5 py-0.2 rounded bg-surface border border-border/50">
+          <span className="truncate max-w-[110px] font-medium text-badge px-1.5 py-0.2 rounded bg-surface border border-border/50">
             {deal.pipeline}
           </span>
         )}

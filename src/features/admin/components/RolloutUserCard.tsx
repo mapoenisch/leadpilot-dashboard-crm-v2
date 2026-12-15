@@ -69,14 +69,14 @@ export function RolloutUserCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="m-0 break-all text-sm font-semibold text-[var(--color-text)]">{name}</h3>
-          <p className="m-0 mt-0.5 text-[11px] text-[var(--color-text-muted)]">
+          <p className="m-0 mt-0.5 text-badge text-[var(--color-text-muted)]">
             Rolle: {row.orgRole ?? 'kein Mitglied mehr'}
             {row.orgStatus && row.orgStatus !== 'active' ? ` (${row.orgStatus})` : ''}
           </p>
         </div>
         <span
           data-testid={`rollout-class-${row.userId}`}
-          className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${CLASS_TONE[row.klasse]}`}
+          className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-badge font-semibold ${CLASS_TONE[row.klasse]}`}
         >
           {ROLLOUT_CLASS_LABEL[row.klasse]}
         </span>
@@ -213,7 +213,7 @@ export function RolloutUserCard({
         </div>
       )}
       {decidable && !pending && (
-        <p className="m-0 mt-2 text-[11px] text-[var(--color-text-muted)]">
+        <p className="m-0 mt-2 text-badge text-[var(--color-text-muted)]">
           Entschieden. Eine neue Entscheidung ersetzt die bisherige.
         </p>
       )}

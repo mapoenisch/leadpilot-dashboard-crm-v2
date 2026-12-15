@@ -232,7 +232,7 @@ export function DealsPage() {
             {isExporting ? 'Exportiere...' : 'CSV Export'}
           </Button>
           {exportBlocked && !isViewer && (
-            <span id={exportHintId} className="text-[12px] text-[var(--color-text-muted)]">
+            <span id={exportHintId} className="text-meta text-[var(--color-text-muted)]">
               {isError
                 ? 'Export gesperrt: Datenbasis nicht verfügbar'
                 : 'Export nach dem Laden verfügbar'}
@@ -244,7 +244,7 @@ export function DealsPage() {
       {exportError && (
         <div
           role="alert"
-          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-[13px]"
+          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-body-sm"
         >
           <AlertCircle size={16} />
           <span>{exportError}</span>
@@ -254,7 +254,7 @@ export function DealsPage() {
       {moveNotice?.kind === 'error' && (
         <div
           role="alert"
-          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-[13px]"
+          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-body-sm"
         >
           <AlertCircle size={16} />
           <span>{moveNotice.text}</span>

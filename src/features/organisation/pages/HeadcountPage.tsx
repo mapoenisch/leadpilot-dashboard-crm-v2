@@ -72,7 +72,7 @@ function HeadcountPageHtml() {
                 {
                   name: reihe?.label ?? 'FTE',
                   values: reihe?.data ?? [],
-                  color: reihe?.color ?? '#00D9C6',
+                  color: reihe?.color ?? 'var(--color-primary)',
                   area: true,
                 },
               ]}

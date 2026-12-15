@@ -7,9 +7,9 @@
 
 export const MANAGEMENT_CHART_THEME = {
   colors: {
-    primary: '#00D9C6', // Leitfarbe Cyan (Lichtkante, Hauptlinie)
-    secondary: '#7CEFE6', // Mint / Secondary
-    warning: '#FF7A3D', // Orange (ausschließlich für Risiken, Abweichungen, negatives EBITDA)
+    primary: 'var(--color-primary)', // Leitfarbe Cyan (Lichtkante, Hauptlinie)
+    secondary: 'var(--color-primary-hover)', // Mint / Secondary
+    warning: 'var(--color-accent)', // Orange (ausschließlich für Risiken, Abweichungen, negatives EBITDA)
     neutral: 'var(--color-text-muted)', // Semantisches gedämpftes Text-Token (dark & light)
     darkSurface: '#0B1E1C', // Tiefes Cockpit-Blaugrün
     darkBg: '#051413', // Tooltip-Hintergrund

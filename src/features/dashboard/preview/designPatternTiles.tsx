@@ -35,11 +35,11 @@ export function Frame(props: { id: string; title: string; meta: string; children
         </p>
         <h3
           id={titleId}
-          className="m-0 break-words text-[15px] font-semibold leading-snug text-[var(--color-text-primary)]"
+          className="m-0 break-words text-body font-semibold leading-snug text-[var(--color-text-primary)]"
         >
           {props.title}
         </h3>
-        <p className="m-0 text-[12px] text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
+        <p className="m-0 text-meta text-[var(--color-text-muted)] [overflow-wrap:anywhere]">
           {props.meta}
         </p>
       </header>
@@ -57,8 +57,8 @@ export function StateBody({ state, children }: { state: State; children: ReactNo
   if (state === 'fehler') {
     return (
       <div role="alert" className="flex flex-col items-start gap-2">
-        <p className="m-0 text-[13px] font-semibold text-error">Nicht verfügbar</p>
-        <p className="m-0 text-[12px] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm font-semibold text-error">Nicht verfügbar</p>
+        <p className="m-0 text-meta text-[var(--color-text-muted)]">
           Die Daten konnten nicht geladen werden. Es wird kein Wert angezeigt, auch nicht 0.
         </p>
         <Button size="sm" variant="secondary" className="min-h-[44px]">
@@ -69,7 +69,7 @@ export function StateBody({ state, children }: { state: State; children: ReactNo
   }
   if (state === 'leer') {
     return (
-      <p className="m-0 text-[13px] text-[var(--color-text-muted)]">
+      <p className="m-0 text-body-sm text-[var(--color-text-muted)]">
         Keine Daten für diesen Zeitraum vorhanden.
       </p>
     );
@@ -83,10 +83,10 @@ export function NumberTile({ id, title, state }: { id: string; title: string; st
     <Frame id={id} title={title} meta={QUELLE}>
       <StateBody state={state}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-mono text-[32px] font-bold leading-none text-[var(--color-text-primary)]">
+          <span className="font-mono text-kpi-hero font-bold leading-none text-[var(--color-text-primary)]">
             {NEUKUNDEN}
           </span>
-          <span className="text-[13px] text-[var(--color-text-muted)]">
+          <span className="text-body-sm text-[var(--color-text-muted)]">
             Neukunden · Win Rate {formatQuote(NEUKUNDEN, ANGEBOTE)}
           </span>
         </div>
@@ -102,10 +102,10 @@ export function ChartTile({ id, title, state }: { id: string; title: string; sta
     <Frame id={id} title={title} meta={QUELLE}>
       <StateBody state={state}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-mono text-[24px] font-bold leading-none text-[var(--color-text-primary)]">
+          <span className="font-mono text-kpi font-bold leading-none text-[var(--color-text-primary)]">
             {NEUKUNDEN}
           </span>
-          <span className="text-[13px] text-[var(--color-text-muted)]">Neukunden im Jahr</span>
+          <span className="text-body-sm text-[var(--color-text-muted)]">Neukunden im Jahr</span>
         </div>
         <Depth3dBarChart
           idPrefix={`muster-${id}`}

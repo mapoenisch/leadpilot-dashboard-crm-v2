@@ -24,17 +24,17 @@ export const IcpFitMap: React.FC = () => {
       {/* Header */}
       <div className="icp-header flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase px-[8px] py-[2px]">
             ICP-FIT-KARTE
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Qualitative Zielgruppen-Architektur
           </span>
         </div>
         <h3 className="icp-heading m-0 font-display text-[1.25rem] font-bold text-text [overflow-wrap:anywhere]">
           {ICP_SPECS.title}
         </h3>
-        <p className="m-0 text-[13px] leading-[1.4] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.4] text-[var(--color-text-muted)]">
           Strukturierte Gegenüberstellung des B2B-Mittelstand-Idealprofils und der Ausschlusszone.
         </p>
       </div>
@@ -46,11 +46,11 @@ export const IcpFitMap: React.FC = () => {
           <div className="flex items-center justify-between flex-wrap gap-[8px]">
             <div className="flex items-center gap-[8px]">
               <span className="w-[10px] h-[10px] rounded-full bg-primary shadow-[0_0_8px_rgba(0,217,198,0.6)]" />
-              <strong className="text-[14px] tracking-[0.02em] text-primary">
+              <strong className="text-sm tracking-[0.02em] text-primary">
                 IDEALPROFIL (FIT-ZONE)
               </strong>
             </div>
-            <span className="text-[11px] font-semibold rounded bg-[rgba(0,217,198,0.12)] text-primary px-[6px] py-[2px]">
+            <span className="text-badge font-semibold rounded bg-[rgba(0,217,198,0.12)] text-primary px-[6px] py-[2px]">
               Fokus B2B-Mittelstand
             </span>
           </div>
@@ -61,10 +61,10 @@ export const IcpFitMap: React.FC = () => {
                 key={item.key}
                 className="icp-firmografie-item rounded-[6px] border border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] bg-surface flex flex-col gap-[2px] min-w-0 box-border [overflow-wrap:anywhere] px-[10px] py-[8px]"
               >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">
+                <span className="text-badge font-semibold uppercase tracking-[0.04em] text-primary">
                   {item.key}
                 </span>
-                <span className="text-[13px] leading-[1.35] text-text [overflow-wrap:anywhere]">
+                <span className="text-body-sm leading-[1.35] text-text [overflow-wrap:anywhere]">
                   {item.value}
                 </span>
               </div>
@@ -77,10 +77,10 @@ export const IcpFitMap: React.FC = () => {
           {/* AUSLÖSENDE TRIGGER (Auslöser 1–3 in Quellreihenfolge) */}
           <div className="icp-triggers-card rounded-md border border-solid border-[rgba(124,239,230,0.24)] bg-[rgba(124,239,230,0.04)] p-[var(--space-4,16px)] flex flex-col gap-[var(--space-3,12px)] min-w-0 box-border [overflow-wrap:anywhere]">
             <div className="flex items-center justify-between flex-wrap gap-[8px]">
-              <strong className="text-[13.5px] tracking-[0.02em] text-[var(--cyan-light,#7CEFE6)]">
+              <strong className="text-body-sm tracking-[0.02em] text-[var(--cyan-light,var(--color-primary-hover))]">
                 Auslösende Trigger im Vertrieb
               </strong>
-              <span className="text-[11px] text-[var(--color-text-muted)]">
+              <span className="text-badge text-[var(--color-text-muted)]">
                 Einstiegsindikatoren
               </span>
             </div>
@@ -91,10 +91,10 @@ export const IcpFitMap: React.FC = () => {
                   key={idx}
                   className="icp-trigger-item flex items-start gap-[10px] rounded-[6px] border border-solid border-[var(--color-border-soft,rgba(255,255,255,0.06))] bg-surface min-w-0 box-border [overflow-wrap:anywhere] px-[10px] py-[8px]"
                 >
-                  <span className="shrink-0 inline-flex items-center justify-center rounded text-[11px] font-bold bg-[rgba(124,239,230,0.12)] text-[var(--cyan-light,#7CEFE6)] px-[6px] py-[2px]">
+                  <span className="shrink-0 inline-flex items-center justify-center rounded text-badge font-bold bg-[rgba(124,239,230,0.12)] text-[var(--cyan-light,var(--color-primary-hover))] px-[6px] py-[2px]">
                     Auslöser {idx + 1}
                   </span>
-                  <span className="text-[12.5px] leading-[1.35] text-text [overflow-wrap:anywhere]">
+                  <span className="text-meta leading-[1.35] text-text [overflow-wrap:anywhere]">
                     {trigger}
                   </span>
                 </div>
@@ -107,11 +107,11 @@ export const IcpFitMap: React.FC = () => {
             <div className="flex items-center justify-between flex-wrap gap-[8px]">
               <div className="flex items-center gap-[8px]">
                 <span className="w-[10px] h-[10px] rounded-full bg-[var(--color-error,#FF4D4D)] shadow-[0_0_8px_rgba(255,77,77,0.6)]" />
-                <strong className="text-[13.5px] tracking-[0.02em] text-[var(--color-error,#FF4D4D)]">
+                <strong className="text-body-sm tracking-[0.02em] text-[var(--color-error,#FF4D4D)]">
                   AUSSCHLUSSZONE: „NICHT VERFOLGEN“
                 </strong>
               </div>
-              <span className="text-[11px] font-bold rounded bg-[rgba(255,77,77,0.14)] text-[var(--color-error,#FF4D4D)] px-[6px] py-[2px]">
+              <span className="text-badge font-bold rounded bg-[rgba(255,77,77,0.14)] text-[var(--color-error,#FF4D4D)] px-[6px] py-[2px]">
                 Negative Fit
               </span>
             </div>
@@ -122,10 +122,10 @@ export const IcpFitMap: React.FC = () => {
                   key={idx}
                   className="icp-exclusion-item flex items-start gap-[10px] rounded-[6px] border border-solid border-[rgba(255,77,77,0.2)] bg-surface px-[10px] py-[8px]"
                 >
-                  <span className="shrink-0 inline-flex items-center justify-center rounded-full text-[11px] font-bold bg-[rgba(255,77,77,0.15)] text-[var(--color-error,#FF4D4D)] w-[20px] h-[20px]">
+                  <span className="shrink-0 inline-flex items-center justify-center rounded-full text-badge font-bold bg-[rgba(255,77,77,0.15)] text-[var(--color-error,#FF4D4D)] w-[20px] h-[20px]">
                     ✕
                   </span>
-                  <span className="text-[12.5px] leading-[1.35] text-text break-words">
+                  <span className="text-meta leading-[1.35] text-text break-words">
                     {exclusion}
                   </span>
                 </div>

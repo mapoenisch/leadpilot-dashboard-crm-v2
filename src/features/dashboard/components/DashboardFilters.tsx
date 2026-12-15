@@ -175,11 +175,11 @@ export function DashboardFilters({
           ) : null}
         </div>
         {problem ? (
-          <p id={errorId} role="alert" className="m-0 basis-full text-[12px] text-error">
+          <p id={errorId} role="alert" className="m-0 basis-full text-meta text-error">
             {problem}
           </p>
         ) : null}
-        <p id={noteId} className="m-0 basis-full text-[12px] text-[var(--color-text-muted)]">
+        <p id={noteId} className="m-0 basis-full text-meta text-[var(--color-text-muted)]">
           {pipelineSupported
             ? 'Pipeline: CRM-Kacheln zeigen nur Deals, deren Pipeline genau so heißt (Groß-/Kleinschreibung zählt); Kacheln mit eigener Pipeline behalten diese; andere Kacheln bleiben ungefiltert. '
             : ''}

@@ -8,7 +8,7 @@ import { formatAsOf, formatTileValue } from './tileFormat';
 
 const ROW = 'flex items-baseline justify-between gap-[12px] py-[6px]';
 const LIST =
-  'm-0 list-none divide-y divide-solid divide-[var(--color-border-glass,rgba(0,217,198,0.08))] p-0 text-[13px]';
+  'm-0 list-none divide-y divide-solid divide-[var(--color-border-glass,rgba(0,217,198,0.08))] p-0 text-body-sm';
 const SECTION_TITLE =
   'm-0 pt-[10px] text-badge font-semibold uppercase tracking-[0.12em] text-primary';
 const liveLabel = (id: string) => LIVE_KPI_DEFINITIONS.find((def) => def.id === id)?.label ?? id;
@@ -33,7 +33,7 @@ export function TileOverview({ overview }: { overview: TileOverviewData }) {
             <li key={`${unit.role}-${unit.fte}`} className={ROW}>
               <span className="min-w-0">
                 <span className="text-[var(--color-text-soft)]">{unit.role}</span>{' '}
-                <span className="text-[12px] text-[var(--color-text-muted)]">{unit.staffing}</span>
+                <span className="text-meta text-[var(--color-text-muted)]">{unit.staffing}</span>
               </span>
               <span className="shrink-0 text-right font-mono text-primary">{unit.fte}</span>
             </li>
@@ -56,13 +56,11 @@ export function TileOverview({ overview }: { overview: TileOverviewData }) {
         {overview.data.releases.map((release) => (
           <li key={`${release.quarter}-${release.title}`} className={ROW}>
             <span className="min-w-0">
-              <span className="font-mono text-[12px] text-primary">{release.quarter}</span>{' '}
+              <span className="font-mono text-meta text-primary">{release.quarter}</span>{' '}
               <span className="text-[var(--color-text-soft)]">{release.title}</span>
-              <span className="block text-[12px] text-[var(--color-text-muted)]">
-                {release.desc}
-              </span>
+              <span className="block text-meta text-[var(--color-text-muted)]">{release.desc}</span>
             </span>
-            <span className="shrink-0 text-[12px] text-[var(--color-text-muted)]">
+            <span className="shrink-0 text-meta text-[var(--color-text-muted)]">
               {release.status}
             </span>
           </li>
@@ -77,9 +75,9 @@ export function TileOverview({ overview }: { overview: TileOverviewData }) {
           <li key={`${event.date}-${event.title}`} className={ROW}>
             <span className="min-w-0">
               <span className="text-[var(--color-text-soft)]">{event.title}</span>
-              <span className="block text-[12px] text-[var(--color-text-muted)]">{event.desc}</span>
+              <span className="block text-meta text-[var(--color-text-muted)]">{event.desc}</span>
             </span>
-            <span className="shrink-0 font-mono text-[12px] text-primary">{event.date}</span>
+            <span className="shrink-0 font-mono text-meta text-primary">{event.date}</span>
           </li>
         ))}
       </ol>
@@ -91,7 +89,7 @@ export function TileOverview({ overview }: { overview: TileOverviewData }) {
         <li key={`${item.kpiId}-${item.occurredAt}`} className={ROW}>
           <span className="min-w-0">
             <span className="text-[var(--color-text-soft)]">{liveLabel(item.kpiId)}</span>{' '}
-            <span className="text-[12px] text-[var(--color-text-muted)]">
+            <span className="text-meta text-[var(--color-text-muted)]">
               {formatAsOf(item.occurredAt) ?? ''}
             </span>
           </span>

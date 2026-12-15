@@ -13,7 +13,7 @@ export const MultiScenarioKpiTable: React.FC<MultiScenarioKpiTableProps> = ({
 }) => {
   return (
     <div>
-      <h5 className="text-[14px] font-semibold text-text mt-0 mb-[var(--space-2)] mr-0 ml-0">
+      <h5 className="text-sm font-semibold text-text mt-0 mb-[var(--space-2)] mr-0 ml-0">
         KPI-Ergebnismatrix (P50 Median & Deltas zur Referenz)
       </h5>
       <Card padding="0">

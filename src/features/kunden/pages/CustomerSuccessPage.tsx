@@ -13,8 +13,8 @@ export function CustomerSuccessPage() {
       <div className="grid grid-cols-4 gap-[var(--space-4)]">
         {CS.kpis.map((k) => (
           <Card key={k.label}>
-            <div className="text-[12px] text-[var(--color-text-muted)]">{k.label}</div>
-            <div className="font-display text-[24px] font-bold text-primary mt-[4px]">{k.val}</div>
+            <div className="text-meta text-[var(--color-text-muted)]">{k.label}</div>
+            <div className="font-display text-kpi font-bold text-primary mt-[4px]">{k.val}</div>
           </Card>
         ))}
       </div>

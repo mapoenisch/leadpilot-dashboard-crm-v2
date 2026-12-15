@@ -10,7 +10,7 @@ import type { ResolvedTileData, TileData } from '../data/dashboardData';
 import { filterModeLabel, formatAsOf, formatPeriod, NO_DATA } from './tileFormat';
 
 /** Gedämpfter Kleintext der Kachel. */
-export const MUTED = 'm-0 text-[12px] text-[var(--color-text-muted)]';
+export const MUTED = 'm-0 text-meta text-[var(--color-text-muted)]';
 /** Lange Namen ohne Leerzeichen (Pipeline) brechen um, statt die Kachel zu verbreitern. */
 const BREAK = '[overflow-wrap:anywhere]';
 
@@ -108,7 +108,7 @@ export function TileNotices({ data }: { data: TileData }) {
   if (data.quality === 'degradiert') notices.push('Eingeschränkte Datenqualität laut Quelle.');
   if (notices.length === 0) return null;
   return (
-    <div data-testid="tile-notice" className="flex flex-col gap-[2px] text-[12px] text-accent">
+    <div data-testid="tile-notice" className="flex flex-col gap-[2px] text-meta text-accent">
       {notices.map((text) => (
         <p key={text} className="m-0">
           {text}

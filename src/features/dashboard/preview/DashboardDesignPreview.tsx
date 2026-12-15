@@ -126,7 +126,7 @@ const DATASETS: Record<PreviewView, Dataset> = {
 
 function ValueTable({ dataset, caption }: { dataset: Dataset; caption: string }) {
   return (
-    <table className="w-full border-collapse text-[13px] text-[var(--color-text-muted)]">
+    <table className="w-full border-collapse text-body-sm text-[var(--color-text-muted)]">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-0 border-b border-solid border-border">
@@ -164,16 +164,16 @@ function NumberView({ dataset }: { dataset: Dataset }) {
   if (!lead || !last) return null;
   return (
     <div className="flex min-h-[220px] flex-col justify-center gap-[6px]" data-testid="number-view">
-      <p className="m-0 text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+      <p className="m-0 text-meta uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
         {lead.label}
       </p>
-      <p className="m-0 font-mono text-[44px] font-bold leading-none text-[var(--color-text-primary)]">
+      <p className="m-0 font-mono text-kpi-hero font-bold leading-none text-[var(--color-text-primary)]">
         {formatDe(lead.value)}
-        <span className="ml-[8px] text-[16px] font-medium text-[var(--color-text-muted)]">
+        <span className="ml-[8px] text-body font-medium text-[var(--color-text-muted)]">
           {dataset.unit}
         </span>
       </p>
-      <p className="m-0 text-[12px] text-[var(--color-text-muted)]">
+      <p className="m-0 text-meta text-[var(--color-text-muted)]">
         {dataset.period} · davon {last.label}:{' '}
         <span className="font-mono text-primary">{formatDe(last.value)}</span>
       </p>
@@ -279,10 +279,10 @@ export function DashboardDesignPreview({
             <p className="m-0 text-badge font-semibold uppercase tracking-[0.12em] text-primary">
               Vertrieb
             </p>
-            <h2 className="m-0 mt-[4px] text-[19px] font-semibold text-[var(--color-text-primary)]">
+            <h2 className="m-0 mt-[4px] text-dash-title font-semibold text-[var(--color-text-primary)]">
               {dataset.title}
             </h2>
-            <p className="m-0 mt-[4px] text-[12px] text-[var(--color-text-muted)]">
+            <p className="m-0 mt-[4px] text-meta text-[var(--color-text-muted)]">
               {dataset.period} · {SAMPLE_STAND} · Quelle: Beispieldaten
             </p>
           </div>
@@ -346,7 +346,7 @@ export function DashboardDesignPreview({
                 </Suspense>
               </ChartModuleBoundary>
               {/* Außerhalb der Fehlergrenze: Fällt die Grafik aus, bleibt die Datenalternative. */}
-              <details className="mt-[10px] text-[12px] text-[var(--color-text-muted)]">
+              <details className="mt-[10px] text-meta text-[var(--color-text-muted)]">
                 <summary className="cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
                   Werte als Tabelle
                 </summary>
@@ -370,7 +370,7 @@ export function DashboardDesignPreview({
               aria-pressed={size === entry.id}
               onClick={() => setSize(entry.id)}
               className={cn(
-                'rounded-md border border-solid bg-transparent px-[10px] py-[5px] font-body text-[12px] outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
+                'rounded-md border border-solid bg-transparent px-[10px] py-[5px] font-body text-meta outline-hidden focus-visible:ring-2 focus-visible:ring-primary',
                 size === entry.id
                   ? 'border-primary text-primary'
                   : 'border-border text-[var(--color-text-muted)] hover:border-primary',

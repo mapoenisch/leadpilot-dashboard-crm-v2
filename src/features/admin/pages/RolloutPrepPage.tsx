@@ -153,7 +153,7 @@ export function RolloutPrepPage({
               {CLASS_ORDER.map((k) => (
                 <li
                   key={k}
-                  className="list-none rounded-full border border-border px-2.5 py-1 text-[11px] text-[var(--color-text-soft,#cfe3e0)]"
+                  className="list-none rounded-full border border-border px-2.5 py-1 text-badge text-[var(--color-text-soft,#cfe3e0)]"
                 >
                   {ROLLOUT_CLASS_LABEL[k]}:{' '}
                   <strong className="text-[var(--color-text)]">{counts[k]}</strong>

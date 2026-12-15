@@ -31,14 +31,14 @@ export function ChartTooltip({
     <div
       role="tooltip"
       className={cn(
-        'pointer-events-none absolute z-[100] min-w-[120px] max-w-[260px] rounded-md border border-solid border-border bg-background-deep px-[12px] py-[8px] font-body text-[12px] shadow-modal backdrop-blur-[6px] [transform:translate(-50%,-105%)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-opacity',
+        'pointer-events-none absolute z-[100] min-w-[120px] max-w-[260px] rounded-md border border-solid border-border bg-background-deep px-[12px] py-[8px] font-body text-meta shadow-modal backdrop-blur-[6px] [transform:translate(-50%,-105%)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-opacity',
         className,
       )}
       // eslint-disable-next-line react/forbid-dom-props -- Laufzeit-Geometrie (Tooltip-Position aus Pointer-Koordinaten)
       style={{ left: `${x}px`, top: `${y}px` }}
     >
       {title && (
-        <div className="mb-[4px] border-0 border-b border-solid border-border-soft pb-[3px] text-[11px] font-semibold uppercase tracking-[0.04em] text-text">
+        <div className="mb-[4px] border-0 border-b border-solid border-border-soft pb-[3px] text-badge font-semibold uppercase tracking-[0.04em] text-text">
           {title}
         </div>
       )}
@@ -64,7 +64,7 @@ export function ChartTooltip({
               {item.delta !== undefined && (
                 <span
                   className={cn(
-                    'text-[10.5px] font-semibold',
+                    'text-badge font-semibold',
                     item.isFavorable === undefined
                       ? 'text-[var(--color-text-muted)]'
                       : item.isFavorable

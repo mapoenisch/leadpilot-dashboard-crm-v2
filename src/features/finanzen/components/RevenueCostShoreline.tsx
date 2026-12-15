@@ -135,17 +135,17 @@ export const RevenueCostShoreline: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[8px] flex-wrap">
-          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-[11px] font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
+          <span className="inline-flex items-center rounded border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.12)] text-primary text-badge font-bold tracking-[0.05em] uppercase whitespace-normal px-[8px] py-[2px]">
             ERTRAGSUFER GUV
           </span>
-          <span className="text-[12px] text-[var(--color-text-muted)]">
+          <span className="text-meta text-[var(--color-text-muted)]">
             Umsatz- & Kostenverlauf mit sichtbarer Ergebnislücke
           </span>
         </div>
         <h3 className="m-0 font-display font-bold text-text text-[clamp(1.1rem,4vw,1.25rem)] [overflow-wrap:anywhere]">
           Ertragsufer & Ergebnislücke ({yearRange})
         </h3>
-        <p className="m-0 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">
+        <p className="m-0 text-body-sm leading-[1.5] text-[var(--color-text-muted)]">
           Entwicklung von Gesamtumsatz zu operativen Gesamtkosten. Die schraffierte Spanne
           visualisiert die Ergebnislücke (EBITDA), die sich im {lastPeriodName} von {prevEbitda} auf{' '}
           {lastEbitda} deutlich verengt.
@@ -162,8 +162,8 @@ export const RevenueCostShoreline: React.FC = () => {
         >
           <defs>
             <linearGradient id="gapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FF7A3D" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#00D9C6" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.1" />
             </linearGradient>
           </defs>
 
@@ -201,7 +201,7 @@ export const RevenueCostShoreline: React.FC = () => {
           <path
             d={costPathD}
             fill="none"
-            stroke="var(--color-accent, #FF7A3D)"
+            stroke="var(--color-accent, var(--color-accent))"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -211,7 +211,7 @@ export const RevenueCostShoreline: React.FC = () => {
           <path
             d={revPathD}
             fill="none"
-            stroke="var(--color-primary, #00D9C6)"
+            stroke="var(--color-primary, var(--color-primary))"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -230,14 +230,14 @@ export const RevenueCostShoreline: React.FC = () => {
                   cx={costPt.x}
                   cy={costPt.y}
                   r="5"
-                  fill="var(--color-accent, #FF7A3D)"
+                  fill="var(--color-accent, var(--color-accent))"
                   stroke="var(--color-surface)"
                   strokeWidth="2"
                 />
                 <text
                   x={costPt.x}
                   y={costPt.y - 10}
-                  fill="var(--color-accent, #FF7A3D)"
+                  fill="var(--color-accent, var(--color-accent))"
                   fontSize="11"
                   fontWeight="700"
                   textAnchor="middle"
@@ -251,14 +251,14 @@ export const RevenueCostShoreline: React.FC = () => {
                   cx={revPt.x}
                   cy={revPt.y}
                   r="5"
-                  fill="var(--color-primary, #00D9C6)"
+                  fill="var(--color-primary, var(--color-primary))"
                   stroke="var(--color-surface)"
                   strokeWidth="2"
                 />
                 <text
                   x={revPt.x}
                   y={revPt.y + 18}
-                  fill="var(--color-primary, #00D9C6)"
+                  fill="var(--color-primary, var(--color-primary))"
                   fontSize="11"
                   fontWeight="700"
                   textAnchor="middle"
@@ -284,7 +284,7 @@ export const RevenueCostShoreline: React.FC = () => {
         </svg>
 
         {/* Legende */}
-        <div className="flex justify-center gap-[16px] flex-wrap mt-[8px] text-[11px] text-[var(--color-text-muted)]">
+        <div className="flex justify-center gap-[16px] flex-wrap mt-[8px] text-badge text-[var(--color-text-muted)]">
           <div className="flex items-center gap-[6px]">
             <span className="w-[12px] h-[3px] rounded-[2px] bg-primary" />
             <span className="font-semibold text-text">Umsatzerlöse (Gesamtumsatz)</span>
@@ -305,16 +305,16 @@ export const RevenueCostShoreline: React.FC = () => {
         {periods.map((p) => (
           <article
             key={p.label}
-            className="rounded-md border border-solid border-border bg-[var(--color-surface-subtle,rgba(255,255,255,0.02))] p-[14px] flex flex-col gap-[10px] min-w-0"
+            className="rounded-md border border-solid border-border bg-[var(--color-surface-subtle)] p-[14px] flex flex-col gap-[10px] min-w-0"
           >
             <div className="flex justify-between items-center">
-              <strong className="text-[14px] text-text">{p.label}</strong>
-              <span className="text-[10px] font-semibold rounded bg-[rgba(255,255,255,0.06)] text-[var(--color-text-muted)] px-[6px] py-[2px]">
+              <strong className="text-sm text-text">{p.label}</strong>
+              <span className="text-badge font-semibold rounded bg-[rgba(255,255,255,0.06)] text-[var(--color-text-muted)] px-[6px] py-[2px]">
                 GuV-Abschnitt
               </span>
             </div>
 
-            <div className="flex flex-col gap-[6px] text-[12px]">
+            <div className="flex flex-col gap-[6px] text-meta">
               <div className="flex justify-between border-0 border-b border-solid border-border pb-[4px]">
                 <span className="text-[var(--color-text-muted)]">Umsatzerlöse:</span>
                 <strong className="text-primary">{p.revenueText}</strong>

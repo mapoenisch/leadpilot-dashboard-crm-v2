@@ -14,8 +14,8 @@ export function BrandPage() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-[var(--space-4)]">
         {BRAND.metrics.map((m) => (
           <Card key={m.label}>
-            <div className="text-[12px] text-[var(--color-text-muted)]">{m.label}</div>
-            <div className="text-[24px] font-bold font-display text-primary mt-[4px]">{m.val}</div>
+            <div className="text-meta text-[var(--color-text-muted)]">{m.label}</div>
+            <div className="text-kpi font-bold font-display text-primary mt-[4px]">{m.val}</div>
           </Card>
         ))}
       </div>

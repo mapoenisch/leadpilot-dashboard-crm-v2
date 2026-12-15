@@ -132,7 +132,7 @@ export function Modal({
         aria-label="Dialog schließen (Hintergrund)"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 bg-[rgba(6,22,19,0.78)] backdrop-blur-[4px] animate-[backdrop-fade-in_150ms_ease-out] cursor-default"
+        className="absolute inset-0 bg-[var(--color-backdrop)] backdrop-blur-[4px] animate-[backdrop-fade-in_150ms_ease-out] cursor-default"
       />
       <div
         ref={modalRef}
@@ -148,14 +148,14 @@ export function Modal({
         onKeyDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between shrink-0 border-b border-solid border-[var(--color-border-soft)] px-5 py-4">
-          <h3 id={titleId} className="m-0 font-display text-[18px] font-semibold text-text">
+          <h3 id={titleId} className="m-0 font-display text-dash-title font-semibold text-text">
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Dialog schließen"
-            className="bg-transparent border-0 text-[var(--color-text-muted)] hover:text-primary transition-colors duration-150 ease-out text-[22px] cursor-pointer leading-none px-[8px] py-[4px] rounded-sm flex items-center justify-center"
+            className="bg-transparent border-0 text-[var(--color-text-muted)] hover:text-primary transition-colors duration-150 ease-out text-kpi-tile cursor-pointer leading-none px-[8px] py-[4px] rounded-sm flex items-center justify-center"
           >
             ×
           </button>

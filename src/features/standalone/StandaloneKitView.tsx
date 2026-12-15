@@ -112,10 +112,10 @@ export function StandaloneKitView({
         <Card>
           <div className="flex items-center justify-between mb-[var(--space-4)]">
             <div>
-              <div className="text-text font-display text-[17px] font-semibold">
+              <div className="text-text font-display text-dash-title font-semibold">
                 Outbound — new leads
               </div>
-              <div className="text-[var(--color-text-muted)] text-[13px]">
+              <div className="text-[var(--color-text-muted)] text-body-sm">
                 4 steps · 214 enrolled
               </div>
             </div>
@@ -127,12 +127,12 @@ export function StandaloneKitView({
                 key={s.step}
                 className={`flex items-center gap-[var(--space-4)] px-0 py-[var(--space-3)] ${i > 0 ? 'border-t border-solid border-t-border-soft' : 'border-t-0'}`}
               >
-                <div className="w-[28px] h-[28px] rounded-full bg-primary-soft text-primary flex items-center justify-center text-[13px] font-semibold shrink-0">
+                <div className="w-[28px] h-[28px] rounded-full bg-primary-soft text-primary flex items-center justify-center text-body-sm font-semibold shrink-0">
                   {s.step}
                 </div>
                 <Icon name="send" size={16} color="var(--color-text-muted)" />
-                <div className="flex-1 text-text text-[14px]">{s.title}</div>
-                <div className="text-[var(--color-text-muted)] text-[12.5px]">{s.wait}</div>
+                <div className="flex-1 text-text text-sm">{s.title}</div>
+                <div className="text-[var(--color-text-muted)] text-meta">{s.wait}</div>
               </div>
             ))}
           </div>

@@ -147,7 +147,7 @@ export function TileExplanationToggle({ children }: { children: ReactNode }) {
               role="region"
               aria-label="Erläuterung"
               data-testid="tile-explanation"
-              className="fixed left-0 top-0 z-[60] flex flex-col gap-[4px] overflow-y-auto rounded-md border border-solid border-[var(--color-border-glass)] bg-[var(--color-bg-deep)] p-[10px] text-[12px] leading-snug text-[var(--color-text-muted)] shadow-modal [overflow-wrap:anywhere]"
+              className="fixed left-0 top-0 z-[60] flex flex-col gap-[4px] overflow-y-auto rounded-md border border-solid border-[var(--color-border-glass)] bg-[var(--color-bg-deep)] p-[10px] text-meta leading-snug text-[var(--color-text-muted)] shadow-modal [overflow-wrap:anywhere]"
             >
               {children}
             </div>,

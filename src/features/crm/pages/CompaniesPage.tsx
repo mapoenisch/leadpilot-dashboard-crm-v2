@@ -196,7 +196,7 @@ export function CompaniesPage() {
     {
       key: 'domain',
       label: 'Domain',
-      render: (r) => <span className="font-mono text-[12.5px] text-primary">{r.domain}</span>,
+      render: (r) => <span className="font-mono text-meta text-primary">{r.domain}</span>,
     },
     {
       key: 'industry',
@@ -243,7 +243,7 @@ export function CompaniesPage() {
             {isExporting ? 'Exportiere...' : 'CSV Export'}
           </Button>
           {exportBlocked && !isViewer && (
-            <span id={exportHintId} className="text-[12px] text-[var(--color-text-muted)]">
+            <span id={exportHintId} className="text-meta text-[var(--color-text-muted)]">
               {isError
                 ? 'Export gesperrt: Datenbasis nicht verfügbar'
                 : 'Export nach dem Laden verfügbar'}
@@ -255,7 +255,7 @@ export function CompaniesPage() {
       {exportError && (
         <div
           role="alert"
-          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-[13px]"
+          className="flex items-center gap-[var(--space-2)] p-[var(--space-3)] rounded-md bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.3)] text-error text-body-sm"
         >
           <AlertCircle size={16} />
           <span>{exportError}</span>
@@ -282,19 +282,19 @@ export function CompaniesPage() {
             t: 'Gewählte Branche',
             v: industryFilter === 'ALL' ? 'Alle Branchen' : industryFilter,
             n: `${industryOptions.length - 1} Branchen verfügbar`,
-            c: 'text-text font-semibold text-[20px]',
+            c: 'text-text font-semibold text-kpi-tile',
           },
           {
             t: 'Daten-Herkunft',
             v: 'Server Query',
             n: 'Edge Function / RLS geschützt',
-            c: 'text-accent font-bold text-[18px]',
+            c: 'text-accent font-bold text-dash-title',
           },
         ].map((k) => (
           <Card key={k.t} variant="glass" featured={Boolean(k.f)}>
-            <div className="text-[13px] text-[var(--color-text-muted)]">{k.t}</div>
-            <div className={`font-display text-[28px] my-[4px] truncate ${k.c}`}>{k.v}</div>
-            <div className="text-[12px] text-success">{k.n}</div>
+            <div className="text-body-sm text-[var(--color-text-muted)]">{k.t}</div>
+            <div className={`font-display text-kpi my-[4px] truncate ${k.c}`}>{k.v}</div>
+            <div className="text-meta text-success">{k.n}</div>
           </Card>
         ))}
       </div>

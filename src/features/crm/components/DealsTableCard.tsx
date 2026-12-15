@@ -44,7 +44,7 @@ const COLUMNS: CrmColumn<ImportedFunnelDeal>[] = [
     key: 'closeDate',
     label: 'Abschlussdatum',
     render: (r) => (
-      <span className="text-[13px] text-[var(--color-text-muted)]">{r.closeDate}</span>
+      <span className="text-body-sm text-[var(--color-text-muted)]">{r.closeDate}</span>
     ),
   },
   {
