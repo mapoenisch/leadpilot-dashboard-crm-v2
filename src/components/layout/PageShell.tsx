@@ -1,5 +1,10 @@
 import { useId, type ReactNode } from 'react';
 import { PageHero } from '@/components/pageKit/PageHero';
+// Auftrag 184 / Review #255 (P2): Der direkte PageHero-Import umgeht den
+// PageKit-Einstieg (einzige Importstelle von `pageKit.css`). Die Arbeitsseiten
+// müssen die pk-*-Styles selbst mitladen, sonst sind sie bei direktem Aufruf
+// (ohne vorherigen Besuch einer Inhaltsseite) ungestylt.
+import '@/components/pageKit/pageKit.css';
 import { cn } from '@/lib/utils';
 
 // Auftrag 184 (Welle 5): gemeinsame Seiten-Grammatik für Arbeits-/Operate-Seiten.
