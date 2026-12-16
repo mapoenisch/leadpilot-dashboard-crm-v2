@@ -225,7 +225,7 @@ function PersonalExecutiveDashboardV2Container({
       if (!res.ok) {
         const msg =
           res.error?.kind === 'obergrenze_erreicht'
-            ? 'Maximale Anzahl von 20 persönlichen Dashboards erreicht. Bitte löschen Sie ein anderes Dashboard.'
+            ? 'Maximale Anzahl von 20 persönlichen Dashboards erreicht. Bitte lösche ein anderes Dashboard.'
             : 'Persönliche Kopie konnte nicht erstellt werden.';
         setReadOnlyCopyError(msg);
       }

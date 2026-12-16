@@ -90,9 +90,7 @@ describe('InvitationForm', () => {
     fireEvent.submit(form);
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Bitte geben Sie eine gültige E-Mail-Adresse ein.'),
-      ).toBeInTheDocument();
+      expect(screen.getByText('Bitte gib eine gültige E-Mail-Adresse ein.')).toBeInTheDocument();
     });
 
     expect(memberService.inviteMember).not.toHaveBeenCalled();

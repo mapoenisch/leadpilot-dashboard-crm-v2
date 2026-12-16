@@ -3,6 +3,7 @@
 // die Komponente nichts und das bisherige Verhalten bleibt unverändert.
 import type { ActiveCatalogEntry } from '../model/dashboardCatalog';
 import type { ResolvedTileData, TileData, TileTimeSeriesData } from '../data/dashboardData';
+import { GlossaryText } from '@/components/pageKit/GlossaryText';
 import { readTileStand } from './useTimeControlledData';
 
 const BERLIN_TZ = 'Europe/Berlin';
@@ -106,7 +107,7 @@ export function TileStandLine({ data, entry }: { data: TileData; entry?: ActiveC
       title={entry.history.note}
       className="m-0 mt-[2px] min-w-0 truncate text-meta text-[var(--color-text-muted)]"
     >
-      {text}
+      <GlossaryText>{text}</GlossaryText>
     </p>
   );
 }

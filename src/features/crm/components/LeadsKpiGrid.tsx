@@ -1,3 +1,4 @@
+import { GlossaryTerm } from '@/components/pageKit/GlossaryText';
 import { Card } from '@/components/ui/Card';
 
 export interface LeadsKpiGridProps {
@@ -46,7 +47,11 @@ export function LeadsKpiGrid({
     },
     {
       t: 'Lead-Scoring',
-      v: '🔥 ICP-Scoring aktiv',
+      v: (
+        <>
+          🔥 <GlossaryTerm term="ICP">ICP</GlossaryTerm>-Scoring aktiv
+        </>
+      ),
       n: 'BANT-Qualifizierung bereit',
       c: 'text-success text-dash-title',
     },

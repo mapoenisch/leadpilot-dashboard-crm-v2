@@ -23,7 +23,7 @@ export function InvitationForm({ onInvitationCreated }: InvitationFormProps) {
 
     const trimmed = email.trim();
     if (!trimmed) {
-      setErrorMessage('Bitte geben Sie eine gültige E-Mail-Adresse ein.');
+      setErrorMessage('Bitte gib eine gültige E-Mail-Adresse ein.');
       return;
     }
 
@@ -54,8 +54,8 @@ export function InvitationForm({ onInvitationCreated }: InvitationFormProps) {
     >
       <h3 className="text-base font-semibold text-text m-0">Neues Mitglied einladen</h3>
       <p className="text-xs text-[var(--color-text-muted)] m-0">
-        Laden Sie Kolleginnen oder Kollegen per E-Mail in Ihre Organisation ein. Die Mitgliedschaft
-        wird nach Annahme aktiv.
+        Lade Kolleginnen oder Kollegen per E-Mail in deine Organisation ein. Die Mitgliedschaft wird
+        nach Annahme aktiv.
       </p>
 
       {errorMessage && (
@@ -231,7 +231,7 @@ export function ForbiddenView({ currentRole }: { currentRole?: string }) {
         <p className="text-sm text-[var(--color-text-muted)] max-w-[480px] m-0">
           Dieser Bereich ist ausschließlich für Administratoren zugänglich. Als{' '}
           <strong className="text-text">{currentRole ?? 'nicht authentifizierter Nutzer'}</strong>{' '}
-          besitzen Sie keine Berechtigung zur Einsicht oder Verwaltung von Mitgliedern und
+          besitzt du keine Berechtigung zur Einsicht oder Verwaltung von Mitgliedern und
           Einladungen.
         </p>
       </div>

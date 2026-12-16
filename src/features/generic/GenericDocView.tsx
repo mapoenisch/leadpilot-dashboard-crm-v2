@@ -12,7 +12,7 @@ export interface GenericDocViewProps {
 const DOC_CONTENT: Record<string, { summary: string; bullets: string[]; alert?: string }> = {
   's-idee': {
     summary:
-      'LeadPilot ist die unkomplizierte B2B-Lead-Management-Software für den Mittelstand. Sie schließt die Lücke zwischen unübersichtlichen Excel-Listen und überdimensionierten Enterprise-CRMs.',
+      'LeadPilot ist die unkomplizierte B2B-Lead-Management-Software für den Mittelstand. Die Software schließt die Lücke zwischen unübersichtlichen Excel-Listen und überdimensionierten Enterprise-CRMs.',
     bullets: [
       'Fokus auf blitzschnelle Einführung (< 1 Tag) ohne IT-Projekt.',
       'Integrierter Lead-Nurturing-Flow für unkontaktierte Leads.',

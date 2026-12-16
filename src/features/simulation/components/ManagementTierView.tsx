@@ -8,6 +8,7 @@ import {
   useSimulationState,
   useWorkerProgress,
 } from '../../../store/hooks';
+import { GlossaryText } from '../../../components/pageKit/GlossaryText';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { StatusChip } from '../../../components/ui/StatusChip';
@@ -200,7 +201,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
         <Card featured={true}>
           <div className="flex justify-between items-center">
             <span className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
-              Jahresumsatz (ARR P50 Median)
+              <GlossaryText>Jahresumsatz (ARR P50 Median)</GlossaryText>
             </span>
             <Badge variant={arrComp.isPositiveChange ? 'mint' : 'orange'}>{arrGoal.status}</Badge>
           </div>
@@ -216,7 +217,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
           >
             <Icon name={arrComp.isPositiveChange ? 'trendingUp' : 'trendingDown'} size={14} />
             <span>
-              Baseline: {baselineARR.toLocaleString('de-DE')} € (Δ{' '}
+              Referenzbasis 2025: {baselineARR.toLocaleString('de-DE')} € (Δ{' '}
               {arrComp.absoluteDelta >= 0 ? '+' : ''}
               {arrComp.absoluteDelta.toLocaleString('de-DE')} €)
             </span>
@@ -230,7 +231,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
         {/* KPI 2: MRR (P50) */}
         <Card>
           <div className="text-meta uppercase tracking-[0.05em] text-[var(--color-text-muted)]">
-            Monatsumsatz (MRR P50 Median)
+            <GlossaryText>Monatsumsatz (MRR P50 Median)</GlossaryText>
           </div>
           <div className="text-kpi font-bold my-[6px] mx-0 text-text">
             {comparisonMode === 'ABSOLUTE' && `${mrrStats.median.toLocaleString('de-DE')} €`}
@@ -240,7 +241,7 @@ export const ManagementTierView: React.FC<ManagementTierViewProps> = ({
               `${mrrComp.percentChange >= 0 ? '+' : ''}${mrrComp.percentChange} %`}
           </div>
           <div className="text-meta text-[var(--color-text-muted)]">
-            MRR laut Unternehmensdaten 2025: {baselineMRR.toLocaleString('de-DE')} €
+            Referenzbasis 2025 (MRR): {baselineMRR.toLocaleString('de-DE')} €
           </div>
           <div className="border-0 border-t border-solid border-border-soft text-badge mt-[8px] pt-[8px] text-[var(--color-text-muted)]">
             P10: {mrrStats.p10.toLocaleString('de-DE')} € | P90:{' '}

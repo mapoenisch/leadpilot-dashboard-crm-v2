@@ -23766,3 +23766,39 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **P2 (`PageShell.tsx`, fehlende PageKit-Styles bei direktem Seitenaufruf):** `PageShell` importierte `PageHero` direkt aus `PageHero.tsx` und umging damit `pageKit/index.ts` – die einzige Importstelle von `pageKit.css`. Wurde eine migrierte Arbeitsseite (z. B. `/admin/members`) direkt geöffnet, ohne vorher eine Inhaltsseite zu besuchen, fehlten die Styles für `pk-page`, `pk-hero` und `pk-title`; die Migration hatte zugleich die bisherigen Überschriften-/Abstandsklassen entfernt. **Befund bestätigt und behoben:** `PageShell` importiert `pageKit.css` jetzt ausdrücklich. Im Build ist die CSS-Datei damit eine Abhängigkeit des gemeinsamen `pageKit`-Chunks, den alle migrierten Seiten laden (`__vite__mapDeps`: `pageKit-DHA7Rdn8.js` → `pageKit-b83o1spu.css`).
 - **README-Aktualisierung (Thread „README aktualisieren“):** Die beiden Commits des Branches `docs/readme-aktualisieren` (`0ce6edb7`, `221d8458`) wurden auf den Auftrags-Branch übernommen: veröffentlichter Stand v4.0.0, Ziel-Tag v4.1.0 nach Abschluss aller UI-Wellen (Welle 6 = Auftrag 185) und Entfernen der irreführenden `readme.md`-Notiz.
 - **Verifikation nach Nacharbeit:** `npx tsc --noEmit` (0 Fehler), `npm run lint`, `npm run format:check`, `npm test -- --maxWorkers=4` (507/507 Testdateien), `VITE_DASHBOARD_PREVIEW=true npm run build`, `npx size-limit` (164,17 kB / 180 kB Initial-JS, 79,41 kB / 250 kB größter Chunk). Screenshot-/Axe-Gate neu erzeugt: 42 Screenshots, 0 px Überlauf, 0 neue WCAG-A/AA-Verstöße.
+
+---
+
+## 2026-12-16 — Auftrag 185: Welle 6 – Terminologie, Glossar & Polish
+
+- **Auftrag:** [ANTIGRAVITY_AUFTRAG_185_TERMINOLOGIE_GLOSSAR_POLISH.md](auftraege/ANTIGRAVITY_AUFTRAG_185_TERMINOLOGIE_GLOSSAR_POLISH.md) (Builder: SubQ Savant (OpenCode)). Branch: `auftrag-185-terminologie-glossar-polish` ab `origin/main` `645b41da`. Basis-Commit: `645b41da`.
+- **Umsetzung:**
+  1. **Einheitliche Du-Form:** alle direkten Anreden in UI-Texten, Tooltips, Fehlermeldungen und Leerzuständen umgestellt (`Sie/Ihr/Ihre/Ihnen` → `du/dein/deine/dir`), u. a. in Login, 404-Seite, Mitgliederverwaltung, Einladungsformular, Lead-Konvertierung, Maßnahmen-/Run-/Szenario-Dialogen, Funnel-Fehlertext, Dashboard-Grenzwertmeldung und CRM-Fehlercodes. Ambiges „Sie“ am Satzanfang, das ein Objekt meint (Kachel, Serverfassung), wurde durch das Substantiv ersetzt. Juristische Zitate (`rechtData.ts`) bleiben.
+  2. **Glossar & Header-Drawer:** [glossary.ts](src/config/glossary.ts) um ICP, SQL, MQL, ACV, KPI, CRM und SLA erweitert und als alphabetische Liste (`GLOSSARY_ENTRIES`) bereitgestellt; [GlossaryText.tsx](src/components/pageKit/GlossaryText.tsx) bekam `GlossaryTerm` für einzelne Kürzel. Angewendet in Kachel-Erklärungen (`TileStatus`, `TileStandLine`), Live-Simulation (`SimulationBar`, KPI-Labels in `KpiTimeSeriesDetailView`/`ManagementTierView`, MQL/SQL-Badges und Tabellenköpfe in `LiveDashboardView`) und CRM-Badges (`LeadsKpiGrid`). Neues [GlossaryDrawer.tsx](src/components/layout/GlossaryDrawer.tsx) mit Suche, alphabetischer Liste und Leerzustand, geöffnet über den Glossar-Button im [Header](src/components/layout/Header.tsx) (Zustand in [Layout](src/components/layout/Layout.tsx)).
+  3. **Referenzbasis 2025 statt stiller Live-Werte:** Anzeigen in `KpiTimeSeriesDetailView` und `ManagementTierView` heißen jetzt „Referenzbasis 2025“ (vorher „Baseline 2025“/„Baseline“). Der `netRevenue`-Fallback in [kpiTimeSeriesConfig.ts](src/features/simulation/components/kpiTimeSeriesConfig.ts) liefert ohne Finanzkennzahlen eine neutrale Null-Statistik statt `411840`; der Wert bleibt nur als explizite Baseline für das Referenz-Badge. Die [RevenueStaircase](src/features/kunden/components/RevenueStaircase.tsx) berechnet ihre Stufen und Summe aus den Segmentdaten und kennzeichnet sie als Referenzbasis 2025. Das ungenutzte `startingArr` in [whatIfModel.ts](src/features/finanzen/services/whatIfModel.ts) und der stille `411840`-ARR-Fallback in der Simulationsleiste sind entfernt (Letzterer jetzt `0`).
+  4. **Demo-Pfad „Lead → Kennzahl“:** In der [Simulationsleiste](src/components/layout/SimulationBar.tsx) sind die Live-Werte jetzt Links – Leads → `/crm/leads`, Won → `/crm/deals`, ARR → `/crm/live-simulation` – jeweils mit erklärendem `title` und Tastaturfokus.
+- **Abschluss-Gate – fünf Reviews** (`npx vitest run --config vitest.v23-findings.config.ts`, Finding-Verträge v2.3.0):
+
+| Review-Suite | Ergebnis | Befunde P0/P1/P2 |
+| --- | --- | --- |
+| `dataSimulation.acceptance.ts` | 6/6 passing | 0 |
+| `frontend.acceptance.ts` | 3/3 passing | 0 |
+| `integrations.acceptance.ts` | 2/2 passing | 0 |
+| `qualityRelease.acceptance.ts` | 6/6 passing | 0 |
+| `security.acceptance.ts` | 3/3 passing | 0 |
+| **Gesamt** | **20/20 (Ziel ≥ 18/20)** | **0** |
+
+- **Automatisierte Verifikation:**
+  - `npx tsc --noEmit` (0 Fehler)
+  - `npm run lint` (`eslint . --max-warnings 0`, 0 Fehler / 0 Warnungen)
+  - `npm run lint:type-scale` (0 Treffer)
+  - `npm run lint:raw-colors` (Baseline 42 in 8 Dateien, keine neuen)
+  - `npm run format:check` (Prettier-konform)
+  - `npm run verify:quality-budget` (alle Budgets eingehalten)
+  - `npm test -- --maxWorkers=4` (508/508 Testdateien, 3909/3909 Tests)
+  - `npm run verify` (Integritätssuiten 001–025 bestanden)
+  - `VITE_DASHBOARD_PREVIEW=true npm run build` (erfolgreich)
+  - `npx size-limit` (Initial-JS 164,28 kB / 180 kB, größter Chunk 79,41 kB / 250 kB)
+- **Screenshot-/A11y-Gate:** [docs/screenshots/auftrag-185/README.md](screenshots/auftrag-185/README.md) – 30 Nachher-Screenshots (CRM-Leads, Glossar-Drawer, Live-Simulation, Kundensegmente, Mitgliederverwaltung × 1440/768/375 px × Dunkel/Hell) gegen den Vorher-Stand `645b41da`, alle SHA-256-Hashes abweichend, 0 px horizontaler Überlauf, 0 neue WCAG-A/AA-Verstöße (Axe 1440 px).
+- **Schutzbereichs-Diff:** `git diff 645b41da -- src/simulation src/types src/context src/services/data src/features/resources` ist leer (0 Byte).
+- **Offen / Hinweise:** Die formelle Anrede in den Schutzbereichsdateien `src/services/data/sourceFreshness.ts` und `src/features/resources/components/ResourceViewerContent.tsx` bleibt bewusst unverändert (eigener Schutzbereichs-Auftrag nötig). Durch die Header-, Simulationsleisten- und Textänderungen weichen die Linux-Baselines in `e2e/visual.spec.ts` erwartet ab und müssen nach PR-Eröffnung über `update-visual-baselines.yml` aktualisiert werden. Unabhängiges Review auf GitHub offen.

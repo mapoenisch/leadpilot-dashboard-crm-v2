@@ -87,6 +87,23 @@ describe('Header', () => {
     expect(handleToggle).toHaveBeenCalledTimes(1);
   });
 
+  // Auftrag 185 (Welle 6): zentrales Glossar im Header.
+  it('öffnet das Glossar über den Header-Button', async () => {
+    const user = userEvent.setup();
+    const onOpenGlossary = vi.fn();
+    render(<Header currentViewTitle="Dashboard" onOpenGlossary={onOpenGlossary} />);
+
+    const trigger = screen.getByRole('button', { name: 'Glossar öffnen' });
+    expect(trigger).toHaveAttribute('title', expect.stringContaining('Glossar'));
+    await user.click(trigger);
+    expect(onOpenGlossary).toHaveBeenCalledTimes(1);
+  });
+
+  it('rendert keinen Glossar-Button ohne Handler', () => {
+    render(<Header currentViewTitle="Dashboard" />);
+    expect(screen.queryByTestId('glossary-trigger')).not.toBeInTheDocument();
+  });
+
   it('renders theme toggle and calls onToggleTheme', async () => {
     const user = userEvent.setup();
     const handleToggleTheme = vi.fn();

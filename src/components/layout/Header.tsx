@@ -1,4 +1,4 @@
-import { LogOut, Menu, Moon, Search, Sun } from 'lucide-react';
+import { BookOpen, LogOut, Menu, Moon, Search, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ThemeMode } from './Layout';
 
@@ -12,6 +12,8 @@ export interface HeaderProps {
   onToggleTheme?: () => void;
   /** Öffnet die globale Schnellsuche (`Cmd/Ctrl+K`). */
   onOpenCommandPalette?: () => void;
+  /** Öffnet das zentrale Glossar-Drawer. */
+  onOpenGlossary?: () => void;
   /** Angemeldete Person (E-Mail aus der Sitzung); ohne Angabe entfällt der Profilbereich. */
   userEmail?: string;
   /** Optionaler expliziter Anzeigename; ohne Angabe aus `userEmail` abgeleitet. */
@@ -70,6 +72,7 @@ export function Header({
   theme = 'dark',
   onToggleTheme,
   onOpenCommandPalette,
+  onOpenGlossary,
   userEmail,
   userDisplayName,
   userRoleLabel,
@@ -128,6 +131,19 @@ export function Header({
           </button>
         )}
         {userEmail && alarmSlot}
+        {/* Auftrag 185 (Welle 6): zentrales Glossar für alle Fachkürzel. */}
+        {onOpenGlossary && (
+          <button
+            type="button"
+            onClick={onOpenGlossary}
+            data-testid="glossary-trigger"
+            aria-label="Glossar öffnen"
+            title="Glossar: Fachkürzel der Oberfläche erklärt"
+            className="flex items-center justify-center shrink-0 cursor-pointer rounded-md border border-border bg-transparent p-[6px] text-primary transition-colors hover:bg-surface-raised focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <BookOpen size={18} aria-hidden="true" />
+          </button>
+        )}
         {/* G39 Welle 1 (Auftrag 054, Block A): Theme-Umschalter. Klassen-
              basiert (kein style-Prop) — nimmt die Block-D-Migration vorweg. */}
         {onToggleTheme && (

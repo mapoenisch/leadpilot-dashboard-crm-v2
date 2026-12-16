@@ -39,9 +39,7 @@ describe('MultiScenarioComparisonModal (branch)', () => {
     render(<MultiScenarioComparisonModal isOpen={true} onClose={() => {}} />);
     expect(screen.getByText('Zu wenige Versionen ausgewählt')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'Bitte wählen Sie mindestens 2 Versionen aus, um den Vergleich durchzuführen.',
-      ),
+      screen.getByText('Bitte wähle mindestens 2 Versionen aus, um den Vergleich durchzuführen.'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/ZONE 2:/)).not.toBeInTheDocument();
   });

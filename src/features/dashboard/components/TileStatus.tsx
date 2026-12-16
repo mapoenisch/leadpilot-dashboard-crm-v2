@@ -1,6 +1,7 @@
 // Executive Dashboard, Teilauftrag 4 (Auftrag 073): Datenzustand je Kachel (Plan §4).
 // Verständliche Texte statt technischer Meldungen; „Keine Daten“ statt 0.
 import type { ReactNode } from 'react';
+import { GlossaryText } from '@/components/pageKit/GlossaryText';
 import { Badge, type BadgeVariant } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import type { ActiveCatalogEntry } from '../model/dashboardCatalog';
@@ -192,7 +193,7 @@ export function CombinationFormula({ entry }: { entry?: ActiveCatalogEntry }) {
   if (!rule) return null;
   return (
     <p className={cn(MUTED, BREAK, 'mt-[4px]')} data-testid="tile-formula">
-      Formel: {combinationFormula(rule)}
+      Formel: <GlossaryText>{combinationFormula(rule)}</GlossaryText>
     </p>
   );
 }

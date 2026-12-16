@@ -8,6 +8,7 @@ import {
 } from '../../../store/hooks';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
+import { GlossaryText } from '../../../components/pageKit/GlossaryText';
 import { Button } from '../../../components/ui/Button';
 import { ChartFrame, MonteCarloHistogramChart } from '../../../components/ui/Charts';
 import { GoalTargetEvaluator } from '../../../simulation/goalTargetEvaluator';
@@ -221,7 +222,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
                   setSelectedRunIds([]);
                 }}
               >
-                {cfg.label}
+                <GlossaryText>{cfg.label}</GlossaryText>
               </Button>
             );
           })}
@@ -237,7 +238,7 @@ export const KpiTimeSeriesDetailView: React.FC = () => {
                 {activeKpiConfig.label} · Detailanalyse (P50 Median)
               </span>
               <Badge variant="neutral">
-                Baseline 2025: {activeKpiConfig.baseline.toLocaleString('de-DE')}{' '}
+                Referenzbasis 2025: {activeKpiConfig.baseline.toLocaleString('de-DE')}{' '}
                 {activeKpiConfig.unit}
               </Badge>
               {completedRuns.length < 3 ? (

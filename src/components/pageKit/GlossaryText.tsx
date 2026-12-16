@@ -18,3 +18,19 @@ export function GlossaryText({ children }: { children: ReactNode }) {
     </>
   );
 }
+
+/**
+ * Auftrag 185: einzelnes Kürzel mit Glossar-Erklärung – für Badges, Status-Chips und
+ * kurze Labels, in denen kein ganzer Satz zerlegt werden soll. Unbekannte Begriffe
+ * bleiben unverändert als Klartext stehen.
+ */
+export function GlossaryTerm({ term, children }: { term: string; children?: ReactNode }) {
+  const definition = GLOSSARY[term];
+  const label = children ?? term;
+  if (!definition) return <>{label}</>;
+  return (
+    <abbr title={definition} className="cursor-help no-underline">
+      {label}
+    </abbr>
+  );
+}

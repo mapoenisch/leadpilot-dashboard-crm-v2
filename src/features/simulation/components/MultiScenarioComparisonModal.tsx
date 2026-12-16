@@ -191,8 +191,8 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
                   ZONE 1: Szenario-Auswahl (2 bis maximal 4 Versionen)
                 </h4>
                 <p className="text-meta text-[var(--color-text-muted)] mt-[4px] mb-0 mr-0 ml-0">
-                  Entscheidung 851: Maximal 4 Szenarien gleichzeitig. Wählen Sie eine
-                  Referenz-Baseline für relative Differenzen.
+                  Entscheidung 851: Maximal 4 Szenarien gleichzeitig. Wähle eine Referenz-Baseline
+                  für relative Differenzen.
                 </p>
               </div>
               <Badge
@@ -249,7 +249,7 @@ export const MultiScenarioComparisonModal: React.FC<MultiScenarioComparisonModal
 
         {selectedVersionIds.length < 2 ? (
           <Alert variant="warning" title="Zu wenige Versionen ausgewählt">
-            Bitte wählen Sie mindestens 2 Versionen aus, um den Vergleich durchzuführen.
+            Bitte wähle mindestens 2 Versionen aus, um den Vergleich durchzuführen.
           </Alert>
         ) : comparisonResult ? (
           <>

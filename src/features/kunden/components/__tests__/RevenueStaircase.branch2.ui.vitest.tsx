@@ -6,8 +6,13 @@ describe('RevenueStaircase (branch2)', () => {
   it('rendert Header mit Gesamt-ARR und alle vier Stufen', () => {
     render(<RevenueStaircase />);
     expect(screen.getByText('UMSATZ-STAFFEL')).toBeInTheDocument();
-    expect(screen.getByText('Stufenweiser Aufbau des Gesamt-ARR (411.840 €)')).toBeInTheDocument();
-    expect(screen.getByText('Gesamtsumme ARR')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 4,
+        name: /Stufenweiser Aufbau des Gesamt-ARR \(Referenzbasis 2025: 411\.840 €\)/,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Gesamtsumme ARR (Referenzbasis 2025)')).toBeInTheDocument();
     expect(screen.getAllByText('411.840 €').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Stufe 01')).toBeInTheDocument();
     expect(screen.getByText('Stufe 02')).toBeInTheDocument();

@@ -30,6 +30,9 @@ export const RevenueStaircase: React.FC = () => {
 
   // Sortiert für den kumulativen Treppenaufbau von klein nach groß:
   // Agenturen (42.000 €) -> Großhandel (78.960 €) -> IT/Software (112.320 €) -> Maschinenbau (178.560 €)
+  // Auftrag 185 (Welle 6): kumulierte Stufen aus den Segmentdaten berechnen statt
+  // zweiter hart codierter ARR-Werte. Die Summe entspricht der Referenzbasis 2025.
+  const totalArr = data3 + data2 + data1 + data0;
   const steps = [
     {
       name: 'Agenturen',
@@ -38,7 +41,7 @@ export const RevenueStaircase: React.FC = () => {
       kunden: '10 Kunden',
       arr: data3, // 42000
       color: color3, // var(--color-accent-hover)
-      kumuliertArr: 42000,
+      kumuliertArr: data3,
     },
     {
       name: 'Großhandel',
@@ -47,7 +50,7 @@ export const RevenueStaircase: React.FC = () => {
       kunden: '14 Kunden',
       arr: data2, // 78960
       color: color2, // var(--color-accent)
-      kumuliertArr: 42000 + 78960, // 120960
+      kumuliertArr: data3 + data2,
     },
     {
       name: 'IT / Software',
@@ -56,7 +59,7 @@ export const RevenueStaircase: React.FC = () => {
       kunden: '18 Kunden',
       arr: data1, // 112320
       color: color1, // var(--color-primary-hover)
-      kumuliertArr: 120960 + 112320, // 233280
+      kumuliertArr: data3 + data2 + data1,
     },
     {
       name: 'Maschinenbau',
@@ -65,11 +68,9 @@ export const RevenueStaircase: React.FC = () => {
       kunden: '24 Kunden',
       arr: data0, // 178560
       color: color0, // var(--color-primary)
-      kumuliertArr: 233280 + 178560, // 411840
+      kumuliertArr: totalArr,
     },
   ];
-
-  const totalArr = 411840;
 
   return (
     <section
@@ -101,13 +102,18 @@ export const RevenueStaircase: React.FC = () => {
             </span>
           </div>
           <h4 className="staircase-heading font-display text-[1.05rem] font-bold text-text mt-[4px] mb-0 mr-0 ml-0">
-            Stufenweiser Aufbau des Gesamt-ARR (411.840 €)
+            Stufenweiser Aufbau des Gesamt-ARR (Referenzbasis 2025:{' '}
+            {totalArr.toLocaleString('de-DE')} €)
           </h4>
         </div>
 
         <div className="rounded-[6px] border border-solid border-[rgba(0,217,198,0.25)] bg-[rgba(0,217,198,0.08)] text-right px-[10px] py-[4px]">
-          <span className="block text-badge text-[var(--color-text-muted)]">Gesamtsumme ARR</span>
-          <strong className="font-display text-body text-primary">411.840 €</strong>
+          <span className="block text-badge text-[var(--color-text-muted)]">
+            Gesamtsumme ARR (Referenzbasis 2025)
+          </span>
+          <strong className="font-display text-body text-primary">
+            {totalArr.toLocaleString('de-DE')} €
+          </strong>
         </div>
       </div>
 

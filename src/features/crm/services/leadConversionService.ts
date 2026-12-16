@@ -32,7 +32,7 @@ export type ConvertLeadErrorCode =
   'forbidden' | 'not_found' | 'conflict' | 'invalid_stage' | 'network';
 
 export const CONVERT_LEAD_ERROR_MESSAGES: Record<ConvertLeadErrorCode, string> = {
-  forbidden: 'Sie haben keine Berechtigung, Leads in Deals zu konvertieren.',
+  forbidden: 'Du hast keine Berechtigung, Leads in Deals zu konvertieren.',
   not_found: 'Der Lead wurde nicht gefunden oder gehört zu einem anderen Mandanten.',
   conflict: 'Dieser Lead wurde bereits in einen Deal konvertiert.',
   invalid_stage: 'Die Konvertierung wurde abgewiesen: Prüfung der Eingaben fehlgeschlagen.',

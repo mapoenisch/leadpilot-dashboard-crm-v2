@@ -26,11 +26,11 @@ export type CrmServiceErrorCode =
   'UNAUTHORIZED' | 'FORBIDDEN' | 'INVALID_QUERY' | 'NOT_FOUND' | 'SERVER_ERROR';
 
 export const SAFE_CLIENT_ERROR_MESSAGES: Record<CrmServiceErrorCode, string> = {
-  UNAUTHORIZED: 'Sitzung abgelaufen oder nicht authentifiziert. Bitte melden Sie sich erneut an.',
+  UNAUTHORIZED: 'Sitzung abgelaufen oder nicht authentifiziert. Bitte melde dich erneut an.',
   FORBIDDEN: 'Zugriff verweigert. Fehlende Berechtigung für diese CRM-Aktion.',
-  INVALID_QUERY: 'Ungültige Abfrageparameter. Bitte überprüfen Sie Ihre Filter- und Sucheingaben.',
+  INVALID_QUERY: 'Ungültige Abfrageparameter. Bitte überprüfe deine Filter- und Sucheingaben.',
   NOT_FOUND: 'Die angeforderte CRM-Ressource wurde nicht gefunden.',
-  SERVER_ERROR: 'Ein interner Serverfehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+  SERVER_ERROR: 'Ein interner Serverfehler ist aufgetreten. Bitte versuche es später erneut.',
 };
 
 export function resolveSafeErrorMessage(code: CrmServiceErrorCode): string {

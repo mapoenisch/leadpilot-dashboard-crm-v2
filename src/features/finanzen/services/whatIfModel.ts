@@ -58,7 +58,6 @@ export const BASELINE_PARAMS: Readonly<WhatIfParameters> = {
 };
 
 export const BASELINE_METRICS = {
-  startingArr: 411840,
   startingCustomers: 66,
   acv: 6240, // 520 € MRR pro Kunde
   monthlyContributionMargin: 333, // Deckungsbeitrag je Kunde/Monat

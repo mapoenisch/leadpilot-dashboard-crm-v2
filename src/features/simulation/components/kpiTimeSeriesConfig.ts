@@ -121,13 +121,15 @@ export const KPI_CONFIGS: KpiConfigItem[] = [
     timeSeriesExtractor: (pt) => pt.metrics.netRevenue ?? 0,
     statsExtractor: (agg) =>
       agg.metrics.financialMetrics?.netRevenue ?? {
-        median: 411840,
-        p10: 411840,
-        p90: 411840,
-        mean: 411840,
+        // Auftrag 185: kein stiller ARR-Referenzwert als angeblicher Live-Median.
+        // Die Referenzbasis 2025 (411.840 €) zeigt nur das Baseline-Badge.
+        median: 0,
+        p10: 0,
+        p90: 0,
+        mean: 0,
         stdDev: 0,
-        min: 411840,
-        max: 411840,
+        min: 0,
+        max: 0,
       },
     runValueExtractor: (r) =>
       r.finalMetrics?.financialMetrics?.netRevenue ??

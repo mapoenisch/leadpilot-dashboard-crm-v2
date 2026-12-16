@@ -6,6 +6,7 @@ import {
   useRuns,
   useSimulationState,
 } from '../../store/hooks';
+import { GlossaryTerm, GlossaryText } from '../../components/pageKit/GlossaryText';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Tabs } from '../../components/ui/Tabs';
@@ -133,7 +134,7 @@ export function LiveDashboardView() {
                       onClick={() => setStatusFilter(st)}
                       className={`border-0 rounded cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-primary text-meta font-semibold px-[10px] py-[4px] ${statusFilter === st ? 'bg-surface text-primary' : 'bg-transparent text-[var(--color-text-muted)]'}`}
                     >
-                      {st === 'ALL' ? 'Alle' : st}
+                      {st === 'ALL' ? 'Alle' : <GlossaryTerm term={st}>{st}</GlossaryTerm>}
                     </button>
                   ))}
                 </div>
@@ -146,7 +147,9 @@ export function LiveDashboardView() {
                       <th className="p-[10px]">Unternehmen</th>
                       <th className="p-[10px]">Kontaktperson</th>
                       <th className="p-[10px]">Quelle</th>
-                      <th className="p-[10px]">ICP Score</th>
+                      <th className="p-[10px]">
+                        <GlossaryText>ICP Score</GlossaryText>
+                      </th>
                       <th className="p-[10px]">Status</th>
                       <th className="p-[10px]">Geschätzter Wert</th>
                       <th className="p-[10px]">Owner</th>
@@ -175,7 +178,9 @@ export function LiveDashboardView() {
                           </span>
                         </td>
                         <td className="p-[10px]">
-                          <Badge variant={getStatusBadgeVariant(lead.status)}>{lead.status}</Badge>
+                          <Badge variant={getStatusBadgeVariant(lead.status)}>
+                            <GlossaryTerm term={lead.status}>{lead.status}</GlossaryTerm>
+                          </Badge>
                         </td>
                         <td className="font-semibold text-accent p-[10px]">
                           {lead.estimatedValue.toLocaleString('de-DE')} €/J.
@@ -205,8 +210,12 @@ export function LiveDashboardView() {
                       <th className="p-[10px]">Deal Name</th>
                       <th className="p-[10px]">Kunde</th>
                       <th className="p-[10px]">Gewähltes Paket</th>
-                      <th className="p-[10px]">Simulierter ARR</th>
-                      <th className="p-[10px]">Simulierter MRR</th>
+                      <th className="p-[10px]">
+                        <GlossaryText>Simulierter ARR</GlossaryText>
+                      </th>
+                      <th className="p-[10px]">
+                        <GlossaryText>Simulierter MRR</GlossaryText>
+                      </th>
                       <th className="p-[10px]">Abschlussdatum</th>
                       <th className="p-[10px]">Gewonnen bei</th>
                     </tr>

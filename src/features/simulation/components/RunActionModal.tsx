@@ -63,7 +63,7 @@ export const RunActionModal: React.FC<RunActionModalProps> = ({ isOpen, onClose 
 
   const handleReproduce = async () => {
     if (!selectedRunId) {
-      setErrorMsg('Bitte wählen Sie einen Run zum Reproduzieren aus.');
+      setErrorMsg('Bitte wähle einen Run zum Reproduzieren aus.');
       return;
     }
     try {

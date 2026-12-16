@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { SimulationBar } from '../SimulationBar';
 import { simulationService } from '@/simulation/simulationService';
 
@@ -12,7 +13,11 @@ describe('SimulationBar mobil', () => {
   it('zeigt Steuerung immer, Details erst nach dem Aufklappen', async () => {
     const user = userEvent.setup();
     const start = vi.spyOn(simulationService, 'start').mockImplementation(() => {});
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     const details = screen.getByTestId('simulation-details');
     const toggle = screen.getByRole('button', { name: 'Details' });
     expect(screen.getByRole('button', { name: /Starten/ })).toBeInTheDocument();
