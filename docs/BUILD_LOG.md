@@ -23802,3 +23802,9 @@ Tests: 2 neue Tests in `tileFitHeader.ui.vitest.tsx` (Enter/Space auf dem Erläu
 - **Screenshot-/A11y-Gate:** [docs/screenshots/auftrag-185/README.md](screenshots/auftrag-185/README.md) – 30 Nachher-Screenshots (CRM-Leads, Glossar-Drawer, Live-Simulation, Kundensegmente, Mitgliederverwaltung × 1440/768/375 px × Dunkel/Hell) gegen den Vorher-Stand `645b41da`, alle SHA-256-Hashes abweichend, 0 px horizontaler Überlauf, 0 neue WCAG-A/AA-Verstöße (Axe 1440 px).
 - **Schutzbereichs-Diff:** `git diff 645b41da -- src/simulation src/types src/context src/services/data src/features/resources` ist leer (0 Byte).
 - **Offen / Hinweise:** Die formelle Anrede in den Schutzbereichsdateien `src/services/data/sourceFreshness.ts` und `src/features/resources/components/ResourceViewerContent.tsx` bleibt bewusst unverändert (eigener Schutzbereichs-Auftrag nötig). Durch die Header-, Simulationsleisten- und Textänderungen weichen die Linux-Baselines in `e2e/visual.spec.ts` erwartet ab und müssen nach PR-Eröffnung über `update-visual-baselines.yml` aktualisiert werden. Unabhängiges Review auf GitHub offen.
+
+### Nachtrag Auftrag 185 – Linux-Visual-Baselines
+
+- Der e2e-Job meldete zwei Screenshot-Abweichungen bei Tablet 768 px (`/crm/leads`, `/market/overview`) – beide Seiten zeigen den geänderten Header mit Glossar-Button.
+- Baselines neu erzeugt über `update-visual-baselines.yml` (Branch `visual-baselines/auftrag-185`, Lauf 49753008488, grün). Nur diese zwei Snapshots änderten sich (13 von 15 Linux-Baselines bytegleich), übernommen in `7f9d952e`.
+- Der Helfer-Branch `visual-baselines/auftrag-185` kann nach dem Merge gelöscht werden.
