@@ -66,9 +66,7 @@ describe('kpiTimeSeriesConfig (characterization)', () => {
     expect(KPI_CONFIGS.find((c) => c.key === 'liveWonDeals')?.statsExtractor(empty).median).toBe(0);
     expect(KPI_CONFIGS.find((c) => c.key === 'ebitda')?.statsExtractor(empty).median).toBe(0);
     expect(KPI_CONFIGS.find((c) => c.key === 'netCashFlow')?.statsExtractor(empty).median).toBe(0);
-    expect(KPI_CONFIGS.find((c) => c.key === 'netRevenue')?.statsExtractor(empty).median).toBe(
-      411840,
-    );
+    expect(KPI_CONFIGS.find((c) => c.key === 'netRevenue')?.statsExtractor(empty).median).toBe(0);
     expect(RUN_OVERLAY_COLORS).toHaveLength(5);
     for (const color of RUN_OVERLAY_COLORS) {
       expect(color).toMatch(/^#/);

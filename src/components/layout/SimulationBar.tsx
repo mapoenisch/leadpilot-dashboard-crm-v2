@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { simulationService } from '../../simulation/simulationService';
 import { SimulationEvent, SimulationSpeed, SimulationState } from '../../types/simulation';
+import { GlossaryText } from '../pageKit/GlossaryText';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { StatusChip } from '../ui/StatusChip';
@@ -36,7 +38,9 @@ export function SimulationBar() {
   const metrics = simState.metrics ?? {
     liveLeads: simState.totalLeadsGenerated ?? 0,
     liveWonDeals: simState.totalDealsWon ?? 0,
-    liveARR: simState.currentARR ?? 411840,
+    // Auftrag 185: kein stiller 411.840-€-Fallback als angeblicher Live-Wert.
+    // Die Referenzbasis 2025 steht im Glossar/Baseline-Badge der KPI-Detailansicht.
+    liveARR: simState.currentARR ?? 0,
   };
 
   return (
@@ -128,14 +132,32 @@ export function SimulationBar() {
         >
           <span className="text-badge font-semibold uppercase tracking-wide">Live-Simulation</span>
           <div>
-            Leads: <strong className="text-text">{metrics.liveLeads}</strong>
+            <Link
+              to="/crm/leads"
+              title="Zur Lead-Liste"
+              className="text-[var(--color-text-muted)] no-underline hover:text-text hover:underline"
+            >
+              Leads: <strong className="text-text">{metrics.liveLeads}</strong>
+            </Link>
           </div>
           <div>
-            Won: <strong className="text-primary">{metrics.liveWonDeals}</strong>
+            <Link
+              to="/crm/deals"
+              title="Zur Deal-Pipeline"
+              className="text-[var(--color-text-muted)] no-underline hover:text-text hover:underline"
+            >
+              Won: <strong className="text-primary">{metrics.liveWonDeals}</strong>
+            </Link>
           </div>
           <div>
-            ARR:{' '}
-            <strong className="text-accent">{metrics.liveARR.toLocaleString('de-DE')} €</strong>
+            <GlossaryText>ARR</GlossaryText>:{' '}
+            <Link
+              to="/crm/live-simulation"
+              title="Zur KPI-Detailanalyse der Live-Simulation"
+              className="no-underline hover:underline"
+            >
+              <strong className="text-accent">{metrics.liveARR.toLocaleString('de-DE')} €</strong>
+            </Link>
           </div>
         </div>
       </div>

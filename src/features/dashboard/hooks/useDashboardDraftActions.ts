@@ -57,7 +57,7 @@ export function useDashboardDraftActions(deps: DraftActionsDeps) {
         (config) => addTileTo(config, input),
         (config) => {
           const added = config.tiles[config.tiles.length - 1];
-          return `${added ? tileTitle(added) : 'Kachel'} hinzugefügt. Sie steht an Position ${config.tiles.length} von ${config.tiles.length}.`;
+          return `${added ? tileTitle(added) : 'Kachel'} hinzugefügt. Die Kachel steht an Position ${config.tiles.length} von ${config.tiles.length}.`;
         },
       ),
     [edit],

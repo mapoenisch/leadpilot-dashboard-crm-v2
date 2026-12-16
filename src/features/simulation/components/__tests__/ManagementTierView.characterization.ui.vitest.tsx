@@ -16,8 +16,8 @@ describe('ManagementTierView (characterization)', () => {
     render(<ManagementTierView {...baseProps()} />);
     expect(screen.getByText('MANAGEMENT-EBENE')).toBeInTheDocument();
     expect(screen.getByText('Strategische Management-Prognose (P50 Median)')).toBeInTheDocument();
-    expect(screen.getByText('Jahresumsatz (ARR P50 Median)')).toBeInTheDocument();
-    expect(screen.getByText('Monatsumsatz (MRR P50 Median)')).toBeInTheDocument();
+    expect(screen.getByText(/Jahresumsatz/)).toBeInTheDocument();
+    expect(screen.getByText(/Monatsumsatz/)).toBeInTheDocument();
     expect(screen.getByText('Gesamtkunden (P50 Median)')).toBeInTheDocument();
     expect(screen.getByText('Gewonnene Neugeschäft-Deals')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Simulation Starten' })).toBeInTheDocument();
@@ -48,8 +48,8 @@ describe('ManagementTierView (characterization)', () => {
     const user = userEvent.setup();
     render(<ManagementTierView {...baseProps()} />);
     await user.click(screen.getByRole('button', { name: 'Delta Baseline (Δ)' }));
-    expect(screen.getByText('Jahresumsatz (ARR P50 Median)')).toBeInTheDocument();
-    expect(screen.getAllByText(/Baseline:/).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Jahresumsatz/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Referenzbasis 2025/).length).toBeGreaterThanOrEqual(2);
   });
 
   it('Szenariovergleich-Button nur mit Callback-Prop', () => {

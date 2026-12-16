@@ -37,7 +37,7 @@ const SCOPE_LABEL: Record<ResolvedTileData['scope'], string> = {
 };
 
 export const UNAVAILABLE_TEXT =
-  'Diese Kachel ist in dieser Version des Dashboards nicht verfügbar. Sie bleibt gespeichert.';
+  'Diese Kachel ist in dieser Version des Dashboards nicht verfügbar. Die Kachel bleibt gespeichert.';
 
 export interface TileDetailContentProps {
   tile: DashboardTileConfig;

@@ -30,9 +30,7 @@ describe('MeasureManagerModal (characterization)', () => {
     const user = userEvent.setup();
     render(<MeasureManagerModal isOpen={true} onClose={() => {}} />);
     await user.click(screen.getByRole('button', { name: '6. Maßnahme speichern' }));
-    expect(
-      screen.getByText('Bitte geben Sie einen Namen für die Maßnahme ein.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Bitte gib einen Namen für die Maßnahme ein.')).toBeInTheDocument();
     expect(useSimulationStore.getState().draftMeasures).toHaveLength(0);
   });
 

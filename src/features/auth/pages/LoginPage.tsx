@@ -60,7 +60,7 @@ export function LoginPage() {
           </div>
           <h1 className="text-lg font-semibold text-text m-0">Anmeldung zur Plattform</h1>
           <p className="text-xs text-[var(--color-text-muted)] mt-1 mb-0">
-            Bitte melden Sie sich an, um auf das CRM- und Simulations-Dashboard zuzugreifen.
+            Bitte melde dich an, um auf das CRM- und Simulations-Dashboard zuzugreifen.
           </p>
         </div>
 

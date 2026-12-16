@@ -253,7 +253,7 @@ export function useDashboardEditor(preferences: EditorPreferences) {
       commit(null);
       setMode('ansicht');
       announce(
-        'Serverfassung übernommen. Sie stammt aus einer neueren Version und ist nur lesbar.',
+        'Serverfassung übernommen. Die Fassung stammt aus einer neueren Version und ist nur lesbar.',
       );
       return;
     }

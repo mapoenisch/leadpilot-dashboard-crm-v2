@@ -79,7 +79,7 @@ export function LeadConversionModal({
 
     const parsedAmount = parseDealAmount(amountStr);
     if (parsedAmount <= 0 || !Number.isFinite(parsedAmount)) {
-      setErrorMsg('Bitte geben Sie einen gültigen positiven Deal-Betrag ein.');
+      setErrorMsg('Bitte gib einen gültigen positiven Deal-Betrag ein.');
       return;
     }
 

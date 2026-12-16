@@ -51,11 +51,15 @@ describe('Layout-Supplement (characterization)', () => {
   });
 
   it('SimulationBar zeigt Tempo-Optionen und Live-Kennzahlen', () => {
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     for (const label of ['1x', '2x', '5x', '10x']) {
       expect(screen.getByRole('radio', { name: label })).toBeInTheDocument();
     }
-    expect(screen.getByText('Leads:')).toBeInTheDocument();
-    expect(screen.getByText('Won:')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Leads:/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Won:/ })).toBeInTheDocument();
   });
 });

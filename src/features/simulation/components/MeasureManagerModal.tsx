@@ -115,12 +115,12 @@ export const MeasureManagerModal: React.FC<MeasureManagerModalProps> = ({ isOpen
   const handleSaveMeasure = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setFormError('Bitte geben Sie einen Namen für die Maßnahme ein.');
+      setFormError('Bitte gib einen Namen für die Maßnahme ein.');
       return;
     }
 
     if (changes.length === 0) {
-      setFormError('Bitte fügen Sie mindestens eine Parameteränderung hinzu.');
+      setFormError('Bitte füge mindestens eine Parameteränderung hinzu.');
       return;
     }
 

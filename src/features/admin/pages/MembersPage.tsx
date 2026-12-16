@@ -265,7 +265,7 @@ export function MembersPage() {
     <PageShell
       title="Mitgliederverwaltung"
       eyebrow="Administration"
-      description="Verwalten Sie aktive Benutzer, Rollen und ausstehende Einladungen Ihrer Organisation."
+      description="Verwalte aktive Benutzer, Rollen und ausstehende Einladungen deiner Organisation."
       testId="members-page"
     >
       {errorMessage && (
@@ -369,7 +369,7 @@ export function MembersPage() {
         onConfirm={handleConfirmDeactivate}
       >
         <p className="text-sm text-text m-0">
-          Möchten Sie das Mitglied{' '}
+          Möchtest du das Mitglied{' '}
           <strong className="text-primary">{deactivateTarget?.email}</strong> wirklich deaktivieren?
         </p>
       </ConfirmActionModal>
@@ -384,7 +384,7 @@ export function MembersPage() {
         onConfirm={handleConfirmRoleChange}
       >
         <p className="text-sm text-text m-0">
-          Möchten Sie die Rolle von{' '}
+          Möchtest du die Rolle von{' '}
           <strong className="text-primary">{roleChangeTarget?.member.email}</strong> auf{' '}
           <strong className="text-primary">{roleChangeTarget?.newRole}</strong> ändern?
         </p>
@@ -400,7 +400,7 @@ export function MembersPage() {
         onConfirm={handleConfirmRevoke}
       >
         <p className="text-sm text-text m-0">
-          Möchten Sie die Einladung an{' '}
+          Möchtest du die Einladung an{' '}
           <strong className="text-primary">{revokeTarget?.email}</strong> widerrufen?
         </p>
       </ConfirmActionModal>

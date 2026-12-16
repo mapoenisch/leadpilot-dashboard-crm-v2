@@ -4,6 +4,7 @@ import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { SimulationBar } from './SimulationBar';
 import { CommandPalette } from './CommandPalette';
+import { GlossaryDrawer } from './GlossaryDrawer';
 import {
   RECENT_ROUTES_CHANGE_EVENT,
   readRecentRouteIds,
@@ -63,6 +64,7 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
   );
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [recentRouteIds, setRecentRouteIds] = useState<string[]>(() => readRecentRouteIds());
 
   useEffect(() => {
@@ -133,6 +135,7 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
   useEffect(() => {
     setIsMobileDrawerOpen(false);
     setIsCommandPaletteOpen(false);
+    setIsGlossaryOpen(false);
   }, [userId]);
 
   const handleLogout = async () => {
@@ -179,6 +182,7 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
           theme={theme}
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onOpenGlossary={() => setIsGlossaryOpen(true)}
           userEmail={user?.email}
           userRoleLabel={session ? ROLE_LABELS[session.role] : undefined}
           onLogout={handleLogout}
@@ -205,6 +209,8 @@ export function Layout({ alarmSlot }: LayoutProps = {}) {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onNavigate={(path) => navigate(path)}
       />
+
+      <GlossaryDrawer open={isGlossaryOpen} onClose={() => setIsGlossaryOpen(false)} />
     </div>
   );
 }

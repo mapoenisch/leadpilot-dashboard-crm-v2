@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PageHero } from '../PageHero';
+import { GlossaryTerm } from '../GlossaryText';
 import { splitGlossaryTerms } from '@/config/glossary';
 
 describe('Glossar im Seitenkopf (Auftrag 117)', () => {
@@ -31,5 +32,27 @@ describe('Glossar im Seitenkopf (Auftrag 117)', () => {
     render(<PageHero eyebrow="CRM" title="Leads" subtitle={<em>Hinweis</em>} />);
     expect(document.querySelector('abbr')).toBeNull();
     expect(screen.getByText('Hinweis')).toBeInTheDocument();
+  });
+
+  // Auftrag 185 (Welle 6): Glossar um Vertriebs- und Plattformkürzel erweitert.
+  it('kennt die Welle-6-Kürzel', () => {
+    expect(splitGlossaryTerms('MQL zu SQL mit ICP')).toEqual([
+      { text: 'MQL', term: 'MQL' },
+      { text: ' zu ' },
+      { text: 'SQL', term: 'SQL' },
+      { text: ' mit ' },
+      { text: 'ICP', term: 'ICP' },
+    ]);
+  });
+
+  it('GlossaryTerm erklärt bekannte Kürzel und lässt unbekannte als Klartext', () => {
+    render(
+      <>
+        <GlossaryTerm term="SQL" />
+        <GlossaryTerm term="Hot">Hot</GlossaryTerm>
+      </>,
+    );
+    expect(screen.getByText('SQL')).toHaveAttribute('title', expect.stringContaining('Sales'));
+    expect(screen.getByText('Hot').tagName).not.toBe('ABBR');
   });
 });

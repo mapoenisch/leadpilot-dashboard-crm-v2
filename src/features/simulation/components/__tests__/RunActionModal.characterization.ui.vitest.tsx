@@ -27,9 +27,7 @@ describe('RunActionModal (characterization)', () => {
     const onClose = vi.fn();
     render(<RunActionModal isOpen={true} onClose={onClose} />);
     await user.click(screen.getByRole('button', { name: 'Reproduzieren' }));
-    expect(
-      screen.getByText('Bitte wählen Sie einen Run zum Reproduzieren aus.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Bitte wähle einen Run zum Reproduzieren aus.')).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
   });
 });

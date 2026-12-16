@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { SimulationBar } from '../SimulationBar';
 import { simulationService } from '@/simulation/simulationService';
@@ -23,7 +24,11 @@ describe('SimulationBar (branch3)', () => {
       speed: 1,
       tickCount: 42,
     });
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('SIMULATION PAUSIERT')).toBeInTheDocument();
     expect(screen.getByText('Tick #42')).toBeInTheDocument();
     expect(screen.getByText('7')).toBeInTheDocument();
@@ -48,7 +53,11 @@ describe('SimulationBar (branch3)', () => {
       tickCount: 9,
     });
     const pauseSpy = vi.spyOn(simulationService, 'pause').mockImplementation(() => {});
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('SIMULATION AKTIV')).toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: 'Pausieren' });
     expect(toggle).toHaveClass('shadow-glow-cyan');
@@ -66,7 +75,11 @@ describe('SimulationBar (branch3)', () => {
       captured = cb;
       return () => {};
     }) as never);
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('Unternehmenssimulation bereit.')).toBeInTheDocument();
     act(() => {
       captured!(
@@ -81,7 +94,11 @@ describe('SimulationBar (branch3)', () => {
   it('alle Tempi lassen sich anwählen', async () => {
     const user = userEvent.setup();
     const speedSpy = vi.spyOn(simulationService, 'setSpeed').mockImplementation(() => {});
-    render(<SimulationBar />);
+    render(
+      <MemoryRouter>
+        <SimulationBar />
+      </MemoryRouter>,
+    );
     for (const label of ['1x', '2x', '10x'] as const) {
       await user.click(screen.getByRole('radio', { name: label }));
     }

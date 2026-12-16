@@ -95,11 +95,11 @@ describe('ManagementTierView (branch)', () => {
     const user = userEvent.setup();
     render(<ManagementTierView {...baseProps()} />);
     await user.click(screen.getByRole('button', { name: 'Delta Baseline (Δ)' }));
-    expect(screen.getByText('Jahresumsatz (ARR P50 Median)')).toBeInTheDocument();
+    expect(screen.getByText(/Jahresumsatz/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Prozentual (%)' }));
-    expect(screen.getByText('Jahresumsatz (ARR P50 Median)')).toBeInTheDocument();
+    expect(screen.getByText(/Jahresumsatz/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Absolutwerte' }));
-    expect(screen.getByText('Jahresumsatz (ARR P50 Median)')).toBeInTheDocument();
+    expect(screen.getByText(/Jahresumsatz/)).toBeInTheDocument();
   });
 
   it('Szenariovergleich-Callback wird geklickt', async () => {
