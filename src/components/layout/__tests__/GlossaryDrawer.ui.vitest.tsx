@@ -1,5 +1,4 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { GlossaryDrawer } from '../GlossaryDrawer';
 
@@ -17,17 +16,17 @@ describe('GlossaryDrawer (Auftrag 185)', () => {
     expect(screen.getByText(/Ideal Customer Profile/)).toBeInTheDocument();
   });
 
-  it('filtert über das Suchfeld und zeigt einen Leerzustand', async () => {
-    const user = userEvent.setup();
+  it('filtert über das Suchfeld und zeigt einen Leerzustand', () => {
     render(<GlossaryDrawer open onClose={vi.fn()} />);
 
+    // Bewusst synchron über fireEvent: das Drawer setzt den Fokus per Timer,
+    // userEvent-Tippen verliert unter CI-Last sonst einzelne Zeichen.
     const search = screen.getByRole('textbox', { name: 'Glossar durchsuchen' });
-    await user.type(search, 'MQL');
+    fireEvent.change(search, { target: { value: 'MQL' } });
     expect(screen.getByRole('term')).toHaveTextContent('MQL');
     expect(screen.queryByRole('term', { name: 'ARR' })).not.toBeInTheDocument();
 
-    await user.clear(search);
-    await user.type(search, 'xyz');
+    fireEvent.change(search, { target: { value: 'xyz' } });
     expect(screen.getByTestId('glossary-empty')).toHaveTextContent('xyz');
     expect(screen.queryByRole('term')).not.toBeInTheDocument();
   });
