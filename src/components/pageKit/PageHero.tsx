@@ -5,7 +5,7 @@ import { GlossaryText } from './GlossaryText';
 // Auftrag 068 / G66: Seitenkopf der Inhaltsseiten nach v2.2.0-Vorlage —
 // Eyebrow (Bereich), genau eine h1, Untertitel, Pills (erste aktiv leuchtend).
 export interface PageHeroProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: ReactNode;
   pills?: string[];
@@ -15,6 +15,12 @@ export interface PageHeroProps {
   asidePills?: string[];
   /** Welche aside-Pill leuchtet: Standard die letzte; Auftrag 095: „first“ für die Jahres-Highlights. */
   asideActive?: 'first' | 'last';
+  /** Auftrag 184: Aktionen (Buttons) rechts im Hero – gemeinsame Grammatik mit den Arbeitsseiten. */
+  actions?: ReactNode;
+  /** Auftrag 184: stabile ID der h1 für `aria-labelledby` der Seitenhülle. */
+  titleId?: string;
+  /** Auftrag 184: Glossar-Markierung im Untertitel; Standard `true` (Inhaltsseiten unverändert). */
+  glossary?: boolean;
 }
 
 export function Pill({ children, active = false }: { children: ReactNode; active?: boolean }) {
@@ -33,17 +39,25 @@ export function PageHero({
   pillIcons = [],
   asidePills = [],
   asideActive = 'last',
+  actions,
+  titleId,
+  glossary = true,
 }: PageHeroProps) {
+  const subtitleContent = subtitle ? (
+    glossary ? (
+      <GlossaryText>{subtitle}</GlossaryText>
+    ) : (
+      subtitle
+    )
+  ) : null;
   return (
     <header className="pk-hero" data-testid="page-hero">
       <div className="pk-hero__text">
-        <p className="pk-eyebrow">{eyebrow}</p>
-        <h1 className="pk-title">{title}</h1>
-        {subtitle ? (
-          <p className="pk-subtitle">
-            <GlossaryText>{subtitle}</GlossaryText>
-          </p>
-        ) : null}
+        {eyebrow ? <p className="pk-eyebrow">{eyebrow}</p> : null}
+        <h1 className="pk-title" id={titleId}>
+          {title}
+        </h1>
+        {subtitleContent ? <p className="pk-subtitle">{subtitleContent}</p> : null}
         {pills.length > 0 ? (
           <div className="pk-pills">
             {pills.map((pill, index) => {
@@ -58,17 +72,35 @@ export function PageHero({
           </div>
         ) : null}
       </div>
-      {asidePills.length > 0 ? (
-        <div className="pk-pills">
-          {asidePills.map((pill, index) => (
-            <Pill
-              key={pill}
-              active={index === (asideActive === 'first' ? 0 : asidePills.length - 1)}
-            >
-              <GlossaryText>{pill}</GlossaryText>
-            </Pill>
-          ))}
-        </div>
+      {asidePills.length > 0 || actions ? (
+        actions ? (
+          <div className="pk-hero__aside">
+            {asidePills.length > 0 ? (
+              <div className="pk-pills">
+                {asidePills.map((pill, index) => (
+                  <Pill
+                    key={pill}
+                    active={index === (asideActive === 'first' ? 0 : asidePills.length - 1)}
+                  >
+                    <GlossaryText>{pill}</GlossaryText>
+                  </Pill>
+                ))}
+              </div>
+            ) : null}
+            <div className="pk-hero__actions">{actions}</div>
+          </div>
+        ) : (
+          <div className="pk-pills">
+            {asidePills.map((pill, index) => (
+              <Pill
+                key={pill}
+                active={index === (asideActive === 'first' ? 0 : asidePills.length - 1)}
+              >
+                <GlossaryText>{pill}</GlossaryText>
+              </Pill>
+            ))}
+          </div>
+        )
       ) : null}
     </header>
   );

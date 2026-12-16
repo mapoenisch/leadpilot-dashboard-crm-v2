@@ -3,6 +3,8 @@
 // ohne Secrets, Tokens oder PII. Diagnosedaten werden bei Bedarf neu abgerufen.
 import { useState, useCallback } from 'react';
 import { useOrganization } from '@/auth/organizationContext';
+import { PageShell } from '@/components/layout/PageShell';
+import { DataState } from '@/components/ui/DataState';
 import {
   systemHealthService,
   type SystemHealthSnapshot,
@@ -145,11 +147,9 @@ export function SystemHealthPage() {
 
   if (isOrgLoading) {
     return (
-      <section aria-label="Systemdiagnose" className="p-[var(--space-6)]">
-        <div className="text-sm text-[var(--color-text-muted)] animate-pulse">
-          Lade Organisationsdaten...
-        </div>
-      </section>
+      <PageShell title="Systemdiagnose" eyebrow="Administration" testId="system-health-page">
+        <DataState status="loading" loadingText="Lade Organisationsdaten..." skeletonRows={4} />
+      </PageShell>
     );
   }
 
@@ -160,14 +160,12 @@ export function SystemHealthPage() {
   const subsystemOrder = ['auth', 'database', 'ingress', 'sync', 'worker'] as const;
 
   return (
-    <section aria-label="Systemdiagnose" className="p-[var(--space-6)]">
-      <div className="mb-[var(--space-6)] flex items-start justify-between gap-4">
-        <div>
-          <h1 className="font-display text-xl font-bold text-text">Systemdiagnose</h1>
-          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            Statusprüfung der 5 Kernsysteme — ohne Secrets oder PII.
-          </p>
-        </div>
+    <PageShell
+      title="Systemdiagnose"
+      eyebrow="Administration"
+      description="Statusprüfung der 5 Kernsysteme — ohne Secrets oder PII."
+      testId="system-health-page"
+      actions={
         <button
           type="button"
           onClick={() => void runDiagnosis()}
@@ -178,8 +176,8 @@ export function SystemHealthPage() {
         >
           {isChecking ? 'Prüfe...' : 'Diagnose starten'}
         </button>
-      </div>
-
+      }
+    >
       {errorMessage && (
         <div
           role="alert"
@@ -210,6 +208,6 @@ export function SystemHealthPage() {
           </div>
         </>
       )}
-    </section>
+    </PageShell>
   );
 }

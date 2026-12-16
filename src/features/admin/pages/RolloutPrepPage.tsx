@@ -5,8 +5,9 @@
 // oben den Stand der Umstellung (Stufe, Nutzer je Editor, offene Entscheidungen).
 
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useOrganization } from '@/auth/organizationContext';
+import { PageShell } from '@/components/layout/PageShell';
 import { ForbiddenView } from '../components/InvitationForm';
 import { RolloutUserCard } from '../components/RolloutUserCard';
 import { EditorRolloutOverview } from '../components/EditorRolloutOverview';
@@ -97,20 +98,13 @@ export function RolloutPrepPage({
   };
 
   return (
-    <div data-testid="rollout-prep-page" className="mx-auto max-w-5xl space-y-5">
-      <header className="border-b border-border pb-4">
-        <h1 className="m-0 flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--color-text)]">
-          <ArrowLeftRight className="h-5 w-5 text-primary" aria-hidden="true" />
-          Umstellung vorbereiten
-        </h1>
-        <p className="m-0 mt-1 max-w-3xl text-xs text-[var(--color-text-muted)]">
-          Vergleicht für jeden Nutzer den Stand im alten Editor mit seiner Pilotkopie im neuen
-          Editor. Ohne Entscheidung wird nichts übernommen. Übernehmen legt eine neue Revision an;
-          die bisherige Pilotfassung bleibt in der Versionshistorie. Diese Seite stellt niemanden
-          um.
-        </p>
-      </header>
-
+    <PageShell
+      title="Umstellung vorbereiten"
+      eyebrow="Administration"
+      description="Vergleicht für jeden Nutzer den Stand im alten Editor mit seiner Pilotkopie im neuen Editor. Ohne Entscheidung wird nichts übernommen. Übernehmen legt eine neue Revision an; die bisherige Pilotfassung bleibt in der Versionshistorie. Diese Seite stellt niemanden um."
+      testId="rollout-prep-page"
+      className="max-w-5xl"
+    >
       <EditorRolloutOverview service={editorRolloutService} reloadToken={state.rows} />
 
       <p className="sr-only" role="status" aria-live="polite" data-testid="rollout-announcement">
@@ -244,7 +238,7 @@ export function RolloutPrepPage({
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
 

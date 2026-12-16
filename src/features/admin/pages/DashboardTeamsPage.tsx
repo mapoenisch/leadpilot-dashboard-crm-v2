@@ -17,6 +17,8 @@ import {
   deleteDashboardTeamV2,
 } from '@/features/dashboard/services/dashboardTeamsV2';
 import { getDashboardTeamErrorMessage } from '@/features/dashboard/model/dashboardTeamMessages';
+import { PageShell } from '@/components/layout/PageShell';
+import { DataState } from '@/components/ui/DataState';
 
 export function DashboardTeamsPage() {
   const { session, isLoading: isOrgLoading } = useOrganization();
@@ -61,9 +63,9 @@ export function DashboardTeamsPage() {
 
   if (isOrgLoading) {
     return (
-      <section aria-label="Dashboard-Teams" className="p-[var(--space-6)]">
-        <p className="text-sm text-muted-foreground animate-pulse">Lade Organisationsdaten...</p>
-      </section>
+      <PageShell title="Dashboard-Teams" eyebrow="Administration" testId="dashboard-teams-page">
+        <DataState status="loading" loadingText="Lade Organisationsdaten..." skeletonRows={3} />
+      </PageShell>
     );
   }
 
@@ -75,22 +77,24 @@ export function DashboardTeamsPage() {
   // 2. Ohne Supabase Demo-Hinweis anzeigen (§2.5 Nr. 28)
   if (!isSupabaseConfigured || !supabase) {
     return (
-      <section aria-label="Dashboard-Teams" className="p-[var(--space-6)] max-w-5xl mx-auto">
-        <h1 className="text-2xl font-bold text-white mb-2">Dashboard-Teams</h1>
+      <PageShell
+        title="Dashboard-Teams"
+        eyebrow="Administration"
+        description="Verwalte Teams und weise Mitglieder zu, um Dashboards gemeinsam zu nutzen."
+        testId="dashboard-teams-page"
+      >
         <div
           role="note"
           data-testid="teams-demo-note"
           className="rounded-xl border border-primary/30 bg-primary/10 p-6 text-sm text-[var(--color-text-soft)]"
         >
-          <p className="font-semibold text-white">
-            Team-Freigaben brauchen eine Server-Verbindung.
-          </p>
-          <p className="mt-1 text-muted-foreground">
+          <p className="font-semibold text-text">Team-Freigaben brauchen eine Server-Verbindung.</p>
+          <p className="mt-1 text-[var(--color-text-muted)]">
             Im lokalen Demo-Modus ohne Supabase-Verbindung stehen Team-Verwaltung und Team-Freigaben
             nicht zur Verfügung.
           </p>
         </div>
-      </section>
+      </PageShell>
     );
   }
 
@@ -137,17 +141,12 @@ export function DashboardTeamsPage() {
   };
 
   return (
-    <section aria-label="Dashboard-Teams" className="p-[var(--space-6)] max-w-5xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-6">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Administration
-          </span>
-          <h1 className="text-2xl font-bold text-white mt-1">Dashboard-Teams</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Verwalte Teams und weise Mitglieder zu, um Dashboards gemeinsam zu nutzen.
-          </p>
-        </div>
+    <PageShell
+      title="Dashboard-Teams"
+      eyebrow="Administration"
+      description="Verwalte Teams und weise Mitglieder zu, um Dashboards gemeinsam zu nutzen."
+      testId="dashboard-teams-page"
+      actions={
         <Button
           data-testid="create-team-button"
           variant="primary"
@@ -155,8 +154,8 @@ export function DashboardTeamsPage() {
         >
           Neues Team anlegen
         </Button>
-      </div>
-
+      }
+    >
       {error && (
         <div
           role="alert"
@@ -168,16 +167,19 @@ export function DashboardTeamsPage() {
       )}
 
       {/* Team-Tabelle */}
-      <div className="mt-6">
+      <div>
         {isLoading ? (
-          <p className="text-sm text-muted-foreground animate-pulse py-8">Lade Teams...</p>
+          <DataState status="loading" loadingText="Lade Teams..." skeletonRows={4} />
         ) : teams.length === 0 ? (
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
-            <p className="text-white font-semibold">Keine Teams vorhanden</p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Erstelle das erste Team, um Dashboards mit mehreren Nutzern zu teilen.
-            </p>
-          </div>
+          <DataState
+            status="empty"
+            emptyTitle="Keine Teams vorhanden"
+            emptyText="Erstelle das erste Team, um Dashboards mit mehreren Nutzern zu teilen."
+            emptyAction={{
+              label: 'Neues Team anlegen',
+              onClick: () => setActiveForm({ name: '', description: null }),
+            }}
+          />
         ) : (
           <div className="overflow-x-auto rounded-lg border border-[var(--color-border)]">
             <table className="w-full text-left text-sm" data-testid="teams-table">
@@ -316,6 +318,6 @@ export function DashboardTeamsPage() {
           </p>
         </div>
       </Modal>
-    </section>
+    </PageShell>
   );
 }
