@@ -83,7 +83,7 @@
     "tsx": "^4.23.15",
     "typescript": "^5.2.2",
     "typescript-eslint": "^8.75.0",
-    "vite": "^6.4.4",
+    "vite": "^6.4.6",
     "vitest": "^5.1.2"
   },
   "overrides": {
